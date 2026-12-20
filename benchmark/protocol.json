@@ -1,0 +1,13 @@
+{
+  "protocol": "java-business-v1",
+  "m3_baseline": "3327e342a3eca52f628c0e6507b78f422bc0433f",
+  "design": "single-pass; no best-of; dev then frozen then history; no new prompt or rule",
+  "providers": ["offline_rules", "qwen2:1.5b"],
+  "order": ["dev", "frozen", "history"],
+  "limits": {"attempts":2, "calls":2, "seconds":90, "operation":45, "tokens":5000},
+  "batch": {"seconds":3600, "calls":24, "tokens":60000, "concurrency":1},
+  "audit_seconds":1800,
+  "unsupported":"static ranking and dry offline rule probe only; never execute a candidate or count a success",
+  "stop":"Stop scheduling on environment failure, unknown generation, timeout, stale version, budget admission failure, or interruption. Do not replace terminal rows.",
+  "score":"Exact relative file and full signature, top 3. Task-level ever-valid/compiled/public/both with all rows retained. Risk is public-only candidates rejected by regression / public passing candidates. Repetition is duplicate proposals / all persisted edits. Null for missing denominator."
+}

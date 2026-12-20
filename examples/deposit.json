@@ -1,0 +1,21 @@
+{
+  "fixture": "deposit",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c",
+    "Refund.java": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 0: expected false, got true\n\tat RefundTest.main(RefundTest.java:4)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

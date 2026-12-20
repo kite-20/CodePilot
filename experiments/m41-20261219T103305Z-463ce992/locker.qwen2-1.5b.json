@@ -1,0 +1,8 @@
+{
+  "fixture": "locker",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "局部依赖与封顶函数",
+  "accepted": false,
+  "provider": "qwen2:1.5b"
+}

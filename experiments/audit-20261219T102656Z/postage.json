@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: 501g: expected 600 cents, got 300\n\tat Check.check(Check.java:5)\n\tat Check.main(Check.java:11)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: 1g: expected 300 cents, got 0\n\tat Check.check(Check.java:5)\n\tat Check.main(Check.java:13)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "Check.java": "2bc464d66ce04595bd8a6dc8bea22cf9126d22e5119252d95232b191562bc513",
+      "Shipping.java": "aac570cb09d7efc4611036fafe188d4694b79a4213cf11b56053d95a67948ef7",
+      "Parcel.java": "ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2"
+    },
+    "elapsed_ms": 1937
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "Check.java": "2bc464d66ce04595bd8a6dc8bea22cf9126d22e5119252d95232b191562bc513",
+      "Shipping.java": "aac570cb09d7efc4611036fafe188d4694b79a4213cf11b56053d95a67948ef7",
+      "Parcel.java": "e2d186595569715df6ea9e4cc2774cfe3e06d9244f53ffff6ba15e6378169011"
+    },
+    "elapsed_ms": 1922
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: 2147483647g: expected 1288490400 cents, got -1288489800\n\tat Check.check(Check.java:5)\n\tat Check.main(Check.java:18)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "Check.java": "2bc464d66ce04595bd8a6dc8bea22cf9126d22e5119252d95232b191562bc513",
+      "Shipping.java": "aac570cb09d7efc4611036fafe188d4694b79a4213cf11b56053d95a67948ef7",
+      "Parcel.java": "39674b96d19417e4855ce7a497c7f4981eb52fd9d06e8dc13d84cd199d6bc40e"
+    },
+    "elapsed_ms": 2016
+  }
+}

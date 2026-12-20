@@ -1,0 +1,73 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "payout",
+  "model_called": false,
+  "problem": "团队先扣除场地成本，再把剩余整数元平均分给成员。返回不能均分的余额。收入不低于成本，成员数为正。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Concert case 0: expected 2, got 5\n\tat ConcertTest.main(ConcertTest.java:7)",
+  "visible_source_hashes": {
+    "ConcertTest.java": "c018162619c18d1ccb5430dee3d75e5c625f3197e704d72cc7d10447115df356",
+    "Allocation.java": "bc9c39ff96d95a979054a3a196d5dc109458fa6bf59b157380abdacd67b67697",
+    "Concert.java": "5f8d75a076995891cae2befdcebb11c157a536503d8829fdef8eaa375cb4e93a",
+    "Ledger.java": "676cc14563d83e2a0ee5dfd2230bc9651d0ce7f353cf62123b139e009358f3ee",
+    "Shares.java": "6a2bd8c270dde4c50b01384dd6f7d9e2f73a0ed2ee1f4dedfd4c954b115d3457"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/payout/Concert.java",
+      "method": "Concert.remaining(int,int,int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Ledger.remainder(income - rent, people);",
+      "trace": [
+        "ConcertTest.main(java.lang.String[]):7",
+        "L5 → Concert.remaining(int,int,int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/payout/Ledger.java",
+      "method": "Ledger.remainder(int,int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Allocation.unspent(pool, people);",
+      "trace": [
+        "ConcertTest.main(java.lang.String[]):7",
+        "L5 → Concert.remaining(int,int,int)",
+        "L3 → Ledger.remainder(int,int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    },
+    {
+      "rank": 3,
+      "file": "fixtures/payout/Allocation.java",
+      "method": "Allocation.unspent(int,int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Shares.balance(pool, count);",
+      "trace": [
+        "ConcertTest.main(java.lang.String[]):7",
+        "L5 → Concert.remaining(int,int,int)",
+        "L3 → Ledger.remainder(int,int)",
+        "L3 → Allocation.unspent(int,int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 3 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1610
+}

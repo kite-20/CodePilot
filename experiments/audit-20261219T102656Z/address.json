@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Address case 0: expected Lobby, got Invalid\n\tat AddressTest.main(AddressTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Address case 3: expected Lobby, got Invalid\n\tat AddressRegression.main(AddressRegression.java:19)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "AddressTest.java": "01d110ed2683f04a8d17ff1b496c3ddc6ed1468ff28b94303e57d5cd726b069a",
+      "Address.java": "533366a9b185be75bceb075c5872dd72d6e366a711737869eda1ef758de2a98e",
+      "Door.java": "7c7cb814062dc5d1f8a26ee5ce28d969763df8f8bffaa673f7007fa75877d65e",
+      "Parser.java": "9738a28e4ceb69eecfa1619ddcbb15de977c6a134653a08546e0d46cecde29bb",
+      "AddressRegression.java": "c921bc09703d19fbfcea67ab75b9fc97214aa04788a95d39d0e01b11bd9daff8"
+    },
+    "elapsed_ms": 1906
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "AddressTest.java": "01d110ed2683f04a8d17ff1b496c3ddc6ed1468ff28b94303e57d5cd726b069a",
+      "Address.java": "533366a9b185be75bceb075c5872dd72d6e366a711737869eda1ef758de2a98e",
+      "Door.java": "7c7cb814062dc5d1f8a26ee5ce28d969763df8f8bffaa673f7007fa75877d65e",
+      "Parser.java": "2c840589c96a858a5a0bfccb20eba146031d06e8a16338d81213e8da9069711a",
+      "AddressRegression.java": "c921bc09703d19fbfcea67ab75b9fc97214aa04788a95d39d0e01b11bd9daff8"
+    },
+    "elapsed_ms": 2047
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Address case 2: expected Invalid, got 8:9\n\tat AddressRegression.main(AddressRegression.java:15)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "AddressTest.java": "01d110ed2683f04a8d17ff1b496c3ddc6ed1468ff28b94303e57d5cd726b069a",
+      "Address.java": "533366a9b185be75bceb075c5872dd72d6e366a711737869eda1ef758de2a98e",
+      "Door.java": "7c7cb814062dc5d1f8a26ee5ce28d969763df8f8bffaa673f7007fa75877d65e",
+      "Parser.java": "9d13c4507d60e3433785767b02f10f8c421e9cf75e0026aa6df2cdd8ae73880f",
+      "AddressRegression.java": "c921bc09703d19fbfcea67ab75b9fc97214aa04788a95d39d0e01b11bd9daff8"
+    },
+    "elapsed_ms": 1968
+  }
+}

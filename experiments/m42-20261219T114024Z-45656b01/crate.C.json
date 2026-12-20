@@ -1,0 +1,7 @@
+{
+  "fixture": "crate",
+  "arm": "C",
+  "state": "unsupported",
+  "accepted": false,
+  "reason": "unsupported"
+}

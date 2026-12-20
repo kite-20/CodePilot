@@ -1,0 +1,837 @@
+{
+  "accepted": true,
+  "accepted_attempt": 1,
+  "arm": "C",
+  "attempts": [
+    {
+      "base": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 391,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 206,
+        "output_tokens": 6,
+        "prompt": "修复 Java。位置按1起编号：[文件,行,偏移,原文]。候选：[choice,位置编号,替换文本]。只选一项，返回 JSON，0 放弃。\n{\"业务\":\"小时为 0–23。夜展从 21 点开放，次日 5 点闭馆，闭馆时刻不接待。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: NightShow case 0: expected true, got false\",\"静态调用\":[\"NightShow.open(23)\"],\"源码\":{\"NightShow.open(int)\":\"    static boolean open(int hour) {\\n        return hour >= 21 && hour < 5;\\n    }\"},\"位置\":[[\"NightShow.java\",3,75,\"hour >= 21 && hour < 5\"]],\"候选\":[[1,1,\"hour >= 21 || hour < 5\"]]}",
+        "prompt_sha256": "d7c69690c58b623c004aebf408841b708396282ad12c3638b0474648c7c21b6c",
+        "received": true,
+        "response": "{\"choice\":1}",
+        "role": "proposal",
+        "total_ns": 391384100,
+        "wire_sha256": "446a9a81369bb390fbf7c6a6308da93ca5bbdf7275bdccb6e7c8e733f009d00b"
+      },
+      "canonical_choice": 1,
+      "choice": 1,
+      "diff": "--- a/fixtures/gallery/NightShow.java\n+++ b/fixtures/gallery/NightShow.java\n@@ -1,5 +1,5 @@\n final class NightShow {\n     static boolean open(int hour) {\n-        return hour >= 21 && hour < 5;\n+        return hour >= 21 || hour < 5;\n     }\n }\n",
+      "edit": "hour >= 21 || hour < 5",
+      "file": "NightShow.java",
+      "ids": [
+        "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4"
+      ],
+      "node_id": "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4",
+      "number": 1,
+      "probe": {
+        "mismatches": [],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "true\ntrue\nfalse"
+          }
+        }
+      },
+      "proposal_sha256": "2487ae5131375b3adb65bcf401058e7e37c3f684775772bd5e09f3676adbacf2",
+      "raw": "{\"choice\":1}",
+      "request_digest": "446a9a81369bb390fbf7c6a6308da93ca5bbdf7275bdccb6e7c8e733f009d00b",
+      "role": "proposal",
+      "selection": {
+        "bytes": 627,
+        "ids": [
+          "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4"
+        ],
+        "included": [
+          "NightShow.open(int)"
+        ]
+      },
+      "source": "model",
+      "updated": "17e9bab8ba5ac33b85def2c635b03cfda47d841805ef42e8d4bc1d60f60a1366",
+      "verification": {
+        "hashes": {
+          "NightShow.java": "17e9bab8ba5ac33b85def2c635b03cfda47d841805ef42e8d4bc1d60f60a1366",
+          "NightShowRegression.java": "449f543c5e64a86a4a0147fc4a3f5b9ffad49510a8b12d43e0f6f6ad3ad558ec",
+          "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "NightShow.java": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079",
+      "NightShowRegression.java": "449f543c5e64a86a4a0147fc4a3f5b9ffad49510a8b12d43e0f6f6ad3ad558ec",
+      "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: NightShow case 0: expected true, got false\n\tat NightShowTest.main(NightShowTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: NightShow case 0: expected true, got false\n\tat NightShowRegression.main(NightShowRegression.java:7)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797691692313,
+  "display": [
+    {
+      "after": "hour >= 21 || hour < 5",
+      "base": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079",
+      "before": "hour >= 21 && hour < 5",
+      "end": 97,
+      "file": "NightShow.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "NightShow.open(int)",
+      "node_id": "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "hour:int@48",
+      "start": 75,
+      "type": "BOOLEAN"
+    }
+  ],
+  "elapsed_ms": 13212,
+  "experiment_key": "a5ce717b8f6914b41a81925b5055d6220323fdd8518f5cd98ae19baad6987485",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: NightShow case 0: expected true, got false\n\tat NightShowTest.main(NightShowTest.java:7)",
+  "fixture": "gallery",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/gallery/NightShow.java",
+        "method": "NightShow.open(int)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_AND"
+          ],
+          [
+            3,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            3,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "hour": "23"
+                },
+                "callee": "NightShow.open(int)",
+                "caller": "NightShowTest.main(java.lang.String[])",
+                "expression": "NightShow.open(23)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "hour": "23"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.75,
+        "shared_numbers": [
+          "21",
+          "5"
+        ],
+        "source": "return hour >= 21 && hour < 5;",
+        "start_line": 2,
+        "trace": [
+          "NightShowTest.main(java.lang.String[]):5 → NightShow.open(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "hour": "23"
+        },
+        "callee": "NightShow.open(int)",
+        "caller": "NightShowTest.main(java.lang.String[])",
+        "expression": "NightShow.open(23)",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1313,
+    "fixture": "gallery",
+    "frames": {
+      "NightShowTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/gallery/NightShow.java",
+        "method": "NightShow.open(int)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_AND"
+          ],
+          [
+            3,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            3,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "hour": "23"
+                },
+                "callee": "NightShow.open(int)",
+                "caller": "NightShowTest.main(java.lang.String[])",
+                "expression": "NightShow.open(23)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "hour": "23"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.75,
+        "shared_numbers": [
+          "21",
+          "5"
+        ],
+        "source": "return hour >= 21 && hour < 5;",
+        "start_line": 2,
+        "trace": [
+          "NightShowTest.main(java.lang.String[]):5 → NightShow.open(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "NightShow.java": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079",
+      "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18"
+    }
+  },
+  "menu": [
+    {
+      "after": "hour >= 21 || hour < 5",
+      "base": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079",
+      "before": "hour >= 21 && hour < 5",
+      "end": 97,
+      "file": "NightShow.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "NightShow.open(int)",
+      "node_id": "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "hour:int@48",
+      "start": 75,
+      "type": "BOOLEAN"
+    }
+  ],
+  "node_ids": [
+    "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "小时为 0–23。夜展从 21 点开放，次日 5 点闭馆，闭馆时刻不接待。",
+  "provider": "qwen2:1.5b",
+  "reason": "both_suites_passed",
+  "rev": 12,
+  "rotation": 0,
+  "samples": {
+    "rejected": [],
+    "verified": [
+      {
+        "args": [
+          0
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          23
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": false
+      }
+    ]
+  },
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797691692332,
+  "state": "SUCCEEDED",
+  "strategy": "c3727de1e4a4172ed91a230974aed625fdbd275866d2683296934ba252cd93cd",
+  "task_id": "d017a338b89642e8ac648afccb8f38c8",
+  "updated_ms": 1797691705544,
+  "usage": {
+    "attempts": 1,
+    "calls": 1,
+    "charged_tokens": 212,
+    "input_tokens": 206,
+    "known_input": 206,
+    "known_output": 6,
+    "output_tokens": 6,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/gallery.json": "86cc99751b110d8251956a0a5419099be292637fbdbbdf2f08ab5feb1ad31a9d",
+      "fixtures/gallery/README.md": "2b81357959502bb7d59a0d0c5fbb09c6eff58218c629372222a3081deffd4df0",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "NightShow.java": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079",
+      "NightShowRegression.java": "449f543c5e64a86a4a0147fc4a3f5b9ffad49510a8b12d43e0f6f6ad3ad558ec",
+      "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "e0a63f3fda0b5860000ffa43ec5aa0dc8d78a5d706df4255488e1d0019f6c1cc",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797691692313,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 14984,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691692369,
+      "elapsed_ms": 37,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 14984,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691693727,
+      "elapsed_ms": 1395,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 14984,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691693776,
+      "elapsed_ms": 1444,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 14984,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691695065,
+      "elapsed_ms": 2733,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "d7c69690c58b623c004aebf408841b708396282ad12c3638b0474648c7c21b6c",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691695471,
+      "elapsed_ms": 3139,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "node": "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4",
+      "pid": 14984,
+      "position": 1,
+      "seq": 6,
+      "source": "model",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 212,
+        "input_tokens": 206,
+        "known_input": 206,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691696727,
+      "elapsed_ms": 4395,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 7,
+      "sha256": "17e9bab8ba5ac33b85def2c635b03cfda47d841805ef42e8d4bc1d60f60a1366",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 212,
+        "input_tokens": 206,
+        "known_input": 206,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691696769,
+      "elapsed_ms": 4437,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 212,
+        "input_tokens": 206,
+        "known_input": 206,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691701459,
+      "elapsed_ms": 9127,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 14984,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 212,
+        "input_tokens": 206,
+        "known_input": 206,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691701519,
+      "elapsed_ms": 9187,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 212,
+        "input_tokens": 206,
+        "known_input": 206,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797691705409,
+      "elapsed_ms": 13078,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "passed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 212,
+        "input_tokens": 206,
+        "known_input": 206,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797691705544,
+      "elapsed_ms": 13212,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "seq": 12,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 212,
+        "input_tokens": 206,
+        "known_input": 206,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "a5fa7658ffc7718d8a885e7f5edc30f15ca4dff6e0272f763285944477d541f0",
+      "at_ms": 1797691699306,
+      "receipt": {
+        "hashes": {
+          "NightShow.java": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079",
+          "NightShowRegression.java": "449f543c5e64a86a4a0147fc4a3f5b9ffad49510a8b12d43e0f6f6ad3ad558ec",
+          "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: NightShow case 0: expected true, got false\n\tat NightShowTest.main(NightShowTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: NightShow case 0: expected true, got false\n\tat NightShowRegression.main(NightShowRegression.java:7)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "probe",
+      "binding": "302a22f45480e0d77fa6e843092e334626d9173196c5a11a964abd077b6271a1",
+      "at_ms": 1797691701584,
+      "receipt": {
+        "mismatches": [],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "true\ntrue\nfalse"
+          }
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "kind": "judge",
+      "binding": "c8f83b22f63f4170ccd3cac3995246be693466fc56f9e04f0ac84ccf0a4f0689",
+      "at_ms": 1797691703494,
+      "receipt": {
+        "hashes": {
+          "NightShow.java": "17e9bab8ba5ac33b85def2c635b03cfda47d841805ef42e8d4bc1d60f60a1366",
+          "NightShowRegression.java": "449f543c5e64a86a4a0147fc4a3f5b9ffad49510a8b12d43e0f6f6ad3ad558ec",
+          "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "file": "Studio.java",
+  "before": "hour >= 9 && hour < 12 && hour >= 14 && hour < 17",
+  "reference": "(hour >= 9 && hour < 12 || hour >= 14) && hour < 17",
+  "mutant": "(hour >= 9 || hour < 12) && hour >= 14 && hour < 17"
+}

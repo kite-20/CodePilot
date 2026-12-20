@@ -1,0 +1,8 @@
+{
+  "file": "Dial.java",
+  "method": "Dial.degrees(int)",
+  "before": "return ticks / 10;",
+  "reference": "return (ticks + 5) / 10;",
+  "mutant": "return Math.ceilDiv(ticks, 10);",
+  "alternative": "用整商加余数是否达到半度的指示量。"
+}

@@ -1,0 +1,12 @@
+{
+  "version":"M4.3-paired-v1", "baseline":"125b9a2e2d5014e337f65e1c2781cd57ad319ca3",
+  "model":"qwen2:1.5b", "arms":["first","solo","pair"],
+  "options":{"temperature":0,"seed":42,"num_predict":256,"num_ctx":2048},
+  "limits":{"calls":3,"attempts":3,"tokens":7500,"seconds":150,"operation":45},
+  "proposal_limit":2,"candidate_limit":2,"container_limit":5,
+  "batch":{"cells":51,"seconds":10200,"calls":102,"tokens":255000,"concurrency":1},
+  "design":"Old 7 structured cases, cycle old multi-choice tasks through every starting index. Four new multi-choice tasks in original order. Three separate arms each. Zero-call first, one proposal plus at most one revision for both model arms. Pair has one independent data call before proposals. Public failures may retry; hidden failures never inform a retry. No output replacement or vote.",
+  "counter":"One isolated request, up to 3 unique typed probes. Validate expected by public finite relations. Invalid or unknown is log-only. Only verified public failures in Docker may veto, at most one revision. Shadow hidden labels for auditing only.",
+  "metrics":"Task primary denominator canonical order; rotated cells reported separately. Truth = independent Docker original and regression. True interception = first publicly passing candidate rejected by generated validated input and also failing independent regression. False interception = rejected despite both passing. Tie and flips by paired fixture and offset. Abstention stays in denominator.",
+  "stop":"On budget, stop task. On uncertain generation, version drift, environment error or timeout halt batch; preserve terminal cells. Explicit resume never regenerates a terminal cell."
+}

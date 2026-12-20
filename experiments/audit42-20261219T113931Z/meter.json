@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Saving example 0: expected 2, got 1\n\tat SavingTest.main(SavingTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Saving example 2: expected 1, got 0\n\tat SavingRegression.main(SavingRegression.java:13)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2016,
+    "hashes": {
+      "SavingTest.java": "21a5b3f14bf0d433aa4be7f72e15dd8693c83ce9dd163663f022c2829a43a8bf",
+      "Credits.java": "e72b38e0c8366b95390a4e4a4ee7416c83e67a31cc02576d4f28074886cbfa94",
+      "History.java": "513897d6e0a1ef1aebd31deef11fd2a210dec50ba72225f4a6b010436e3a5dd1",
+      "Saving.java": "a88b39e4bc1b1b6163aa240bf489f915f182d28df8eb1a59802e8000feeace02",
+      "SavingRegression.java": "59628a0330fbe38c31baa739b525fb9c078dfaf22f8f30817c5452fa60802c34"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 1984,
+    "hashes": {
+      "SavingTest.java": "21a5b3f14bf0d433aa4be7f72e15dd8693c83ce9dd163663f022c2829a43a8bf",
+      "Credits.java": "7eb468e0501d068c1484a93d0d4715f492f968e2269fd8f07ca4012c0b544319",
+      "History.java": "513897d6e0a1ef1aebd31deef11fd2a210dec50ba72225f4a6b010436e3a5dd1",
+      "Saving.java": "a88b39e4bc1b1b6163aa240bf489f915f182d28df8eb1a59802e8000feeace02",
+      "SavingRegression.java": "59628a0330fbe38c31baa739b525fb9c078dfaf22f8f30817c5452fa60802c34"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Saving example 1: expected 0, got 1\n\tat SavingRegression.main(SavingRegression.java:9)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 1797,
+    "hashes": {
+      "SavingTest.java": "21a5b3f14bf0d433aa4be7f72e15dd8693c83ce9dd163663f022c2829a43a8bf",
+      "Credits.java": "075c3d606eccb8ef1516e03ce9f1f35031d55dca7f8fd4ec6db0b9c545431249",
+      "History.java": "513897d6e0a1ef1aebd31deef11fd2a210dec50ba72225f4a6b010436e3a5dd1",
+      "Saving.java": "a88b39e4bc1b1b6163aa240bf489f915f182d28df8eb1a59802e8000feeace02",
+      "SavingRegression.java": "59628a0330fbe38c31baa739b525fb9c078dfaf22f8f30817c5452fa60802c34"
+    }
+  }
+}

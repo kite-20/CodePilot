@@ -1,0 +1,35 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "dispatch",
+  "model_called": false,
+  "problem": "订单没有冻结且已付款或获得授信时可以出库。冻结对两种付款方式都有否决权。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Dispatch case 0: expected false, got true\n\tat DispatchTest.main(DispatchTest.java:7)",
+  "visible_source_hashes": {
+    "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3",
+    "Dispatch.java": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/dispatch/Dispatch.java",
+      "method": "Dispatch.release(boolean,boolean,boolean)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 2,
+      "source": "static boolean release(boolean frozen, boolean paid, boolean credit) {",
+      "trace": [
+        "DispatchTest.main(java.lang.String[]):7",
+        "L5 → Dispatch.release(boolean,boolean,boolean)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1609
+}

@@ -1,0 +1,617 @@
+{
+  "fixture": "meter",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "SavingTest.java": "21a5b3f14bf0d433aa4be7f72e15dd8693c83ce9dd163663f022c2829a43a8bf",
+    "Credits.java": "e72b38e0c8366b95390a4e4a4ee7416c83e67a31cc02576d4f28074886cbfa94",
+    "History.java": "513897d6e0a1ef1aebd31deef11fd2a210dec50ba72225f4a6b010436e3a5dd1",
+    "Saving.java": "a88b39e4bc1b1b6163aa240bf489f915f182d28df8eb1a59802e8000feeace02"
+  },
+  "frames": {
+    "SavingTest.main(java.lang.String[])": 5
+  },
+  "edges": [
+    {
+      "caller": "SavingTest.main(java.lang.String[])",
+      "line": 3,
+      "callee": "Saving.points(int,int)",
+      "expression": "Saving.points(400, 550)",
+      "role": "guard",
+      "arguments": {
+        "prior": "400",
+        "now": "550"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Saving.points(int,int)",
+      "line": 4,
+      "callee": "Credits.convert(int)",
+      "expression": "Credits.convert(amount)",
+      "role": "return",
+      "arguments": {
+        "amount": "History.delta(400, 550)"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Saving.points(int,int)",
+      "line": 3,
+      "callee": "History.delta(int,int)",
+      "expression": "History.delta(prior, now)",
+      "role": "return",
+      "arguments": {
+        "prior": "400",
+        "now": "550"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Credits.convert(int)",
+      "file": "fixtures/meter/Credits.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return amount / 100;",
+      "evidence_line": 3,
+      "score": 16.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)",
+        "Saving.points(int,int):4 → Credits.convert(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "SavingTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Saving.points(int,int)",
+              "expression": "Saving.points(400, 550)",
+              "role": "guard",
+              "arguments": {
+                "prior": "400",
+                "now": "550"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Saving.points(int,int)",
+              "line": 4,
+              "callee": "Credits.convert(int)",
+              "expression": "Credits.convert(amount)",
+              "role": "return",
+              "arguments": {
+                "amount": "History.delta(400, 550)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "amount": "History.delta(400, 550)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "100"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "History.delta(int,int)",
+      "file": "fixtures/meter/History.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return now - prior;",
+      "evidence_line": 3,
+      "score": 10.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)",
+        "Saving.points(int,int):3 → History.delta(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "SavingTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Saving.points(int,int)",
+              "expression": "Saving.points(400, 550)",
+              "role": "guard",
+              "arguments": {
+                "prior": "400",
+                "now": "550"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Saving.points(int,int)",
+              "line": 3,
+              "callee": "History.delta(int,int)",
+              "expression": "History.delta(prior, now)",
+              "role": "return",
+              "arguments": {
+                "prior": "400",
+                "now": "550"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "prior": "400",
+            "now": "550"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Saving.points(int,int)",
+      "file": "fixtures/meter/Saving.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return Credits.convert(amount);",
+      "evidence_line": 4,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "SavingTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Saving.points(int,int)",
+              "expression": "Saving.points(400, 550)",
+              "role": "guard",
+              "arguments": {
+                "prior": "400",
+                "now": "550"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "prior": "400",
+            "now": "550"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "4",
+          "amount",
+          "3",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        4
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Credits.convert(int)",
+      "file": "fixtures/meter/Credits.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return amount / 100;",
+      "evidence_line": 3,
+      "score": 16.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)",
+        "Saving.points(int,int):4 → Credits.convert(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "SavingTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Saving.points(int,int)",
+              "expression": "Saving.points(400, 550)",
+              "role": "guard",
+              "arguments": {
+                "prior": "400",
+                "now": "550"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Saving.points(int,int)",
+              "line": 4,
+              "callee": "Credits.convert(int)",
+              "expression": "Credits.convert(amount)",
+              "role": "return",
+              "arguments": {
+                "amount": "History.delta(400, 550)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "amount": "History.delta(400, 550)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "100"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "History.delta(int,int)",
+      "file": "fixtures/meter/History.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return now - prior;",
+      "evidence_line": 3,
+      "score": 10.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)",
+        "Saving.points(int,int):3 → History.delta(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "SavingTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Saving.points(int,int)",
+              "expression": "Saving.points(400, 550)",
+              "role": "guard",
+              "arguments": {
+                "prior": "400",
+                "now": "550"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Saving.points(int,int)",
+              "line": 3,
+              "callee": "History.delta(int,int)",
+              "expression": "History.delta(prior, now)",
+              "role": "return",
+              "arguments": {
+                "prior": "400",
+                "now": "550"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "prior": "400",
+            "now": "550"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Saving.points(int,int)",
+      "file": "fixtures/meter/Saving.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return Credits.convert(amount);",
+      "evidence_line": 4,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "SavingTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Saving.points(int,int)",
+              "expression": "Saving.points(400, 550)",
+              "role": "guard",
+              "arguments": {
+                "prior": "400",
+                "now": "550"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "prior": "400",
+            "now": "550"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "4",
+          "amount",
+          "3",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        4
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1359,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Credits.convert(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "History.delta(int,int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Saving.points(int,int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1397,
+      "prompt_sha256": "4d8a9b23eb03acebd375e2c703e38d6d4fd0c75588dd87d69665a959f9115dfe"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Credits.convert(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "History.delta(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Saving.points(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [],
+      "chain": [
+        "Saving.points(int,int):4 → Credits.convert(int)"
+      ],
+      "bytes": 1434,
+      "prompt_sha256": "a2e9ec75e35cddbef3a2c3bff60b36bb1e6142d1f482ec033c5ab7323498495c"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Credits.convert(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "History.delta(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Saving.points(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [
+        "L3 Saving.points(400, 550) {'prior': '400', 'now': '550'}"
+      ],
+      "chain": [
+        "Saving.points(int,int):4 → Credits.convert(int) 静态绑定:{'amount': 'History.delta(400, 550)'}"
+      ],
+      "bytes": 1584,
+      "prompt_sha256": "79caca43179c0b46ce2d70f7c6199c02f506adcaf8884aff8b7a17324e5f3979"
+    }
+  }
+}

@@ -1,0 +1,819 @@
+{
+  "accepted": false,
+  "arm": "A",
+  "attempts": [
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 8563,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (local / [0-9]+|\\(local [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(local, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 370,
+        "load_ns": 46520100,
+        "output_tokens": 59,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"预售票用去前 20 个编号，现场候补票从 21 起连续编号。每 6 名分为一组，返回候补人的零基组索引。仅接收现场候补票。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Standby example 0: expected 0, got 1\\n\\tat StandbyTest.main(StandbyTest.java:5)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int index(int local) {\\n        return local / 6;\\n    }\", \"原行\": \"return local / 6;\"}, {\"target\": 2, \"方法源码\": \"    static int offset(int ticket) {\\n        return ticket - 20;\\n    }\", \"原行\": \"return ticket - 20;\"}, {\"target\": 3, \"方法源码\": \"    static int group(int ticket) {\\n        return Checkin.assign(ticket);\\n    }\", \"原行\": \"return Checkin.assign(ticket);\"}]}",
+        "prompt_sha256": "5b48e9b3fe1f0383e9d9b1b26010539bc912ed76e3d4fd2b85cf49ffd0416051",
+        "proposal": {
+          "after": "return local / 6;",
+          "cause": "Standby example 0: expected 0, got 1\n\tat StandbyTest.main(StandbyTest.java:5)",
+          "plan": "return 0;",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"Standby example 0: expected 0, got 1\\n\\tat StandbyTest.main(StandbyTest.java:5)\", \"plan\": \"return 0;\", \"after\": \"return local / 6;\"}",
+        "total_ns": 8559705600
+      },
+      "error": "unsupported or unchanged return",
+      "failure": "invalid_patch",
+      "number": 1,
+      "proposal_sha256": "bcafec8d3e81175147fcde7f72b96bb04f5b04f7768951c538d73ac51a66cc63",
+      "raw": "{\"file\": \"Groups.java\", \"line\": 3, \"base\": \"5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4\", \"before\": \"return local / 6;\", \"after\": \"return local / 6;\", \"plan\": \"return 0;\"}",
+      "selection": {
+        "arm": "A",
+        "bindings": [],
+        "bytes": 1288,
+        "chain": [],
+        "omitted": [
+          [
+            "Checkin.assign(int)",
+            "outside top-3"
+          ]
+        ],
+        "prompt_sha256": "5b48e9b3fe1f0383e9d9b1b26010539bc912ed76e3d4fd2b85cf49ffd0416051",
+        "read_only": [],
+        "targets": [
+          {
+            "method": "Groups.index(int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "Numbering.offset(int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "Standby.group(int)",
+            "reason": "unfiltered control"
+          }
+        ]
+      }
+    },
+    {
+      "base": "5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 4907,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (local / [0-9]+|\\(local [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(local, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 402,
+        "load_ns": 40654900,
+        "output_tokens": 69,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"预售票用去前 20 个编号，现场候补票从 21 起连续编号。每 6 名分为一组，返回候补人的零基组索引。仅接收现场候补票。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Standby example 0: expected 0, got 1\\n\\tat StandbyTest.main(StandbyTest.java:5)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int index(int local) {\\n        return local / 6;\\n    }\", \"原行\": \"return local / 6;\"}, {\"target\": 2, \"方法源码\": \"    static int offset(int ticket) {\\n        return ticket - 20;\\n    }\", \"原行\": \"return ticket - 20;\"}, {\"target\": 3, \"方法源码\": \"    static int group(int ticket) {\\n        return Checkin.assign(ticket);\\n    }\", \"原行\": \"return Checkin.assign(ticket);\"}], \"上次提案\": \"return local / 6;\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+        "prompt_sha256": "fc31c7ba0dc7c9dd3eeaeb7f62dec734b73768599f34503fed8cf1e755a237fc",
+        "proposal": {
+          "after": "return (local - 20) / 6;",
+          "cause": "未考虑候补票的组索引，直接返回零基组索引会导致错误。",
+          "plan": "修改方法源码为：return Checkin.assign(ticket) + 0;",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"未考虑候补票的组索引，直接返回零基组索引会导致错误。\", \"plan\": \"修改方法源码为：return Checkin.assign(ticket) + 0;\", \"after\": \"return (local - 20) / 6;\"}",
+        "total_ns": 4887590800
+      },
+      "diff": "--- a/fixtures/matinee/Groups.java\n+++ b/fixtures/matinee/Groups.java\n@@ -1,5 +1,5 @@\n final class Groups {\n     static int index(int local) {\n-        return local / 6;\n+        return (local - 20) / 6;\n     }\n }\n",
+      "failure": "public_failed",
+      "file": "Groups.java",
+      "number": 2,
+      "proposal_sha256": "c55caf9db5d8139647e842f66bc59d33fc89c92f5984579aad1202f13cd827dd",
+      "raw": "{\"file\": \"Groups.java\", \"line\": 3, \"base\": \"5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4\", \"before\": \"return local / 6;\", \"after\": \"return (local - 20) / 6;\", \"plan\": \"修改方法源码为：return Checkin.assign(ticket) + 0;\"}",
+      "selection": {
+        "arm": "A",
+        "bindings": [],
+        "bytes": 1404,
+        "chain": [],
+        "omitted": [
+          [
+            "Checkin.assign(int)",
+            "outside top-3"
+          ]
+        ],
+        "prompt_sha256": "fc31c7ba0dc7c9dd3eeaeb7f62dec734b73768599f34503fed8cf1e755a237fc",
+        "read_only": [],
+        "targets": [
+          {
+            "method": "Groups.index(int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "Numbering.offset(int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "Standby.group(int)",
+            "reason": "unfiltered control"
+          }
+        ]
+      },
+      "updated": "d4d77879f10e8e95bd45954d4c335499b070e5530780019709057929fd025ca4",
+      "verification": {
+        "hashes": {
+          "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+          "Groups.java": "d4d77879f10e8e95bd45954d4c335499b070e5530780019709057929fd025ca4",
+          "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+          "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8",
+          "StandbyRegression.java": "7b18c6f24ef038e36e205b48d81156ee4a181952a49451e3bca68bb75b6ae354",
+          "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Standby example 0: expected 0, got -2\n\tat StandbyTest.main(StandbyTest.java:5)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Standby example 0: expected 0, got -3\n\tat StandbyRegression.main(StandbyRegression.java:5)",
+            "passed": false
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+      "Groups.java": "5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4",
+      "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+      "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8",
+      "StandbyRegression.java": "7b18c6f24ef038e36e205b48d81156ee4a181952a49451e3bca68bb75b6ae354",
+      "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Standby example 0: expected 0, got 1\n\tat StandbyTest.main(StandbyTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Standby example 2: expected 1, got 2\n\tat StandbyRegression.main(StandbyRegression.java:13)",
+        "passed": false
+      }
+    }
+  },
+  "budget": "attempts",
+  "created_ms": 1797681699520,
+  "elapsed_ms": 22052,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Standby example 0: expected 0, got 1\n\tat StandbyTest.main(StandbyTest.java:5)",
+  "feedback": "Exception in thread \"main\" java.lang.AssertionError: Standby example 0: expected 0, got -2",
+  "fixture": "matinee",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/matinee/Groups.java",
+        "method": "Groups.index(int)",
+        "rank": 1,
+        "reasons": [
+          "从失败栈沿源码调用 3 跳可达",
+          "与业务说明共有常量：6",
+          "整数除法以业务常量 6 为除数，需核对余数如何计入结果"
+        ],
+        "source": "return local / 6;",
+        "start_line": 2,
+        "trace": [
+          "StandbyTest.main(java.lang.String[]):5",
+          "L3 → Standby.group(int)",
+          "L3 → Checkin.assign(int)",
+          "L4 → Groups.index(int)"
+        ]
+      },
+      {
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/matinee/Numbering.java",
+        "method": "Numbering.offset(int)",
+        "rank": 2,
+        "reasons": [
+          "从失败栈沿源码调用 3 跳可达",
+          "与业务说明共有常量：20"
+        ],
+        "source": "return ticket - 20;",
+        "start_line": 2,
+        "trace": [
+          "StandbyTest.main(java.lang.String[]):5",
+          "L3 → Standby.group(int)",
+          "L3 → Checkin.assign(int)",
+          "L3 → Numbering.offset(int)"
+        ]
+      },
+      {
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/matinee/Standby.java",
+        "method": "Standby.group(int)",
+        "rank": 3,
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达"
+        ],
+        "source": "return Checkin.assign(ticket);",
+        "start_line": 2,
+        "trace": [
+          "StandbyTest.main(java.lang.String[]):5",
+          "L3 → Standby.group(int)"
+        ]
+      }
+    ],
+    "edges": [],
+    "elapsed_ms": 1344,
+    "fixture": "matinee",
+    "frames": {
+      "StandbyTest.main(java.lang.String[])": 5
+    },
+    "mode": "original",
+    "pool": [
+      {
+        "file": "fixtures/matinee/Standby.java",
+        "method": "Standby.group(int)"
+      },
+      {
+        "file": "fixtures/matinee/Checkin.java",
+        "method": "Checkin.assign(int)"
+      },
+      {
+        "file": "fixtures/matinee/Groups.java",
+        "method": "Groups.index(int)"
+      },
+      {
+        "file": "fixtures/matinee/Numbering.java",
+        "method": "Numbering.offset(int)"
+      }
+    ],
+    "status": "candidates",
+    "visible_source_hashes": {
+      "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+      "Groups.java": "5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4",
+      "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+      "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8",
+      "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0"
+    }
+  },
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "预售票用去前 20 个编号，现场候补票从 21 起连续编号。每 6 名分为一组，返回候补人的零基组索引。仅接收现场候补票。",
+  "provider": "qwen2:1.5b",
+  "reason": "budget_exhausted",
+  "rev": 18,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797681699536,
+  "state": "FAILED",
+  "strategy": "b42bbf888809e5a834996b8e0952784601979d170878a70fdb92f852da7d9b5e",
+  "task_id": "675676547b5544828306a0478f895308",
+  "updated_ms": 1797681721588,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 900,
+    "input_tokens": 772,
+    "known_input": 772,
+    "known_output": 128,
+    "output_tokens": 128,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/matinee.json": "aa895218875768f1ef17f35099b2243133cefc13473427a43db5e9e327d613ef",
+      "fixtures/matinee/README.md": "505c290857de631ea174fbc61813f6405e48707419193e69baf24984d1009a9f",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+      "Groups.java": "5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4",
+      "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+      "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8",
+      "StandbyRegression.java": "7b18c6f24ef038e36e205b48d81156ee4a181952a49451e3bca68bb75b6ae354",
+      "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "8546ef08defa1f580b384358723bd851507dddc1fae8bcb758d4a8c28338bd11",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797681699520,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 6732,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681699547,
+      "elapsed_ms": 11,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 6732,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681700916,
+      "elapsed_ms": 1380,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 6732,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681700950,
+      "elapsed_ms": 1414,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 6732,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681701055,
+      "elapsed_ms": 1519,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "5b48e9b3fe1f0383e9d9b1b26010539bc912ed76e3d4fd2b85cf49ffd0416051",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681709642,
+      "elapsed_ms": 10106,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 6,
+      "sha256": "bcafec8d3e81175147fcde7f72b96bb04f5b04f7768951c538d73ac51a66cc63",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 429,
+        "input_tokens": 370,
+        "known_input": 370,
+        "known_output": 59,
+        "output_tokens": 59,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681709676,
+      "elapsed_ms": 10141,
+      "event": "invalid_patch",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+      "seq": 7,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 429,
+        "input_tokens": 370,
+        "known_input": 370,
+        "known_output": 59,
+        "output_tokens": 59,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681709705,
+      "elapsed_ms": 10169,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 6732,
+      "seq": 8,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 429,
+        "input_tokens": 370,
+        "known_input": 370,
+        "known_output": 59,
+        "output_tokens": 59,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681709728,
+      "elapsed_ms": 10192,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 6732,
+      "seq": 9,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 429,
+        "input_tokens": 370,
+        "known_input": 370,
+        "known_output": 59,
+        "output_tokens": 59,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681709773,
+      "elapsed_ms": 10237,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "fc31c7ba0dc7c9dd3eeaeb7f62dec734b73768599f34503fed8cf1e755a237fc",
+      "seq": 10,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2733,
+        "input_tokens": null,
+        "known_input": 370,
+        "known_output": 59,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681714679,
+      "elapsed_ms": 15143,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 11,
+      "sha256": "c55caf9db5d8139647e842f66bc59d33fc89c92f5984579aad1202f13cd827dd",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 900,
+        "input_tokens": 772,
+        "known_input": 772,
+        "known_output": 128,
+        "output_tokens": 128,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681714708,
+      "elapsed_ms": 15172,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "seq": 12,
+      "sha256": "d4d77879f10e8e95bd45954d4c335499b070e5530780019709057929fd025ca4",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 900,
+        "input_tokens": 772,
+        "known_input": 772,
+        "known_output": 128,
+        "output_tokens": 128,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681714735,
+      "elapsed_ms": 15199,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 6732,
+      "seq": 13,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 900,
+        "input_tokens": 772,
+        "known_input": 772,
+        "known_output": 128,
+        "output_tokens": 128,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681719319,
+      "elapsed_ms": 19783,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 6732,
+      "seq": 14,
+      "to": "READY",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 900,
+        "input_tokens": 772,
+        "known_input": 772,
+        "known_output": 128,
+        "output_tokens": 128,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681719366,
+      "elapsed_ms": 19830,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 6732,
+      "seq": 15,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 900,
+        "input_tokens": 772,
+        "known_input": 772,
+        "known_output": 128,
+        "output_tokens": 128,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797681721508,
+      "elapsed_ms": 21972,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 6732,
+      "result": "test_failed",
+      "seq": 16,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 900,
+        "input_tokens": 772,
+        "known_input": 772,
+        "known_output": 128,
+        "output_tokens": 128,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797681721548,
+      "elapsed_ms": 22012,
+      "event": "public_failed",
+      "from": "VERIFIED",
+      "pid": 6732,
+      "public_feedback": "Exception in thread \"main\" java.lang.AssertionError: Standby example 0: expected 0, got -2",
+      "seq": 17,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 900,
+        "input_tokens": 772,
+        "known_input": 772,
+        "known_output": 128,
+        "output_tokens": 128,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797681721588,
+      "budget": "attempts",
+      "elapsed_ms": 22052,
+      "event": "budget_exhausted",
+      "from": "FEEDBACK",
+      "pid": 6732,
+      "seq": 18,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 900,
+        "input_tokens": 772,
+        "known_input": 772,
+        "known_output": 128,
+        "output_tokens": 128,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ]
+}

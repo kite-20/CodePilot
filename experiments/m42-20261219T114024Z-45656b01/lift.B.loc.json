@@ -1,0 +1,225 @@
+{
+  "fixture": "lift",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "LiftTest.java": "db82c98f1a4b3b54eb45432f40cc1d8aeae41615869408599eef26911d9f8ff6",
+    "Lift.java": "d0091c783c5d8fed698d2cfd22142797e363cb16a5a8bffef8612bba77f0c960"
+  },
+  "frames": {
+    "LiftTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "LiftTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Lift.trips(int)",
+      "expression": "Lift.trips(9)",
+      "role": "guard",
+      "arguments": {
+        "people": "9"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Lift.trips(int)",
+      "file": "fixtures/lift/Lift.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return people / 8;",
+      "evidence_line": 3,
+      "score": 16.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "LiftTest.main(java.lang.String[]):5 → Lift.trips(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "LiftTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Lift.trips(int)",
+              "expression": "Lift.trips(9)",
+              "role": "guard",
+              "arguments": {
+                "people": "9"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "people": "9"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "8"
+      ],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Lift.trips(int)",
+      "file": "fixtures/lift/Lift.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return people / 8;",
+      "evidence_line": 3,
+      "score": 16.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "LiftTest.main(java.lang.String[]):5 → Lift.trips(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "LiftTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Lift.trips(int)",
+              "expression": "Lift.trips(9)",
+              "role": "guard",
+              "arguments": {
+                "people": "9"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "people": "9"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "8"
+      ],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1187,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Lift.trips(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 955,
+      "prompt_sha256": "e2ed9a5c9903a4c34b9908f73c4054b7ecd1550322991f749353f64b42eade68"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Lift.trips(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 955,
+      "prompt_sha256": "e2ed9a5c9903a4c34b9908f73c4054b7ecd1550322991f749353f64b42eade68"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Lift.trips(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [
+        "L5 Lift.trips(9) {'people': '9'}"
+      ],
+      "chain": [],
+      "bytes": 1029,
+      "prompt_sha256": "59ba8e2bfc53b34d98210b04ad280baa21d595de62ec2d3e7d9969d843078e8e"
+    }
+  }
+}

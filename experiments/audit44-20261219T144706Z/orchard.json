@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Orchard(20) expected true, got false\n\tat OrchardTest.main(OrchardTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: day 20\n\tat OrchardRegression.main(OrchardRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10",
+      "Orchard.java": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+      "OrchardRegression.java": "e4b1061031f5d32984e144c85a7aaa0e88a683883625919a39292442a2ab95e3"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10",
+      "Orchard.java": "92f9d3dadc028cef685d44f280db308ee99201c134ecccd7477c6199a747a846",
+      "OrchardRegression.java": "e4b1061031f5d32984e144c85a7aaa0e88a683883625919a39292442a2ab95e3"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: day 28\n\tat OrchardRegression.main(OrchardRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10",
+      "Orchard.java": "5c9cc7578c6b4a4b9ff8c46c47371e1166f4a6c217845e1ce630c562b3420e79",
+      "OrchardRegression.java": "e4b1061031f5d32984e144c85a7aaa0e88a683883625919a39292442a2ab95e3"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "fixture": "dues",
+  "mode": "original",
+  "visible_source_hashes": {
+    "DuesTest.java": "4871f60d66e0db4a342fc4ac2b568d89182306957c5a253dc2c1f0d9c1d001d7",
+    "Accounts.java": "a3d1014d32bd5601eae955c34203e1c527d22537995841ec13237e708a3793ca",
+    "Benefit.java": "e076764df2d8e88f70b91210283348f03c5629b2d6e3517720b5cfc1c9d7f633",
+    "Dues.java": "aeb2062d6334ff348e2751508f8605ff410741cebf7ae55507f7f53fa175c6f2"
+  },
+  "frames": {
+    "DuesTest.main(java.lang.String[])": 5
+  },
+  "pool": [
+    {
+      "method": "Dues.bill(int,int,boolean)",
+      "file": "fixtures/dues/Dues.java"
+    },
+    {
+      "method": "Accounts.net(int,int,boolean)",
+      "file": "fixtures/dues/Accounts.java"
+    },
+    {
+      "method": "Benefit.half(int)",
+      "file": "fixtures/dues/Benefit.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/dues/Dues.java",
+      "method": "Dues.bill(int,int,boolean)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Accounts.net(annual, event, volunteer);",
+      "trace": [
+        "DuesTest.main(java.lang.String[]):5",
+        "L3 → Dues.bill(int,int,boolean)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/dues/Accounts.java",
+      "method": "Accounts.net(int,int,boolean)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return volunteer ? Benefit.half(annual + event) : annual + event;",
+      "trace": [
+        "DuesTest.main(java.lang.String[]):5",
+        "L3 → Dues.bill(int,int,boolean)",
+        "L3 → Accounts.net(int,int,boolean)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    },
+    {
+      "rank": 3,
+      "file": "fixtures/dues/Benefit.java",
+      "method": "Benefit.half(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return price / 2;",
+      "trace": [
+        "DuesTest.main(java.lang.String[]):5",
+        "L3 → Dues.bill(int,int,boolean)",
+        "L3 → Accounts.net(int,int,boolean)",
+        "L3 → Benefit.half(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 3 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1110,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Dues.bill(int,int,boolean)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Accounts.net(int,int,boolean)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Benefit.half(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1473,
+      "prompt_sha256": "af995eba96a7ac9558d6f33cb5b0005deee3e2b948946f37c67abe692dd2077c"
+    }
+  }
+}

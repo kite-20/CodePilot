@@ -1,0 +1,2309 @@
+{
+  "primary": {
+    "first": {
+      "cells": 15,
+      "tasks": 15,
+      "full": {
+        "numerator": 8,
+        "denominator": 15,
+        "value": 0.5333333333333333
+      },
+      "first_position": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0
+      },
+      "initial_full": {
+        "numerator": 8,
+        "denominator": 15,
+        "value": 0.5333333333333333
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 15,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repaired": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "wrong_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 15,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 8,
+        "public_failed": 4,
+        "regression_failed": 3
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 0,
+      "counter_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "unknown_calls": 0,
+      "tokens": 0,
+      "checks": 30,
+      "elapsed_ms": 171692
+    },
+    "B": {
+      "cells": 15,
+      "tasks": 15,
+      "full": {
+        "numerator": 8,
+        "denominator": 15,
+        "value": 0.5333333333333333
+      },
+      "first_position": {
+        "numerator": 7,
+        "denominator": 14,
+        "value": 0.5
+      },
+      "initial_full": {
+        "numerator": 6,
+        "denominator": 15,
+        "value": 0.4
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 15,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "wrong_revision": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 15,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 8,
+        "regression_failed": 5,
+        "public_failed": 1,
+        "model_outcome_unknown": 1
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 17,
+      "counter_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "known_input": 4189,
+      "known_output": 96,
+      "unknown_calls": 1,
+      "tokens": 6589,
+      "checks": 31,
+      "elapsed_ms": 733798
+    },
+    "C": {
+      "cells": 15,
+      "tasks": 15,
+      "full": {
+        "numerator": 12,
+        "denominator": 15,
+        "value": 0.8
+      },
+      "first_position": {
+        "numerator": 7,
+        "denominator": 15,
+        "value": 0.4666666666666667
+      },
+      "initial_full": {
+        "numerator": 7,
+        "denominator": 15,
+        "value": 0.4666666666666667
+      },
+      "verified": {
+        "numerator": 45,
+        "denominator": 45,
+        "value": 1.0
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0
+      },
+      "initial_true": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625
+      },
+      "wrong_revision": {
+        "numerator": 3,
+        "denominator": 8,
+        "value": 0.375
+      },
+      "counter_revision": {
+        "numerator": 3,
+        "denominator": 5,
+        "value": 0.6
+      },
+      "rule_revision": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 15,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 12,
+        "public_failed": 2,
+        "verified_counterexample": 1
+      },
+      "observed": 69,
+      "mismatches": 6,
+      "all_true": 6,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 20,
+      "counter_calls": 0,
+      "input_tokens": 5363,
+      "output_tokens": 120,
+      "known_input": 5363,
+      "known_output": 120,
+      "unknown_calls": 0,
+      "tokens": 5483,
+      "checks": 61,
+      "elapsed_ms": 267086
+    },
+    "D": {
+      "cells": 15,
+      "tasks": 15,
+      "full": {
+        "numerator": 11,
+        "denominator": 15,
+        "value": 0.7333333333333333
+      },
+      "first_position": {
+        "numerator": 7,
+        "denominator": 15,
+        "value": 0.4666666666666667
+      },
+      "initial_full": {
+        "numerator": 7,
+        "denominator": 15,
+        "value": 0.4666666666666667
+      },
+      "verified": {
+        "numerator": 27,
+        "denominator": 45,
+        "value": 0.6
+      },
+      "rejected": {
+        "wrong expected": 14,
+        "unverified domain": 4
+      },
+      "covered": {
+        "numerator": 12,
+        "denominator": 15,
+        "value": 0.8
+      },
+      "initial_true": {
+        "numerator": 3,
+        "denominator": 5,
+        "value": 0.6
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 4,
+        "denominator": 6,
+        "value": 0.6666666666666666
+      },
+      "wrong_revision": {
+        "numerator": 2,
+        "denominator": 6,
+        "value": 0.3333333333333333
+      },
+      "counter_revision": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "rule_revision": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 15,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 11,
+        "regression_failed": 3,
+        "public_failed": 1
+      },
+      "observed": 39,
+      "mismatches": 4,
+      "all_true": 3,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 33,
+      "counter_calls": 15,
+      "input_tokens": 6869,
+      "output_tokens": 842,
+      "known_input": 6869,
+      "known_output": 842,
+      "unknown_calls": 0,
+      "tokens": 7711,
+      "checks": 53,
+      "elapsed_ms": 391604
+    }
+  },
+  "old": {
+    "first": {
+      "cells": 11,
+      "tasks": 11,
+      "full": {
+        "numerator": 7,
+        "denominator": 11,
+        "value": 0.6363636363636364
+      },
+      "first_position": {
+        "numerator": 11,
+        "denominator": 11,
+        "value": 1.0
+      },
+      "initial_full": {
+        "numerator": 7,
+        "denominator": 11,
+        "value": 0.6363636363636364
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repaired": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "wrong_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 7,
+        "public_failed": 2,
+        "regression_failed": 2
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 0,
+      "counter_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "unknown_calls": 0,
+      "tokens": 0,
+      "checks": 22,
+      "elapsed_ms": 125225
+    },
+    "B": {
+      "cells": 11,
+      "tasks": 11,
+      "full": {
+        "numerator": 7,
+        "denominator": 11,
+        "value": 0.6363636363636364
+      },
+      "first_position": {
+        "numerator": 7,
+        "denominator": 11,
+        "value": 0.6363636363636364
+      },
+      "initial_full": {
+        "numerator": 5,
+        "denominator": 11,
+        "value": 0.45454545454545453
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "wrong_revision": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 7,
+        "regression_failed": 4
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 12,
+      "counter_calls": 0,
+      "input_tokens": 3052,
+      "output_tokens": 72,
+      "known_input": 3052,
+      "known_output": 72,
+      "unknown_calls": 0,
+      "tokens": 3124,
+      "checks": 24,
+      "elapsed_ms": 188793
+    },
+    "C": {
+      "cells": 11,
+      "tasks": 11,
+      "full": {
+        "numerator": 9,
+        "denominator": 11,
+        "value": 0.8181818181818182
+      },
+      "first_position": {
+        "numerator": 7,
+        "denominator": 11,
+        "value": 0.6363636363636364
+      },
+      "initial_full": {
+        "numerator": 5,
+        "denominator": 11,
+        "value": 0.45454545454545453
+      },
+      "verified": {
+        "numerator": 33,
+        "denominator": 33,
+        "value": 1.0
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 11,
+        "denominator": 11,
+        "value": 1.0
+      },
+      "initial_true": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 4,
+        "denominator": 6,
+        "value": 0.6666666666666666
+      },
+      "wrong_revision": {
+        "numerator": 2,
+        "denominator": 6,
+        "value": 0.3333333333333333
+      },
+      "counter_revision": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "rule_revision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 9,
+        "public_failed": 1,
+        "verified_counterexample": 1
+      },
+      "observed": 51,
+      "mismatches": 5,
+      "all_true": 5,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 15,
+      "counter_calls": 0,
+      "input_tokens": 3935,
+      "output_tokens": 90,
+      "known_input": 3935,
+      "known_output": 90,
+      "unknown_calls": 0,
+      "tokens": 4025,
+      "checks": 45,
+      "elapsed_ms": 198336
+    },
+    "D": {
+      "cells": 11,
+      "tasks": 11,
+      "full": {
+        "numerator": 8,
+        "denominator": 11,
+        "value": 0.7272727272727273
+      },
+      "first_position": {
+        "numerator": 7,
+        "denominator": 11,
+        "value": 0.6363636363636364
+      },
+      "initial_full": {
+        "numerator": 5,
+        "denominator": 11,
+        "value": 0.45454545454545453
+      },
+      "verified": {
+        "numerator": 17,
+        "denominator": 33,
+        "value": 0.5151515151515151
+      },
+      "rejected": {
+        "wrong expected": 12,
+        "unverified domain": 4
+      },
+      "covered": {
+        "numerator": 8,
+        "denominator": 11,
+        "value": 0.7272727272727273
+      },
+      "initial_true": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 5,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "wrong_revision": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "counter_revision": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "rule_revision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 8,
+        "regression_failed": 3
+      },
+      "observed": 24,
+      "mismatches": 3,
+      "all_true": 2,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 24,
+      "counter_calls": 11,
+      "input_tokens": 4880,
+      "output_tokens": 632,
+      "known_input": 4880,
+      "known_output": 632,
+      "unknown_calls": 0,
+      "tokens": 5512,
+      "checks": 37,
+      "elapsed_ms": 283839
+    }
+  },
+  "new": {
+    "first": {
+      "cells": 4,
+      "tasks": 4,
+      "full": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "first_position": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "initial_full": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repaired": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "wrong_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "reasons": {
+        "public_failed": 2,
+        "both_suites_passed": 1,
+        "regression_failed": 1
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 0,
+      "counter_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "unknown_calls": 0,
+      "tokens": 0,
+      "checks": 8,
+      "elapsed_ms": 46467
+    },
+    "B": {
+      "cells": 4,
+      "tasks": 4,
+      "full": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "first_position": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "initial_full": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "wrong_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "reasons": {
+        "public_failed": 1,
+        "regression_failed": 1,
+        "both_suites_passed": 1,
+        "model_outcome_unknown": 1
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 5,
+      "counter_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "known_input": 1137,
+      "known_output": 24,
+      "unknown_calls": 1,
+      "tokens": 3465,
+      "checks": 7,
+      "elapsed_ms": 545005
+    },
+    "C": {
+      "cells": 4,
+      "tasks": 4,
+      "full": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "first_position": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "initial_full": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "verified": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1.0
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "initial_true": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "wrong_revision": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "counter_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "rule_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "reasons": {
+        "public_failed": 1,
+        "both_suites_passed": 3
+      },
+      "observed": 18,
+      "mismatches": 1,
+      "all_true": 1,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 5,
+      "counter_calls": 0,
+      "input_tokens": 1428,
+      "output_tokens": 30,
+      "known_input": 1428,
+      "known_output": 30,
+      "unknown_calls": 0,
+      "tokens": 1458,
+      "checks": 16,
+      "elapsed_ms": 68750
+    },
+    "D": {
+      "cells": 4,
+      "tasks": 4,
+      "full": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "first_position": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "initial_full": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "verified": {
+        "numerator": 10,
+        "denominator": 12,
+        "value": 0.8333333333333334
+      },
+      "rejected": {
+        "wrong expected": 2
+      },
+      "covered": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "initial_true": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "wrong_revision": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "counter_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "rule_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "reasons": {
+        "public_failed": 1,
+        "both_suites_passed": 3
+      },
+      "observed": 15,
+      "mismatches": 1,
+      "all_true": 1,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 9,
+      "counter_calls": 4,
+      "input_tokens": 1989,
+      "output_tokens": 210,
+      "known_input": 1989,
+      "known_output": 210,
+      "unknown_calls": 0,
+      "tokens": 2199,
+      "checks": 16,
+      "elapsed_ms": 107765
+    }
+  },
+  "old_multi": {
+    "first": {
+      "cells": 7,
+      "tasks": 7,
+      "full": {
+        "numerator": 3,
+        "denominator": 7,
+        "value": 0.42857142857142855
+      },
+      "first_position": {
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1.0
+      },
+      "initial_full": {
+        "numerator": 3,
+        "denominator": 7,
+        "value": 0.42857142857142855
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repaired": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "wrong_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "reasons": {
+        "public_failed": 2,
+        "both_suites_passed": 3,
+        "regression_failed": 2
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 0,
+      "counter_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "unknown_calls": 0,
+      "tokens": 0,
+      "checks": 14,
+      "elapsed_ms": 79552
+    },
+    "B": {
+      "cells": 7,
+      "tasks": 7,
+      "full": {
+        "numerator": 3,
+        "denominator": 7,
+        "value": 0.42857142857142855
+      },
+      "first_position": {
+        "numerator": 3,
+        "denominator": 7,
+        "value": 0.42857142857142855
+      },
+      "initial_full": {
+        "numerator": 1,
+        "denominator": 7,
+        "value": 0.14285714285714285
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "wrong_revision": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "reasons": {
+        "regression_failed": 4,
+        "both_suites_passed": 3
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 8,
+      "counter_calls": 0,
+      "input_tokens": 2153,
+      "output_tokens": 48,
+      "known_input": 2153,
+      "known_output": 48,
+      "unknown_calls": 0,
+      "tokens": 2201,
+      "checks": 16,
+      "elapsed_ms": 121886
+    },
+    "C": {
+      "cells": 7,
+      "tasks": 7,
+      "full": {
+        "numerator": 5,
+        "denominator": 7,
+        "value": 0.7142857142857143
+      },
+      "first_position": {
+        "numerator": 3,
+        "denominator": 7,
+        "value": 0.42857142857142855
+      },
+      "initial_full": {
+        "numerator": 1,
+        "denominator": 7,
+        "value": 0.14285714285714285
+      },
+      "verified": {
+        "numerator": 21,
+        "denominator": 21,
+        "value": 1.0
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1.0
+      },
+      "initial_true": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 4,
+        "denominator": 6,
+        "value": 0.6666666666666666
+      },
+      "wrong_revision": {
+        "numerator": 2,
+        "denominator": 6,
+        "value": 0.3333333333333333
+      },
+      "counter_revision": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "rule_revision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "reasons": {
+        "public_failed": 1,
+        "both_suites_passed": 5,
+        "verified_counterexample": 1
+      },
+      "observed": 39,
+      "mismatches": 5,
+      "all_true": 5,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 11,
+      "counter_calls": 0,
+      "input_tokens": 3036,
+      "output_tokens": 66,
+      "known_input": 3036,
+      "known_output": 66,
+      "unknown_calls": 0,
+      "tokens": 3102,
+      "checks": 33,
+      "elapsed_ms": 143558
+    },
+    "D": {
+      "cells": 7,
+      "tasks": 7,
+      "full": {
+        "numerator": 4,
+        "denominator": 7,
+        "value": 0.5714285714285714
+      },
+      "first_position": {
+        "numerator": 3,
+        "denominator": 7,
+        "value": 0.42857142857142855
+      },
+      "initial_full": {
+        "numerator": 1,
+        "denominator": 7,
+        "value": 0.14285714285714285
+      },
+      "verified": {
+        "numerator": 12,
+        "denominator": 21,
+        "value": 0.5714285714285714
+      },
+      "rejected": {
+        "wrong expected": 8,
+        "unverified domain": 1
+      },
+      "covered": {
+        "numerator": 6,
+        "denominator": 7,
+        "value": 0.8571428571428571
+      },
+      "initial_true": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "wrong_revision": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "counter_revision": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "rule_revision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "reasons": {
+        "regression_failed": 3,
+        "both_suites_passed": 4
+      },
+      "observed": 19,
+      "mismatches": 3,
+      "all_true": 2,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 16,
+      "counter_calls": 7,
+      "input_tokens": 3440,
+      "output_tokens": 393,
+      "known_input": 3440,
+      "known_output": 393,
+      "unknown_calls": 0,
+      "tokens": 3833,
+      "checks": 27,
+      "elapsed_ms": 192199
+    }
+  },
+  "cycle": {
+    "first": {
+      "cells": 4,
+      "tasks": 2,
+      "full": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "first_position": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "initial_full": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repaired": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "wrong_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "reasons": {
+        "public_failed": 1,
+        "regression_failed": 1,
+        "both_suites_passed": 1,
+        "timeout": 1
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 0,
+      "counter_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "unknown_calls": 0,
+      "tokens": 0,
+      "checks": 6,
+      "elapsed_ms": 67459
+    },
+    "B": {
+      "cells": 3,
+      "tasks": 2,
+      "full": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "first_position": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "initial_full": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "new_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "wrong_revision": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 1,
+        "regression_failed": 2
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 3,
+      "counter_calls": 0,
+      "input_tokens": 934,
+      "output_tokens": 18,
+      "known_input": 934,
+      "known_output": 18,
+      "unknown_calls": 0,
+      "tokens": 952,
+      "checks": 7,
+      "elapsed_ms": 56054
+    },
+    "C": {
+      "cells": 3,
+      "tasks": 2,
+      "full": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "first_position": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "initial_full": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "verified": {
+        "numerator": 9,
+        "denominator": 9,
+        "value": 1.0
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "initial_true": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "new_revision": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "wrong_revision": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "rule_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 1,
+        "verified_counterexample": 2
+      },
+      "observed": 18,
+      "mismatches": 4,
+      "all_true": 4,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 5,
+      "counter_calls": 0,
+      "input_tokens": 1633,
+      "output_tokens": 30,
+      "known_input": 1633,
+      "known_output": 30,
+      "unknown_calls": 0,
+      "tokens": 1663,
+      "checks": 15,
+      "elapsed_ms": 66756
+    },
+    "D": {
+      "cells": 3,
+      "tasks": 2,
+      "full": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "first_position": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "initial_full": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "verified": {
+        "numerator": 2,
+        "denominator": 9,
+        "value": 0.2222222222222222
+      },
+      "rejected": {
+        "wrong expected": 5,
+        "unverified domain": 2
+      },
+      "covered": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "initial_true": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "new_revision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "wrong_revision": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "rule_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 1,
+        "regression_failed": 1,
+        "budget_exhausted": 1
+      },
+      "observed": 2,
+      "mismatches": 1,
+      "all_true": 1,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 7,
+      "counter_calls": 3,
+      "input_tokens": 1728,
+      "output_tokens": 163,
+      "known_input": 1728,
+      "known_output": 163,
+      "unknown_calls": 0,
+      "tokens": 1891,
+      "checks": 11,
+      "elapsed_ms": 214029
+    }
+  },
+  "all": {
+    "first": {
+      "cells": 17,
+      "tasks": 15,
+      "full": {
+        "numerator": 9,
+        "denominator": 17,
+        "value": 0.5294117647058824
+      },
+      "first_position": {
+        "numerator": 17,
+        "denominator": 17,
+        "value": 1.0
+      },
+      "initial_full": {
+        "numerator": 9,
+        "denominator": 17,
+        "value": 0.5294117647058824
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 17,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repaired": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "wrong_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 17,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 9,
+        "public_failed": 4,
+        "regression_failed": 3,
+        "timeout": 1
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 0,
+      "counter_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "unknown_calls": 0,
+      "tokens": 0,
+      "checks": 32,
+      "elapsed_ms": 216308
+    },
+    "B": {
+      "cells": 16,
+      "tasks": 15,
+      "full": {
+        "numerator": 8,
+        "denominator": 16,
+        "value": 0.5
+      },
+      "first_position": {
+        "numerator": 7,
+        "denominator": 15,
+        "value": 0.4666666666666667
+      },
+      "initial_full": {
+        "numerator": 6,
+        "denominator": 16,
+        "value": 0.375
+      },
+      "verified": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 0,
+        "denominator": 16,
+        "value": 0.0
+      },
+      "initial_true": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "wrong_revision": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "counter_revision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rule_revision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 16,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 8,
+        "regression_failed": 6,
+        "public_failed": 1,
+        "model_outcome_unknown": 1
+      },
+      "observed": 0,
+      "mismatches": 0,
+      "all_true": 0,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 18,
+      "counter_calls": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "known_input": 4539,
+      "known_output": 102,
+      "unknown_calls": 1,
+      "tokens": 6945,
+      "checks": 33,
+      "elapsed_ms": 752273
+    },
+    "C": {
+      "cells": 16,
+      "tasks": 15,
+      "full": {
+        "numerator": 12,
+        "denominator": 16,
+        "value": 0.75
+      },
+      "first_position": {
+        "numerator": 7,
+        "denominator": 16,
+        "value": 0.4375
+      },
+      "initial_full": {
+        "numerator": 7,
+        "denominator": 16,
+        "value": 0.4375
+      },
+      "verified": {
+        "numerator": 48,
+        "denominator": 48,
+        "value": 1.0
+      },
+      "rejected": {},
+      "covered": {
+        "numerator": 16,
+        "denominator": 16,
+        "value": 1.0
+      },
+      "initial_true": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 9,
+        "denominator": 9,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 5,
+        "denominator": 9,
+        "value": 0.5555555555555556
+      },
+      "wrong_revision": {
+        "numerator": 4,
+        "denominator": 9,
+        "value": 0.4444444444444444
+      },
+      "counter_revision": {
+        "numerator": 3,
+        "denominator": 6,
+        "value": 0.5
+      },
+      "rule_revision": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 16,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 12,
+        "public_failed": 2,
+        "verified_counterexample": 2
+      },
+      "observed": 75,
+      "mismatches": 8,
+      "all_true": 8,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 22,
+      "counter_calls": 0,
+      "input_tokens": 6069,
+      "output_tokens": 132,
+      "known_input": 6069,
+      "known_output": 132,
+      "unknown_calls": 0,
+      "tokens": 6201,
+      "checks": 66,
+      "elapsed_ms": 290174
+    },
+    "D": {
+      "cells": 16,
+      "tasks": 15,
+      "full": {
+        "numerator": 11,
+        "denominator": 16,
+        "value": 0.6875
+      },
+      "first_position": {
+        "numerator": 7,
+        "denominator": 16,
+        "value": 0.4375
+      },
+      "initial_full": {
+        "numerator": 7,
+        "denominator": 16,
+        "value": 0.4375
+      },
+      "verified": {
+        "numerator": 28,
+        "denominator": 48,
+        "value": 0.5833333333333334
+      },
+      "rejected": {
+        "wrong expected": 15,
+        "unverified domain": 5
+      },
+      "covered": {
+        "numerator": 13,
+        "denominator": 16,
+        "value": 0.8125
+      },
+      "initial_true": {
+        "numerator": 3,
+        "denominator": 5,
+        "value": 0.6
+      },
+      "initial_false": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "new_revision": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "repeat": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "repaired": {
+        "numerator": 4,
+        "denominator": 6,
+        "value": 0.6666666666666666
+      },
+      "wrong_revision": {
+        "numerator": 2,
+        "denominator": 6,
+        "value": 0.3333333333333333
+      },
+      "counter_revision": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      },
+      "rule_revision": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 16,
+        "value": 0.0
+      },
+      "reasons": {
+        "both_suites_passed": 11,
+        "regression_failed": 3,
+        "public_failed": 1,
+        "budget_exhausted": 1
+      },
+      "observed": 39,
+      "mismatches": 4,
+      "all_true": 3,
+      "all_false": 0,
+      "empty": 0,
+      "calls": 35,
+      "counter_calls": 16,
+      "input_tokens": 7373,
+      "output_tokens": 887,
+      "known_input": 7373,
+      "known_output": 887,
+      "unknown_calls": 0,
+      "tokens": 8260,
+      "checks": 56,
+      "elapsed_ms": 546665
+    }
+  }
+}

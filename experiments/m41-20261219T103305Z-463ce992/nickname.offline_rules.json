@@ -1,0 +1,9 @@
+{
+  "fixture": "nickname",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "空值与回退",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

@@ -1,0 +1,57 @@
+{
+  "mode": "offline_fixed_replay",
+  "fixture": "postage",
+  "model_called": false,
+  "source_hashes": {
+    "Parcel.java": "ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2",
+    "Shipping.java": "aac570cb09d7efc4611036fafe188d4694b79a4213cf11b56053d95a67948ef7",
+    "Check.java": "2bc464d66ce04595bd8a6dc8bea22cf9126d22e5119252d95232b191562bc513"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "diff": "",
+      "suites": {
+        "original": {
+          "passed": false,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: 501g: expected 600 cents, got 300\n\tat Check.check(Check.java:5)\n\tat Check.main(Check.java:11)"
+        },
+        "regression": {
+          "passed": false,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: 1g: expected 300 cents, got 0\n\tat Check.check(Check.java:5)\n\tat Check.main(Check.java:13)"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "variant": "overfit",
+      "diff": "--- a/Parcel.java\n+++ b/Parcel.java\n@@ -1,6 +1,6 @@\n final class Parcel {\n     static int billableUnits(int grams) {\n         if (grams <= 0) throw new IllegalArgumentException(\"positive weight required\");\n-        return grams / 500;\n+        return grams == 501 ? 2 : grams / 500;\n     }\n }\n",
+      "suites": {
+        "original": {
+          "passed": true,
+          "output": "PASS original"
+        },
+        "regression": {
+          "passed": false,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: 1g: expected 300 cents, got 0\n\tat Check.check(Check.java:5)\n\tat Check.main(Check.java:13)"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "variant": "candidate",
+      "diff": "--- a/Parcel.java\n+++ b/Parcel.java\n@@ -1,6 +1,6 @@\n final class Parcel {\n     static int billableUnits(int grams) {\n         if (grams <= 0) throw new IllegalArgumentException(\"positive weight required\");\n-        return grams / 500;\n+        return 1 + (grams - 1) / 500;\n     }\n }\n",
+      "suites": {
+        "original": {
+          "passed": true,
+          "output": "PASS original"
+        },
+        "regression": {
+          "passed": true,
+          "output": "PASS regression"
+        }
+      },
+      "accepted": true
+    }
+  ]
+}

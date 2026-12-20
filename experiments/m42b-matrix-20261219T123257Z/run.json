@@ -1,0 +1,112 @@
+{
+  "start": "2026-12-19T12:32:57.619601+00:00",
+  "deadline": 1797689577.6196015,
+  "version": "13259678af726bad1877be0fa3f6ede9f27fc13acbc745c5439922829b57ac92",
+  "protocol": {
+    "version": "M4.2B-v1",
+    "baseline": "0a9f4eb72603176a5bb1e89dae25e34ffaba400c",
+    "historical": "m42-20261219T114024Z-45656b01",
+    "model": "qwen2:1.5b",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 256,
+      "num_ctx": 2048
+    },
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "tokens": 5000,
+      "seconds": 90,
+      "operation": 45
+    },
+    "maximum": {
+      "tasks": 63,
+      "calls": 126,
+      "tokens": 315000,
+      "seconds": 7200,
+      "concurrency": 1
+    },
+    "replication": {
+      "names": [
+        "granary",
+        "bindery",
+        "lift"
+      ],
+      "rounds": 3,
+      "arm": "D",
+      "seconds": 1200,
+      "order": "round then name; independent ids; no selection"
+    },
+    "matrix": {
+      "seconds": 6000,
+      "order": "context E first on original supported 18; F independent repeat on those 18 then F structured on publicly selected additions; one run per cell; no replacement",
+      "tasks": 54,
+      "tokens": 270000,
+      "calls": 108
+    },
+    "stop": "stop on stale, unavailable service, environmental failure, timeout, uncertain response or budget admission failure; terminal failures retained",
+    "context": {
+      "max_utf8_bytes": 1792,
+      "retry_reserve": 240,
+      "priority": "immutable target payload, visible failure and constraints; preserve actual retry data; remove duplicates and low priority read-only evidence first"
+    },
+    "eligibility": "legacy M2 untouched on the original supported cohort. F extension only on previously unsupported cases, using reachable production methods and symbols, never oracle or reference text. No target means unsupported. No code supplied by model in extension.",
+    "structures": [
+      "pure boolean return: flip &&/|| or regroup a three-term logical chain",
+      "single boolean parameter guard: conjoin or disjoin another same-scope boolean parameter, optionally negated",
+      "integer return: division and remainder interchange between int identifiers",
+      "integer return: array length as divisor replaced by definitely initialized in-scope int local or parameter",
+      "integer return: offset array length in product by one",
+      "plain local integer assignment: switch 0 and 1 in loop branch"
+    ],
+    "forbidden": "no calls, member access except existing array length, new identifiers, arbitrary text, test files, multi-edits or new statements. Exact unique source span with type and symbol proof. M2 legacy edits remain subject to their pre-existing policy."
+  },
+  "mode": "matrix",
+  "owner": "21e18939837d4a99b80ad781a58dc9d3",
+  "ids": {
+    "archive.E.1": "52a1f37caca14fae8e91a0cb070e6cab",
+    "dial.E.1": "7c6631964f394f1d9736c8decf12ba00",
+    "lift.E.1": "a5850e734e9d4f80a1dd28c471fae47a",
+    "seating.E.1": "f411271a467c403ebd9e66492c4e710f",
+    "tidal.E.1": "3215344496614377a89a444738ca7e6e",
+    "printing.E.1": "c0ae66d1314144caacef8e34c2617287",
+    "granary.E.1": "5b3374bb07c14241ab6ff872cbd3e7d3",
+    "shippingday.E.1": "edc3863bfb8041019d4aa82f7db29449",
+    "admission.E.1": "6d5a7823d4884e2f8a90a6b5ad7e0408",
+    "duration.E.1": "a6de7147a3d6427dba5d35d7bc1fd04a",
+    "humidity.E.1": "8135581be112490aa9a6bf1b9010a45e",
+    "postage.E.1": "fed98488d0fd4406b858e14e162f9414",
+    "kiln.E.1": "0a49e2f00a55408198e0e960993a0080",
+    "ferry.E.1": "d9d904962bfc46fd86849f79fd555e02",
+    "spools.E.1": "0562353c919940f2b55ba80bad1e4ac2",
+    "meter.E.1": "3f110b057e2a498da3efd68f3c202ff0",
+    "bindery.E.1": "d10cb6a9dbbe4048a1e02b514051aaa2",
+    "matinee.E.1": "99a66b6de886471d97792aba09416cae",
+    "archive.F.1": "61515e3ec2904b3d9c8ea2b9aa7a83ae",
+    "dial.F.1": "b6b338e37fdc4a6b8bdc3f5288269be2",
+    "lift.F.1": "e9e356c4aa5d4c808ee759ad93f68e9d",
+    "seating.F.1": "144c51fa09394c868c9ab696b20157ae",
+    "tidal.F.1": "ca7081f793284a6889ffb1629a71edbe",
+    "printing.F.1": "c1e9577faec74b0d8aa1fa367a29d7cc",
+    "granary.F.1": "4f28a8efd09949c0ba06053fe94efed2",
+    "shippingday.F.1": "8b32d58bc9bf4eeb8ded831080c79476",
+    "admission.F.1": "47e7dca0b7f04a73ab6a9bc7a8be61d0",
+    "duration.F.1": "4c0d7e84216a49e4b7091bb7364221b6",
+    "humidity.F.1": "852d32bfdc424a4ea3303cec6c32f94f",
+    "postage.F.1": "284777ba7abb4fc5a88f4cbf51ae25a3",
+    "kiln.F.1": "6653e36072e44e20af90cf9740440a48",
+    "ferry.F.1": "ac4c693d57fc402eb15dd0b18c8f21c2",
+    "spools.F.1": "a1fb0f9e20b94fff9852d5305266d653",
+    "meter.F.1": "fbeb8be6d263490faa1fc3c8542314b3",
+    "bindery.F.1": "7892405f1a124231a772e03f3f03968f",
+    "matinee.F.1": "349cec7744ab466a8e5da5f63c0073a1",
+    "gallery.S.1": "fc4dce13f24d40eba2eb3903eb58f4a9",
+    "dispatch.S.1": "1e660468b8484552bb58c89600c8e6ca",
+    "rain.S.1": "7dcdea34763a468b854fd0b1ce95bb52",
+    "streak.S.1": "0acca50a0a994294ac90796dac949c74",
+    "market.S.1": "b9b2842d21954ac3b0f4b953f2777ac5",
+    "festival.S.1": "1faea04b340441e1b44c76e2864f0f59",
+    "payout.S.1": "ccc2eb8c20a34fd5ad767416c46e1be5"
+  }
+}

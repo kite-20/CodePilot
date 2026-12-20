@@ -1,0 +1,8 @@
+{
+  "fixture": "address",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "字符串解析与长度约束",
+  "accepted": false,
+  "provider": "qwen2:1.5b"
+}

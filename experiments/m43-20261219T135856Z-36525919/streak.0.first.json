@@ -1,0 +1,691 @@
+{
+  "accepted": true,
+  "accepted_attempt": 1,
+  "arm": "first",
+  "attempts": [
+    {
+      "base": "6734186a4110a6944e6dfb389f9c3769d7538ca81df8cdf191ea33a0b4b52ceb",
+      "canonical_choice": 1,
+      "choice": 1,
+      "diff": "--- a/fixtures/streak/Training.java\n+++ b/fixtures/streak/Training.java\n@@ -3,7 +3,7 @@\n         int run = 0, best = 0;\n         for (boolean done : days) {\n             if (done) run++;\n-            else run = 1;\n+            else run = 0;\n             best = Math.max(best, run);\n         }\n         return best;\n",
+      "file": "Training.java",
+      "node_id": "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779",
+      "number": 1,
+      "proposal_sha256": "2487ae5131375b3adb65bcf401058e7e37c3f684775772bd5e09f3676adbacf2",
+      "raw": "{\"choice\":1}",
+      "request_digest": "535455f9df65069abf0c7e74a5158b813b9fd4708b8cf8ec2edfb7d8cc8aa8c3",
+      "role": "proposal",
+      "selection": {
+        "bytes": 1001,
+        "included": [
+          "Training.longest(boolean[])"
+        ],
+        "mandatory_bytes": 714,
+        "menu_sha256": "a679e4e934e5f7d46944d414fa46e567ee56386d4671e1b8aa08d9fec5a2a31a",
+        "omitted": [],
+        "prompt_sha256": "d6677c172614f38e370c3fffd2d4d75b4754e28159693af67810c14c81d090fe",
+        "reserve": 240
+      },
+      "source": "fixed_first",
+      "updated": "5c9351ece19006a3c20eced90c11b0c46c74c3460d53897d2a0b829ca256aa24",
+      "verification": {
+        "hashes": {
+          "Training.java": "5c9351ece19006a3c20eced90c11b0c46c74c3460d53897d2a0b829ca256aa24",
+          "TrainingRegression.java": "81b514aa165d80f8b0ba29e91f8be61510bccad44464dc536d186bd6ee48b253",
+          "TrainingTest.java": "434e43fe9e7285fb987f470a661cd78053b74c9bce1843f4ca3f7412e3417512"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Training.java": "6734186a4110a6944e6dfb389f9c3769d7538ca81df8cdf191ea33a0b4b52ceb",
+      "TrainingRegression.java": "81b514aa165d80f8b0ba29e91f8be61510bccad44464dc536d186bd6ee48b253",
+      "TrainingTest.java": "434e43fe9e7285fb987f470a661cd78053b74c9bce1843f4ca3f7412e3417512"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Training case 0: expected 2, got 3\n\tat TrainingTest.main(TrainingTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Training case 1: expected 0, got 1\n\tat TrainingRegression.main(TrainingRegression.java:11)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797688981656,
+  "display": [
+    {
+      "after": "0",
+      "base": "6734186a4110a6944e6dfb389f9c3769d7538ca81df8cdf191ea33a0b4b52ceb",
+      "before": "1",
+      "end": 184,
+      "file": "Training.java",
+      "kind": "INT_LITERAL",
+      "line": 6,
+      "method": "Training.longest(boolean[])",
+      "node_id": "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779",
+      "operation": "reset",
+      "parameter": "0",
+      "scope": "days:boolean[]@46,run:int@72,best:int@72",
+      "start": 183,
+      "type": "INT"
+    }
+  ],
+  "elapsed_ms": 12297,
+  "experiment_key": "44a1b182d66ab26211093ffa2d6d96c215597141d2ccc6daf2b3227a450aee03",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Training case 0: expected 2, got 3\n\tat TrainingTest.main(TrainingTest.java:7)",
+  "fixture": "streak",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 10,
+        "evidence_line": 9,
+        "file": "fixtures/streak/Training.java",
+        "method": "Training.longest(boolean[])",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "days": "new boolean[]{false, true, true}"
+                },
+                "callee": "Training.longest(boolean[])",
+                "caller": "TrainingTest.main(java.lang.String[])",
+                "expression": "Training.longest(new boolean[]{false, true, true})",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "days": "new boolean[]{false, true, true}"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "static_binding +1",
+          "decision +5",
+          "loop_or_switch +9",
+          "distance -0.25"
+        ],
+        "returns": [
+          9
+        ],
+        "role": "aggregation",
+        "score": 14.75,
+        "shared_numbers": [],
+        "source": "return best;",
+        "start_line": 2,
+        "trace": [
+          "TrainingTest.main(java.lang.String[]):5 → Training.longest(boolean[])"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 9,
+          "parameter_dependency": 0,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "days": "new boolean[]{false, true, true}"
+        },
+        "callee": "Training.longest(boolean[])",
+        "caller": "TrainingTest.main(java.lang.String[])",
+        "expression": "Training.longest(new boolean[]{false, true, true})",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1719,
+    "fixture": "streak",
+    "frames": {
+      "TrainingTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 10,
+        "evidence_line": 9,
+        "file": "fixtures/streak/Training.java",
+        "method": "Training.longest(boolean[])",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "days": "new boolean[]{false, true, true}"
+                },
+                "callee": "Training.longest(boolean[])",
+                "caller": "TrainingTest.main(java.lang.String[])",
+                "expression": "Training.longest(new boolean[]{false, true, true})",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "days": "new boolean[]{false, true, true}"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "static_binding +1",
+          "decision +5",
+          "loop_or_switch +9",
+          "distance -0.25"
+        ],
+        "returns": [
+          9
+        ],
+        "role": "aggregation",
+        "score": 14.75,
+        "shared_numbers": [],
+        "source": "return best;",
+        "start_line": 2,
+        "trace": [
+          "TrainingTest.main(java.lang.String[]):5 → Training.longest(boolean[])"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 9,
+          "parameter_dependency": 0,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "conditional/compound definition unknown: Training.longest(boolean[]):5 run",
+      "conditional/compound definition unknown: Training.longest(boolean[]):6 run",
+      "conditional/compound definition unknown: Training.longest(boolean[]):7 best",
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Training.java": "6734186a4110a6944e6dfb389f9c3769d7538ca81df8cdf191ea33a0b4b52ceb",
+      "TrainingTest.java": "434e43fe9e7285fb987f470a661cd78053b74c9bce1843f4ca3f7412e3417512"
+    }
+  },
+  "menu": [
+    {
+      "after": "0",
+      "base": "6734186a4110a6944e6dfb389f9c3769d7538ca81df8cdf191ea33a0b4b52ceb",
+      "before": "1",
+      "end": 184,
+      "file": "Training.java",
+      "kind": "INT_LITERAL",
+      "line": 6,
+      "method": "Training.longest(boolean[])",
+      "node_id": "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779",
+      "operation": "reset",
+      "parameter": "0",
+      "scope": "days:boolean[]@46,run:int@72,best:int@72",
+      "start": 183,
+      "type": "INT"
+    }
+  ],
+  "node_ids": [
+    "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "true 表示当天完成训练。返回最长连续完成天数，休息日打断连续，空序列返回 0。",
+  "provider": "offline_rules",
+  "reason": "both_suites_passed",
+  "rev": 11,
+  "rotation": 0,
+  "schema": "codepilot.m3.v1",
+  "started_ms": 1797688981674,
+  "state": "SUCCEEDED",
+  "strategy": "0f61a3e03fb314d4af64b5cbdaf0549924baa609b54169fc1698b3eedb256b76",
+  "task_id": "64559269a4ff48de9ef4e96c7f79e1a3",
+  "updated_ms": 1797688993958,
+  "usage": {
+    "attempts": 1,
+    "calls": 0,
+    "charged_tokens": 0,
+    "input_tokens": 0,
+    "known_input": 0,
+    "known_output": 0,
+    "output_tokens": 0,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/streak.json": "deddc99149bb2573446c54f2ccae4b6271f91c677889b9953fa19132987dd915",
+      "fixtures/streak/README.md": "4c2467ffaea135f503fbe13f47c4f949519dec6f6442c149a61980db623c467d",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Training.java": "6734186a4110a6944e6dfb389f9c3769d7538ca81df8cdf191ea33a0b4b52ceb",
+      "TrainingRegression.java": "81b514aa165d80f8b0ba29e91f8be61510bccad44464dc536d186bd6ee48b253",
+      "TrainingTest.java": "434e43fe9e7285fb987f470a661cd78053b74c9bce1843f4ca3f7412e3417512"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": null,
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "offline_rules",
+    "public": "9b1963945c12d12be5096a39a2aacb1c1861e579ba38d39077f853801d422d0d",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797688981656,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 30468,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688981717,
+      "elapsed_ms": 47,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 30468,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688983503,
+      "elapsed_ms": 1828,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 30468,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688983560,
+      "elapsed_ms": 1891,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 30468,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688984981,
+      "elapsed_ms": 3313,
+      "event": "proposal_saved",
+      "from": "PROPOSING",
+      "node": "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779",
+      "pid": 30468,
+      "position": 1,
+      "seq": 5,
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688986388,
+      "elapsed_ms": 4719,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 30468,
+      "seq": 6,
+      "sha256": "5c9351ece19006a3c20eced90c11b0c46c74c3460d53897d2a0b829ca256aa24",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688986446,
+      "elapsed_ms": 4781,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 30468,
+      "seq": 7,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688991632,
+      "elapsed_ms": 9969,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 30468,
+      "seq": 8,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688991700,
+      "elapsed_ms": 10031,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 30468,
+      "seq": 9,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797688993849,
+      "elapsed_ms": 12188,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 30468,
+      "result": "passed",
+      "seq": 10,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797688993958,
+      "elapsed_ms": 12297,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 30468,
+      "seq": 11,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "0e8773bdb513ba054926ee1890d5849eff61cef2a79164ad47c2447768393864",
+      "at_ms": 1797688989128,
+      "receipt": {
+        "hashes": {
+          "Training.java": "6734186a4110a6944e6dfb389f9c3769d7538ca81df8cdf191ea33a0b4b52ceb",
+          "TrainingRegression.java": "81b514aa165d80f8b0ba29e91f8be61510bccad44464dc536d186bd6ee48b253",
+          "TrainingTest.java": "434e43fe9e7285fb987f470a661cd78053b74c9bce1843f4ca3f7412e3417512"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Training case 0: expected 2, got 3\n\tat TrainingTest.main(TrainingTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Training case 1: expected 0, got 1\n\tat TrainingRegression.main(TrainingRegression.java:11)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "judge",
+      "binding": "a45fbf7fc344bc4d10f871db18474cc716c556cb3bd2a3ec0b81249b3cc05cf6",
+      "at_ms": 1797688991767,
+      "receipt": {
+        "hashes": {
+          "Training.java": "5c9351ece19006a3c20eced90c11b0c46c74c3460d53897d2a0b829ca256aa24",
+          "TrainingRegression.java": "81b514aa165d80f8b0ba29e91f8be61510bccad44464dc536d186bd6ee48b253",
+          "TrainingTest.java": "434e43fe9e7285fb987f470a661cd78053b74c9bce1843f4ca3f7412e3417512"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ]
+}

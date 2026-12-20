@@ -1,0 +1,8 @@
+{
+  "file": "CalendarRule.java",
+  "method": "CalendarRule.weekday(int)",
+  "before": "return day < 7;",
+  "reference": "return day <= 5;",
+  "mutant": "return day < 5;",
+  "alternative": "使用 day < 6 表达周末分界。"
+}

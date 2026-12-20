@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "humidity",
+  "model_called": false,
+  "source_hashes": {
+    "HumidityTest.java": "392d56953ef5d209c9468215cf2e6882def6711c51c06eb94e19bfe7f15cebef",
+    "Humidity.java": "851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: humidity 85: expected true, got false\n\tat HumidityTest.main(HumidityTest.java:5)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

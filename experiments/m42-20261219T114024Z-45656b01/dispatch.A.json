@@ -1,0 +1,7 @@
+{
+  "fixture": "dispatch",
+  "arm": "A",
+  "state": "unsupported",
+  "accepted": false,
+  "reason": "unsupported"
+}

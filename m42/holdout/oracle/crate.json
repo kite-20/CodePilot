@@ -1,0 +1,8 @@
+{
+  "file": "Selection.java",
+  "method": "Selection.unique(java.lang.String[])",
+  "before": "new java.util.TreeSet<>(java.util.List.of(codes))",
+  "reference": "new java.util.LinkedHashSet<>(java.util.List.of(codes))",
+  "mutant": "new java.util.LinkedHashSet<>(java.util.List.of(codes[0], codes[1]))",
+  "alternative": "循环遍历，并用额外集合判断是否已经输出。"
+}

@@ -1,0 +1,55 @@
+{
+  "fixture": "dial",
+  "mode": "original",
+  "visible_source_hashes": {
+    "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261",
+    "Dial.java": "e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c"
+  },
+  "frames": {
+    "DialTest.main(java.lang.String[])": 7
+  },
+  "pool": [
+    {
+      "method": "Dial.degrees(int)",
+      "file": "fixtures/dial/Dial.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/dial/Dial.java",
+      "method": "Dial.degrees(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return ticks / 10;",
+      "trace": [
+        "DialTest.main(java.lang.String[]):7",
+        "L5 → Dial.degrees(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1234,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Dial.degrees(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 935,
+      "prompt_sha256": "6bb6205c9bdadb4274663877cbb4fa6a00cc141cea81719ca137b9f9ac86389f"
+    }
+  }
+}

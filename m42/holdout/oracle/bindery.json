@@ -1,0 +1,8 @@
+{
+  "file": "Spine.java",
+  "method": "Spine.reinforce(int)",
+  "before": "return sheets < 40;",
+  "reference": "return sheets > 40;",
+  "mutant": "return sheets >= 40;",
+  "alternative": "整张计量，可从 41 张起加固。"
+}

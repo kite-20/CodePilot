@@ -1,0 +1,92 @@
+{
+  "archive": {
+    "before": "536707db3fc4b6d83e7f8075abb8110c2437d651a804dd0930acf9fa906499c1",
+    "after": "536707db3fc4b6d83e7f8075abb8110c2437d651a804dd0930acf9fa906499c1",
+    "same": true
+  },
+  "dial": {
+    "before": "8e7a89854872cae031519196e0399cb4f5cfb996120f003650f0d07b4212bbbf",
+    "after": "8e7a89854872cae031519196e0399cb4f5cfb996120f003650f0d07b4212bbbf",
+    "same": true
+  },
+  "lift": {
+    "before": "59ba8e2bfc53b34d98210b04ad280baa21d595de62ec2d3e7d9969d843078e8e",
+    "after": "59ba8e2bfc53b34d98210b04ad280baa21d595de62ec2d3e7d9969d843078e8e",
+    "same": true
+  },
+  "seating": {
+    "before": "5acfd98548a56a933720d1864e5d632b07c72a429faad4239527fbdc8431d99f",
+    "after": "5acfd98548a56a933720d1864e5d632b07c72a429faad4239527fbdc8431d99f",
+    "same": true
+  },
+  "tidal": {
+    "before": "ee1fec050c6c04f3ee56843fa05b1228ff59baa0799b3b579ae1ddee41ea124e",
+    "after": "ee1fec050c6c04f3ee56843fa05b1228ff59baa0799b3b579ae1ddee41ea124e",
+    "same": true
+  },
+  "printing": {
+    "before": "90ed23fa9f67ffa41caff96aa4115d6b3498c00146df8e1cbba90f6d05f23f67",
+    "after": "90ed23fa9f67ffa41caff96aa4115d6b3498c00146df8e1cbba90f6d05f23f67",
+    "same": true
+  },
+  "granary": {
+    "before": "d453f1472542d9569e4b035345d66f83ac381d2628d055fa8051c7fdf63dd534",
+    "after": "d453f1472542d9569e4b035345d66f83ac381d2628d055fa8051c7fdf63dd534",
+    "same": true
+  },
+  "shippingday": {
+    "before": "4601e6db7b9cb10dde908193aa1591ab04dcf9340f0ae5ca561ab159d4607f8e",
+    "after": "4601e6db7b9cb10dde908193aa1591ab04dcf9340f0ae5ca561ab159d4607f8e",
+    "same": true
+  },
+  "admission": {
+    "before": "4264f318c027a6d378ed88023d270e62baee34b6dcaaf9a00b3e195c42680b53",
+    "after": "ededef60434b71e5bec9212cdc944c937bc086974e5d78567c58040ae831f963",
+    "same": false
+  },
+  "duration": {
+    "before": "24399c0f49d50c394eb564961bdaefaf9ad305fc1ddb9349d6c697fda5093266",
+    "after": "24399c0f49d50c394eb564961bdaefaf9ad305fc1ddb9349d6c697fda5093266",
+    "same": true
+  },
+  "humidity": {
+    "before": "b3b3520e0977817a38c37b3b98ebf26bc65adec99bf42238f464a7db66554039",
+    "after": "b3b3520e0977817a38c37b3b98ebf26bc65adec99bf42238f464a7db66554039",
+    "same": true
+  },
+  "postage": {
+    "before": "2648b8f4745c9a0c84658814e01e5f3d248dd4b1acf30bf8f648a5fea1b7a290",
+    "after": "1486b4ffc804b446e8b2f4bdab8278535d1b3fe5112876807602d16834a93efd",
+    "same": false
+  },
+  "kiln": {
+    "before": "2e73c74f60581245d7037c48a90ea215d74b06b9058292551306bb6721b50320",
+    "after": "2e73c74f60581245d7037c48a90ea215d74b06b9058292551306bb6721b50320",
+    "same": true
+  },
+  "ferry": {
+    "before": "79a7ef82756c3bfa8d6c337a300807c992a5d341fd01a0a5d27d281f5de3a656",
+    "after": "d0c429e28cf7699540fb9a81d1283ed5ef4997ed617af1a0106529a5bb4f4725",
+    "same": false
+  },
+  "spools": {
+    "before": "ed0f6013bcccaec4c1c66e10d97e18545086963753f806e86f8d97390036c564",
+    "after": "ed0f6013bcccaec4c1c66e10d97e18545086963753f806e86f8d97390036c564",
+    "same": true
+  },
+  "meter": {
+    "before": "586f7cb1a3c5dfb22f55d7cb5490c58e25e773c55b87121c5524d6387c6e2041",
+    "after": "eb94accf87f877ff1cd3e3e924932bc3f1f1e32fc8421fd5b3dd7c775c66e954",
+    "same": false
+  },
+  "bindery": {
+    "before": "1c6316907332e2821641ec2b5041fa09ad23c88fc20f1d3c1c3b25956ec93a43",
+    "after": "1c6316907332e2821641ec2b5041fa09ad23c88fc20f1d3c1c3b25956ec93a43",
+    "same": true
+  },
+  "matinee": {
+    "before": "d4458de47d5c5e51654337865ae1435532d997c073d05e6523bddfb4d3052810",
+    "after": "d4458de47d5c5e51654337865ae1435532d997c073d05e6523bddfb4d3052810",
+    "same": true
+  }
+}

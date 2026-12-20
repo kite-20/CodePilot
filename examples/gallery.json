@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "gallery",
+  "model_called": false,
+  "source_hashes": {
+    "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18",
+    "NightShow.java": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: NightShow case 0: expected true, got false\n\tat NightShowTest.main(NightShowTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

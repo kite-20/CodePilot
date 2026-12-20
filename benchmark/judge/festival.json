@@ -1,0 +1,8 @@
+{
+  "file": "Stage.java",
+  "method": "Stage.runtime(int[])",
+  "before": "sum + minutes.length * 5",
+  "reference": "sum + (minutes.length - 1) * 5",
+  "mutant": "sum + 5",
+  "alternative": "遍历节目，在非首场开始前累加一次换场。"
+}

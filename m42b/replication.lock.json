@@ -1,0 +1,17 @@
+{
+  "version": {
+    "files": {
+      "protocol.json": "181e7e4376b4d790cb634be9a9ffaaa4c1d2f984917d6b57e9f1ee3c40cae83b",
+      "batch.py": "0614c9da2247c9dff7e43aade0aa3ea2fe23b427430821d248216951e414b822"
+    },
+    "v2": "b42bbf888809e5a834996b8e0952784601979d170878a70fdb92f852da7d9b5e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 256,
+      "num_ctx": 2048
+    }
+  },
+  "utc": "2026-12-19T12:24:58.435793+00:00"
+}

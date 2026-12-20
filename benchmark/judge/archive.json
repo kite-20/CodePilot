@@ -1,0 +1,8 @@
+{
+  "file": "Renewal.java",
+  "method": "Renewal.allowed(int)",
+  "before": "return days < 3;",
+  "reference": "return days <= 3;",
+  "mutant": "return days <= 4;",
+  "alternative": "保留过期保护后判断 days < 4。"
+}

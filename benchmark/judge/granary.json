@@ -1,0 +1,8 @@
+{
+  "file": "Settlement.java",
+  "method": "Settlement.bags(int)",
+  "before": "return grams / 1000;",
+  "reference": "return grams / 2500;",
+  "mutant": "return Math.ceilDiv(grams, 2500);",
+  "alternative": "按每 2500 克递减并计数，余量停止。"
+}

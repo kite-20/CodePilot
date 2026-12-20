@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Granary case 0: expected 14, got 35\n\tat GranaryTest.main(GranaryTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Granary case 0: expected 0, got 14\n\tat GranaryRegression.main(GranaryRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "GranaryTest.java": "db5e8489f7607c2239c0bb16551a217ed1c4a86886d7523b71873f40be37a94e",
+      "Granary.java": "2b656bfc7763fed7070f541a349ecfdb6778c49e4eef33c79c50eb831d5ed5db",
+      "Settlement.java": "ab07de0be2eece395217e09756b3a06463b8e3e823bca1ffc8287b482fbc7929",
+      "Weighing.java": "07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d",
+      "GranaryRegression.java": "3eacbc00ff5eaf53d798089dfa64c276cbddbaf9c61a9a1475378ec5a9aefcf7"
+    },
+    "elapsed_ms": 1750
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "GranaryTest.java": "db5e8489f7607c2239c0bb16551a217ed1c4a86886d7523b71873f40be37a94e",
+      "Granary.java": "2b656bfc7763fed7070f541a349ecfdb6778c49e4eef33c79c50eb831d5ed5db",
+      "Settlement.java": "1d3abe2ec93fad6ed66ab3db9992e2af9307d41b73c26c26361c63e432a86b38",
+      "Weighing.java": "07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d",
+      "GranaryRegression.java": "3eacbc00ff5eaf53d798089dfa64c276cbddbaf9c61a9a1475378ec5a9aefcf7"
+    },
+    "elapsed_ms": 1891
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Granary case 0: expected 0, got 7\n\tat GranaryRegression.main(GranaryRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "GranaryTest.java": "db5e8489f7607c2239c0bb16551a217ed1c4a86886d7523b71873f40be37a94e",
+      "Granary.java": "2b656bfc7763fed7070f541a349ecfdb6778c49e4eef33c79c50eb831d5ed5db",
+      "Settlement.java": "0dfa3e44cfb8e9385a3479e39be15a7389a9b4cda08d3dc1e152e212b4f98cfa",
+      "Weighing.java": "07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d",
+      "GranaryRegression.java": "3eacbc00ff5eaf53d798089dfa64c276cbddbaf9c61a9a1475378ec5a9aefcf7"
+    },
+    "elapsed_ms": 1984
+  }
+}

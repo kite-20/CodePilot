@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Tide case 0: expected true, got false\n\tat TideTest.main(TideTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Tide case 0: expected true, got false\n\tat TideRegression.main(TideRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "TideTest.java": "3bfd2d31340345a61b57759d8c294e0a387957e2c37abcfef415eaf15a38aff9",
+      "Tide.java": "247528625f02d15c2df1565296496d650cac830eae45006737354d6739dc91b7",
+      "TideRegression.java": "d78a8dddf95199f91f7a11e2d1beda94cdd95276814d7c394ab3895b27f993ce"
+    },
+    "elapsed_ms": 1766
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "TideTest.java": "3bfd2d31340345a61b57759d8c294e0a387957e2c37abcfef415eaf15a38aff9",
+      "Tide.java": "ee244919da3acfea7a1ec3883742a83dc0c5b35e0465150f9082d1f6032da62a",
+      "TideRegression.java": "d78a8dddf95199f91f7a11e2d1beda94cdd95276814d7c394ab3895b27f993ce"
+    },
+    "elapsed_ms": 1719
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Tide case 3: expected false, got true\n\tat TideRegression.main(TideRegression.java:19)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "TideTest.java": "3bfd2d31340345a61b57759d8c294e0a387957e2c37abcfef415eaf15a38aff9",
+      "Tide.java": "ef3071a8a8effce8a9309afafeb30998f8a198e7905984a367aa16284288619a",
+      "TideRegression.java": "d78a8dddf95199f91f7a11e2d1beda94cdd95276814d7c394ab3895b27f993ce"
+    },
+    "elapsed_ms": 1688
+  }
+}

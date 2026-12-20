@@ -1,0 +1,24 @@
+{
+  "fixture": "matinee",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0",
+    "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+    "Groups.java": "5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4",
+    "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+    "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Standby example 0: expected 0, got 1\n\tat StandbyTest.main(StandbyTest.java:5)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

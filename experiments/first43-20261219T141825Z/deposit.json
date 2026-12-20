@@ -1,0 +1,83 @@
+{
+  "mode": "supplemental_direct_first",
+  "strategy": "0f61a3e03fb314d4af64b5cbdaf0549924baa609b54169fc1698b3eedb256b76",
+  "fixture": "deposit",
+  "model_calls": 0,
+  "node_id": "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+  "diff": "--- a/fixtures/deposit/Refund.java\n+++ b/fixtures/deposit/Refund.java\n@@ -1,6 +1,6 @@\n final class Refund {\n     static boolean eligible(boolean returned, boolean broken, boolean premium) {\n-        if (returned) return true;\n+        if (returned && !broken) return true;\n         return false;\n     }\n }\n",
+  "proof": {
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "compiler": "javac 21.0.12.1",
+    "boundary": "passed",
+    "watchdog_exit": 124,
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ]
+  },
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 0: expected false, got true\n\tat RefundTest.main(RefundTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 1: expected false, got true\n\tat RefundRegression.main(RefundRegression.java:6)",
+        "passed": false
+      }
+    },
+    "hashes": {
+      "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c",
+      "Refund.java": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897"
+    }
+  },
+  "result": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "hashes": {
+      "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c",
+      "Refund.java": "11c6d275f0a6297f49b4ae74e973e9b7439fd7156fdb87ca40f292a78a5320fb",
+      "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897"
+    }
+  }
+}

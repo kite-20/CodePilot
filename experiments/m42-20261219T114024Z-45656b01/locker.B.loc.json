@@ -1,0 +1,253 @@
+{
+  "fixture": "locker",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "LockerTest.java": "722028685b99d0c3b4696208909cf410ba6657eb7b7d67312c1247952b04aa62",
+    "Locker.java": "6a4fa0bc2d965b9f27fd310b80c286998e8da6c7fdfdc65a5ce1b3faafe3627f"
+  },
+  "frames": {
+    "LockerTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "LockerTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Locker.cost(int)",
+      "expression": "Locker.cost(4)",
+      "role": "guard",
+      "arguments": {
+        "hours": "4"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Locker.cost(int)",
+      "file": "fixtures/locker/Locker.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return Math.max(15, extra * 3);",
+      "evidence_line": 4,
+      "score": 14.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "LockerTest.main(java.lang.String[]):5 → Locker.cost(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "LockerTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Locker.cost(int)",
+              "expression": "Locker.cost(4)",
+              "role": "guard",
+              "arguments": {
+                "hours": "4"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "hours": "4"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "4",
+          "extra",
+          "3",
+          "return"
+        ]
+      ],
+      "operations": [
+        [
+          4,
+          "MULTIPLY"
+        ],
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        4
+      ],
+      "shared_numbers": [
+        "15",
+        "2",
+        "3"
+      ],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Locker.cost(int)",
+      "file": "fixtures/locker/Locker.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return Math.max(15, extra * 3);",
+      "evidence_line": 4,
+      "score": 14.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "LockerTest.main(java.lang.String[]):5 → Locker.cost(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "LockerTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Locker.cost(int)",
+              "expression": "Locker.cost(4)",
+              "role": "guard",
+              "arguments": {
+                "hours": "4"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "hours": "4"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "4",
+          "extra",
+          "3",
+          "return"
+        ]
+      ],
+      "operations": [
+        [
+          4,
+          "MULTIPLY"
+        ],
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        4
+      ],
+      "shared_numbers": [
+        "15",
+        "2",
+        "3"
+      ],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1484,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Locker.cost(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1004,
+      "prompt_sha256": "04b3bfc51c197909e524c5200ca47dac2127875df8a7df726767baa3ae77f4b8"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Locker.cost(int)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 801,
+      "prompt_sha256": "59f952ab9976600ba9fadfc9f0e49f313a3d3e1944bc3b97420e59f0b29ea8b1",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Locker.cost(int)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 801,
+      "prompt_sha256": "59f952ab9976600ba9fadfc9f0e49f313a3d3e1944bc3b97420e59f0b29ea8b1",
+      "stop": "no_editable_target"
+    }
+  }
+}

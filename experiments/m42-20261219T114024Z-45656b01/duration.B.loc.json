@@ -1,0 +1,219 @@
+{
+  "fixture": "duration",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "PlaybackTest.java": "af3604c5008f6256fe9fbd6c65e0e7b1d210b3cecf1e354a1436f43189e3b0c7",
+    "Playback.java": "e50b476b45cae413354dd08d4d1175d07daf514ff3e4062f1548988af457d5db"
+  },
+  "frames": {
+    "PlaybackTest.main(java.lang.String[])": 5
+  },
+  "edges": [
+    {
+      "caller": "PlaybackTest.main(java.lang.String[])",
+      "line": 3,
+      "callee": "Playback.wholeMinutes(int)",
+      "expression": "Playback.wholeMinutes(125)",
+      "role": "guard",
+      "arguments": {
+        "seconds": "125"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Playback.wholeMinutes(int)",
+      "file": "fixtures/duration/Playback.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return seconds / 100;",
+      "evidence_line": 3,
+      "score": 14.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "PlaybackTest.main(java.lang.String[]):3 → Playback.wholeMinutes(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "PlaybackTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Playback.wholeMinutes(int)",
+              "expression": "Playback.wholeMinutes(125)",
+              "role": "guard",
+              "arguments": {
+                "seconds": "125"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "seconds": "125"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Playback.wholeMinutes(int)",
+      "file": "fixtures/duration/Playback.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return seconds / 100;",
+      "evidence_line": 3,
+      "score": 14.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "PlaybackTest.main(java.lang.String[]):3 → Playback.wholeMinutes(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "PlaybackTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Playback.wholeMinutes(int)",
+              "expression": "Playback.wholeMinutes(125)",
+              "role": "guard",
+              "arguments": {
+                "seconds": "125"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "seconds": "125"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1375,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Playback.wholeMinutes(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1026,
+      "prompt_sha256": "db834e705ff5dabf6988060cc8a39ed468225b6e6262fd562c8ceb6df4cbe2be"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Playback.wholeMinutes(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1026,
+      "prompt_sha256": "db834e705ff5dabf6988060cc8a39ed468225b6e6262fd562c8ceb6df4cbe2be"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Playback.wholeMinutes(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [
+        "L3 Playback.wholeMinutes(125) {'seconds': '125'}"
+      ],
+      "chain": [],
+      "bytes": 1116,
+      "prompt_sha256": "24399c0f49d50c394eb564961bdaefaf9ad305fc1ddb9349d6c697fda5093266"
+    }
+  }
+}

@@ -1,0 +1,783 @@
+{
+  "accepted": false,
+  "arm": "first",
+  "attempts": [
+    {
+      "base": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+      "canonical_choice": 1,
+      "choice": 1,
+      "diff": "--- a/fixtures/workshop/Enrol.java\n+++ b/fixtures/workshop/Enrol.java\n@@ -1,5 +1,5 @@\n final class Enrol {\n     static boolean allow(boolean member, boolean invited, boolean seats) {\n-        return member || invited && seats;\n+        return member && (invited && seats);\n     }\n }\n",
+      "file": "Enrol.java",
+      "node_id": "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+      "number": 1,
+      "proposal_sha256": "2487ae5131375b3adb65bcf401058e7e37c3f684775772bd5e09f3676adbacf2",
+      "raw": "{\"choice\":1}",
+      "request_digest": "0e30ec929ceb45ecfac3d723ff33b70c7a8bff6d1f4ec9fc912b0083088b8075",
+      "role": "proposal",
+      "selection": {
+        "bytes": 1250,
+        "included": [
+          "Enrol.allow(boolean,boolean,boolean)"
+        ],
+        "mandatory_bytes": 1076,
+        "menu_sha256": "988d604b5ee0b919b54d2217eaaf0a58b97936b5e1399a7494f1fde084cf5127",
+        "omitted": [],
+        "prompt_sha256": "feecb5ad738b4925f67411706ff03c20c796f016e70264064a3ba82c44e94644",
+        "reserve": 240
+      },
+      "source": "fixed_first",
+      "updated": "0732a5e517f44d6b43a5e5b8d86026c48df1bde6bc247ab6f0f0482d71bb8a7e",
+      "verification": {
+        "hashes": {
+          "Enrol.java": "0732a5e517f44d6b43a5e5b8d86026c48df1bde6bc247ab6f0f0482d71bb8a7e",
+          "EnrolRegression.java": "6d85bee9102659fd4d606767ee46dbb9cf4e298f03ced3b746b8c6cc5a422872",
+          "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Enrol example 1: expected true, got false\n\tat EnrolRegression.main(EnrolRegression.java:6)",
+            "passed": false
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Enrol.java": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+      "EnrolRegression.java": "6d85bee9102659fd4d606767ee46dbb9cf4e298f03ced3b746b8c6cc5a422872",
+      "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Enrol example 0: expected false, got true\n\tat EnrolTest.main(EnrolTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Enrol example 0: expected false, got true\n\tat EnrolRegression.main(EnrolRegression.java:4)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797689476032,
+  "display": [
+    {
+      "after": "member && (invited && seats)",
+      "base": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+      "before": "member || invited && seats",
+      "end": 136,
+      "file": "Enrol.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Enrol.allow(boolean,boolean,boolean)",
+      "node_id": "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "member:boolean@45,invited:boolean@61,seats:boolean@78",
+      "start": 110,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(member || invited) && seats",
+      "base": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+      "before": "member || invited && seats",
+      "end": 136,
+      "file": "Enrol.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Enrol.allow(boolean,boolean,boolean)",
+      "node_id": "d059e4aedd88a790462245a2a3908009d975c238ecb6ab0e1369c3c46d46b1f0",
+      "operation": "regroup",
+      "parameter": "left",
+      "scope": "member:boolean@45,invited:boolean@61,seats:boolean@78",
+      "start": 110,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "invited || seats",
+      "base": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+      "before": "invited && seats",
+      "end": 136,
+      "file": "Enrol.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Enrol.allow(boolean,boolean,boolean)",
+      "node_id": "cab2ef8394de78c9552b3f053c7318cb0b2ce78b379a37ddf7d83b3a0d950388",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "member:boolean@45,invited:boolean@61,seats:boolean@78",
+      "start": 120,
+      "type": "BOOLEAN"
+    }
+  ],
+  "elapsed_ms": 12128,
+  "experiment_key": "d44867d3a4ec4c156dd15b7d51dd32940121eb3f392382b6093e5038910d41e4",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Enrol example 0: expected false, got true\n\tat EnrolTest.main(EnrolTest.java:4)",
+  "fixture": "workshop",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/workshop/Enrol.java",
+        "method": "Enrol.allow(boolean,boolean,boolean)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_OR"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "invited": "false",
+                  "member": "true",
+                  "seats": "false"
+                },
+                "callee": "Enrol.allow(boolean,boolean,boolean)",
+                "caller": "EnrolTest.main(java.lang.String[])",
+                "expression": "Enrol.allow(true, false, false)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "invited": "false",
+              "member": "true",
+              "seats": "false"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 10.75,
+        "shared_numbers": [],
+        "source": "return member || invited && seats;",
+        "start_line": 2,
+        "trace": [
+          "EnrolTest.main(java.lang.String[]):3 → Enrol.allow(boolean,boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "invited": "false",
+          "member": "true",
+          "seats": "false"
+        },
+        "callee": "Enrol.allow(boolean,boolean,boolean)",
+        "caller": "EnrolTest.main(java.lang.String[])",
+        "expression": "Enrol.allow(true, false, false)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1485,
+    "fixture": "workshop",
+    "frames": {
+      "EnrolTest.main(java.lang.String[])": 4
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/workshop/Enrol.java",
+        "method": "Enrol.allow(boolean,boolean,boolean)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_OR"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "invited": "false",
+                  "member": "true",
+                  "seats": "false"
+                },
+                "callee": "Enrol.allow(boolean,boolean,boolean)",
+                "caller": "EnrolTest.main(java.lang.String[])",
+                "expression": "Enrol.allow(true, false, false)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "invited": "false",
+              "member": "true",
+              "seats": "false"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 10.75,
+        "shared_numbers": [],
+        "source": "return member || invited && seats;",
+        "start_line": 2,
+        "trace": [
+          "EnrolTest.main(java.lang.String[]):3 → Enrol.allow(boolean,boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Enrol.java": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+      "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71"
+    }
+  },
+  "menu": [
+    {
+      "after": "member && (invited && seats)",
+      "base": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+      "before": "member || invited && seats",
+      "end": 136,
+      "file": "Enrol.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Enrol.allow(boolean,boolean,boolean)",
+      "node_id": "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "member:boolean@45,invited:boolean@61,seats:boolean@78",
+      "start": 110,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(member || invited) && seats",
+      "base": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+      "before": "member || invited && seats",
+      "end": 136,
+      "file": "Enrol.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Enrol.allow(boolean,boolean,boolean)",
+      "node_id": "d059e4aedd88a790462245a2a3908009d975c238ecb6ab0e1369c3c46d46b1f0",
+      "operation": "regroup",
+      "parameter": "left",
+      "scope": "member:boolean@45,invited:boolean@61,seats:boolean@78",
+      "start": 110,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "invited || seats",
+      "base": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+      "before": "invited && seats",
+      "end": 136,
+      "file": "Enrol.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Enrol.allow(boolean,boolean,boolean)",
+      "node_id": "cab2ef8394de78c9552b3f053c7318cb0b2ce78b379a37ddf7d83b3a0d950388",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "member:boolean@45,invited:boolean@61,seats:boolean@78",
+      "start": 120,
+      "type": "BOOLEAN"
+    }
+  ],
+  "node_ids": [
+    "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+    "d059e4aedd88a790462245a2a3908009d975c238ecb6ab0e1369c3c46d46b1f0",
+    "cab2ef8394de78c9552b3f053c7318cb0b2ce78b379a37ddf7d83b3a0d950388"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "手工坊报名：会员或收到邀请者都可以申请，但必须有空位。三个布尔参数依次为会员、已邀请、尚有空位。返回能否报名。",
+  "provider": "offline_rules",
+  "reason": "regression_failed",
+  "rev": 11,
+  "rotation": 0,
+  "schema": "codepilot.m3.v1",
+  "started_ms": 1797689476051,
+  "state": "FAILED",
+  "strategy": "0f61a3e03fb314d4af64b5cbdaf0549924baa609b54169fc1698b3eedb256b76",
+  "task_id": "5a45f14807a347e6aa5463be27d8f4c3",
+  "updated_ms": 1797689488179,
+  "usage": {
+    "attempts": 1,
+    "calls": 0,
+    "charged_tokens": 0,
+    "input_tokens": 0,
+    "known_input": 0,
+    "known_output": 0,
+    "output_tokens": 0,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/workshop.json": "38fa1be4be9ed4d29d695cfac9ba92aca4070427624878bcb7f496bc0df51489",
+      "fixtures/workshop/README.md": "f93829ca88c51a6281714866208fcb1bac8ae0544ecbee95a1fd30c751d93370",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Enrol.java": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+      "EnrolRegression.java": "6d85bee9102659fd4d606767ee46dbb9cf4e298f03ced3b746b8c6cc5a422872",
+      "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": null,
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "offline_rules",
+    "public": "d1eff4e8cece2fdfe94b570ec9fc27d281e1f97e83658a1e8b8a8782b712b3bf",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797689476032,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 30468,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689476103,
+      "elapsed_ms": 52,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 30468,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689477637,
+      "elapsed_ms": 1586,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 30468,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689477684,
+      "elapsed_ms": 1633,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 30468,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689479208,
+      "elapsed_ms": 3157,
+      "event": "proposal_saved",
+      "from": "PROPOSING",
+      "node": "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+      "pid": 30468,
+      "position": 1,
+      "seq": 5,
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689480584,
+      "elapsed_ms": 4533,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 30468,
+      "seq": 6,
+      "sha256": "0732a5e517f44d6b43a5e5b8d86026c48df1bde6bc247ab6f0f0482d71bb8a7e",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689480637,
+      "elapsed_ms": 4586,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 30468,
+      "seq": 7,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689485824,
+      "elapsed_ms": 9773,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 30468,
+      "seq": 8,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689485894,
+      "elapsed_ms": 9843,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 30468,
+      "seq": 9,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797689488101,
+      "elapsed_ms": 12050,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 30468,
+      "result": "test_failed",
+      "seq": 10,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797689488179,
+      "elapsed_ms": 12128,
+      "event": "regression_failed",
+      "from": "VERIFIED",
+      "pid": 30468,
+      "seq": 11,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "14b3684cab26ae7ee07d4ac6d5bc4aa0801930c4ad8a58847669bcc725050cf8",
+      "at_ms": 1797689483296,
+      "receipt": {
+        "hashes": {
+          "Enrol.java": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+          "EnrolRegression.java": "6d85bee9102659fd4d606767ee46dbb9cf4e298f03ced3b746b8c6cc5a422872",
+          "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Enrol example 0: expected false, got true\n\tat EnrolTest.main(EnrolTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Enrol example 0: expected false, got true\n\tat EnrolRegression.main(EnrolRegression.java:4)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "judge",
+      "binding": "49fabfda06e995019cc8d323c97e9a4c4a84390aece43c817635681a160db081",
+      "at_ms": 1797689485973,
+      "receipt": {
+        "hashes": {
+          "Enrol.java": "0732a5e517f44d6b43a5e5b8d86026c48df1bde6bc247ab6f0f0482d71bb8a7e",
+          "EnrolRegression.java": "6d85bee9102659fd4d606767ee46dbb9cf4e298f03ced3b746b8c6cc5a422872",
+          "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Enrol example 1: expected true, got false\n\tat EnrolRegression.main(EnrolRegression.java:6)",
+            "passed": false
+          }
+        }
+      }
+    }
+  ]
+}

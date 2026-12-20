@@ -1,0 +1,35 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "nickname",
+  "model_called": false,
+  "problem": "显示名优先取非空白昵称，其次取非空白登记名，否则显示 Guest。两项都可能为 null；有效姓名返回去除首尾空白后的字符串。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Nameplate case 0: expected Lin, got \n\tat NameplateTest.main(NameplateTest.java:7)",
+  "visible_source_hashes": {
+    "NameplateTest.java": "60b1343eb9cc4b2a449b54dd98c57fa71396e94f9fa85e424e39535292677274",
+    "Nameplate.java": "a9c60ac8148d65abb143276a67fc6989f22d574bf1beb9ab46ad2ecce0a069f2"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/nickname/Nameplate.java",
+      "method": "Nameplate.label(java.lang.String,java.lang.String)",
+      "start_line": 2,
+      "end_line": 5,
+      "evidence_line": 3,
+      "source": "if (nick != null && !nick.isEmpty()) return nick.strip();",
+      "trace": [
+        "NameplateTest.main(java.lang.String[]):7",
+        "L5 → Nameplate.label(java.lang.String,java.lang.String)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1469
+}

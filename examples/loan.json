@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "loan",
+  "model_called": false,
+  "source_hashes": {
+    "EquipmentTest.java": "391b6de13d87f99310ecce9cccda720d9ac66244aa42edcd3f4afcbf43036818",
+    "Equipment.java": "53fe3ac9ec8333e71eb6fbea96c178f60fb27ae6f4ee48ff05a0ef30f649d7e9"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Equipment case 0: expected BROKEN, got READY\n\tat EquipmentTest.main(EquipmentTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

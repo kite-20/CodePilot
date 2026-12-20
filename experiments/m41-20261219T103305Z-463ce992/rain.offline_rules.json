@@ -1,0 +1,9 @@
+{
+  "fixture": "rain",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "聚合与有效样本数",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

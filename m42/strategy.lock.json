@@ -1,0 +1,22 @@
+{
+  "strategy": {
+    "files": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "context.py": "6ffe803c6b56aa4c6fceb03c4dae171fb96bdb1bb549f11854eb580e37917f80",
+      "flow.py": "eec1615986cf0d3bf2b48b5731ff180a9bdd327dbf0f4fd1082a32d8908ff3df",
+      "FlowIndex.java": "021b886e0851335afed1f4032fd192b97b59512d9dbc8270b2811789b60aa6aa",
+      "protocol.json": "bf40754311a2bbfb801efa23beabd991d2f901b85cdc9b0611254eb2111724bc",
+      "run.py": "62f2b27d47e9a855883afa06c93a612a9af4eb5df293b32eae2bdfb078796ec0",
+      "worker.py": "022b28aae2e5b9c2a59afffac57895d6ddb469d4dbedf8db20e525ac772a288c"
+    },
+    "baseline_lock": "b0d025c263a9c7e117b8131fe259d72bd7f477b99c3b25365502a97060088c76",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 256,
+      "num_ctx": 2048
+    },
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a"
+  },
+  "frozen_utc": "2026-12-19T11:37:24.894355+00:00"
+}

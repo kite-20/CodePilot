@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Enrol example 0: expected false, got true\n\tat EnrolTest.main(EnrolTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Enrol example 0: expected false, got true\n\tat EnrolRegression.main(EnrolRegression.java:4)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71",
+      "Enrol.java": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567",
+      "EnrolRegression.java": "6d85bee9102659fd4d606767ee46dbb9cf4e298f03ced3b746b8c6cc5a422872"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71",
+      "Enrol.java": "c63a738e2459cea0514bc851ab1f8f234f0d2dfeb1f7f83b51dfee72f6a80b77",
+      "EnrolRegression.java": "6d85bee9102659fd4d606767ee46dbb9cf4e298f03ced3b746b8c6cc5a422872"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Enrol example 1: expected true, got false\n\tat EnrolRegression.main(EnrolRegression.java:6)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71",
+      "Enrol.java": "0732a5e517f44d6b43a5e5b8d86026c48df1bde6bc247ab6f0f0482d71bb8a7e",
+      "EnrolRegression.java": "6d85bee9102659fd4d606767ee46dbb9cf4e298f03ced3b746b8c6cc5a422872"
+    }
+  }
+}

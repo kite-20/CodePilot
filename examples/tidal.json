@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "tidal",
+  "model_called": false,
+  "source_hashes": {
+    "TideTest.java": "3bfd2d31340345a61b57759d8c294e0a387957e2c37abcfef415eaf15a38aff9",
+    "Tide.java": "247528625f02d15c2df1565296496d650cac830eae45006737354d6739dc91b7"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Tide case 0: expected true, got false\n\tat TideTest.main(TideTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

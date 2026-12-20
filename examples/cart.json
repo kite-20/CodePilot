@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "cart",
+  "model_called": false,
+  "source_hashes": {
+    "BasketTest.java": "bc5836442a7d80b384055af49fcee6f88dfe639456d9461a80a25c107292f0a8",
+    "Basket.java": "5ace95e89c748c410def76b746328041fd8989049a1b618e4a208ccaa997a611"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Basket case 0: expected {a=5}, got {a=3}\n\tat BasketTest.main(BasketTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

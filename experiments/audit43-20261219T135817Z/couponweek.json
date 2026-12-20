@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Special example 0: expected false, got true\n\tat SpecialTest.main(SpecialTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Special example 0: expected false, got true\n\tat SpecialRegression.main(SpecialRegression.java:4)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4",
+      "Special.java": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f",
+      "SpecialRegression.java": "b4a4c571a3a36b6060341a437e4e1ec8c2762793614dfcb45cf7d22aafa86991"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4",
+      "Special.java": "3e582cc50b15a959e8a9179042fdbc1926f9b674fd1ef854c9bd936cf0a4542f",
+      "SpecialRegression.java": "b4a4c571a3a36b6060341a437e4e1ec8c2762793614dfcb45cf7d22aafa86991"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Special example 1: expected true, got false\n\tat SpecialRegression.main(SpecialRegression.java:6)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4",
+      "Special.java": "8dd414259a7c2a5d4067bd3179f24a295624eab2c47d582262e8530a3443d96d",
+      "SpecialRegression.java": "b4a4c571a3a36b6060341a437e4e1ec8c2762793614dfcb45cf7d22aafa86991"
+    }
+  }
+}

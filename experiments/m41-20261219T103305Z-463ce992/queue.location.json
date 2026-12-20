@@ -1,0 +1,35 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "queue",
+  "model_called": false,
+  "problem": "票号是正整数，非空列表既有预约也有现场票。预约优先，同类按票号从小到大，不能修改输入。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Desk case 0: expected 9, got 1\n\tat DeskTest.main(DeskTest.java:7)",
+  "visible_source_hashes": {
+    "DeskTest.java": "ad4cf7ad1cf5bba0d1d8ac1726847699533e1b4486dc1fdd11b32051b469434d",
+    "Desk.java": "b0d3e95cbdab4b59576b610b82866443b339c2143fc9537b22e2f35c9977ef63"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/queue/Desk.java",
+      "method": "Desk.next(java.util.List<Desk.Ticket>)",
+      "start_line": 5,
+      "end_line": 9,
+      "evidence_line": 8,
+      "source": "return tickets.stream().min(order).orElseThrow().id();",
+      "trace": [
+        "DeskTest.main(java.lang.String[]):7",
+        "L5 → Desk.next(java.util.List<Desk.Ticket>)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1593
+}

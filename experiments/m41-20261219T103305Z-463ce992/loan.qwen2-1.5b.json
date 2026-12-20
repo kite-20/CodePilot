@@ -1,0 +1,8 @@
+{
+  "fixture": "loan",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "状态机守卫",
+  "accepted": false,
+  "provider": "qwen2:1.5b"
+}

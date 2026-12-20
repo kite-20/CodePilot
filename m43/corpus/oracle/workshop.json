@@ -1,0 +1,6 @@
+{
+  "file": "Enrol.java",
+  "before": "member || invited && seats",
+  "reference": "(member || invited) && seats",
+  "mutant": "member && (invited && seats)"
+}

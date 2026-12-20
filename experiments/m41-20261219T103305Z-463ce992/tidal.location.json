@@ -1,0 +1,36 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "tidal",
+  "model_called": false,
+  "problem": "潮位以基准面的有符号厘米数表示，低于 15 厘米才预警，等于 15 厘米时安全。传感器负数是正常读数。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Tide case 0: expected true, got false\n\tat TideTest.main(TideTest.java:7)",
+  "visible_source_hashes": {
+    "TideTest.java": "3bfd2d31340345a61b57759d8c294e0a387957e2c37abcfef415eaf15a38aff9",
+    "Tide.java": "247528625f02d15c2df1565296496d650cac830eae45006737354d6739dc91b7"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/tidal/Tide.java",
+      "method": "Tide.shallow(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return level > 15;",
+      "trace": [
+        "TideTest.main(java.lang.String[]):7",
+        "L5 → Tide.shallow(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达",
+        "与业务说明共有常量：15"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1438
+}

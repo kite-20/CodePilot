@@ -1,0 +1,1676 @@
+{
+  "accepted": false,
+  "arm": "D",
+  "attempts": [
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 4734,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "cases": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "args": {
+                    "items": {
+                      "type": "boolean"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "expected": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "args",
+                  "expected"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "cases"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 131,
+        "output_tokens": 50,
+        "prompt": "独立测试设计。严格按公开业务规则，尽量给出 3 个不同的边界或反例，覆盖真和假以及条件冲突。只交 JSON 数据，不写代码。cases 每项包含 args 数组（按形参顺序）和 expected 预期结果。不确定可交空数组。\n{\"业务\":\"快递附加费：偏远地区始终收费；其他地区只有周末加急才收费。依次传入是否加急、是否周末、是否偏远，返回是否收附加费。\",\"输入\":\"express, weekend, remote: boolean\",\"返回\":\"boolean\"}",
+        "prompt_sha256": "9d5180b549cd5c573111449c9291fcaa04f2c52baadccc607ab1c59cc627ea76",
+        "received": true,
+        "response": "{\"cases\": [{\"args\": [true, true, false], \"expected\": true}, {\"args\": [false, false, false], \"expected\": false}, {\"args\": [true, false, false], \"expected\": false}]}",
+        "role": "counter",
+        "total_ns": 4729990200,
+        "wire_sha256": "4d0524954539b9125025b4f4a9a74f463c6c09364dee82f05aae3c881a342092"
+      },
+      "data": {
+        "rejected": [],
+        "verified": [
+          {
+            "args": [
+              true,
+              true,
+              false
+            ],
+            "expected": true
+          },
+          {
+            "args": [
+              false,
+              false,
+              false
+            ],
+            "expected": false
+          },
+          {
+            "args": [
+              true,
+              false,
+              false
+            ],
+            "expected": false
+          }
+        ]
+      },
+      "ids": [
+        "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+        "84d7fd1b70da633fb8572fb59d7cda2734e14b520a2153dd102a7605b164b7df",
+        "9258450462c6e4cabebffcd9f9b2385825e4da007fc95ac9d87170fc21382293",
+        "8c909ed6d7a3f441e65efe52a10217e6c00481e52e927b8ff2293e6933702fd1",
+        "f48e27fb400cf783794a72ee1b8f005ad5cb1b5d3ed01460a3f3f85dfface252",
+        "db294c0d902347000aca895251a70777f38c8f877db06142c05bbe6bee07fd5b",
+        "e5e3349c24470d0568b91eb69152aa1368adec3bb2406a11c102b7c6caca4085",
+        "db1dbf0d8cbda81109a9ca5ec16a99ac0e3278414b52a4ac6f6af56aede77a45"
+      ],
+      "number": 1,
+      "request_digest": "4d0524954539b9125025b4f4a9a74f463c6c09364dee82f05aae3c881a342092",
+      "role": "counter",
+      "selection": {
+        "bytes": 994,
+        "ids": [
+          "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+          "84d7fd1b70da633fb8572fb59d7cda2734e14b520a2153dd102a7605b164b7df",
+          "9258450462c6e4cabebffcd9f9b2385825e4da007fc95ac9d87170fc21382293",
+          "8c909ed6d7a3f441e65efe52a10217e6c00481e52e927b8ff2293e6933702fd1",
+          "f48e27fb400cf783794a72ee1b8f005ad5cb1b5d3ed01460a3f3f85dfface252",
+          "db294c0d902347000aca895251a70777f38c8f877db06142c05bbe6bee07fd5b",
+          "e5e3349c24470d0568b91eb69152aa1368adec3bb2406a11c102b7c6caca4085",
+          "db1dbf0d8cbda81109a9ca5ec16a99ac0e3278414b52a4ac6f6af56aede77a45"
+        ],
+        "included": [
+          "Courier.surcharge(boolean,boolean,boolean)"
+        ],
+        "preflight": "47b7cb86fef0d45cdcdab6fb41b985c261fffe070cbde9eff49f382106d4760d"
+      },
+      "source": "isolated"
+    },
+    {
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 5391,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 279,
+        "output_tokens": 6,
+        "prompt": "修复 Java。位置按1起编号：[文件,行,偏移,原文]。候选：[choice,位置编号,替换文本]。只选一项，返回 JSON，0 放弃。\n{\"业务\":\"快递附加费：偏远地区始终收费；其他地区只有周末加急才收费。依次传入是否加急、是否周末、是否偏远，返回是否收附加费。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\",\"静态调用\":[\"Courier.surcharge(true, false, false)\"],\"源码\":{\"Courier.surcharge(boolean,boolean,boolean)\":\"    static boolean surcharge(boolean express, boolean weekend, boolean remote) {\\n        if (express) return true;\\n        return remote;\\n    }\"},\"位置\":[[\"Courier.java\",3,115,\"express\"]],\"候选\":[[1,1,\"express && !remote\"],[2,1,\"express && !weekend\"],[3,1,\"express && remote\"],[4,1,\"express && weekend\"],[5,1,\"express || !remote\"],[6,1,\"express || !weekend\"],[7,1,\"express || remote\"],[8,1,\"express || weekend\"]]}",
+        "prompt_sha256": "a9b17f133b856105c6a7b774e4439d31b937e16819dcedafb158966f535b3819",
+        "received": true,
+        "response": "{\"choice\":2}",
+        "role": "proposal",
+        "total_ns": 5392417900,
+        "wire_sha256": "47b7cb86fef0d45cdcdab6fb41b985c261fffe070cbde9eff49f382106d4760d"
+      },
+      "canonical_choice": 2,
+      "choice": 2,
+      "diff": "--- a/fixtures/courier/Courier.java\n+++ b/fixtures/courier/Courier.java\n@@ -1,6 +1,6 @@\n final class Courier {\n     static boolean surcharge(boolean express, boolean weekend, boolean remote) {\n-        if (express) return true;\n+        if (express && !weekend) return true;\n         return remote;\n     }\n }\n",
+      "edit": "express && !weekend",
+      "excluded": [
+        "84d7fd1b70da633fb8572fb59d7cda2734e14b520a2153dd102a7605b164b7df"
+      ],
+      "failure": "public_failed",
+      "file": "Courier.java",
+      "ids": [
+        "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+        "84d7fd1b70da633fb8572fb59d7cda2734e14b520a2153dd102a7605b164b7df",
+        "9258450462c6e4cabebffcd9f9b2385825e4da007fc95ac9d87170fc21382293",
+        "8c909ed6d7a3f441e65efe52a10217e6c00481e52e927b8ff2293e6933702fd1",
+        "f48e27fb400cf783794a72ee1b8f005ad5cb1b5d3ed01460a3f3f85dfface252",
+        "db294c0d902347000aca895251a70777f38c8f877db06142c05bbe6bee07fd5b",
+        "e5e3349c24470d0568b91eb69152aa1368adec3bb2406a11c102b7c6caca4085",
+        "db1dbf0d8cbda81109a9ca5ec16a99ac0e3278414b52a4ac6f6af56aede77a45"
+      ],
+      "node_id": "84d7fd1b70da633fb8572fb59d7cda2734e14b520a2153dd102a7605b164b7df",
+      "number": 2,
+      "probe": {
+        "mismatches": [
+          {
+            "actual": "false",
+            "args": [
+              true,
+              true,
+              false
+            ],
+            "expected": true
+          },
+          {
+            "actual": "true",
+            "args": [
+              true,
+              false,
+              false
+            ],
+            "expected": false
+          }
+        ],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\nfalse\ntrue"
+          }
+        }
+      },
+      "proposal_sha256": "9538c075e47b680fae023c200689c37091bb1a11c03e06ee4ceb7c9d3e04d652",
+      "raw": "{\"choice\":2}",
+      "request_digest": "47b7cb86fef0d45cdcdab6fb41b985c261fffe070cbde9eff49f382106d4760d",
+      "role": "proposal",
+      "selection": {
+        "bytes": 994,
+        "ids": [
+          "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+          "84d7fd1b70da633fb8572fb59d7cda2734e14b520a2153dd102a7605b164b7df",
+          "9258450462c6e4cabebffcd9f9b2385825e4da007fc95ac9d87170fc21382293",
+          "8c909ed6d7a3f441e65efe52a10217e6c00481e52e927b8ff2293e6933702fd1",
+          "f48e27fb400cf783794a72ee1b8f005ad5cb1b5d3ed01460a3f3f85dfface252",
+          "db294c0d902347000aca895251a70777f38c8f877db06142c05bbe6bee07fd5b",
+          "e5e3349c24470d0568b91eb69152aa1368adec3bb2406a11c102b7c6caca4085",
+          "db1dbf0d8cbda81109a9ca5ec16a99ac0e3278414b52a4ac6f6af56aede77a45"
+        ],
+        "included": [
+          "Courier.surcharge(boolean,boolean,boolean)"
+        ]
+      },
+      "source": "model",
+      "updated": "8ab8dfa7a73ecc6a8c1a13ec1433beb94eeb2e52f38552c2940a4216864c8c4b",
+      "verification": {
+        "hashes": {
+          "Courier.java": "8ab8dfa7a73ecc6a8c1a13ec1433beb94eeb2e52f38552c2940a4216864c8c4b",
+          "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f",
+          "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\n\tat CourierTest.main(CourierTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: zone mask 4\n\tat CourierRegression.main(CourierRegression.java:5)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 1953,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 307,
+        "output_tokens": 6,
+        "prompt": "修复 Java。位置按1起编号：[文件,行,偏移,原文]。候选：[choice,位置编号,替换文本]。只选一项，返回 JSON，0 放弃。\n{\"业务\":\"快递附加费：偏远地区始终收费；其他地区只有周末加急才收费。依次传入是否加急、是否周末、是否偏远，返回是否收附加费。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\",\"静态调用\":[\"Courier.surcharge(true, false, false)\"],\"源码\":{\"Courier.surcharge(boolean,boolean,boolean)\":\"    static boolean surcharge(boolean express, boolean weekend, boolean remote) {\\n        if (express) return true;\\n        return remote;\\n    }\"},\"位置\":[[\"Courier.java\",3,115,\"express\"]],\"候选\":[[1,1,\"express && !remote\"],[2,1,\"express && remote\"],[3,1,\"express && weekend\"],[4,1,\"express || !remote\"],[5,1,\"express || !weekend\"],[6,1,\"express || remote\"],[7,1,\"express || weekend\"]],\"公开反馈\":\"已移除错误修改 express && !weekend。Exception in thread \\\"main\\\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\"}",
+        "prompt_sha256": "6cd3322d03c11c0811170ae0ecd0738256b37bfe034dea157dc0166083313aef",
+        "received": true,
+        "response": "{\"choice\":1}",
+        "role": "proposal",
+        "total_ns": 1943479400,
+        "wire_sha256": "95b51fa553c1f62466322f43863f5d778d2998723ddab83f94d59f5cdffe6b15"
+      },
+      "canonical_choice": 1,
+      "choice": 1,
+      "diff": "--- a/fixtures/courier/Courier.java\n+++ b/fixtures/courier/Courier.java\n@@ -1,6 +1,6 @@\n final class Courier {\n     static boolean surcharge(boolean express, boolean weekend, boolean remote) {\n-        if (express) return true;\n+        if (express && !remote) return true;\n         return remote;\n     }\n }\n",
+      "edit": "express && !remote",
+      "failure": "public_failed",
+      "file": "Courier.java",
+      "ids": [
+        "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+        "9258450462c6e4cabebffcd9f9b2385825e4da007fc95ac9d87170fc21382293",
+        "8c909ed6d7a3f441e65efe52a10217e6c00481e52e927b8ff2293e6933702fd1",
+        "f48e27fb400cf783794a72ee1b8f005ad5cb1b5d3ed01460a3f3f85dfface252",
+        "db294c0d902347000aca895251a70777f38c8f877db06142c05bbe6bee07fd5b",
+        "e5e3349c24470d0568b91eb69152aa1368adec3bb2406a11c102b7c6caca4085",
+        "db1dbf0d8cbda81109a9ca5ec16a99ac0e3278414b52a4ac6f6af56aede77a45"
+      ],
+      "node_id": "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+      "number": 3,
+      "probe": {
+        "mismatches": [
+          {
+            "actual": "true",
+            "args": [
+              true,
+              false,
+              false
+            ],
+            "expected": false
+          }
+        ],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "true\nfalse\ntrue"
+          }
+        }
+      },
+      "proposal_sha256": "2487ae5131375b3adb65bcf401058e7e37c3f684775772bd5e09f3676adbacf2",
+      "raw": "{\"choice\":1}",
+      "request_digest": "95b51fa553c1f62466322f43863f5d778d2998723ddab83f94d59f5cdffe6b15",
+      "role": "proposal",
+      "selection": {
+        "bytes": 1135,
+        "ids": [
+          "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+          "9258450462c6e4cabebffcd9f9b2385825e4da007fc95ac9d87170fc21382293",
+          "8c909ed6d7a3f441e65efe52a10217e6c00481e52e927b8ff2293e6933702fd1",
+          "f48e27fb400cf783794a72ee1b8f005ad5cb1b5d3ed01460a3f3f85dfface252",
+          "db294c0d902347000aca895251a70777f38c8f877db06142c05bbe6bee07fd5b",
+          "e5e3349c24470d0568b91eb69152aa1368adec3bb2406a11c102b7c6caca4085",
+          "db1dbf0d8cbda81109a9ca5ec16a99ac0e3278414b52a4ac6f6af56aede77a45"
+        ],
+        "included": [
+          "Courier.surcharge(boolean,boolean,boolean)"
+        ]
+      },
+      "source": "model",
+      "updated": "28c603427985f034ed78ff85a9e78b8dc8aac4fbb0b85a6a40a5ef6e0c5c154a",
+      "verification": {
+        "hashes": {
+          "Courier.java": "28c603427985f034ed78ff85a9e78b8dc8aac4fbb0b85a6a40a5ef6e0c5c154a",
+          "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f",
+          "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\n\tat CourierTest.main(CourierTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: zone mask 4\n\tat CourierRegression.main(CourierRegression.java:5)",
+            "passed": false
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Courier.java": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f",
+      "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\n\tat CourierTest.main(CourierTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: zone mask 4\n\tat CourierRegression.main(CourierRegression.java:5)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797692518338,
+  "display": [
+    {
+      "after": "express && !remote",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+      "operation": "guard",
+      "parameter": "&&!remote",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express && !weekend",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "84d7fd1b70da633fb8572fb59d7cda2734e14b520a2153dd102a7605b164b7df",
+      "operation": "guard",
+      "parameter": "&&!weekend",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express && remote",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "9258450462c6e4cabebffcd9f9b2385825e4da007fc95ac9d87170fc21382293",
+      "operation": "guard",
+      "parameter": "&&remote",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express && weekend",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "8c909ed6d7a3f441e65efe52a10217e6c00481e52e927b8ff2293e6933702fd1",
+      "operation": "guard",
+      "parameter": "&&weekend",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express || !remote",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "f48e27fb400cf783794a72ee1b8f005ad5cb1b5d3ed01460a3f3f85dfface252",
+      "operation": "guard",
+      "parameter": "||!remote",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express || !weekend",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "db294c0d902347000aca895251a70777f38c8f877db06142c05bbe6bee07fd5b",
+      "operation": "guard",
+      "parameter": "||!weekend",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express || remote",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "e5e3349c24470d0568b91eb69152aa1368adec3bb2406a11c102b7c6caca4085",
+      "operation": "guard",
+      "parameter": "||remote",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express || weekend",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "db1dbf0d8cbda81109a9ca5ec16a99ac0e3278414b52a4ac6f6af56aede77a45",
+      "operation": "guard",
+      "parameter": "||weekend",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    }
+  ],
+  "elapsed_ms": 31453,
+  "experiment_key": "b444272f542e5850bddf6106da13218c5adac90e0db89ca4fab8686080eac6f5",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\n\tat CourierTest.main(CourierTest.java:4)",
+  "feedback": "Exception in thread \"main\" java.lang.AssertionError: Courier(true, false, false) expected false, got true",
+  "fixture": "courier",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/courier/Courier.java",
+        "method": "Courier.surcharge(boolean,boolean,boolean)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "express": "true",
+                  "remote": "false",
+                  "weekend": "false"
+                },
+                "callee": "Courier.surcharge(boolean,boolean,boolean)",
+                "caller": "CourierTest.main(java.lang.String[])",
+                "expression": "Courier.surcharge(true, false, false)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "express": "true",
+              "remote": "false",
+              "weekend": "false"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 10.75,
+        "shared_numbers": [],
+        "source": "return remote;",
+        "start_line": 2,
+        "trace": [
+          "CourierTest.main(java.lang.String[]):3 → Courier.surcharge(boolean,boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "express": "true",
+          "remote": "false",
+          "weekend": "false"
+        },
+        "callee": "Courier.surcharge(boolean,boolean,boolean)",
+        "caller": "CourierTest.main(java.lang.String[])",
+        "expression": "Courier.surcharge(true, false, false)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1719,
+    "fixture": "courier",
+    "frames": {
+      "CourierTest.main(java.lang.String[])": 4
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/courier/Courier.java",
+        "method": "Courier.surcharge(boolean,boolean,boolean)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "express": "true",
+                  "remote": "false",
+                  "weekend": "false"
+                },
+                "callee": "Courier.surcharge(boolean,boolean,boolean)",
+                "caller": "CourierTest.main(java.lang.String[])",
+                "expression": "Courier.surcharge(true, false, false)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "express": "true",
+              "remote": "false",
+              "weekend": "false"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 10.75,
+        "shared_numbers": [],
+        "source": "return remote;",
+        "start_line": 2,
+        "trace": [
+          "CourierTest.main(java.lang.String[]):3 → Courier.surcharge(boolean,boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Courier.java": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d"
+    }
+  },
+  "menu": [
+    {
+      "after": "express && !remote",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+      "operation": "guard",
+      "parameter": "&&!remote",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express && !weekend",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "84d7fd1b70da633fb8572fb59d7cda2734e14b520a2153dd102a7605b164b7df",
+      "operation": "guard",
+      "parameter": "&&!weekend",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express && remote",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "9258450462c6e4cabebffcd9f9b2385825e4da007fc95ac9d87170fc21382293",
+      "operation": "guard",
+      "parameter": "&&remote",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express && weekend",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "8c909ed6d7a3f441e65efe52a10217e6c00481e52e927b8ff2293e6933702fd1",
+      "operation": "guard",
+      "parameter": "&&weekend",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express || !remote",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "f48e27fb400cf783794a72ee1b8f005ad5cb1b5d3ed01460a3f3f85dfface252",
+      "operation": "guard",
+      "parameter": "||!remote",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express || !weekend",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "db294c0d902347000aca895251a70777f38c8f877db06142c05bbe6bee07fd5b",
+      "operation": "guard",
+      "parameter": "||!weekend",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express || remote",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "e5e3349c24470d0568b91eb69152aa1368adec3bb2406a11c102b7c6caca4085",
+      "operation": "guard",
+      "parameter": "||remote",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "express || weekend",
+      "base": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "before": "express",
+      "end": 122,
+      "file": "Courier.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Courier.surcharge(boolean,boolean,boolean)",
+      "node_id": "db1dbf0d8cbda81109a9ca5ec16a99ac0e3278414b52a4ac6f6af56aede77a45",
+      "operation": "guard",
+      "parameter": "||weekend",
+      "scope": "express:boolean@51,weekend:boolean@68,remote:boolean@85",
+      "start": 115,
+      "type": "BOOLEAN"
+    }
+  ],
+  "node_ids": [
+    "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+    "84d7fd1b70da633fb8572fb59d7cda2734e14b520a2153dd102a7605b164b7df",
+    "9258450462c6e4cabebffcd9f9b2385825e4da007fc95ac9d87170fc21382293",
+    "8c909ed6d7a3f441e65efe52a10217e6c00481e52e927b8ff2293e6933702fd1",
+    "f48e27fb400cf783794a72ee1b8f005ad5cb1b5d3ed01460a3f3f85dfface252",
+    "db294c0d902347000aca895251a70777f38c8f877db06142c05bbe6bee07fd5b",
+    "e5e3349c24470d0568b91eb69152aa1368adec3bb2406a11c102b7c6caca4085",
+    "db1dbf0d8cbda81109a9ca5ec16a99ac0e3278414b52a4ac6f6af56aede77a45"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "快递附加费：偏远地区始终收费；其他地区只有周末加急才收费。依次传入是否加急、是否周末、是否偏远，返回是否收附加费。",
+  "provider": "qwen2:1.5b",
+  "reason": "public_failed",
+  "rev": 25,
+  "rotation": 0,
+  "samples": {
+    "rejected": [],
+    "verified": [
+      {
+        "args": [
+          true,
+          true,
+          false
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          false,
+          false,
+          false
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          true,
+          false,
+          false
+        ],
+        "expected": false
+      }
+    ]
+  },
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797692518361,
+  "state": "FAILED",
+  "strategy": "c3727de1e4a4172ed91a230974aed625fdbd275866d2683296934ba252cd93cd",
+  "task_id": "3bf20d1afab2464b87ef744b84945e5e",
+  "updated_ms": 1797692549812,
+  "usage": {
+    "attempts": 3,
+    "calls": 3,
+    "charged_tokens": 779,
+    "input_tokens": 717,
+    "known_input": 717,
+    "known_output": 62,
+    "output_tokens": 62,
+    "unknown_calls": 0,
+    "verifications": 2
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/courier.json": "b1bf7780b73d1533de255be94499a736cdfa92c79d74b91a806dcf24ec7815ac",
+      "fixtures/courier/README.md": "6f33242a653be01e7d1fbc6b6039c0ebcfc6a5413677dc05edfd48924bda7262",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Courier.java": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f",
+      "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "d2eb09fb8023388ccc28e9ec5d9a5ee92011de275bb74235d10ed04d82948060",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797692518338,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 14984,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692518403,
+      "elapsed_ms": 46,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 14984,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692520186,
+      "elapsed_ms": 1828,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 14984,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692520251,
+      "elapsed_ms": 1890,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 14984,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692521904,
+      "elapsed_ms": 3546,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "9d5180b549cd5c573111449c9291fcaa04f2c52baadccc607ab1c59cc627ea76",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692526649,
+      "elapsed_ms": 8296,
+      "event": "counter_saved",
+      "from": "CALLING",
+      "pid": 14984,
+      "seq": 6,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 181,
+        "input_tokens": 131,
+        "known_input": 131,
+        "known_output": 50,
+        "output_tokens": 50,
+        "unknown_calls": 0,
+        "verifications": 0
+      },
+      "valid": 3
+    },
+    {
+      "at_ms": 1797692526690,
+      "elapsed_ms": 8343,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 14984,
+      "seq": 7,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 181,
+        "input_tokens": 131,
+        "known_input": 131,
+        "known_output": 50,
+        "output_tokens": 50,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692526727,
+      "elapsed_ms": 8375,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 14984,
+      "seq": 8,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 181,
+        "input_tokens": 131,
+        "known_input": 131,
+        "known_output": 50,
+        "output_tokens": 50,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692526800,
+      "elapsed_ms": 8453,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "a9b17f133b856105c6a7b774e4439d31b937e16819dcedafb158966f535b3819",
+      "seq": 9,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2485,
+        "input_tokens": null,
+        "known_input": 131,
+        "known_output": 50,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692532217,
+      "elapsed_ms": 13859,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "node": "84d7fd1b70da633fb8572fb59d7cda2734e14b520a2153dd102a7605b164b7df",
+      "pid": 14984,
+      "position": 2,
+      "seq": 10,
+      "source": "model",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 466,
+        "input_tokens": 410,
+        "known_input": 410,
+        "known_output": 56,
+        "output_tokens": 56,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692533559,
+      "elapsed_ms": 15203,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 11,
+      "sha256": "8ab8dfa7a73ecc6a8c1a13ec1433beb94eeb2e52f38552c2940a4216864c8c4b",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 466,
+        "input_tokens": 410,
+        "known_input": 410,
+        "known_output": 56,
+        "output_tokens": 56,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692533600,
+      "elapsed_ms": 15250,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 12,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 466,
+        "input_tokens": 410,
+        "known_input": 410,
+        "known_output": 56,
+        "output_tokens": 56,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692538099,
+      "elapsed_ms": 19750,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 14984,
+      "seq": 13,
+      "to": "READY",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 466,
+        "input_tokens": 410,
+        "known_input": 410,
+        "known_output": 56,
+        "output_tokens": 56,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692538169,
+      "elapsed_ms": 19812,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 14,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 466,
+        "input_tokens": 410,
+        "known_input": 410,
+        "known_output": 56,
+        "output_tokens": 56,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692542174,
+      "elapsed_ms": 23813,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "test_failed",
+      "seq": 15,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 466,
+        "input_tokens": 410,
+        "known_input": 410,
+        "known_output": 56,
+        "output_tokens": 56,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692542256,
+      "elapsed_ms": 23906,
+      "event": "public_failed",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "public_feedback": "Exception in thread \"main\" java.lang.AssertionError: Courier(true, false, false) expected false, got true",
+      "seq": 16,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 466,
+        "input_tokens": 410,
+        "known_input": 410,
+        "known_output": 56,
+        "output_tokens": 56,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692542330,
+      "elapsed_ms": 23984,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 14984,
+      "seq": 17,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 466,
+        "input_tokens": 410,
+        "known_input": 410,
+        "known_output": 56,
+        "output_tokens": 56,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692542401,
+      "elapsed_ms": 24046,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 14984,
+      "seq": 18,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 3,
+        "calls": 2,
+        "charged_tokens": 466,
+        "input_tokens": 410,
+        "known_input": 410,
+        "known_output": 56,
+        "output_tokens": 56,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692542502,
+      "elapsed_ms": 24141,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "6cd3322d03c11c0811170ae0ecd0738256b37bfe034dea157dc0166083313aef",
+      "seq": 19,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 2770,
+        "input_tokens": null,
+        "known_input": 410,
+        "known_output": 56,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692544462,
+      "elapsed_ms": 26109,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "node": "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+      "pid": 14984,
+      "position": 1,
+      "seq": 20,
+      "source": "model",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 779,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 62,
+        "output_tokens": 62,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692545774,
+      "elapsed_ms": 27421,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 21,
+      "sha256": "28c603427985f034ed78ff85a9e78b8dc8aac4fbb0b85a6a40a5ef6e0c5c154a",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 779,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 62,
+        "output_tokens": 62,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692545814,
+      "elapsed_ms": 27453,
+      "event": "baseline_reused",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 22,
+      "to": "READY",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 779,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 62,
+        "output_tokens": 62,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692545873,
+      "elapsed_ms": 27515,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 23,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 779,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 62,
+        "output_tokens": 62,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797692549735,
+      "elapsed_ms": 31375,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "test_failed",
+      "seq": 24,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 779,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 62,
+        "output_tokens": 62,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797692549812,
+      "elapsed_ms": 31453,
+      "event": "public_failed",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "seq": 25,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 779,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 62,
+        "output_tokens": 62,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "bf55f5a912a3d27f3b3c7bd2ef44ba71693b65ea502de333199d7dfa1f265bcf",
+      "at_ms": 1797692536203,
+      "receipt": {
+        "hashes": {
+          "Courier.java": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+          "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f",
+          "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\n\tat CourierTest.main(CourierTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: zone mask 4\n\tat CourierRegression.main(CourierRegression.java:5)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "probe",
+      "binding": "af7bdfe4a544fe667721b27af600c0e20bca4df022571f4ddf9fe42966d6bd0a",
+      "at_ms": 1797692538232,
+      "receipt": {
+        "mismatches": [
+          {
+            "actual": "false",
+            "args": [
+              true,
+              true,
+              false
+            ],
+            "expected": true
+          },
+          {
+            "actual": "true",
+            "args": [
+              true,
+              false,
+              false
+            ],
+            "expected": false
+          }
+        ],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\nfalse\ntrue"
+          }
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "kind": "judge",
+      "binding": "5e6feb9a5f260a38517da28ba19c1604aed3760f2c10a7cada1bc9cb25c6b23b",
+      "at_ms": 1797692539998,
+      "receipt": {
+        "hashes": {
+          "Courier.java": "8ab8dfa7a73ecc6a8c1a13ec1433beb94eeb2e52f38552c2940a4216864c8c4b",
+          "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f",
+          "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\n\tat CourierTest.main(CourierTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: zone mask 4\n\tat CourierRegression.main(CourierRegression.java:5)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "kind": "probe",
+      "binding": "62c6bcf344358da19081f01d325d6a847e5cd6475c0063f60ed93654b1154391",
+      "at_ms": 1797692545919,
+      "receipt": {
+        "mismatches": [
+          {
+            "actual": "true",
+            "args": [
+              true,
+              false,
+              false
+            ],
+            "expected": false
+          }
+        ],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "true\nfalse\ntrue"
+          }
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "kind": "judge",
+      "binding": "9e5305bc345ceac3c360a3b8f19fc2846d2d7687517fd3a58040b834a218ef61",
+      "at_ms": 1797692547694,
+      "receipt": {
+        "hashes": {
+          "Courier.java": "28c603427985f034ed78ff85a9e78b8dc8aac4fbb0b85a6a40a5ef6e0c5c154a",
+          "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f",
+          "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\n\tat CourierTest.main(CourierTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: zone mask 4\n\tat CourierRegression.main(CourierRegression.java:5)",
+            "passed": false
+          }
+        }
+      }
+    }
+  ]
+}

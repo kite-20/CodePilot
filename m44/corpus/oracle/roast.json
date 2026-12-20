@@ -1,0 +1,6 @@
+{
+  "file": "Roast.java",
+  "before": "percent >= 60 || percent <= 85",
+  "reference": "percent >= 60 && percent <= 85",
+  "mutant": "percent == 60 && percent <= 85"
+}

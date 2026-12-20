@@ -1,0 +1,141 @@
+{
+  "utc": "2026-12-19T14:47:05.993848+00:00",
+  "rows": [
+    {
+      "id": "courier",
+      "spec": [
+        "express, weekend, remote: boolean",
+        "boolean",
+        3,
+        "boolean",
+        {
+          "positive": [
+            "001",
+            "011",
+            "101",
+            "110",
+            "111"
+          ]
+        }
+      ],
+      "expr": "Courier.surcharge(b[0],b[1],b[2])",
+      "test": "CourierTest.java",
+      "regression": "CourierRegression.java",
+      "sources": [
+        "Courier.java"
+      ],
+      "pins": {
+        "Courier.java": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+        "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d",
+        "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f"
+      },
+      "problem": "088f5313d736e0f6ac5123d35e2cc7f7a731a9c92a86bbe816738376294c4126",
+      "oracle": "1f27d668bc1b752c013058e7d2ee59c48e41d41614b93a404fce2f3d8781e254"
+    },
+    {
+      "id": "roast",
+      "spec": [
+        "percent: integer 0..100",
+        "int",
+        1,
+        "boolean",
+        {
+          "min": 0,
+          "max": 100,
+          "intervals": [
+            [
+              60,
+              85
+            ],
+            [
+              100,
+              100
+            ]
+          ]
+        }
+      ],
+      "expr": "Roast.sample(i[0])",
+      "test": "RoastTest.java",
+      "regression": "RoastRegression.java",
+      "sources": [
+        "Roast.java"
+      ],
+      "pins": {
+        "Roast.java": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+        "RoastTest.java": "486c82a4d6705accdacd84e67b746a43a927cdb9da1adb5020f83812f1de570f",
+        "RoastRegression.java": "c93b91278d02e91cc56fa31ad399dc45f62173dcad10711ab0173b7d706fdb0f"
+      },
+      "problem": "e513a67c097dd89f7f72e5f3ddd4a5c5ecf0865124c808a4d6eba7d0fc6c5e04",
+      "oracle": "23784cab252c5a877c6a3f6bcabbecb972214e79e43d2b0ee08c14d0ec914b63"
+    },
+    {
+      "id": "bookshelf",
+      "spec": [
+        "digital, preview, released: boolean",
+        "boolean",
+        3,
+        "boolean",
+        {
+          "positive": [
+            "011",
+            "101",
+            "111"
+          ]
+        }
+      ],
+      "expr": "Bookshelf.list(b[0],b[1],b[2])",
+      "test": "BookshelfTest.java",
+      "regression": "BookshelfRegression.java",
+      "sources": [
+        "Bookshelf.java"
+      ],
+      "pins": {
+        "Bookshelf.java": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+        "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6",
+        "BookshelfRegression.java": "52091167f7e7b8469fb5792d658dc58066f2dd3091994809887866a5263ad041"
+      },
+      "problem": "bda28c331cb4420839fc1cfa13dab31aa506e039772fee93d20d056e52ff8c7b",
+      "oracle": "2ee4471c9044097f97cbacc33643948ec306b33f9ac3fdf439b602c4b03fa58e"
+    },
+    {
+      "id": "orchard",
+      "spec": [
+        "day: integer 1..30",
+        "int",
+        1,
+        "boolean",
+        {
+          "min": 1,
+          "max": 30,
+          "intervals": [
+            [
+              4,
+              7
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              28,
+              28
+            ]
+          ]
+        }
+      ],
+      "expr": "Orchard.collect(i[0])",
+      "test": "OrchardTest.java",
+      "regression": "OrchardRegression.java",
+      "sources": [
+        "Orchard.java"
+      ],
+      "pins": {
+        "Orchard.java": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+        "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10",
+        "OrchardRegression.java": "e4b1061031f5d32984e144c85a7aaa0e88a683883625919a39292442a2ab95e3"
+      },
+      "problem": "d3021311571bf002c669275c19e3e25bc03ad199d7f838371b472614ef24ccd5",
+      "oracle": "faa8c2b4ca3ecaed48852e68401cf69a859aad7e1ee8f942133cc20e91f9ab22"
+    }
+  ]
+}

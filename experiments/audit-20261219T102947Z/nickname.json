@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Nameplate case 0: expected Lin, got \n\tat NameplateTest.main(NameplateTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Nameplate case 0: expected Guest, got \n\tat NameplateRegression.main(NameplateRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "NameplateTest.java": "60b1343eb9cc4b2a449b54dd98c57fa71396e94f9fa85e424e39535292677274",
+      "Nameplate.java": "a9c60ac8148d65abb143276a67fc6989f22d574bf1beb9ab46ad2ecce0a069f2",
+      "NameplateRegression.java": "2e3a127a3e457347c8c9a9408da8abb5a20e4480b7e63934578968fa292437ba"
+    },
+    "elapsed_ms": 1766
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "NameplateTest.java": "60b1343eb9cc4b2a449b54dd98c57fa71396e94f9fa85e424e39535292677274",
+      "Nameplate.java": "5e76dcf9ecd4c25934632120255861a3061bb05606030e545d78c7b35fb9223f",
+      "NameplateRegression.java": "2e3a127a3e457347c8c9a9408da8abb5a20e4480b7e63934578968fa292437ba"
+    },
+    "elapsed_ms": 1765
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Nameplate case 2: expected X, got Yu\n\tat NameplateRegression.main(NameplateRegression.java:15)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "NameplateTest.java": "60b1343eb9cc4b2a449b54dd98c57fa71396e94f9fa85e424e39535292677274",
+      "Nameplate.java": "d3bdd5cf974657573fb58816cfaa79821c831696569e0e0dc2dd0ea80974e5ef",
+      "NameplateRegression.java": "2e3a127a3e457347c8c9a9408da8abb5a20e4480b7e63934578968fa292437ba"
+    },
+    "elapsed_ms": 2000
+  }
+}

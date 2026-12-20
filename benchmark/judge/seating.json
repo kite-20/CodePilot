@@ -1,0 +1,8 @@
+{
+  "file": "Seating.java",
+  "method": "Seating.row(int)",
+  "before": "return seat / 12;",
+  "reference": "return (seat - 1) / 12;",
+  "mutant": "return seat / 13;",
+  "alternative": "用向上取整的排数减一。"
+}

@@ -1,0 +1,37 @@
+{
+  "frozen_at": "2026-12-19T10:33:04.519680+00:00",
+  "catalog": "5fbe235f1ee68353ec1e5dfe14f5efd013576719f52499c4a264c4aa27461d03",
+  "audit": "audit-20261219T102947Z",
+  "model_digest": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 256,
+    "num_ctx": 2048
+  },
+  "files": {
+    "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+    "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+    "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06",
+    "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+    "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+    "evaluate.py": "d9a33bb6e38d9de9829dea90c29122c127a23b5a2e53be38ef435ba9e2914b54",
+    "benchmark/protocol.json": "c98029399dfed45aa7fe185413e05aca09ce26a1b3a08f6e743887560dca0338",
+    "benchmark/tasks.json": "5fbe235f1ee68353ec1e5dfe14f5efd013576719f52499c4a264c4aa27461d03",
+    "benchmark/public.json": "a044b2062c59fafccfb9d03c036067bd2882306a188f378a54dd3e7db7e51520",
+    "benchmark/audit.py": "59354860ab92b227ec6c26d356a9eef60a9b8b6b8c240055ec6cbeececb16465",
+    "benchmark/metrics.py": "561fb7323cd3cfe547a621237118ab6a12ebb0e0bb6d58e7d0b8299bb5af40ec",
+    "benchmark/registry.py": "1f308335da586328c497fb6354986f4ecc9135a44926aae388a6175f78a54d61",
+    "benchmark/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+    "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+    "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+    "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+    "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+    "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+    "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+    "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+    "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

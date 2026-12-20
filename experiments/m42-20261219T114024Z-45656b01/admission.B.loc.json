@@ -1,0 +1,475 @@
+{
+  "fixture": "admission",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "AdmissionTest.java": "a75ced07d60753d804c3008ffe22471415b4d45ccf853e993e471b2237e8d53f",
+    "Gate.java": "a4c01fcf3737f73ac851ecaf6a1dfbc1a394c92bf9a8476050248e802ce02c0f",
+    "AgeRule.java": "f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee"
+  },
+  "frames": {
+    "AdmissionTest.verify(int,boolean)": 5,
+    "AdmissionTest.main(java.lang.String[])": 12
+  },
+  "edges": [
+    {
+      "caller": "AdmissionTest.main(java.lang.String[])",
+      "line": 12,
+      "callee": "AdmissionTest.verify(int,boolean)",
+      "expression": "verify(18, true)",
+      "role": "statement",
+      "arguments": {
+        "years": "18",
+        "expected": "true"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "AdmissionTest.verify(int,boolean)",
+      "line": 3,
+      "callee": "Gate.canEnter(int)",
+      "expression": "Gate.canEnter(years)",
+      "role": "guard",
+      "arguments": {
+        "age": "18"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Gate.canEnter(int)",
+      "line": 3,
+      "callee": "AgeRule.allows(int)",
+      "expression": "AgeRule.allows(age)",
+      "role": "return",
+      "arguments": {
+        "years": "18"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "AgeRule.allows(int)",
+      "file": "fixtures/admission/AgeRule.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return years > 18;",
+      "evidence_line": 3,
+      "score": 16.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+        "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)",
+        "Gate.canEnter(int):3 → AgeRule.allows(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AdmissionTest.main(java.lang.String[])",
+              "line": 12,
+              "callee": "AdmissionTest.verify(int,boolean)",
+              "expression": "verify(18, true)",
+              "role": "statement",
+              "arguments": {
+                "years": "18",
+                "expected": "true"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "AdmissionTest.verify(int,boolean)",
+              "line": 3,
+              "callee": "Gate.canEnter(int)",
+              "expression": "Gate.canEnter(years)",
+              "role": "guard",
+              "arguments": {
+                "age": "18"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Gate.canEnter(int)",
+              "line": 3,
+              "callee": "AgeRule.allows(int)",
+              "expression": "AgeRule.allows(age)",
+              "role": "return",
+              "arguments": {
+                "years": "18"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "years": "18"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "GREATER_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "18"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Gate.canEnter(int)",
+      "file": "fixtures/admission/Gate.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return AgeRule.allows(age);",
+      "evidence_line": 3,
+      "score": -2.5,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.5"
+      ],
+      "trace": [
+        "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+        "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AdmissionTest.main(java.lang.String[])",
+              "line": 12,
+              "callee": "AdmissionTest.verify(int,boolean)",
+              "expression": "verify(18, true)",
+              "role": "statement",
+              "arguments": {
+                "years": "18",
+                "expected": "true"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "AdmissionTest.verify(int,boolean)",
+              "line": 3,
+              "callee": "Gate.canEnter(int)",
+              "expression": "Gate.canEnter(years)",
+              "role": "guard",
+              "arguments": {
+                "age": "18"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "age": "18"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    }
+  ],
+  "candidates": [
+    {
+      "method": "AgeRule.allows(int)",
+      "file": "fixtures/admission/AgeRule.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return years > 18;",
+      "evidence_line": 3,
+      "score": 16.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+        "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)",
+        "Gate.canEnter(int):3 → AgeRule.allows(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AdmissionTest.main(java.lang.String[])",
+              "line": 12,
+              "callee": "AdmissionTest.verify(int,boolean)",
+              "expression": "verify(18, true)",
+              "role": "statement",
+              "arguments": {
+                "years": "18",
+                "expected": "true"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "AdmissionTest.verify(int,boolean)",
+              "line": 3,
+              "callee": "Gate.canEnter(int)",
+              "expression": "Gate.canEnter(years)",
+              "role": "guard",
+              "arguments": {
+                "age": "18"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Gate.canEnter(int)",
+              "line": 3,
+              "callee": "AgeRule.allows(int)",
+              "expression": "AgeRule.allows(age)",
+              "role": "return",
+              "arguments": {
+                "years": "18"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "years": "18"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "GREATER_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "18"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Gate.canEnter(int)",
+      "file": "fixtures/admission/Gate.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return AgeRule.allows(age);",
+      "evidence_line": 3,
+      "score": -2.5,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.5"
+      ],
+      "trace": [
+        "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+        "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AdmissionTest.main(java.lang.String[])",
+              "line": 12,
+              "callee": "AdmissionTest.verify(int,boolean)",
+              "expression": "verify(18, true)",
+              "role": "statement",
+              "arguments": {
+                "years": "18",
+                "expected": "true"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "AdmissionTest.verify(int,boolean)",
+              "line": 3,
+              "callee": "Gate.canEnter(int)",
+              "expression": "Gate.canEnter(years)",
+              "role": "guard",
+              "arguments": {
+                "age": "18"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "age": "18"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1281,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "AgeRule.allows(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Gate.canEnter(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1166,
+      "prompt_sha256": "28095b1cd8c70e8fa02d0f7567a5b4f651731120489e2fe9821bae8d01020aef"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "AgeRule.allows(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Gate.canEnter(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [],
+      "chain": [
+        "Gate.canEnter(int):3 → AgeRule.allows(int)"
+      ],
+      "bytes": 1226,
+      "prompt_sha256": "45f686d568ba3e343ce9cc10792bbee6a87ab7b4426edeeb956ab6b103be4d8b"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "AgeRule.allows(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Gate.canEnter(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [
+        "L12 verify(18, true) {'years': '18', 'expected': 'true'}",
+        "L3 Gate.canEnter(years) {'age': '18'}"
+      ],
+      "chain": [
+        "Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}"
+      ],
+      "bytes": 1392,
+      "prompt_sha256": "4264f318c027a6d378ed88023d270e62baee34b6dcaaf9a00b3e195c42680b53"
+    }
+  }
+}

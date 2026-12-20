@@ -1,0 +1,631 @@
+{
+  "fixture": "shippingday",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "DeliveryTest.java": "50849a71299cbc260d5ae88422a9535af8e669854fb70598df8b8511a53559b6",
+    "CalendarRule.java": "b05a8d0fdf3dd2f80729c49d677b46c7ea50ffedefb6ad06e57f07311b4c63a1",
+    "Delivery.java": "aaf610bfa2bac5a9144767510b1438678b0a5bd0cfed71d633a41976422b1717",
+    "Schedule.java": "15c2ebe19394dca18ef261eec44a24925198cecfb81960847b44ddb12a9b3759"
+  },
+  "frames": {
+    "DeliveryTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "DeliveryTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Delivery.label(int,boolean)",
+      "expression": "Delivery.label(6, false)",
+      "role": "guard",
+      "arguments": {
+        "day": "6",
+        "holiday": "false"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Delivery.label(int,boolean)",
+      "line": 3,
+      "callee": "Schedule.active(int,boolean)",
+      "expression": "Schedule.active(day, holiday)",
+      "role": "return",
+      "arguments": {
+        "day": "6",
+        "holiday": "false"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Schedule.active(int,boolean)",
+      "line": 3,
+      "callee": "CalendarRule.weekday(int)",
+      "expression": "CalendarRule.weekday(day)",
+      "role": "return",
+      "arguments": {
+        "day": "6"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "CalendarRule.weekday(int)",
+      "file": "fixtures/shippingday/CalendarRule.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return day < 7;",
+      "evidence_line": 3,
+      "score": 16.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)",
+        "Delivery.label(int,boolean):3 → Schedule.active(int,boolean)",
+        "Schedule.active(int,boolean):3 → CalendarRule.weekday(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DeliveryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Delivery.label(int,boolean)",
+              "expression": "Delivery.label(6, false)",
+              "role": "guard",
+              "arguments": {
+                "day": "6",
+                "holiday": "false"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Delivery.label(int,boolean)",
+              "line": 3,
+              "callee": "Schedule.active(int,boolean)",
+              "expression": "Schedule.active(day, holiday)",
+              "role": "return",
+              "arguments": {
+                "day": "6",
+                "holiday": "false"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Schedule.active(int,boolean)",
+              "line": 3,
+              "callee": "CalendarRule.weekday(int)",
+              "expression": "CalendarRule.weekday(day)",
+              "role": "return",
+              "arguments": {
+                "day": "6"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "day": "6"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "LESS_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "7"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Schedule.active(int,boolean)",
+      "file": "fixtures/shippingday/Schedule.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return !holiday && CalendarRule.weekday(day);",
+      "evidence_line": 3,
+      "score": 8.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5"
+      ],
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)",
+        "Delivery.label(int,boolean):3 → Schedule.active(int,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DeliveryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Delivery.label(int,boolean)",
+              "expression": "Delivery.label(6, false)",
+              "role": "guard",
+              "arguments": {
+                "day": "6",
+                "holiday": "false"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Delivery.label(int,boolean)",
+              "line": 3,
+              "callee": "Schedule.active(int,boolean)",
+              "expression": "Schedule.active(day, holiday)",
+              "role": "return",
+              "arguments": {
+                "day": "6",
+                "holiday": "false"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "day": "6",
+            "holiday": "false"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "CONDITIONAL_AND"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Delivery.label(int,boolean)",
+      "file": "fixtures/shippingday/Delivery.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Schedule.active(day, holiday) ? \"Ship\" : \"Hold\";",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DeliveryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Delivery.label(int,boolean)",
+              "expression": "Delivery.label(6, false)",
+              "role": "guard",
+              "arguments": {
+                "day": "6",
+                "holiday": "false"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "day": "6",
+            "holiday": "false"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "CalendarRule.weekday(int)",
+      "file": "fixtures/shippingday/CalendarRule.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return day < 7;",
+      "evidence_line": 3,
+      "score": 16.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)",
+        "Delivery.label(int,boolean):3 → Schedule.active(int,boolean)",
+        "Schedule.active(int,boolean):3 → CalendarRule.weekday(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DeliveryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Delivery.label(int,boolean)",
+              "expression": "Delivery.label(6, false)",
+              "role": "guard",
+              "arguments": {
+                "day": "6",
+                "holiday": "false"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Delivery.label(int,boolean)",
+              "line": 3,
+              "callee": "Schedule.active(int,boolean)",
+              "expression": "Schedule.active(day, holiday)",
+              "role": "return",
+              "arguments": {
+                "day": "6",
+                "holiday": "false"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Schedule.active(int,boolean)",
+              "line": 3,
+              "callee": "CalendarRule.weekday(int)",
+              "expression": "CalendarRule.weekday(day)",
+              "role": "return",
+              "arguments": {
+                "day": "6"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "day": "6"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "LESS_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "7"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Schedule.active(int,boolean)",
+      "file": "fixtures/shippingday/Schedule.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return !holiday && CalendarRule.weekday(day);",
+      "evidence_line": 3,
+      "score": 8.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5"
+      ],
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)",
+        "Delivery.label(int,boolean):3 → Schedule.active(int,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DeliveryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Delivery.label(int,boolean)",
+              "expression": "Delivery.label(6, false)",
+              "role": "guard",
+              "arguments": {
+                "day": "6",
+                "holiday": "false"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Delivery.label(int,boolean)",
+              "line": 3,
+              "callee": "Schedule.active(int,boolean)",
+              "expression": "Schedule.active(day, holiday)",
+              "role": "return",
+              "arguments": {
+                "day": "6",
+                "holiday": "false"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "day": "6",
+            "holiday": "false"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "CONDITIONAL_AND"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Delivery.label(int,boolean)",
+      "file": "fixtures/shippingday/Delivery.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Schedule.active(day, holiday) ? \"Ship\" : \"Hold\";",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DeliveryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Delivery.label(int,boolean)",
+              "expression": "Delivery.label(6, false)",
+              "role": "guard",
+              "arguments": {
+                "day": "6",
+                "holiday": "false"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "day": "6",
+            "holiday": "false"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1375,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "CalendarRule.weekday(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Schedule.active(int,boolean)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Delivery.label(int,boolean)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1433,
+      "prompt_sha256": "0037e75498f4b25ecac86eeb958aa8dd90b660c4dcafe302e4273aa7e645e8bd"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "CalendarRule.weekday(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Schedule.active(int,boolean)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Delivery.label(int,boolean)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [],
+      "chain": [
+        "Delivery.label(int,boolean):3 → Schedule.active(int,boolean)",
+        "Schedule.active(int,boolean):3 → CalendarRule.weekday(int)"
+      ],
+      "bytes": 1512,
+      "prompt_sha256": "1092efa93d166bde8365d21ae099883eb7c803cee08478d4f5f8c7ead1464c8e"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "CalendarRule.weekday(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Schedule.active(int,boolean)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Delivery.label(int,boolean)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [
+        "L5 Delivery.label(6, false) {'day': '6', 'holiday': 'false'}"
+      ],
+      "chain": [
+        "Delivery.label(int,boolean):3 → Schedule.active(int,boolean) 静态绑定:{'day': '6', 'holiday': 'false'}",
+        "Schedule.active(int,boolean):3 → CalendarRule.weekday(int) 静态绑定:{'day': '6'}"
+      ],
+      "bytes": 1686,
+      "prompt_sha256": "3bc09f82342ddc5136deec6a54df9e5cdc9c1b399ceb6f97c143947b2f375d5a"
+    }
+  }
+}

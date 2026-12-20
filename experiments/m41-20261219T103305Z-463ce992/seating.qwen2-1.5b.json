@@ -1,0 +1,641 @@
+{
+  "accepted": true,
+  "accepted_attempt": 2,
+  "attempts": [
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 3781,
+        "failure": "ParseError",
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (seat / [0-9]+|\\(seat [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(seat, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 268,
+        "load_ns": 46921800,
+        "output_tokens": 38,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"座号从 1 开始，每排 12 个座位。返回从 0 起算的排索引，输入是正整数。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Seating case 0: expected 0, got 1\\n\\tat SeatingTest.main(SeatingTest.java:7)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int row(int seat) {\\n        return seat / 12;\\n    }\", \"原行\": \"return seat / 12;\"}]}",
+        "prompt_sha256": "096c0792c59963c8149f2634078574d775e5c8cc200c7fd4a974ba301039d8fd",
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"\", \"plan\": \"return target - 1;\", \"after\": \"return (seat - 1) / 12;\"}",
+        "total_ns": 3749184100
+      },
+      "error": "missing or oversized cause",
+      "failure": "format_error",
+      "number": 1
+    },
+    {
+      "base": "94c9df7aab1f4a3c9e8e9bd4a290e11f33c018b3e7283e1af9d076a69eb1b4c7",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 4297,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (seat / [0-9]+|\\(seat [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(seat, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 286,
+        "load_ns": 61852000,
+        "output_tokens": 77,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"座号从 1 开始，每排 12 个座位。返回从 0 起算的排索引，输入是正整数。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Seating case 0: expected 0, got 1\\n\\tat SeatingTest.main(SeatingTest.java:7)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int row(int seat) {\\n        return seat / 12;\\n    }\", \"原行\": \"return seat / 12;\"}], \"反馈\": \"上次输出格式无效，请按指定 JSON 格式生成。\"}",
+        "prompt_sha256": "8acef2da27a46378f03658827b5d63e3a4159b0355d3adb94fb2a712095c9229",
+        "proposal": {
+          "after": "return (seat - 1) / 12;",
+          "cause": "Seating case 0: expected 0, got 1\n\tat SeatingTest.main(SeatingTest.java:7)",
+          "plan": "return seat - 1; after = return row(seat - 1);",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"Seating case 0: expected 0, got 1\\n\\tat SeatingTest.main(SeatingTest.java:7)\", \"plan\": \"return seat - 1; after = return row(seat - 1);\", \"after\": \"return (seat - 1) / 12;\"}",
+        "total_ns": 4292103500
+      },
+      "diff": "--- a/fixtures/seating/Seating.java\n+++ b/fixtures/seating/Seating.java\n@@ -1,5 +1,5 @@\n final class Seating {\n     static int row(int seat) {\n-        return seat / 12;\n+        return (seat - 1) / 12;\n     }\n }\n",
+      "file": "Seating.java",
+      "number": 2,
+      "proposal_sha256": "9e3e9e2cd5560818ad153d384b29e90ae9d3ca1542d52a636c6e4428663516bb",
+      "raw": "{\"file\": \"Seating.java\", \"line\": 3, \"base\": \"94c9df7aab1f4a3c9e8e9bd4a290e11f33c018b3e7283e1af9d076a69eb1b4c7\", \"before\": \"return seat / 12;\", \"after\": \"return (seat - 1) / 12;\", \"plan\": \"return seat - 1; after = return row(seat - 1);\"}",
+      "updated": "26ac06282bfc5376bac9e4a11f0f2096ee68da891a179c328853d170ebf6f5a6",
+      "verification": {
+        "hashes": {
+          "Seating.java": "26ac06282bfc5376bac9e4a11f0f2096ee68da891a179c328853d170ebf6f5a6",
+          "SeatingRegression.java": "e4d98e0f1770890190034c03a2ebcd4d16240c7ea8e39f87097b099d2353a3d5",
+          "SeatingTest.java": "e33c429ccb41453a00c71b12b74b4f7f6127dd95d87ab09548337006cdda6261"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Seating.java": "94c9df7aab1f4a3c9e8e9bd4a290e11f33c018b3e7283e1af9d076a69eb1b4c7",
+      "SeatingRegression.java": "e4d98e0f1770890190034c03a2ebcd4d16240c7ea8e39f87097b099d2353a3d5",
+      "SeatingTest.java": "e33c429ccb41453a00c71b12b74b4f7f6127dd95d87ab09548337006cdda6261"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Seating case 0: expected 0, got 1\n\tat SeatingTest.main(SeatingTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Seating case 2: expected 1, got 2\n\tat SeatingRegression.main(SeatingRegression.java:15)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797676671868,
+  "elapsed_ms": 16464,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Seating case 0: expected 0, got 1\n\tat SeatingTest.main(SeatingTest.java:7)",
+  "feedback": "上次输出格式无效，请按指定 JSON 格式生成。",
+  "fixture": "seating",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/seating/Seating.java",
+        "method": "Seating.row(int)",
+        "rank": 1,
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达",
+          "与业务说明共有常量：12",
+          "整数除法以业务常量 12 为除数，需核对余数如何计入结果"
+        ],
+        "source": "return seat / 12;",
+        "start_line": 2,
+        "trace": [
+          "SeatingTest.main(java.lang.String[]):7",
+          "L5 → Seating.row(int)"
+        ]
+      }
+    ],
+    "failure": "Exception in thread \"main\" java.lang.AssertionError: Seating case 0: expected 0, got 1\n\tat SeatingTest.main(SeatingTest.java:7)",
+    "fixture": "seating",
+    "mode": "static_java_m1",
+    "model_called": false,
+    "problem": "座号从 1 开始，每排 12 个座位。返回从 0 起算的排索引，输入是正整数。",
+    "status": "candidates",
+    "uncertainties": [
+      "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+      "常量和运算符只用于排序，未验证因果关系或补丁"
+    ],
+    "visible_source_hashes": {
+      "Seating.java": "94c9df7aab1f4a3c9e8e9bd4a290e11f33c018b3e7283e1af9d076a69eb1b4c7",
+      "SeatingTest.java": "e33c429ccb41453a00c71b12b74b4f7f6127dd95d87ab09548337006cdda6261"
+    }
+  },
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "座号从 1 开始，每排 12 个座位。返回从 0 起算的排索引，输入是正整数。",
+  "provider": "qwen2:1.5b",
+  "reason": "both_suites_passed",
+  "rev": 16,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797676671893,
+  "state": "SUCCEEDED",
+  "task_id": "b7113d63d56b4c3e9dace88c1bfd2072",
+  "updated_ms": 1797676688357,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 669,
+    "input_tokens": 554,
+    "known_input": 554,
+    "known_output": 115,
+    "output_tokens": 115,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/seating.json": "f1288f4e8964b10cc89c7de741840d85574b91bee44025e3a0fde5f427f68a5c",
+      "fixtures/seating/README.md": "6a332ab39a1307479bd22356ede65b149c60b20928feb750ed57749945406010",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Seating.java": "94c9df7aab1f4a3c9e8e9bd4a290e11f33c018b3e7283e1af9d076a69eb1b4c7",
+      "SeatingRegression.java": "e4d98e0f1770890190034c03a2ebcd4d16240c7ea8e39f87097b099d2353a3d5",
+      "SeatingTest.java": "e33c429ccb41453a00c71b12b74b4f7f6127dd95d87ab09548337006cdda6261"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "51f0d54ae74e0ba81e0d2f08d2b6fce49b10af3a105ca6890e5bbea9964153c7",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797676671868,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 35388,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676671901,
+      "elapsed_ms": 8,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 35388,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676673384,
+      "elapsed_ms": 1491,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 35388,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676673408,
+      "elapsed_ms": 1515,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 35388,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676673465,
+      "elapsed_ms": 1572,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 35388,
+      "prompt_sha256": "096c0792c59963c8149f2634078574d775e5c8cc200c7fd4a974ba301039d8fd",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676677257,
+      "elapsed_ms": 5364,
+      "event": "format_error",
+      "from": "CALLING",
+      "pid": 35388,
+      "public_feedback": "上次输出格式无效，请按指定 JSON 格式生成。",
+      "seq": 6,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 306,
+        "input_tokens": 268,
+        "known_input": 268,
+        "known_output": 38,
+        "output_tokens": 38,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676677294,
+      "elapsed_ms": 5401,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 35388,
+      "seq": 7,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 306,
+        "input_tokens": 268,
+        "known_input": 268,
+        "known_output": 38,
+        "output_tokens": 38,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676677324,
+      "elapsed_ms": 5431,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 35388,
+      "seq": 8,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 306,
+        "input_tokens": 268,
+        "known_input": 268,
+        "known_output": 38,
+        "output_tokens": 38,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676677368,
+      "elapsed_ms": 5475,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 35388,
+      "prompt_sha256": "8acef2da27a46378f03658827b5d63e3a4159b0355d3adb94fb2a712095c9229",
+      "seq": 9,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2610,
+        "input_tokens": null,
+        "known_input": 268,
+        "known_output": 38,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676681687,
+      "elapsed_ms": 9794,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 35388,
+      "seq": 10,
+      "sha256": "9e3e9e2cd5560818ad153d384b29e90ae9d3ca1542d52a636c6e4428663516bb",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 669,
+        "input_tokens": 554,
+        "known_input": 554,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676681711,
+      "elapsed_ms": 9818,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 35388,
+      "seq": 11,
+      "sha256": "26ac06282bfc5376bac9e4a11f0f2096ee68da891a179c328853d170ebf6f5a6",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 669,
+        "input_tokens": 554,
+        "known_input": 554,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676681739,
+      "elapsed_ms": 9846,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 35388,
+      "seq": 12,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 669,
+        "input_tokens": 554,
+        "known_input": 554,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676686090,
+      "elapsed_ms": 14197,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 35388,
+      "seq": 13,
+      "to": "READY",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 669,
+        "input_tokens": 554,
+        "known_input": 554,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676686123,
+      "elapsed_ms": 14230,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 35388,
+      "seq": 14,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 669,
+        "input_tokens": 554,
+        "known_input": 554,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797676688292,
+      "elapsed_ms": 16399,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 35388,
+      "result": "passed",
+      "seq": 15,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 669,
+        "input_tokens": 554,
+        "known_input": 554,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797676688357,
+      "elapsed_ms": 16464,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 35388,
+      "seq": 16,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 669,
+        "input_tokens": 554,
+        "known_input": 554,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ]
+}

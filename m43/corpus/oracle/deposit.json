@@ -1,0 +1,6 @@
+{
+  "file": "Refund.java",
+  "before": "if (returned)",
+  "reference": "if (returned && !broken)",
+  "mutant": "if (returned && premium)"
+}

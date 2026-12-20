@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Bindery example 0: expected HEAVY, got LIGHT\n\tat BinderyTest.main(BinderyTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Bindery example 2: expected LIGHT, got HEAVY\n\tat BinderyRegression.main(BinderyRegression.java:13)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 1891,
+    "hashes": {
+      "BinderyTest.java": "392f620862072324e922ee00a5f04adb4a25dcb41a96d413b735c5807e6dc2ef",
+      "Bindery.java": "c2c2d5b0b99b1f8bfabb8fe38c8dfa10f86891082bf89080a6e0d7c7dd96d5f1",
+      "Leaves.java": "e877649dac65ec356892c2a17489dabe96d30751ba9572640fa96204916c1a14",
+      "Spine.java": "e8cc830dac6ddb5f1240d71eb17242b8211831fda17214d49c994933fd168402",
+      "BinderyRegression.java": "d2ff47b7551b49dcab387b0e26ee6b162cb6aaeceb704869fef89114ff23ba36"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2203,
+    "hashes": {
+      "BinderyTest.java": "392f620862072324e922ee00a5f04adb4a25dcb41a96d413b735c5807e6dc2ef",
+      "Bindery.java": "c2c2d5b0b99b1f8bfabb8fe38c8dfa10f86891082bf89080a6e0d7c7dd96d5f1",
+      "Leaves.java": "e877649dac65ec356892c2a17489dabe96d30751ba9572640fa96204916c1a14",
+      "Spine.java": "377d479352b43baaa19efaf191e60940f0ab7e2a310beaf820db4b32a7616997",
+      "BinderyRegression.java": "d2ff47b7551b49dcab387b0e26ee6b162cb6aaeceb704869fef89114ff23ba36"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Bindery example 0: expected LIGHT, got HEAVY\n\tat BinderyRegression.main(BinderyRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 1860,
+    "hashes": {
+      "BinderyTest.java": "392f620862072324e922ee00a5f04adb4a25dcb41a96d413b735c5807e6dc2ef",
+      "Bindery.java": "c2c2d5b0b99b1f8bfabb8fe38c8dfa10f86891082bf89080a6e0d7c7dd96d5f1",
+      "Leaves.java": "e877649dac65ec356892c2a17489dabe96d30751ba9572640fa96204916c1a14",
+      "Spine.java": "953c65305c6a089ddda7b790c0faf1f6533668f887e5445f9027d22db4ecf1db",
+      "BinderyRegression.java": "d2ff47b7551b49dcab387b0e26ee6b162cb6aaeceb704869fef89114ff23ba36"
+    }
+  }
+}

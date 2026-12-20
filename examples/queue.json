@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "queue",
+  "model_called": false,
+  "source_hashes": {
+    "DeskTest.java": "ad4cf7ad1cf5bba0d1d8ac1726847699533e1b4486dc1fdd11b32051b469434d",
+    "Desk.java": "b0d3e95cbdab4b59576b610b82866443b339c2143fc9537b22e2f35c9977ef63"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Desk case 0: expected 9, got 1\n\tat DeskTest.main(DeskTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

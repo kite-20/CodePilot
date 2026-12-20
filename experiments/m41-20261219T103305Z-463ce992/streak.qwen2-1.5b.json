@@ -1,0 +1,8 @@
+{
+  "fixture": "streak",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "循环状态和历史最大值",
+  "accepted": false,
+  "provider": "qwen2:1.5b"
+}

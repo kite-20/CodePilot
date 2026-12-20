@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "locker",
+  "model_called": false,
+  "source_hashes": {
+    "LockerTest.java": "722028685b99d0c3b4696208909cf410ba6657eb7b7d67312c1247952b04aa62",
+    "Locker.java": "6a4fa0bc2d965b9f27fd310b80c286998e8da6c7fdfdc65a5ce1b3faafe3627f"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Locker case 0: expected 6, got 15\n\tat LockerTest.main(LockerTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+{
+  "clean": {
+    "task_id": "eb3c5894c5da4239b8f44f2864676ce4",
+    "fixture": "admission",
+    "provider": "qwen2:1.5b",
+    "state": "SUCCEEDED",
+    "rev": 12,
+    "accepted": true,
+    "accepted_attempt": 1,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 1,
+      "calls": 1,
+      "charged_tokens": 405,
+      "input_tokens": 332,
+      "known_input": 332,
+      "known_output": 73,
+      "output_tokens": 73,
+      "unknown_calls": 0,
+      "verifications": 1
+    },
+    "elapsed_ms": 14672,
+    "reason": "both_suites_passed",
+    "last_failure": null
+  },
+  "saved": {
+    "task_id": "c0df558641dc4a108b011b1e0bd2ba7f",
+    "fixture": "admission",
+    "provider": "qwen2:1.5b",
+    "state": "SUCCEEDED",
+    "rev": 18,
+    "accepted": true,
+    "accepted_attempt": 1,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 1,
+      "calls": 1,
+      "charged_tokens": 405,
+      "input_tokens": 332,
+      "known_input": 332,
+      "known_output": 73,
+      "output_tokens": 73,
+      "unknown_calls": 0,
+      "verifications": 1
+    },
+    "elapsed_ms": 15133,
+    "reason": "both_suites_passed",
+    "last_failure": null
+  },
+  "located": {
+    "task_id": "662edb663568433aabe5c63d2ff39643",
+    "fixture": "postage",
+    "provider": "offline_rules",
+    "state": "SUCCEEDED",
+    "rev": 21,
+    "accepted": true,
+    "accepted_attempt": 2,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 2,
+      "calls": 0,
+      "charged_tokens": 0,
+      "input_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "verifications": 2
+    },
+    "elapsed_ms": 10652,
+    "reason": "both_suites_passed",
+    "last_failure": null
+  },
+  "verifying": {
+    "task_id": "40fd73ffb2d041e0aeb3e5d5fc3eb360",
+    "fixture": "admission",
+    "provider": "offline_rules",
+    "state": "SUCCEEDED",
+    "rev": 13,
+    "accepted": true,
+    "accepted_attempt": 1,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 1,
+      "calls": 0,
+      "charged_tokens": 0,
+      "input_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "verifications": 2
+    },
+    "elapsed_ms": 11280,
+    "reason": "both_suites_passed",
+    "last_failure": null
+  },
+  "race": {
+    "task_id": "97911aa703fa4a9eba91193632318fa8",
+    "fixture": "admission",
+    "provider": "offline_rules",
+    "state": "SUCCEEDED",
+    "rev": 13,
+    "accepted": true,
+    "accepted_attempt": 1,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 1,
+      "calls": 0,
+      "charged_tokens": 0,
+      "input_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "verifications": 1
+    },
+    "elapsed_ms": 11269,
+    "reason": "both_suites_passed",
+    "last_failure": null
+  },
+  "unknown": {
+    "task_id": "618be9a5d1044e11b8b8a116de99a77e",
+    "fixture": "admission",
+    "provider": "qwen2:1.5b",
+    "state": "UNCERTAIN",
+    "rev": 8,
+    "accepted": false,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 1,
+      "calls": 1,
+      "charged_tokens": 2304,
+      "input_tokens": null,
+      "known_input": 0,
+      "known_output": 0,
+      "output_tokens": null,
+      "unknown_calls": 1,
+      "verifications": 0
+    },
+    "elapsed_ms": 5155,
+    "reason": "model_outcome_unknown",
+    "last_failure": null
+  },
+  "version": {
+    "task_id": "2ab838b5573e44fb93d872631de7d0ec",
+    "fixture": "admission",
+    "provider": "offline_rules",
+    "state": "STALE",
+    "rev": 4,
+    "accepted": false,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 0,
+      "calls": 0,
+      "charged_tokens": 0,
+      "input_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "verifications": 0
+    },
+    "elapsed_ms": 1141,
+    "reason": "version_invalid",
+    "error": "snapshot changed"
+  },
+  "no-docker": {
+    "task_id": "c1a34638d31e4fe6aede71631e2a2b55",
+    "fixture": "admission",
+    "provider": "offline_rules",
+    "state": "FAILED",
+    "rev": 8,
+    "accepted": false,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 1,
+      "calls": 0,
+      "charged_tokens": 0,
+      "input_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "verifications": 0
+    },
+    "elapsed_ms": 1337,
+    "reason": "environment_error",
+    "error": "boundary check failed (exit 1) failed to connect to the docker API at npipe:////./pipe/codepilot-missing-engine; check if the path is correct and if the daemon is running: open //./pipe/codepilot-missing-engine: The system cannot find the file specified.\n",
+    "last_failure": null
+  },
+  "no-model": {
+    "task_id": "32cf726f8e294da9bf9de42c4f68222c",
+    "fixture": "admission",
+    "provider": "qwen2:1.5b",
+    "state": "FAILED",
+    "rev": 5,
+    "accepted": false,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 1,
+      "calls": 0,
+      "charged_tokens": 0,
+      "input_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "verifications": 0
+    },
+    "elapsed_ms": 3191,
+    "reason": "model_unavailable",
+    "error": "local Ollama transport: ConnectionRefusedError",
+    "last_failure": null
+  },
+  "repeated": {
+    "task_id": "efa29ab35b3d4d9e83eca837b2e3c29c",
+    "fixture": "humidity",
+    "provider": "qwen2:1.5b",
+    "state": "FAILED",
+    "rev": 17,
+    "accepted": false,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 2,
+      "calls": 2,
+      "charged_tokens": 749,
+      "input_tokens": 575,
+      "known_input": 575,
+      "known_output": 174,
+      "output_tokens": 174,
+      "unknown_calls": 0,
+      "verifications": 1
+    },
+    "elapsed_ms": 20000,
+    "reason": "repeated_patch",
+    "last_failure": null
+  },
+  "consecutive": {
+    "task_id": "07d9ee2fa055408db4c4525bd0c332b6",
+    "fixture": "duration",
+    "provider": "qwen2:1.5b",
+    "state": "FAILED",
+    "rev": 22,
+    "accepted": false,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 2,
+      "calls": 2,
+      "charged_tokens": 792,
+      "input_tokens": 580,
+      "known_input": 580,
+      "known_output": 212,
+      "output_tokens": 212,
+      "unknown_calls": 0,
+      "verifications": 2
+    },
+    "elapsed_ms": 24286,
+    "reason": "budget_exhausted",
+    "budget": "attempts",
+    "last_failure": "public_failed"
+  },
+  "attempt_budget": {
+    "task_id": "4cda9f504f544e61a8085a48a3413038",
+    "fixture": "postage",
+    "provider": "offline_rules",
+    "state": "FAILED",
+    "rev": 12,
+    "accepted": false,
+    "limits": {
+      "attempts": 1,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 5000
+    },
+    "usage": {
+      "attempts": 1,
+      "calls": 0,
+      "charged_tokens": 0,
+      "input_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "verifications": 1
+    },
+    "elapsed_ms": 8127,
+    "reason": "budget_exhausted",
+    "budget": "attempts",
+    "last_failure": "regression_failed"
+  },
+  "token_budget": {
+    "task_id": "520da29e86934b46a10722f502fa17a3",
+    "fixture": "admission",
+    "provider": "qwen2:1.5b",
+    "state": "FAILED",
+    "rev": 4,
+    "accepted": false,
+    "limits": {
+      "attempts": 2,
+      "calls": 2,
+      "operation": 45,
+      "seconds": 300,
+      "tokens": 100
+    },
+    "usage": {
+      "attempts": 0,
+      "calls": 0,
+      "charged_tokens": 0,
+      "input_tokens": 0,
+      "known_input": 0,
+      "known_output": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "verifications": 0
+    },
+    "elapsed_ms": 1125,
+    "reason": "budget_exhausted",
+    "budget": "tokens"
+  }
+}

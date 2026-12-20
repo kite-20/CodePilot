@@ -1,0 +1,23 @@
+{
+  "fixture": "kiln",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "UnloadTest.java": "2cfb749ab9f6532df5dc23c20af97cedd9751ef1f9fe709bf4da4bed607e7ca1",
+    "Cooling.java": "8f5b78e940505a51655d22af2c3a749382403eecc5250519663078f00013fc4a",
+    "Sensors.java": "d44b6b5bc3d3b2716390495f381d4b9267d17c290bdf5cb9ff1a393313ab2bb0",
+    "Unload.java": "2eb1462b8905987777d2a6eb95dbbd19363dac71f005ecf99b3576a007b7f2b9"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Unload example 0: expected true, got false\n\tat UnloadTest.main(UnloadTest.java:5)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,756 @@
+{
+  "fixture": "matinee",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0",
+    "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+    "Groups.java": "5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4",
+    "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+    "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8"
+  },
+  "frames": {
+    "StandbyTest.main(java.lang.String[])": 5
+  },
+  "edges": [
+    {
+      "caller": "StandbyTest.main(java.lang.String[])",
+      "line": 3,
+      "callee": "Standby.group(int)",
+      "expression": "Standby.group(26)",
+      "role": "guard",
+      "arguments": {
+        "ticket": "26"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Standby.group(int)",
+      "line": 3,
+      "callee": "Checkin.assign(int)",
+      "expression": "Checkin.assign(ticket)",
+      "role": "return",
+      "arguments": {
+        "ticket": "26"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Checkin.assign(int)",
+      "line": 4,
+      "callee": "Groups.index(int)",
+      "expression": "Groups.index(local)",
+      "role": "return",
+      "arguments": {
+        "local": "Numbering.offset(26)"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Checkin.assign(int)",
+      "line": 3,
+      "callee": "Numbering.offset(int)",
+      "expression": "Numbering.offset(ticket)",
+      "role": "return",
+      "arguments": {
+        "ticket": "26"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Groups.index(int)",
+      "file": "fixtures/matinee/Groups.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return local / 6;",
+      "evidence_line": 3,
+      "score": 16.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)",
+        "Standby.group(int):3 → Checkin.assign(int)",
+        "Checkin.assign(int):4 → Groups.index(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "StandbyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Standby.group(int)",
+              "expression": "Standby.group(26)",
+              "role": "guard",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Standby.group(int)",
+              "line": 3,
+              "callee": "Checkin.assign(int)",
+              "expression": "Checkin.assign(ticket)",
+              "role": "return",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Checkin.assign(int)",
+              "line": 4,
+              "callee": "Groups.index(int)",
+              "expression": "Groups.index(local)",
+              "role": "return",
+              "arguments": {
+                "local": "Numbering.offset(26)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "local": "Numbering.offset(26)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "6"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Numbering.offset(int)",
+      "file": "fixtures/matinee/Numbering.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return ticket - 20;",
+      "evidence_line": 3,
+      "score": 12.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)",
+        "Standby.group(int):3 → Checkin.assign(int)",
+        "Checkin.assign(int):3 → Numbering.offset(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "StandbyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Standby.group(int)",
+              "expression": "Standby.group(26)",
+              "role": "guard",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Standby.group(int)",
+              "line": 3,
+              "callee": "Checkin.assign(int)",
+              "expression": "Checkin.assign(ticket)",
+              "role": "return",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Checkin.assign(int)",
+              "line": 3,
+              "callee": "Numbering.offset(int)",
+              "expression": "Numbering.offset(ticket)",
+              "role": "return",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "ticket": "26"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "20"
+      ],
+      "rank": 2
+    },
+    {
+      "method": "Standby.group(int)",
+      "file": "fixtures/matinee/Standby.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Checkin.assign(ticket);",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "StandbyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Standby.group(int)",
+              "expression": "Standby.group(26)",
+              "role": "guard",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "ticket": "26"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    },
+    {
+      "method": "Checkin.assign(int)",
+      "file": "fixtures/matinee/Checkin.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return Groups.index(local);",
+      "evidence_line": 4,
+      "score": -2.5,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.5"
+      ],
+      "trace": [
+        "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)",
+        "Standby.group(int):3 → Checkin.assign(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "StandbyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Standby.group(int)",
+              "expression": "Standby.group(26)",
+              "role": "guard",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Standby.group(int)",
+              "line": 3,
+              "callee": "Checkin.assign(int)",
+              "expression": "Checkin.assign(ticket)",
+              "role": "return",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "ticket": "26"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "4",
+          "local",
+          "3",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        4
+      ],
+      "shared_numbers": [],
+      "rank": 4
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Groups.index(int)",
+      "file": "fixtures/matinee/Groups.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return local / 6;",
+      "evidence_line": 3,
+      "score": 16.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)",
+        "Standby.group(int):3 → Checkin.assign(int)",
+        "Checkin.assign(int):4 → Groups.index(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "StandbyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Standby.group(int)",
+              "expression": "Standby.group(26)",
+              "role": "guard",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Standby.group(int)",
+              "line": 3,
+              "callee": "Checkin.assign(int)",
+              "expression": "Checkin.assign(ticket)",
+              "role": "return",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Checkin.assign(int)",
+              "line": 4,
+              "callee": "Groups.index(int)",
+              "expression": "Groups.index(local)",
+              "role": "return",
+              "arguments": {
+                "local": "Numbering.offset(26)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "local": "Numbering.offset(26)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "6"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Numbering.offset(int)",
+      "file": "fixtures/matinee/Numbering.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return ticket - 20;",
+      "evidence_line": 3,
+      "score": 12.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)",
+        "Standby.group(int):3 → Checkin.assign(int)",
+        "Checkin.assign(int):3 → Numbering.offset(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "StandbyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Standby.group(int)",
+              "expression": "Standby.group(26)",
+              "role": "guard",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Standby.group(int)",
+              "line": 3,
+              "callee": "Checkin.assign(int)",
+              "expression": "Checkin.assign(ticket)",
+              "role": "return",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Checkin.assign(int)",
+              "line": 3,
+              "callee": "Numbering.offset(int)",
+              "expression": "Numbering.offset(ticket)",
+              "role": "return",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "ticket": "26"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "20"
+      ],
+      "rank": 2
+    },
+    {
+      "method": "Standby.group(int)",
+      "file": "fixtures/matinee/Standby.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Checkin.assign(ticket);",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "StandbyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Standby.group(int)",
+              "expression": "Standby.group(26)",
+              "role": "guard",
+              "arguments": {
+                "ticket": "26"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "ticket": "26"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1594,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Groups.index(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Numbering.offset(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Standby.group(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [
+        [
+          "Checkin.assign(int)",
+          "outside top-3"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1288,
+      "prompt_sha256": "5b48e9b3fe1f0383e9d9b1b26010539bc912ed76e3d4fd2b85cf49ffd0416051"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Groups.index(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Numbering.offset(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Standby.group(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Checkin.assign(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [],
+      "chain": [
+        "Standby.group(int):3 → Checkin.assign(int)",
+        "Checkin.assign(int):4 → Groups.index(int)"
+      ],
+      "bytes": 1534,
+      "prompt_sha256": "bd8212dcbf5c03b59fc5e8a6ae1cf73769c40c8a2f11d0309199b297ea1b0752"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Groups.index(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Numbering.offset(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Standby.group(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Checkin.assign(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [
+        "L3 Standby.group(26) {'ticket': '26'}"
+      ],
+      "chain": [
+        "Standby.group(int):3 → Checkin.assign(int) 静态绑定:{'ticket': '26'}",
+        "Checkin.assign(int):4 → Groups.index(int) 静态绑定:{'local': 'Numbering.offset(26)'}"
+      ],
+      "bytes": 1690,
+      "prompt_sha256": "0f32df7a32a34b7274ee32b9fac43ea9970d9f1d5dc06b2824649e7214456273"
+    }
+  }
+}

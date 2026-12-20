@@ -1,0 +1,9 @@
+{
+  "fixture": "market",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "分支优先级",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

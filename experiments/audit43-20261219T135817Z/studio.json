@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Studio example 0: expected true, got false\n\tat StudioTest.main(StudioTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Studio example 0: expected true, got false\n\tat StudioRegression.main(StudioRegression.java:4)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5",
+      "Studio.java": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+      "StudioRegression.java": "6f39d2702b9ec8b2ae19de01b22f7241336a6b56492f66f9c8cfb8a3a56f13fb"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5",
+      "Studio.java": "3f09bc3b5ab5736dda45b9c5541b89a5995ff649c6c39c3631cf2c071006d0bb",
+      "StudioRegression.java": "6f39d2702b9ec8b2ae19de01b22f7241336a6b56492f66f9c8cfb8a3a56f13fb"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Studio example 0: expected true, got false\n\tat StudioRegression.main(StudioRegression.java:4)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5",
+      "Studio.java": "20f01cf51698f9e2d33986df3fecda0b31d8ce36b53164a28669d69cfe8bce90",
+      "StudioRegression.java": "6f39d2702b9ec8b2ae19de01b22f7241336a6b56492f66f9c8cfb8a3a56f13fb"
+    }
+  }
+}

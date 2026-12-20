@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "archive",
+  "model_called": false,
+  "source_hashes": {
+    "RenewalTest.java": "4d12eab63b30b3d851c2d249068ee49cfeac0492125236f3e21adc3e2e67d97c",
+    "Renewal.java": "0385914b01e7bc8570481be1fe80a5c14e773b50e0472c86cf3874fbbfb1fb3f"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 0: expected true, got false\n\tat RenewalTest.main(RenewalTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

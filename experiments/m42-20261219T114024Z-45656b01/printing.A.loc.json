@@ -1,0 +1,55 @@
+{
+  "fixture": "printing",
+  "mode": "original",
+  "visible_source_hashes": {
+    "PressTest.java": "73a6142a92ef233f76ead5a1047d972ff327681c171951634e696b42466d1220",
+    "Press.java": "211e5c252cc4580500b26d5a5a92054697b82359ee0a1f37bd44c53f3d0d5329"
+  },
+  "frames": {
+    "PressTest.main(java.lang.String[])": 7
+  },
+  "pool": [
+    {
+      "method": "Press.discount(int)",
+      "file": "fixtures/printing/Press.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/printing/Press.java",
+      "method": "Press.discount(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return pages > 90;",
+      "trace": [
+        "PressTest.main(java.lang.String[]):7",
+        "L5 → Press.discount(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1078,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Press.discount(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 981,
+      "prompt_sha256": "543824e5a645ebf2804738dc2865b73b5901caaaf199ad01761addfbb8612ae2"
+    }
+  }
+}

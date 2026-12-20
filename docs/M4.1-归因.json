@@ -1,0 +1,170 @@
+[
+  {
+    "id": "archive",
+    "split": "dev",
+    "category": "边界方向、回归、预算",
+    "evidence": "规则识别“最多”并修好。Qwen 首次把窗口改为 days >= 3，公开边界碰巧成立，回归拒绝；改为 days < 0 后公开失败，耗尽两次。"
+  },
+  {
+    "id": "dial",
+    "split": "dev",
+    "category": "取整语义、回归、重复",
+    "evidence": "规则没有四舍五入模板。Qwen 两次向上取整；25 可过，1 被错误地进到 1 度，第二次相同编辑未重验。"
+  },
+  {
+    "id": "lift",
+    "split": "dev",
+    "category": "中间溢出、已恢复",
+    "evidence": "规则首次偏移加法在整数上界溢出，回归拒绝，第二次通过；Qwen 一次通过。其说明中的 plan 为 return 0，与实际 after 不一致，不能把解释质量等同于通过。"
+  },
+  {
+    "id": "gallery",
+    "split": "dev",
+    "category": "表达能力",
+    "evidence": "跨午夜需合并两段区间，当前语法不能把双条件相与换为相或。"
+  },
+  {
+    "id": "dispatch",
+    "split": "dev",
+    "category": "表达能力",
+    "evidence": "冻结对两种付款路径均有否决权，需要重组逻辑优先级。"
+  },
+  {
+    "id": "audience",
+    "split": "dev",
+    "category": "表达能力",
+    "evidence": "集合插入前要去除票号边缘空白，但不能折叠大小写；不是整数 return。"
+  },
+  {
+    "id": "queue",
+    "split": "dev",
+    "category": "表达能力",
+    "evidence": "只翻转预约优先级，不能翻转票号次序。需要编辑比较器。"
+  },
+  {
+    "id": "nickname",
+    "split": "dev",
+    "category": "表达能力",
+    "evidence": "应处理空白、非空单字符与 null 的优先回退；需改字符串守卫。"
+  },
+  {
+    "id": "granary",
+    "split": "dev",
+    "category": "定位排序、上下文、补丁无效、预算",
+    "evidence": "根因整袋换算排第 2。模型先选第 1 个入口，再选第 3 个净重方法，都写了 grams 表达式，目标不匹配。提示只有 expected 14, got 35 和方法片段，未提供调用实参。不能断言单靠更多上下文就会成功。规则不识别错误除数。"
+  },
+  {
+    "id": "voucher",
+    "split": "dev",
+    "category": "排序、表达能力",
+    "evidence": "入口在第 1，折扣基数在第 2；服务费应在折扣外相加，需要跨参数移动费用项。"
+  },
+  {
+    "id": "address",
+    "split": "dev",
+    "category": "排序、表达能力",
+    "evidence": "解析方法排第 3，字符串分隔丢了末尾空段。仅限制最多三段会误收多字段记录。"
+  },
+  {
+    "id": "itinerary",
+    "split": "dev",
+    "category": "排序、表达能力",
+    "evidence": "倒序方法排第 2，要求改变列表操作且保留重复站点。"
+  },
+  {
+    "id": "seating",
+    "split": "frozen",
+    "category": "格式错误、已恢复",
+    "evidence": "规则没有一基到零基的偏移模板。Qwen 首轮 cause 为空，严格解析拒绝；第二轮结构完整，座号偏移后整除通过。"
+  },
+  {
+    "id": "tidal",
+    "split": "frozen",
+    "category": "条件方向、公开失败、重复",
+    "evidence": "规则未匹配。Qwen 两次都用 level >= 15，低水位未触发，首次公开失败后收到同样代码。"
+  },
+  {
+    "id": "printing",
+    "split": "frozen",
+    "category": "规则无提案",
+    "evidence": "规则不会更正源码中的错误门槛；Qwen 首轮将条件改为 pages >= 50，通过。"
+  },
+  {
+    "id": "locker",
+    "split": "frozen",
+    "category": "表达能力",
+    "evidence": "去掉封顶能过低时长公开输入，长时长回归拒绝；需将封顶运算改为最小值。"
+  },
+  {
+    "id": "loan",
+    "split": "frozen",
+    "category": "表达能力",
+    "evidence": "归还动作需检查原状态，不能覆盖 BROKEN；要改动作分支的守卫。"
+  },
+  {
+    "id": "rain",
+    "split": "frozen",
+    "category": "表达能力",
+    "evidence": "有效样本计数而非数组总长度作分母，零雨量仍要计入；需要变量分母。"
+  },
+  {
+    "id": "cart",
+    "split": "frozen",
+    "category": "表达能力",
+    "evidence": "需按商品累加有符号变动，正数加总的错误修复不能正确抵消退货。"
+  },
+  {
+    "id": "streak",
+    "split": "frozen",
+    "category": "表达能力",
+    "evidence": "休息日只清零当前段，不能清掉历史最长值；要改循环状态。"
+  },
+  {
+    "id": "shippingday",
+    "split": "frozen",
+    "category": "模型无修改、重复",
+    "evidence": "根因已在第 1，但 Qwen 连续返回原行 day < 7，未进入编译。规则不从自然语言推导星期界限。"
+  },
+  {
+    "id": "market",
+    "split": "frozen",
+    "category": "排序、表达能力",
+    "evidence": "冷藏优先的分支守卫排第 2；冷藏且大件不能先命中大件路径。"
+  },
+  {
+    "id": "festival",
+    "split": "frozen",
+    "category": "定位漏召回、表达能力",
+    "evidence": "入口先初始化再重赋值，当前 M1 没有追踪重赋值，前三仅入口；换场次数应与节目间隙对应。"
+  },
+  {
+    "id": "payout",
+    "split": "frozen",
+    "category": "定位截断、表达能力",
+    "evidence": "调用链第四层 Shares.balance 未进入前三；商与余数混淆也超出当前双变量运算范围。"
+  },
+  {
+    "id": "admission",
+    "split": "history",
+    "category": "通过",
+    "evidence": "两臂均正确包含临界年龄。旧例仅作历史对照。"
+  },
+  {
+    "id": "duration",
+    "split": "history",
+    "category": "取整语义、回归、预算",
+    "evidence": "规则放弃。Qwen 先减一再取整导致整分钟少算，随后向上取整导致 125 秒算为 3；两次失败。"
+  },
+  {
+    "id": "humidity",
+    "split": "history",
+    "category": "边界、回归、重复",
+    "evidence": "规则放弃。Qwen 两次用 >= 80，85 可过但 80 误告警，重复终止。"
+  },
+  {
+    "id": "postage",
+    "split": "history",
+    "category": "无效补丁、溢出、已恢复",
+    "evidence": "规则首次在大整数溢出，第二次通过。Qwen 首轮原行未变，第二轮使用整数上取整，独立回归通过。"
+  }
+]

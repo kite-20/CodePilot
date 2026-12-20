@@ -1,0 +1,688 @@
+{
+  "accepted": true,
+  "accepted_attempt": 1,
+  "arm": "S",
+  "attempts": [
+    {
+      "base": "fdaab124e924a9ffc609ae69df40ea4effc636a6dafbb555bf47eb33b4ad2d31",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 4485,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 315,
+        "load_ns": 47898800,
+        "output_tokens": 6,
+        "prompt": "从有限操作中选择一项修复 Java 业务错误。只返回 JSON 对象，choice 为整数编号，0 表示放弃。logic 替换逻辑运算符；regroup 改变结合方向；guard 增加条件；divisor 换除数；arithmetic 换算术运算符；offset 调整长度；reset 换重置值。不要输出代码。\n{\"业务约束\":\"每天一条整数记录，负值表示缺测，0 是有效观测。求所有有效观测平均值并舍去小数，无有效观测返回 -1。最多 366 条，每条不超过 10000。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Rainfall case 0: expected 6, got 4\\n\\tat RainfallTest.main(RainfallTest.java:7)\",\"操作\":[{\"choice\":1,\"方法\":\"Rainfall.daily(int[])\",\"行\":7,\"节点\":\"readings.length\",\"操作\":\"divisor\",\"参数\":\"count\"}],\"源码 Rainfall.daily(int[])\":\"    static int daily(int[] readings) {\\n        int sum = 0, count = 0;\\n        for (int mm : readings) {\\n            if (mm >= 0) { sum += mm; count++; }\\n        }\\n        return count == 0 ? -1 : sum / readings.length;\\n    }\"}",
+        "prompt_sha256": "15c977d9ea21c176088413fad1e673173e40e1ae9bfda9ea04b79118fd8e0281",
+        "received": true,
+        "response": "{\"choice\":1}",
+        "total_ns": 4489852600
+      },
+      "choice": 1,
+      "diff": "--- a/fixtures/rain/Rainfall.java\n+++ b/fixtures/rain/Rainfall.java\n@@ -4,6 +4,6 @@\n         for (int mm : readings) {\n             if (mm >= 0) { sum += mm; count++; }\n         }\n-        return count == 0 ? -1 : sum / readings.length;\n+        return count == 0 ? -1 : sum / count;\n     }\n }\n",
+      "file": "Rainfall.java",
+      "number": 1,
+      "proposal_sha256": "d8ad0ea75e30e47a905e3770d1d2e80cff4db1e32b9e7093d672a921ef72e720",
+      "raw": "{\"choice\":1,\"menu_sha256\":\"bbe144b05ce8c161b5b2b070f80cf8675bacd9f77ff144f40c0b2c98bf785c3c\",\"node_id\":\"c8cf87447d44b30fe68d2905c5fd9108c61207c728155b17662c58a1827ea3f7\"}",
+      "selection": {
+        "bytes": 1068,
+        "included": [
+          "Rainfall.daily(int[])"
+        ],
+        "mandatory_bytes": 803,
+        "menu_sha256": "bbe144b05ce8c161b5b2b070f80cf8675bacd9f77ff144f40c0b2c98bf785c3c",
+        "omitted": [],
+        "prompt_sha256": "15c977d9ea21c176088413fad1e673173e40e1ae9bfda9ea04b79118fd8e0281",
+        "reserve": 240
+      },
+      "updated": "adc9e975702eec877e976f7c6cbabfb3298f85ae23f7598416ca4904f26dd02d",
+      "verification": {
+        "hashes": {
+          "Rainfall.java": "adc9e975702eec877e976f7c6cbabfb3298f85ae23f7598416ca4904f26dd02d",
+          "RainfallRegression.java": "4da38f79b374ec8b894c93bf6ea4550cc088f762890f51d529a71c54560b791f",
+          "RainfallTest.java": "e14baafb9b115d6159db9356f3a94d5d5a44ba6f2be65471e71f38cff5d1f927"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Rainfall.java": "fdaab124e924a9ffc609ae69df40ea4effc636a6dafbb555bf47eb33b4ad2d31",
+      "RainfallRegression.java": "4da38f79b374ec8b894c93bf6ea4550cc088f762890f51d529a71c54560b791f",
+      "RainfallTest.java": "e14baafb9b115d6159db9356f3a94d5d5a44ba6f2be65471e71f38cff5d1f927"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Rainfall case 0: expected 6, got 4\n\tat RainfallTest.main(RainfallTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: rain independent asymmetric case\n\tat RainfallRegression.main(RainfallRegression.java:22)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797686615089,
+  "elapsed_ms": 21508,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Rainfall case 0: expected 6, got 4\n\tat RainfallTest.main(RainfallTest.java:7)",
+  "fixture": "rain",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 8,
+        "evidence_line": 7,
+        "file": "fixtures/rain/Rainfall.java",
+        "method": "Rainfall.daily(int[])",
+        "operations": [
+          [
+            5,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            7,
+            "EQUAL_TO"
+          ],
+          [
+            7,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "readings": "new int[]{4, -1, 8}"
+                },
+                "callee": "Rainfall.daily(int[])",
+                "caller": "RainfallTest.main(java.lang.String[])",
+                "expression": "Rainfall.daily(new int[]{4, -1, 8})",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "readings": "new int[]{4, -1, 8}"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "loop_or_switch +9",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          7
+        ],
+        "role": "aggregation",
+        "score": 30.75,
+        "shared_numbers": [
+          "0"
+        ],
+        "source": "return count == 0 ? -1 : sum / readings.length;",
+        "start_line": 2,
+        "trace": [
+          "RainfallTest.main(java.lang.String[]):5 → Rainfall.daily(int[])"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 9,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "readings": "new int[]{4, -1, 8}"
+        },
+        "callee": "Rainfall.daily(int[])",
+        "caller": "RainfallTest.main(java.lang.String[])",
+        "expression": "Rainfall.daily(new int[]{4, -1, 8})",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1922,
+    "fixture": "rain",
+    "frames": {
+      "RainfallTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 8,
+        "evidence_line": 7,
+        "file": "fixtures/rain/Rainfall.java",
+        "method": "Rainfall.daily(int[])",
+        "operations": [
+          [
+            5,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            7,
+            "EQUAL_TO"
+          ],
+          [
+            7,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "readings": "new int[]{4, -1, 8}"
+                },
+                "callee": "Rainfall.daily(int[])",
+                "caller": "RainfallTest.main(java.lang.String[])",
+                "expression": "Rainfall.daily(new int[]{4, -1, 8})",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "readings": "new int[]{4, -1, 8}"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "loop_or_switch +9",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          7
+        ],
+        "role": "aggregation",
+        "score": 30.75,
+        "shared_numbers": [
+          "0"
+        ],
+        "source": "return count == 0 ? -1 : sum / readings.length;",
+        "start_line": 2,
+        "trace": [
+          "RainfallTest.main(java.lang.String[]):5 → Rainfall.daily(int[])"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 9,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "conditional/compound definition unknown: Rainfall.daily(int[]):5 sum",
+      "conditional/compound definition unknown: Rainfall.daily(int[]):5 count",
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Rainfall.java": "fdaab124e924a9ffc609ae69df40ea4effc636a6dafbb555bf47eb33b4ad2d31",
+      "RainfallTest.java": "e14baafb9b115d6159db9356f3a94d5d5a44ba6f2be65471e71f38cff5d1f927"
+    }
+  },
+  "menu": [
+    {
+      "after": "count",
+      "base": "fdaab124e924a9ffc609ae69df40ea4effc636a6dafbb555bf47eb33b4ad2d31",
+      "before": "readings.length",
+      "end": 241,
+      "file": "Rainfall.java",
+      "kind": "MEMBER_SELECT",
+      "line": 7,
+      "method": "Rainfall.daily(int[])",
+      "node_id": "c8cf87447d44b30fe68d2905c5fd9108c61207c728155b17662c58a1827ea3f7",
+      "operation": "divisor",
+      "parameter": "count",
+      "scope": "readings:int[]@44,sum:int@70,count:int@70",
+      "start": 226,
+      "type": "INT"
+    }
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "每天一条整数记录，负值表示缺测，0 是有效观测。求所有有效观测平均值并舍去小数，无有效观测返回 -1。最多 366 条，每条不超过 10000。",
+  "provider": "qwen2:1.5b",
+  "reason": "both_suites_passed",
+  "rev": 12,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797686615103,
+  "state": "SUCCEEDED",
+  "strategy": "13259678af726bad1877be0fa3f6ede9f27fc13acbc745c5439922829b57ac92",
+  "task_id": "7dcdea34763a468b854fd0b1ce95bb52",
+  "updated_ms": 1797686636611,
+  "usage": {
+    "attempts": 1,
+    "calls": 1,
+    "charged_tokens": 321,
+    "input_tokens": 315,
+    "known_input": 315,
+    "known_output": 6,
+    "output_tokens": 6,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/rain.json": "e853cf42b57af7191071a5edc0f0642b18179a5b08a527b43c2bd162d4167c8d",
+      "fixtures/rain/README.md": "47759cc6b5ebe07838b04945ea56de8bde1dbd37660fa8efca8cd5683f273160",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Rainfall.java": "fdaab124e924a9ffc609ae69df40ea4effc636a6dafbb555bf47eb33b4ad2d31",
+      "RainfallRegression.java": "4da38f79b374ec8b894c93bf6ea4550cc088f762890f51d529a71c54560b791f",
+      "RainfallTest.java": "e14baafb9b115d6159db9356f3a94d5d5a44ba6f2be65471e71f38cff5d1f927"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "5fce8d69ca7a7aa441213744ec7d5d912061f1536981469b0c1564c756a9085b",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797686615089,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 4852,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686615116,
+      "elapsed_ms": 15,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 4852,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686617080,
+      "elapsed_ms": 1977,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 4852,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686617107,
+      "elapsed_ms": 2004,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 4852,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686619007,
+      "elapsed_ms": 3906,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 4852,
+      "prompt_sha256": "15c977d9ea21c176088413fad1e673173e40e1ae9bfda9ea04b79118fd8e0281",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686623515,
+      "elapsed_ms": 8412,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 4852,
+      "seq": 6,
+      "sha256": "d8ad0ea75e30e47a905e3770d1d2e80cff4db1e32b9e7093d672a921ef72e720",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 321,
+        "input_tokens": 315,
+        "known_input": 315,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686625025,
+      "elapsed_ms": 9922,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 4852,
+      "seq": 7,
+      "sha256": "adc9e975702eec877e976f7c6cbabfb3298f85ae23f7598416ca4904f26dd02d",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 321,
+        "input_tokens": 315,
+        "known_input": 315,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686625073,
+      "elapsed_ms": 9970,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 4852,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 321,
+        "input_tokens": 315,
+        "known_input": 315,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686630964,
+      "elapsed_ms": 15861,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 4852,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 321,
+        "input_tokens": 315,
+        "known_input": 315,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686631000,
+      "elapsed_ms": 15897,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 4852,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 321,
+        "input_tokens": 315,
+        "known_input": 315,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797686635015,
+      "elapsed_ms": 19912,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 4852,
+      "result": "passed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 321,
+        "input_tokens": 315,
+        "known_input": 315,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797686636611,
+      "elapsed_ms": 21508,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 4852,
+      "seq": 12,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 321,
+        "input_tokens": 315,
+        "known_input": 315,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": "loan",
+  "arm": "A",
+  "state": "unsupported",
+  "accepted": false,
+  "reason": "unsupported"
+}

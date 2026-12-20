@@ -1,0 +1,563 @@
+{
+  "fixture": "crate",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "CrateTest.java": "c6bbd5a50db5bef65e3812ccdf554747208defb7f171a1a537c4e5d843bf23ab",
+    "Crate.java": "4c63bd0bb68b2035fbfad7e9f43027cae9b5e964fc83c40e52a1c2a20bd900d9",
+    "Selection.java": "f113b7980b2791173bd4050086a8ac273bbfa0b4632bf837cb4df79bc0793c4c",
+    "Sticker.java": "f0db2942cfa147b09038d735a0a4a3b75cb08b6a2e789192386ca710e9a4a9d4"
+  },
+  "frames": {
+    "CrateTest.main(java.lang.String[])": 5
+  },
+  "edges": [
+    {
+      "caller": "CrateTest.main(java.lang.String[])",
+      "line": 3,
+      "callee": "Crate.label(java.lang.String)",
+      "expression": "Crate.label(\"Z,A,Z\")",
+      "role": "guard",
+      "arguments": {
+        "codes": "\"Z,A,Z\""
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Crate.label(java.lang.String)",
+      "line": 3,
+      "callee": "Sticker.join(java.util.Set<java.lang.String>)",
+      "expression": "Sticker.join(Selection.unique(codes.split(\",\")))",
+      "role": "return",
+      "arguments": {
+        "codes": "Selection.unique(codes.split(\",\"))"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Crate.label(java.lang.String)",
+      "line": 3,
+      "callee": "Selection.unique(java.lang.String[])",
+      "expression": "Selection.unique(codes.split(\",\"))",
+      "role": "return",
+      "arguments": {
+        "codes": "codes.split(\",\")"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Selection.unique(java.lang.String[])",
+      "file": "fixtures/crate/Selection.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return new java.util.TreeSet<>(java.util.List.of(codes));",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "CrateTest.main(java.lang.String[]):3 → Crate.label(java.lang.String)",
+        "Crate.label(java.lang.String):3 → Selection.unique(java.lang.String[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "CrateTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Crate.label(java.lang.String)",
+              "expression": "Crate.label(\"Z,A,Z\")",
+              "role": "guard",
+              "arguments": {
+                "codes": "\"Z,A,Z\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Crate.label(java.lang.String)",
+              "line": 3,
+              "callee": "Selection.unique(java.lang.String[])",
+              "expression": "Selection.unique(codes.split(\",\"))",
+              "role": "return",
+              "arguments": {
+                "codes": "codes.split(\",\")"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "codes": "codes.split(\",\")"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Sticker.join(java.util.Set<java.lang.String>)",
+      "file": "fixtures/crate/Sticker.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return String.join(\"|\", codes);",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "CrateTest.main(java.lang.String[]):3 → Crate.label(java.lang.String)",
+        "Crate.label(java.lang.String):3 → Sticker.join(java.util.Set<java.lang.String>)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "CrateTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Crate.label(java.lang.String)",
+              "expression": "Crate.label(\"Z,A,Z\")",
+              "role": "guard",
+              "arguments": {
+                "codes": "\"Z,A,Z\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Crate.label(java.lang.String)",
+              "line": 3,
+              "callee": "Sticker.join(java.util.Set<java.lang.String>)",
+              "expression": "Sticker.join(Selection.unique(codes.split(\",\")))",
+              "role": "return",
+              "arguments": {
+                "codes": "Selection.unique(codes.split(\",\"))"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "codes": "Selection.unique(codes.split(\",\"))"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Crate.label(java.lang.String)",
+      "file": "fixtures/crate/Crate.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Sticker.join(Selection.unique(codes.split(\",\")));",
+      "evidence_line": 3,
+      "score": -0.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25",
+        "library_transform +2"
+      ],
+      "trace": [
+        "CrateTest.main(java.lang.String[]):3 → Crate.label(java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "CrateTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Crate.label(java.lang.String)",
+              "expression": "Crate.label(\"Z,A,Z\")",
+              "role": "guard",
+              "arguments": {
+                "codes": "\"Z,A,Z\""
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "codes": "\"Z,A,Z\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Selection.unique(java.lang.String[])",
+      "file": "fixtures/crate/Selection.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return new java.util.TreeSet<>(java.util.List.of(codes));",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "CrateTest.main(java.lang.String[]):3 → Crate.label(java.lang.String)",
+        "Crate.label(java.lang.String):3 → Selection.unique(java.lang.String[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "CrateTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Crate.label(java.lang.String)",
+              "expression": "Crate.label(\"Z,A,Z\")",
+              "role": "guard",
+              "arguments": {
+                "codes": "\"Z,A,Z\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Crate.label(java.lang.String)",
+              "line": 3,
+              "callee": "Selection.unique(java.lang.String[])",
+              "expression": "Selection.unique(codes.split(\",\"))",
+              "role": "return",
+              "arguments": {
+                "codes": "codes.split(\",\")"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "codes": "codes.split(\",\")"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Sticker.join(java.util.Set<java.lang.String>)",
+      "file": "fixtures/crate/Sticker.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return String.join(\"|\", codes);",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "CrateTest.main(java.lang.String[]):3 → Crate.label(java.lang.String)",
+        "Crate.label(java.lang.String):3 → Sticker.join(java.util.Set<java.lang.String>)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "CrateTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Crate.label(java.lang.String)",
+              "expression": "Crate.label(\"Z,A,Z\")",
+              "role": "guard",
+              "arguments": {
+                "codes": "\"Z,A,Z\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Crate.label(java.lang.String)",
+              "line": 3,
+              "callee": "Sticker.join(java.util.Set<java.lang.String>)",
+              "expression": "Sticker.join(Selection.unique(codes.split(\",\")))",
+              "role": "return",
+              "arguments": {
+                "codes": "Selection.unique(codes.split(\",\"))"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "codes": "Selection.unique(codes.split(\",\"))"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Crate.label(java.lang.String)",
+      "file": "fixtures/crate/Crate.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Sticker.join(Selection.unique(codes.split(\",\")));",
+      "evidence_line": 3,
+      "score": -0.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25",
+        "library_transform +2"
+      ],
+      "trace": [
+        "CrateTest.main(java.lang.String[]):3 → Crate.label(java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "CrateTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Crate.label(java.lang.String)",
+              "expression": "Crate.label(\"Z,A,Z\")",
+              "role": "guard",
+              "arguments": {
+                "codes": "\"Z,A,Z\""
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "codes": "\"Z,A,Z\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1375,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Selection.unique(java.lang.String[])",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Sticker.join(java.util.Set<java.lang.String>)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Crate.label(java.lang.String)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1492,
+      "prompt_sha256": "563c9b186f7b478fbbec7c9a7c3688838263d15d7a9f7bfc76f468f232c9f8f5"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Selection.unique(java.lang.String[])",
+          "no legal target"
+        ],
+        [
+          "Sticker.join(java.util.Set<java.lang.String>)",
+          "no legal target"
+        ],
+        [
+          "Crate.label(java.lang.String)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 851,
+      "prompt_sha256": "17f6287bfa9a1544aeb2e79ffbf3bfa8428c8bb97c992984c7480112ebfa7c79",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Selection.unique(java.lang.String[])",
+          "no legal target"
+        ],
+        [
+          "Sticker.join(java.util.Set<java.lang.String>)",
+          "no legal target"
+        ],
+        [
+          "Crate.label(java.lang.String)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 851,
+      "prompt_sha256": "17f6287bfa9a1544aeb2e79ffbf3bfa8428c8bb97c992984c7480112ebfa7c79",
+      "stop": "no_editable_target"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: 125 seconds: expected 2 minutes, got 1\n\tat PlaybackTest.main(PlaybackTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: duration mismatch at 60\n\tat PlaybackRegression.main(PlaybackRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "PlaybackTest.java": "af3604c5008f6256fe9fbd6c65e0e7b1d210b3cecf1e354a1436f43189e3b0c7",
+      "Playback.java": "e50b476b45cae413354dd08d4d1175d07daf514ff3e4062f1548988af457d5db",
+      "PlaybackRegression.java": "4596a06c534a1018d3cd8bf8cda151b92b664b23945bd494035721b2c8c2c3d0"
+    },
+    "elapsed_ms": 1766
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "PlaybackTest.java": "af3604c5008f6256fe9fbd6c65e0e7b1d210b3cecf1e354a1436f43189e3b0c7",
+      "Playback.java": "0a64aaa912bde48e66f0b1a9f234c151db427dd63ba00996e6be3c394b63b6fd",
+      "PlaybackRegression.java": "4596a06c534a1018d3cd8bf8cda151b92b664b23945bd494035721b2c8c2c3d0"
+    },
+    "elapsed_ms": 1734
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: duration mismatch at 60\n\tat PlaybackRegression.main(PlaybackRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "PlaybackTest.java": "af3604c5008f6256fe9fbd6c65e0e7b1d210b3cecf1e354a1436f43189e3b0c7",
+      "Playback.java": "65d524bf36dabfb52c81d73ff787b0aecdd01688eaf89b0a10a99cc761c4c63f",
+      "PlaybackRegression.java": "4596a06c534a1018d3cd8bf8cda151b92b664b23945bd494035721b2c8c2c3d0"
+    },
+    "elapsed_ms": 1750
+  }
+}

@@ -1,0 +1,627 @@
+{
+  "fixture": "granary",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "GranaryTest.java": "db5e8489f7607c2239c0bb16551a217ed1c4a86886d7523b71873f40be37a94e",
+    "Granary.java": "2b656bfc7763fed7070f541a349ecfdb6778c49e4eef33c79c50eb831d5ed5db",
+    "Settlement.java": "ab07de0be2eece395217e09756b3a06463b8e3e823bca1ffc8287b482fbc7929",
+    "Weighing.java": "07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d"
+  },
+  "frames": {
+    "GranaryTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "GranaryTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Granary.pay(int,int)",
+      "expression": "Granary.pay(5300, 300)",
+      "role": "guard",
+      "arguments": {
+        "gross": "5300",
+        "tray": "300"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Granary.pay(int,int)",
+      "line": 4,
+      "callee": "Settlement.bags(int)",
+      "expression": "Settlement.bags(net)",
+      "role": "return",
+      "arguments": {
+        "grams": "Weighing.net(5300, 300)"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Granary.pay(int,int)",
+      "line": 3,
+      "callee": "Weighing.net(int,int)",
+      "expression": "Weighing.net(gross, tray)",
+      "role": "return",
+      "arguments": {
+        "gross": "5300",
+        "tray": "300"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Settlement.bags(int)",
+      "file": "fixtures/granary/Settlement.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return grams / 1000;",
+      "evidence_line": 3,
+      "score": 14.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)",
+        "Granary.pay(int,int):4 → Settlement.bags(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "GranaryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Granary.pay(int,int)",
+              "expression": "Granary.pay(5300, 300)",
+              "role": "guard",
+              "arguments": {
+                "gross": "5300",
+                "tray": "300"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Granary.pay(int,int)",
+              "line": 4,
+              "callee": "Settlement.bags(int)",
+              "expression": "Settlement.bags(net)",
+              "role": "return",
+              "arguments": {
+                "grams": "Weighing.net(5300, 300)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "grams": "Weighing.net(5300, 300)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Granary.pay(int,int)",
+      "file": "fixtures/granary/Granary.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return Settlement.bags(net) * 7;",
+      "evidence_line": 4,
+      "score": 10.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25"
+      ],
+      "trace": [
+        "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "GranaryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Granary.pay(int,int)",
+              "expression": "Granary.pay(5300, 300)",
+              "role": "guard",
+              "arguments": {
+                "gross": "5300",
+                "tray": "300"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "gross": "5300",
+            "tray": "300"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "4",
+          "net",
+          "3",
+          "return"
+        ]
+      ],
+      "operations": [
+        [
+          4,
+          "MULTIPLY"
+        ]
+      ],
+      "returns": [
+        4
+      ],
+      "shared_numbers": [
+        "7"
+      ],
+      "rank": 2
+    },
+    {
+      "method": "Weighing.net(int,int)",
+      "file": "fixtures/granary/Weighing.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return gross - tray;",
+      "evidence_line": 3,
+      "score": 10.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)",
+        "Granary.pay(int,int):3 → Weighing.net(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "GranaryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Granary.pay(int,int)",
+              "expression": "Granary.pay(5300, 300)",
+              "role": "guard",
+              "arguments": {
+                "gross": "5300",
+                "tray": "300"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Granary.pay(int,int)",
+              "line": 3,
+              "callee": "Weighing.net(int,int)",
+              "expression": "Weighing.net(gross, tray)",
+              "role": "return",
+              "arguments": {
+                "gross": "5300",
+                "tray": "300"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "gross": "5300",
+            "tray": "300"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Settlement.bags(int)",
+      "file": "fixtures/granary/Settlement.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return grams / 1000;",
+      "evidence_line": 3,
+      "score": 14.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)",
+        "Granary.pay(int,int):4 → Settlement.bags(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "GranaryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Granary.pay(int,int)",
+              "expression": "Granary.pay(5300, 300)",
+              "role": "guard",
+              "arguments": {
+                "gross": "5300",
+                "tray": "300"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Granary.pay(int,int)",
+              "line": 4,
+              "callee": "Settlement.bags(int)",
+              "expression": "Settlement.bags(net)",
+              "role": "return",
+              "arguments": {
+                "grams": "Weighing.net(5300, 300)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "grams": "Weighing.net(5300, 300)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Granary.pay(int,int)",
+      "file": "fixtures/granary/Granary.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return Settlement.bags(net) * 7;",
+      "evidence_line": 4,
+      "score": 10.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25"
+      ],
+      "trace": [
+        "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "GranaryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Granary.pay(int,int)",
+              "expression": "Granary.pay(5300, 300)",
+              "role": "guard",
+              "arguments": {
+                "gross": "5300",
+                "tray": "300"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "gross": "5300",
+            "tray": "300"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "4",
+          "net",
+          "3",
+          "return"
+        ]
+      ],
+      "operations": [
+        [
+          4,
+          "MULTIPLY"
+        ]
+      ],
+      "returns": [
+        4
+      ],
+      "shared_numbers": [
+        "7"
+      ],
+      "rank": 2
+    },
+    {
+      "method": "Weighing.net(int,int)",
+      "file": "fixtures/granary/Weighing.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return gross - tray;",
+      "evidence_line": 3,
+      "score": 10.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)",
+        "Granary.pay(int,int):3 → Weighing.net(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "GranaryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Granary.pay(int,int)",
+              "expression": "Granary.pay(5300, 300)",
+              "role": "guard",
+              "arguments": {
+                "gross": "5300",
+                "tray": "300"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Granary.pay(int,int)",
+              "line": 3,
+              "callee": "Weighing.net(int,int)",
+              "expression": "Weighing.net(gross, tray)",
+              "role": "return",
+              "arguments": {
+                "gross": "5300",
+                "tray": "300"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "gross": "5300",
+            "tray": "300"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1266,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Settlement.bags(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Granary.pay(int,int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Weighing.net(int,int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1372,
+      "prompt_sha256": "7eba452b2a850b496cb493ad8ad6051f713a09b78229154c60b4fbdf7c3a306b"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Settlement.bags(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Granary.pay(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Weighing.net(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [],
+      "chain": [
+        "Granary.pay(int,int):4 → Settlement.bags(int)"
+      ],
+      "bytes": 1402,
+      "prompt_sha256": "3f53ce1d3dfecf460b2c6c0f62e41e92699f95319fc72bce3567f6d006261df1"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Settlement.bags(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Granary.pay(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Weighing.net(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [
+        "L5 Granary.pay(5300, 300) {'gross': '5300', 'tray': '300'}"
+      ],
+      "chain": [
+        "Granary.pay(int,int):4 → Settlement.bags(int) 静态绑定:{'grams': 'Weighing.net(5300, 300)'}"
+      ],
+      "bytes": 1552,
+      "prompt_sha256": "d453f1472542d9569e4b035345d66f83ac381d2628d055fa8051c7fdf63dd534"
+    }
+  }
+}

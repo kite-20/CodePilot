@@ -1,0 +1,22 @@
+{
+  "granary": {
+    "first_input_equal": true,
+    "first_response_equal": false,
+    "same_versions": true,
+    "response_digest": "6554f68161ec5d25c14cb3bc05ce88ae1424934b73a7fe9be238733f2dab2b9d",
+    "accepted": false,
+    "reason": "repeated_patch",
+    "public": true,
+    "regression": false
+  },
+  "bindery": {
+    "first_input_equal": true,
+    "first_response_equal": true,
+    "same_versions": true,
+    "response_digest": "8ce98e9df1bd39aa05dd67859cf95dc0fd38ffd61af10d3168bdb251e03387cd",
+    "accepted": true,
+    "reason": "both_suites_passed",
+    "public": true,
+    "regression": true
+  }
+}

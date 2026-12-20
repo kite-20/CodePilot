@@ -1,0 +1,219 @@
+{
+  "fixture": "dial",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261",
+    "Dial.java": "e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c"
+  },
+  "frames": {
+    "DialTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "DialTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Dial.degrees(int)",
+      "expression": "Dial.degrees(25)",
+      "role": "guard",
+      "arguments": {
+        "ticks": "25"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Dial.degrees(int)",
+      "file": "fixtures/dial/Dial.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return ticks / 10;",
+      "evidence_line": 3,
+      "score": 14.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "DialTest.main(java.lang.String[]):5 → Dial.degrees(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DialTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Dial.degrees(int)",
+              "expression": "Dial.degrees(25)",
+              "role": "guard",
+              "arguments": {
+                "ticks": "25"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "ticks": "25"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Dial.degrees(int)",
+      "file": "fixtures/dial/Dial.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return ticks / 10;",
+      "evidence_line": 3,
+      "score": 14.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "DialTest.main(java.lang.String[]):5 → Dial.degrees(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DialTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Dial.degrees(int)",
+              "expression": "Dial.degrees(25)",
+              "role": "guard",
+              "arguments": {
+                "ticks": "25"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "ticks": "25"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1329,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Dial.degrees(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 935,
+      "prompt_sha256": "6bb6205c9bdadb4274663877cbb4fa6a00cc141cea81719ca137b9f9ac86389f"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Dial.degrees(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 935,
+      "prompt_sha256": "6bb6205c9bdadb4274663877cbb4fa6a00cc141cea81719ca137b9f9ac86389f"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Dial.degrees(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [
+        "L5 Dial.degrees(25) {'ticks': '25'}"
+      ],
+      "chain": [],
+      "bytes": 1012,
+      "prompt_sha256": "8e7a89854872cae031519196e0399cb4f5cfb996120f003650f0d07b4212bbbf"
+    }
+  }
+}

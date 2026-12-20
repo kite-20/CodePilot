@@ -1,0 +1,874 @@
+{
+  "primary": {
+    "first->B": {
+      "better": [
+        "festival:0",
+        "bookshelf:0"
+      ],
+      "worse": [
+        "couponweek:0",
+        "roast:0"
+      ],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0",
+        "deposit:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0",
+        "courier:0",
+        "orchard:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0",
+        "courier:0",
+        "roast:0",
+        "bookshelf:0"
+      ],
+      "unknown_call_pair": [
+        "orchard:0"
+      ]
+    },
+    "first->C": {
+      "better": [
+        "festival:0",
+        "workshop:0",
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0",
+        "deposit:0",
+        "couponweek:0",
+        "roast:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0",
+        "courier:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0",
+        "courier:0",
+        "roast:0",
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "unknown_call_pair": []
+    },
+    "first->D": {
+      "better": [
+        "festival:0",
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0",
+        "deposit:0",
+        "couponweek:0",
+        "roast:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0",
+        "courier:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0",
+        "courier:0",
+        "roast:0",
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "unknown_call_pair": []
+    },
+    "B->C": {
+      "better": [
+        "workshop:0",
+        "couponweek:0",
+        "roast:0",
+        "orchard:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:0",
+        "payout:0",
+        "deposit:0",
+        "bookshelf:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0",
+        "courier:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": [
+        "orchard:0"
+      ]
+    },
+    "B->D": {
+      "better": [
+        "couponweek:0",
+        "roast:0",
+        "orchard:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:0",
+        "payout:0",
+        "deposit:0",
+        "bookshelf:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0",
+        "courier:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": [
+        "orchard:0"
+      ]
+    },
+    "C->D": {
+      "better": [],
+      "worse": [
+        "workshop:0"
+      ],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:0",
+        "payout:0",
+        "deposit:0",
+        "couponweek:0",
+        "roast:0",
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0",
+        "courier:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    }
+  },
+  "old": {
+    "first->B": {
+      "better": [
+        "festival:0"
+      ],
+      "worse": [
+        "couponweek:0"
+      ],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0",
+        "deposit:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "unknown_call_pair": []
+    },
+    "first->C": {
+      "better": [
+        "festival:0",
+        "workshop:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "unknown_call_pair": []
+    },
+    "first->D": {
+      "better": [
+        "festival:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "unknown_call_pair": []
+    },
+    "B->C": {
+      "better": [
+        "workshop:0",
+        "couponweek:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:0",
+        "payout:0",
+        "deposit:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    },
+    "B->D": {
+      "better": [
+        "couponweek:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:0",
+        "payout:0",
+        "deposit:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    },
+    "C->D": {
+      "better": [],
+      "worse": [
+        "workshop:0"
+      ],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:0",
+        "payout:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    }
+  },
+  "new": {
+    "first->B": {
+      "better": [
+        "bookshelf:0"
+      ],
+      "worse": [
+        "roast:0"
+      ],
+      "both_pass": [],
+      "both_fail": [
+        "courier:0",
+        "orchard:0"
+      ],
+      "different_first": [
+        "courier:0",
+        "roast:0",
+        "bookshelf:0"
+      ],
+      "unknown_call_pair": [
+        "orchard:0"
+      ]
+    },
+    "first->C": {
+      "better": [
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "roast:0"
+      ],
+      "both_fail": [
+        "courier:0"
+      ],
+      "different_first": [
+        "courier:0",
+        "roast:0",
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "unknown_call_pair": []
+    },
+    "first->D": {
+      "better": [
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "roast:0"
+      ],
+      "both_fail": [
+        "courier:0"
+      ],
+      "different_first": [
+        "courier:0",
+        "roast:0",
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "unknown_call_pair": []
+    },
+    "B->C": {
+      "better": [
+        "roast:0",
+        "orchard:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "bookshelf:0"
+      ],
+      "both_fail": [
+        "courier:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": [
+        "orchard:0"
+      ]
+    },
+    "B->D": {
+      "better": [
+        "roast:0",
+        "orchard:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "bookshelf:0"
+      ],
+      "both_fail": [
+        "courier:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": [
+        "orchard:0"
+      ]
+    },
+    "C->D": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "roast:0",
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "both_fail": [
+        "courier:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    }
+  },
+  "old_multi": {
+    "first->B": {
+      "better": [
+        "festival:0"
+      ],
+      "worse": [
+        "couponweek:0"
+      ],
+      "both_pass": [
+        "market:0",
+        "deposit:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "unknown_call_pair": []
+    },
+    "first->C": {
+      "better": [
+        "festival:0",
+        "workshop:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "market:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "unknown_call_pair": []
+    },
+    "first->D": {
+      "better": [
+        "festival:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "market:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "unknown_call_pair": []
+    },
+    "B->C": {
+      "better": [
+        "workshop:0",
+        "couponweek:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "market:0",
+        "festival:0",
+        "deposit:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    },
+    "B->D": {
+      "better": [
+        "couponweek:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "market:0",
+        "festival:0",
+        "deposit:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    },
+    "C->D": {
+      "better": [],
+      "worse": [
+        "workshop:0"
+      ],
+      "both_pass": [
+        "market:0",
+        "festival:0",
+        "deposit:0",
+        "couponweek:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    }
+  },
+  "cycle": {
+    "first->B": {
+      "better": [
+        "festival:0"
+      ],
+      "worse": [
+        "studio:1"
+      ],
+      "both_pass": [],
+      "both_fail": [
+        "studio:0"
+      ],
+      "different_first": [
+        "studio:0",
+        "studio:1"
+      ],
+      "unknown_call_pair": []
+    },
+    "first->C": {
+      "better": [
+        "festival:0"
+      ],
+      "worse": [
+        "studio:1"
+      ],
+      "both_pass": [],
+      "both_fail": [
+        "studio:0"
+      ],
+      "different_first": [
+        "studio:0",
+        "studio:1"
+      ],
+      "unknown_call_pair": []
+    },
+    "first->D": {
+      "better": [
+        "festival:0"
+      ],
+      "worse": [
+        "studio:1"
+      ],
+      "both_pass": [],
+      "both_fail": [
+        "studio:0"
+      ],
+      "different_first": [
+        "studio:0",
+        "studio:1"
+      ],
+      "unknown_call_pair": []
+    },
+    "B->C": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "festival:0"
+      ],
+      "both_fail": [
+        "studio:0",
+        "studio:1"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    },
+    "B->D": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "festival:0"
+      ],
+      "both_fail": [
+        "studio:0",
+        "studio:1"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    },
+    "C->D": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "festival:0"
+      ],
+      "both_fail": [
+        "studio:0",
+        "studio:1"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    }
+  },
+  "all": {
+    "first->B": {
+      "better": [
+        "festival:0",
+        "bookshelf:0"
+      ],
+      "worse": [
+        "couponweek:0",
+        "roast:0",
+        "studio:1"
+      ],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0",
+        "deposit:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0",
+        "courier:0",
+        "orchard:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0",
+        "courier:0",
+        "roast:0",
+        "bookshelf:0",
+        "studio:1"
+      ],
+      "unknown_call_pair": [
+        "orchard:0"
+      ]
+    },
+    "first->C": {
+      "better": [
+        "festival:0",
+        "workshop:0",
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "worse": [
+        "studio:1"
+      ],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0",
+        "deposit:0",
+        "couponweek:0",
+        "roast:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0",
+        "courier:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0",
+        "courier:0",
+        "roast:0",
+        "bookshelf:0",
+        "orchard:0",
+        "studio:1"
+      ],
+      "unknown_call_pair": []
+    },
+    "first->D": {
+      "better": [
+        "festival:0",
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "worse": [
+        "studio:1"
+      ],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0",
+        "deposit:0",
+        "couponweek:0",
+        "roast:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0",
+        "courier:0"
+      ],
+      "different_first": [
+        "dispatch:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0",
+        "courier:0",
+        "roast:0",
+        "bookshelf:0",
+        "orchard:0",
+        "studio:1"
+      ],
+      "unknown_call_pair": []
+    },
+    "B->C": {
+      "better": [
+        "workshop:0",
+        "couponweek:0",
+        "roast:0",
+        "orchard:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:0",
+        "payout:0",
+        "deposit:0",
+        "bookshelf:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0",
+        "courier:0",
+        "studio:1"
+      ],
+      "different_first": [],
+      "unknown_call_pair": [
+        "orchard:0"
+      ]
+    },
+    "B->D": {
+      "better": [
+        "couponweek:0",
+        "roast:0",
+        "orchard:0"
+      ],
+      "worse": [],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:0",
+        "payout:0",
+        "deposit:0",
+        "bookshelf:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "workshop:0",
+        "studio:0",
+        "courier:0",
+        "studio:1"
+      ],
+      "different_first": [],
+      "unknown_call_pair": [
+        "orchard:0"
+      ]
+    },
+    "C->D": {
+      "better": [],
+      "worse": [
+        "workshop:0"
+      ],
+      "both_pass": [
+        "gallery:0",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:0",
+        "payout:0",
+        "deposit:0",
+        "couponweek:0",
+        "roast:0",
+        "bookshelf:0",
+        "orchard:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "studio:0",
+        "courier:0",
+        "studio:1"
+      ],
+      "different_first": [],
+      "unknown_call_pair": []
+    }
+  }
+}

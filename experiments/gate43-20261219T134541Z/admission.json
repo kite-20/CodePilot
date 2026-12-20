@@ -1,0 +1,2135 @@
+{
+  "mode": "test_transport_not_model",
+  "trials": [
+    {
+      "runs": [
+        {
+          "pid": 35736,
+          "usage": {
+            "attempts": 2,
+            "calls": 2,
+            "charged_tokens": 30,
+            "input_tokens": 20,
+            "known_input": 20,
+            "known_output": 10,
+            "output_tokens": 10,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "FAILED"
+        }
+      ],
+      "requests": [
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"活动向年满 18 岁（含当天）的用户开放，未满 18 岁不能参加。用户刚满 18 岁却被拒绝入场。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: age 18: expected true, got false\\\\n\\\\tat AdmissionTest.verify(AdmissionTest.java:5)\\\\n\\\\tat AdmissionTest.main(AdmissionTest.java:12)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L12 verify(18, true) {'expected': 'true', 'years': '18'}\\\\nL3 Gate.canEnter(years) {'age': '18'}\\\\n调用链:Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}\\\\n只读方法 Gate.canEnter(int):\\\\n    static boolean canEnter(int age) {\\\\n        return AgeRule.allows(age);\\\\n    }\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static boolean allows(int years) {\\\\n        return years > 18;\\\\n    }\\\", \\\"原行\\\": \\\"return years > 18;\\\"}]}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (years (>|<|>=|<=) [0-9]+);$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "28557a74e2071a285c149dd0876642e215f8c873146411ad5e33aeed85899757",
+          "prompt_sha256": "ededef60434b71e5bec9212cdc944c937bc086974e5d78567c58040ae831f963",
+          "schema_sha256": "b7622d055e42e518a137d920a3b5c1308896b7101750e75504deb47c47362dc3",
+          "target_sha256": "5822587dc63958f7c6f11c26a98cd4a4a8280eab53779ed30c4cf2c6b1d91ed0"
+        },
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"活动向年满 18 岁（含当天）的用户开放，未满 18 岁不能参加。用户刚满 18 岁却被拒绝入场。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: age 18: expected true, got false\\\\n\\\\tat AdmissionTest.verify(AdmissionTest.java:5)\\\\n\\\\tat AdmissionTest.main(AdmissionTest.java:12)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L12 verify(18, true) {'expected': 'true', 'years': '18'}\\\\nL3 Gate.canEnter(years) {'age': '18'}\\\\n调用链:Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}\\\\n只读方法 Gate.canEnter(int):\\\\n    static boolean canEnter(int age) {\\\\n        return AgeRule.allows(age);\\\\n    }\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static boolean allows(int years) {\\\\n        return years > 18;\\\\n    }\\\", \\\"原行\\\": \\\"return years > 18;\\\"}], \\\"上次提案\\\": \\\"return 1;\\\", \\\"反馈\\\": \\\"请返回一个不同于原行且合法的单行 return 语句。\\\"}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (years (>|<|>=|<=) [0-9]+);$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "706b6f1ccf6749737cb1cfaec3bdf42e85916ba8c6124b713cd37086d8a90498",
+          "prompt_sha256": "4a1e363144c6247d6628199d6615bcf14899ac00c1b244ab05d6a86fba008395",
+          "schema_sha256": "b7622d055e42e518a137d920a3b5c1308896b7101750e75504deb47c47362dc3",
+          "target_sha256": "5822587dc63958f7c6f11c26a98cd4a4a8280eab53779ed30c4cf2c6b1d91ed0"
+        }
+      ],
+      "task": {
+        "accepted": false,
+        "arm": "packed",
+        "attempts": [
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (years (>|<|>=|<=) [0-9]+);$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"活动向年满 18 岁（含当天）的用户开放，未满 18 岁不能参加。用户刚满 18 岁却被拒绝入场。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: age 18: expected true, got false\\n\\tat AdmissionTest.verify(AdmissionTest.java:5)\\n\\tat AdmissionTest.main(AdmissionTest.java:12)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L12 verify(18, true) {'expected': 'true', 'years': '18'}\\nL3 Gate.canEnter(years) {'age': '18'}\\n调用链:Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}\\n只读方法 Gate.canEnter(int):\\n    static boolean canEnter(int age) {\\n        return AgeRule.allows(age);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean allows(int years) {\\n        return years > 18;\\n    }\", \"原行\": \"return years > 18;\"}]}",
+              "prompt_sha256": "ededef60434b71e5bec9212cdc944c937bc086974e5d78567c58040ae831f963",
+              "proposal": {
+                "after": "return 1;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 1;\"}",
+              "total_ns": null,
+              "wire_sha256": "28557a74e2071a285c149dd0876642e215f8c873146411ad5e33aeed85899757"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 1,
+            "proposal_sha256": "7b57a2acb9c16a21955ee056fc3e6fdb8547706299968fd23ffb29a0d2a1642e",
+            "raw": "{\"file\": \"AgeRule.java\", \"line\": 3, \"base\": \"f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee\", \"before\": \"return years > 18;\", \"after\": \"return 1;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L12 verify(18, true) {'expected': 'true', 'years': '18'}",
+                "L3 Gate.canEnter(years) {'age': '18'}"
+              ],
+              "bytes": 1392,
+              "chain": [
+                "Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}"
+              ],
+              "headroom": 400,
+              "mandatory_bytes": 1008,
+              "omitted": [],
+              "prompt_sha256": "ededef60434b71e5bec9212cdc944c937bc086974e5d78567c58040ae831f963",
+              "read_only": [
+                {
+                  "method": "Gate.canEnter(int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                }
+              ],
+              "reserve": 240,
+              "targets": [
+                {
+                  "method": "AgeRule.allows(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1392
+            }
+          },
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (years (>|<|>=|<=) [0-9]+);$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"活动向年满 18 岁（含当天）的用户开放，未满 18 岁不能参加。用户刚满 18 岁却被拒绝入场。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: age 18: expected true, got false\\n\\tat AdmissionTest.verify(AdmissionTest.java:5)\\n\\tat AdmissionTest.main(AdmissionTest.java:12)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L12 verify(18, true) {'expected': 'true', 'years': '18'}\\nL3 Gate.canEnter(years) {'age': '18'}\\n调用链:Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}\\n只读方法 Gate.canEnter(int):\\n    static boolean canEnter(int age) {\\n        return AgeRule.allows(age);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean allows(int years) {\\n        return years > 18;\\n    }\", \"原行\": \"return years > 18;\"}], \"上次提案\": \"return 1;\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+              "prompt_sha256": "4a1e363144c6247d6628199d6615bcf14899ac00c1b244ab05d6a86fba008395",
+              "proposal": {
+                "after": "return 2;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 2;\"}",
+              "total_ns": null,
+              "wire_sha256": "706b6f1ccf6749737cb1cfaec3bdf42e85916ba8c6124b713cd37086d8a90498"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 2,
+            "proposal_sha256": "a266236c03cdd3f4354d1eddeec97d1f4775431e77c03568c7a51c4626479504",
+            "raw": "{\"file\": \"AgeRule.java\", \"line\": 3, \"base\": \"f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee\", \"before\": \"return years > 18;\", \"after\": \"return 2;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L12 verify(18, true) {'expected': 'true', 'years': '18'}",
+                "L3 Gate.canEnter(years) {'age': '18'}"
+              ],
+              "bytes": 1500,
+              "chain": [
+                "Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}"
+              ],
+              "headroom": 292,
+              "mandatory_bytes": 1116,
+              "omitted": [],
+              "prompt_sha256": "4a1e363144c6247d6628199d6615bcf14899ac00c1b244ab05d6a86fba008395",
+              "read_only": [
+                {
+                  "method": "Gate.canEnter(int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                }
+              ],
+              "reserve": 0,
+              "targets": [
+                {
+                  "method": "AgeRule.allows(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1500
+            }
+          }
+        ],
+        "budget": "attempts",
+        "created_ms": 1797688036307,
+        "elapsed_ms": 1604,
+        "failure": "Exception in thread \"main\" java.lang.AssertionError: age 18: expected true, got false\n\tat AdmissionTest.verify(AdmissionTest.java:5)\n\tat AdmissionTest.main(AdmissionTest.java:12)",
+        "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+        "fixture": "admission",
+        "limits": {
+          "attempts": 2,
+          "calls": 2,
+          "operation": 45,
+          "seconds": 180,
+          "tokens": 5000
+        },
+        "location": {
+          "candidates": [
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/admission/AgeRule.java",
+              "method": "AgeRule.allows(int)",
+              "operations": [
+                [
+                  3,
+                  "GREATER_THAN"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "true",
+                        "years": "18"
+                      },
+                      "callee": "AdmissionTest.verify(int,boolean)",
+                      "caller": "AdmissionTest.main(java.lang.String[])",
+                      "expression": "verify(18, true)",
+                      "line": 12,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "age": "18"
+                      },
+                      "callee": "Gate.canEnter(int)",
+                      "caller": "AdmissionTest.verify(int,boolean)",
+                      "expression": "Gate.canEnter(years)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "years": "18"
+                      },
+                      "callee": "AgeRule.allows(int)",
+                      "caller": "Gate.canEnter(int)",
+                      "expression": "AgeRule.allows(age)",
+                      "line": 3,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "years": "18"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.75",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 16.25,
+              "shared_numbers": [
+                "18"
+              ],
+              "source": "return years > 18;",
+              "start_line": 2,
+              "trace": [
+                "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+                "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)",
+                "Gate.canEnter(int):3 → AgeRule.allows(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.75,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/admission/Gate.java",
+              "method": "Gate.canEnter(int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "true",
+                        "years": "18"
+                      },
+                      "callee": "AdmissionTest.verify(int,boolean)",
+                      "caller": "AdmissionTest.main(java.lang.String[])",
+                      "expression": "verify(18, true)",
+                      "line": 12,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "age": "18"
+                      },
+                      "callee": "Gate.canEnter(int)",
+                      "caller": "AdmissionTest.verify(int,boolean)",
+                      "expression": "Gate.canEnter(years)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "age": "18"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "forwarder -6",
+                "distance -0.5"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "forwarder",
+              "score": -2.5,
+              "shared_numbers": [],
+              "source": "return AgeRule.allows(age);",
+              "start_line": 2,
+              "trace": [
+                "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+                "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)"
+              ],
+              "weights": {
+                "contract_literal": 0,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": -6,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "edges": [
+            {
+              "arguments": {
+                "expected": "true",
+                "years": "18"
+              },
+              "callee": "AdmissionTest.verify(int,boolean)",
+              "caller": "AdmissionTest.main(java.lang.String[])",
+              "expression": "verify(18, true)",
+              "line": 12,
+              "public": true,
+              "role": "statement",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "age": "18"
+              },
+              "callee": "Gate.canEnter(int)",
+              "caller": "AdmissionTest.verify(int,boolean)",
+              "expression": "Gate.canEnter(years)",
+              "line": 3,
+              "public": true,
+              "role": "guard",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "years": "18"
+              },
+              "callee": "AgeRule.allows(int)",
+              "caller": "Gate.canEnter(int)",
+              "expression": "AgeRule.allows(age)",
+              "line": 3,
+              "public": false,
+              "role": "return",
+              "static_only": true
+            }
+          ],
+          "elapsed_ms": 1313,
+          "fixture": "admission",
+          "frames": {
+            "AdmissionTest.main(java.lang.String[])": 12,
+            "AdmissionTest.verify(int,boolean)": 5
+          },
+          "mode": "flow-v2",
+          "pool": [
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/admission/AgeRule.java",
+              "method": "AgeRule.allows(int)",
+              "operations": [
+                [
+                  3,
+                  "GREATER_THAN"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "true",
+                        "years": "18"
+                      },
+                      "callee": "AdmissionTest.verify(int,boolean)",
+                      "caller": "AdmissionTest.main(java.lang.String[])",
+                      "expression": "verify(18, true)",
+                      "line": 12,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "age": "18"
+                      },
+                      "callee": "Gate.canEnter(int)",
+                      "caller": "AdmissionTest.verify(int,boolean)",
+                      "expression": "Gate.canEnter(years)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "years": "18"
+                      },
+                      "callee": "AgeRule.allows(int)",
+                      "caller": "Gate.canEnter(int)",
+                      "expression": "AgeRule.allows(age)",
+                      "line": 3,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "years": "18"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.75",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 16.25,
+              "shared_numbers": [
+                "18"
+              ],
+              "source": "return years > 18;",
+              "start_line": 2,
+              "trace": [
+                "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+                "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)",
+                "Gate.canEnter(int):3 → AgeRule.allows(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.75,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/admission/Gate.java",
+              "method": "Gate.canEnter(int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "true",
+                        "years": "18"
+                      },
+                      "callee": "AdmissionTest.verify(int,boolean)",
+                      "caller": "AdmissionTest.main(java.lang.String[])",
+                      "expression": "verify(18, true)",
+                      "line": 12,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "age": "18"
+                      },
+                      "callee": "Gate.canEnter(int)",
+                      "caller": "AdmissionTest.verify(int,boolean)",
+                      "expression": "Gate.canEnter(years)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "age": "18"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "forwarder -6",
+                "distance -0.5"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "forwarder",
+              "score": -2.5,
+              "shared_numbers": [],
+              "source": "return AgeRule.allows(age);",
+              "start_line": 2,
+              "trace": [
+                "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+                "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)"
+              ],
+              "weights": {
+                "contract_literal": 0,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": -6,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "status": "candidates",
+          "uncertainties": [
+            "Static use-def and argument expressions, not runtime values."
+          ],
+          "visible_source_hashes": {
+            "AdmissionTest.java": "a75ced07d60753d804c3008ffe22471415b4d45ccf853e993e471b2237e8d53f",
+            "AgeRule.java": "f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee",
+            "Gate.java": "a4c01fcf3737f73ac851ecaf6a1dfbc1a394c92bf9a8476050248e802ce02c0f"
+          }
+        },
+        "problem": "活动向年满 18 岁（含当天）的用户开放，未满 18 岁不能参加。用户刚满 18 岁却被拒绝入场。",
+        "provider": "qwen2:1.5b",
+        "reason": "budget_exhausted",
+        "rev": 13,
+        "schema": "codepilot.m3.v1",
+        "server_version": "transport-double",
+        "started_ms": 1797688036660,
+        "state": "FAILED",
+        "strategy": "e0cd8318e8a881d1e4cc8cbcf17fb6823708763c1c1ba59b1262a84b6fe63886",
+        "task_id": "be224bb3e4f94c79a0141e3a3d4900c5",
+        "updated_ms": 1797688038264,
+        "usage": {
+          "attempts": 2,
+          "calls": 2,
+          "charged_tokens": 30,
+          "input_tokens": 20,
+          "known_input": 20,
+          "known_output": 10,
+          "output_tokens": 10,
+          "unknown_calls": 0,
+          "verifications": 0
+        },
+        "versions": {
+          "config": "55f1c1925500932cea3c1bd3f0f7802ba67c6ae0aead9f29f8e9b41c5ffd48be",
+          "dependencies": {
+            "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+            "examples/admission.json": "440a3db9c330dc35d5816a7817c00cdda3b942d0d3df23a13735451a2ff889ed",
+            "fixtures/admission/README.md": "3aff0d68a25d5700050d7a8f916c4d9c1105084f443b76edf049b75589679c19",
+            "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+            "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+            "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+            "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+            "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+            "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+            "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+            "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+            "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+            "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+            "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+            "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+          },
+          "files": {
+            "AdmissionRegression.java": "f1a2c48252b13396b900f7482e28b37e9166020f64eb81735ce9fc82044c9eae",
+            "AdmissionTest.java": "a75ced07d60753d804c3008ffe22471415b4d45ccf853e993e471b2237e8d53f",
+            "AgeRule.java": "f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee",
+            "Gate.java": "a4c01fcf3737f73ac851ecaf6a1dfbc1a394c92bf9a8476050248e802ce02c0f"
+          },
+          "flags": [
+            "--pull=never",
+            "--rm",
+            "-i",
+            "--network=none",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--user=65534:65534",
+            "--cpus=1",
+            "--memory=384m",
+            "--memory-swap=384m",
+            "--pids-limit=64",
+            "--ulimit=nofile=256:256",
+            "--ulimit=core=0",
+            "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+            "--workdir=/tmp",
+            "--ipc=none",
+            "--log-driver=none",
+            "--entrypoint=/usr/bin/timeout"
+          ],
+          "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+          "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+          "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+          "options": {
+            "num_ctx": 2048,
+            "num_predict": 256,
+            "seed": 42,
+            "temperature": 0
+          },
+          "provider": "qwen2:1.5b",
+          "public": "89604ed02246e48eeec5dae66216199e7e8ea62f27cfd6c11156af95d7570c8a",
+          "python": "3.12.0"
+        },
+        "events": [
+          {
+            "at_ms": 1797688036307,
+            "elapsed_ms": 0,
+            "event": "created",
+            "from": null,
+            "pid": 30744,
+            "seq": 1,
+            "to": "CREATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688036675,
+            "elapsed_ms": 16,
+            "event": "locate_start",
+            "from": "CREATED",
+            "pid": 35736,
+            "seq": 2,
+            "to": "LOCATING",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038013,
+            "elapsed_ms": 1353,
+            "event": "location_saved",
+            "from": "LOCATING",
+            "pid": 35736,
+            "seq": 3,
+            "to": "LOCATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038039,
+            "elapsed_ms": 1379,
+            "event": "attempt_started",
+            "from": "LOCATED",
+            "pid": 35736,
+            "seq": 4,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 1,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038078,
+            "elapsed_ms": 1418,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 35736,
+            "prompt_sha256": "ededef60434b71e5bec9212cdc944c937bc086974e5d78567c58040ae831f963",
+            "seq": 5,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 2304,
+              "input_tokens": null,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038091,
+            "elapsed_ms": 1431,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 35736,
+            "seq": 6,
+            "sha256": "7b57a2acb9c16a21955ee056fc3e6fdb8547706299968fd23ffb29a0d2a1642e",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038115,
+            "elapsed_ms": 1455,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 35736,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 7,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038138,
+            "elapsed_ms": 1478,
+            "event": "retry_scheduled",
+            "from": "FEEDBACK",
+            "pid": 35736,
+            "seq": 8,
+            "to": "RETRY",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038161,
+            "elapsed_ms": 1501,
+            "event": "attempt_started",
+            "from": "RETRY",
+            "pid": 35736,
+            "seq": 9,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 2,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038196,
+            "elapsed_ms": 1536,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 35736,
+            "prompt_sha256": "4a1e363144c6247d6628199d6615bcf14899ac00c1b244ab05d6a86fba008395",
+            "seq": 10,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 2319,
+              "input_tokens": null,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038208,
+            "elapsed_ms": 1548,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 35736,
+            "seq": 11,
+            "sha256": "a266236c03cdd3f4354d1eddeec97d1f4775431e77c03568c7a51c4626479504",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038236,
+            "elapsed_ms": 1576,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 35736,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 12,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038264,
+            "budget": "attempts",
+            "elapsed_ms": 1604,
+            "event": "budget_exhausted",
+            "from": "FEEDBACK",
+            "pid": 35736,
+            "seq": 13,
+            "to": "FAILED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "runs": [
+        {
+          "pid": 27836,
+          "exit": 73
+        },
+        {
+          "pid": 47624,
+          "usage": {
+            "attempts": 1,
+            "calls": 1,
+            "charged_tokens": 15,
+            "input_tokens": 10,
+            "known_input": 10,
+            "known_output": 5,
+            "output_tokens": 5,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "INTERRUPTED"
+        },
+        {
+          "pid": 11160,
+          "usage": {
+            "attempts": 1,
+            "calls": 1,
+            "charged_tokens": 15,
+            "input_tokens": 10,
+            "known_input": 10,
+            "known_output": 5,
+            "output_tokens": 5,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "INTERRUPTED"
+        },
+        {
+          "pid": 50364,
+          "usage": {
+            "attempts": 2,
+            "calls": 2,
+            "charged_tokens": 30,
+            "input_tokens": 20,
+            "known_input": 20,
+            "known_output": 10,
+            "output_tokens": 10,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "FAILED"
+        },
+        {
+          "pid": 38876,
+          "usage": {
+            "attempts": 2,
+            "calls": 2,
+            "charged_tokens": 30,
+            "input_tokens": 20,
+            "known_input": 20,
+            "known_output": 10,
+            "output_tokens": 10,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "FAILED"
+        }
+      ],
+      "requests": [
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"活动向年满 18 岁（含当天）的用户开放，未满 18 岁不能参加。用户刚满 18 岁却被拒绝入场。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: age 18: expected true, got false\\\\n\\\\tat AdmissionTest.verify(AdmissionTest.java:5)\\\\n\\\\tat AdmissionTest.main(AdmissionTest.java:12)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L12 verify(18, true) {'expected': 'true', 'years': '18'}\\\\nL3 Gate.canEnter(years) {'age': '18'}\\\\n调用链:Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}\\\\n只读方法 Gate.canEnter(int):\\\\n    static boolean canEnter(int age) {\\\\n        return AgeRule.allows(age);\\\\n    }\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static boolean allows(int years) {\\\\n        return years > 18;\\\\n    }\\\", \\\"原行\\\": \\\"return years > 18;\\\"}]}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (years (>|<|>=|<=) [0-9]+);$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "28557a74e2071a285c149dd0876642e215f8c873146411ad5e33aeed85899757",
+          "prompt_sha256": "ededef60434b71e5bec9212cdc944c937bc086974e5d78567c58040ae831f963",
+          "schema_sha256": "b7622d055e42e518a137d920a3b5c1308896b7101750e75504deb47c47362dc3",
+          "target_sha256": "5822587dc63958f7c6f11c26a98cd4a4a8280eab53779ed30c4cf2c6b1d91ed0"
+        },
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"活动向年满 18 岁（含当天）的用户开放，未满 18 岁不能参加。用户刚满 18 岁却被拒绝入场。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: age 18: expected true, got false\\\\n\\\\tat AdmissionTest.verify(AdmissionTest.java:5)\\\\n\\\\tat AdmissionTest.main(AdmissionTest.java:12)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L12 verify(18, true) {'expected': 'true', 'years': '18'}\\\\nL3 Gate.canEnter(years) {'age': '18'}\\\\n调用链:Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}\\\\n只读方法 Gate.canEnter(int):\\\\n    static boolean canEnter(int age) {\\\\n        return AgeRule.allows(age);\\\\n    }\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static boolean allows(int years) {\\\\n        return years > 18;\\\\n    }\\\", \\\"原行\\\": \\\"return years > 18;\\\"}], \\\"上次提案\\\": \\\"return 1;\\\", \\\"反馈\\\": \\\"请返回一个不同于原行且合法的单行 return 语句。\\\"}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (years (>|<|>=|<=) [0-9]+);$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "706b6f1ccf6749737cb1cfaec3bdf42e85916ba8c6124b713cd37086d8a90498",
+          "prompt_sha256": "4a1e363144c6247d6628199d6615bcf14899ac00c1b244ab05d6a86fba008395",
+          "schema_sha256": "b7622d055e42e518a137d920a3b5c1308896b7101750e75504deb47c47362dc3",
+          "target_sha256": "5822587dc63958f7c6f11c26a98cd4a4a8280eab53779ed30c4cf2c6b1d91ed0"
+        }
+      ],
+      "task": {
+        "accepted": false,
+        "arm": "packed",
+        "attempts": [
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (years (>|<|>=|<=) [0-9]+);$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"活动向年满 18 岁（含当天）的用户开放，未满 18 岁不能参加。用户刚满 18 岁却被拒绝入场。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: age 18: expected true, got false\\n\\tat AdmissionTest.verify(AdmissionTest.java:5)\\n\\tat AdmissionTest.main(AdmissionTest.java:12)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L12 verify(18, true) {'expected': 'true', 'years': '18'}\\nL3 Gate.canEnter(years) {'age': '18'}\\n调用链:Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}\\n只读方法 Gate.canEnter(int):\\n    static boolean canEnter(int age) {\\n        return AgeRule.allows(age);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean allows(int years) {\\n        return years > 18;\\n    }\", \"原行\": \"return years > 18;\"}]}",
+              "prompt_sha256": "ededef60434b71e5bec9212cdc944c937bc086974e5d78567c58040ae831f963",
+              "proposal": {
+                "after": "return 1;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 1;\"}",
+              "total_ns": null,
+              "wire_sha256": "28557a74e2071a285c149dd0876642e215f8c873146411ad5e33aeed85899757"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 1,
+            "proposal_sha256": "7b57a2acb9c16a21955ee056fc3e6fdb8547706299968fd23ffb29a0d2a1642e",
+            "raw": "{\"file\": \"AgeRule.java\", \"line\": 3, \"base\": \"f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee\", \"before\": \"return years > 18;\", \"after\": \"return 1;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L12 verify(18, true) {'expected': 'true', 'years': '18'}",
+                "L3 Gate.canEnter(years) {'age': '18'}"
+              ],
+              "bytes": 1392,
+              "chain": [
+                "Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}"
+              ],
+              "headroom": 400,
+              "mandatory_bytes": 1008,
+              "omitted": [],
+              "prompt_sha256": "ededef60434b71e5bec9212cdc944c937bc086974e5d78567c58040ae831f963",
+              "read_only": [
+                {
+                  "method": "Gate.canEnter(int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                }
+              ],
+              "reserve": 240,
+              "targets": [
+                {
+                  "method": "AgeRule.allows(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1392
+            }
+          },
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (years (>|<|>=|<=) [0-9]+);$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"活动向年满 18 岁（含当天）的用户开放，未满 18 岁不能参加。用户刚满 18 岁却被拒绝入场。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: age 18: expected true, got false\\n\\tat AdmissionTest.verify(AdmissionTest.java:5)\\n\\tat AdmissionTest.main(AdmissionTest.java:12)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L12 verify(18, true) {'expected': 'true', 'years': '18'}\\nL3 Gate.canEnter(years) {'age': '18'}\\n调用链:Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}\\n只读方法 Gate.canEnter(int):\\n    static boolean canEnter(int age) {\\n        return AgeRule.allows(age);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean allows(int years) {\\n        return years > 18;\\n    }\", \"原行\": \"return years > 18;\"}], \"上次提案\": \"return 1;\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+              "prompt_sha256": "4a1e363144c6247d6628199d6615bcf14899ac00c1b244ab05d6a86fba008395",
+              "proposal": {
+                "after": "return 2;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 2;\"}",
+              "total_ns": null,
+              "wire_sha256": "706b6f1ccf6749737cb1cfaec3bdf42e85916ba8c6124b713cd37086d8a90498"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 2,
+            "proposal_sha256": "a266236c03cdd3f4354d1eddeec97d1f4775431e77c03568c7a51c4626479504",
+            "raw": "{\"file\": \"AgeRule.java\", \"line\": 3, \"base\": \"f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee\", \"before\": \"return years > 18;\", \"after\": \"return 2;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L12 verify(18, true) {'expected': 'true', 'years': '18'}",
+                "L3 Gate.canEnter(years) {'age': '18'}"
+              ],
+              "bytes": 1500,
+              "chain": [
+                "Gate.canEnter(int):3 → AgeRule.allows(int) 静态绑定:{'years': '18'}"
+              ],
+              "headroom": 292,
+              "mandatory_bytes": 1116,
+              "omitted": [],
+              "prompt_sha256": "4a1e363144c6247d6628199d6615bcf14899ac00c1b244ab05d6a86fba008395",
+              "read_only": [
+                {
+                  "method": "Gate.canEnter(int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                }
+              ],
+              "reserve": 0,
+              "targets": [
+                {
+                  "method": "AgeRule.allows(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1500
+            }
+          }
+        ],
+        "budget": "attempts",
+        "created_ms": 1797688038313,
+        "elapsed_ms": 3518,
+        "failure": "Exception in thread \"main\" java.lang.AssertionError: age 18: expected true, got false\n\tat AdmissionTest.verify(AdmissionTest.java:5)\n\tat AdmissionTest.main(AdmissionTest.java:12)",
+        "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+        "fixture": "admission",
+        "limits": {
+          "attempts": 2,
+          "calls": 2,
+          "operation": 45,
+          "seconds": 180,
+          "tokens": 5000
+        },
+        "location": {
+          "candidates": [
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/admission/AgeRule.java",
+              "method": "AgeRule.allows(int)",
+              "operations": [
+                [
+                  3,
+                  "GREATER_THAN"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "true",
+                        "years": "18"
+                      },
+                      "callee": "AdmissionTest.verify(int,boolean)",
+                      "caller": "AdmissionTest.main(java.lang.String[])",
+                      "expression": "verify(18, true)",
+                      "line": 12,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "age": "18"
+                      },
+                      "callee": "Gate.canEnter(int)",
+                      "caller": "AdmissionTest.verify(int,boolean)",
+                      "expression": "Gate.canEnter(years)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "years": "18"
+                      },
+                      "callee": "AgeRule.allows(int)",
+                      "caller": "Gate.canEnter(int)",
+                      "expression": "AgeRule.allows(age)",
+                      "line": 3,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "years": "18"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.75",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 16.25,
+              "shared_numbers": [
+                "18"
+              ],
+              "source": "return years > 18;",
+              "start_line": 2,
+              "trace": [
+                "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+                "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)",
+                "Gate.canEnter(int):3 → AgeRule.allows(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.75,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/admission/Gate.java",
+              "method": "Gate.canEnter(int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "true",
+                        "years": "18"
+                      },
+                      "callee": "AdmissionTest.verify(int,boolean)",
+                      "caller": "AdmissionTest.main(java.lang.String[])",
+                      "expression": "verify(18, true)",
+                      "line": 12,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "age": "18"
+                      },
+                      "callee": "Gate.canEnter(int)",
+                      "caller": "AdmissionTest.verify(int,boolean)",
+                      "expression": "Gate.canEnter(years)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "age": "18"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "forwarder -6",
+                "distance -0.5"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "forwarder",
+              "score": -2.5,
+              "shared_numbers": [],
+              "source": "return AgeRule.allows(age);",
+              "start_line": 2,
+              "trace": [
+                "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+                "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)"
+              ],
+              "weights": {
+                "contract_literal": 0,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": -6,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "edges": [
+            {
+              "arguments": {
+                "expected": "true",
+                "years": "18"
+              },
+              "callee": "AdmissionTest.verify(int,boolean)",
+              "caller": "AdmissionTest.main(java.lang.String[])",
+              "expression": "verify(18, true)",
+              "line": 12,
+              "public": true,
+              "role": "statement",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "age": "18"
+              },
+              "callee": "Gate.canEnter(int)",
+              "caller": "AdmissionTest.verify(int,boolean)",
+              "expression": "Gate.canEnter(years)",
+              "line": 3,
+              "public": true,
+              "role": "guard",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "years": "18"
+              },
+              "callee": "AgeRule.allows(int)",
+              "caller": "Gate.canEnter(int)",
+              "expression": "AgeRule.allows(age)",
+              "line": 3,
+              "public": false,
+              "role": "return",
+              "static_only": true
+            }
+          ],
+          "elapsed_ms": 1750,
+          "fixture": "admission",
+          "frames": {
+            "AdmissionTest.main(java.lang.String[])": 12,
+            "AdmissionTest.verify(int,boolean)": 5
+          },
+          "mode": "flow-v2",
+          "pool": [
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/admission/AgeRule.java",
+              "method": "AgeRule.allows(int)",
+              "operations": [
+                [
+                  3,
+                  "GREATER_THAN"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "true",
+                        "years": "18"
+                      },
+                      "callee": "AdmissionTest.verify(int,boolean)",
+                      "caller": "AdmissionTest.main(java.lang.String[])",
+                      "expression": "verify(18, true)",
+                      "line": 12,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "age": "18"
+                      },
+                      "callee": "Gate.canEnter(int)",
+                      "caller": "AdmissionTest.verify(int,boolean)",
+                      "expression": "Gate.canEnter(years)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "years": "18"
+                      },
+                      "callee": "AgeRule.allows(int)",
+                      "caller": "Gate.canEnter(int)",
+                      "expression": "AgeRule.allows(age)",
+                      "line": 3,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "years": "18"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.75",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 16.25,
+              "shared_numbers": [
+                "18"
+              ],
+              "source": "return years > 18;",
+              "start_line": 2,
+              "trace": [
+                "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+                "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)",
+                "Gate.canEnter(int):3 → AgeRule.allows(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.75,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/admission/Gate.java",
+              "method": "Gate.canEnter(int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "true",
+                        "years": "18"
+                      },
+                      "callee": "AdmissionTest.verify(int,boolean)",
+                      "caller": "AdmissionTest.main(java.lang.String[])",
+                      "expression": "verify(18, true)",
+                      "line": 12,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "age": "18"
+                      },
+                      "callee": "Gate.canEnter(int)",
+                      "caller": "AdmissionTest.verify(int,boolean)",
+                      "expression": "Gate.canEnter(years)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "age": "18"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "forwarder -6",
+                "distance -0.5"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "forwarder",
+              "score": -2.5,
+              "shared_numbers": [],
+              "source": "return AgeRule.allows(age);",
+              "start_line": 2,
+              "trace": [
+                "AdmissionTest.main(java.lang.String[]):12 → AdmissionTest.verify(int,boolean)",
+                "AdmissionTest.verify(int,boolean):3 → Gate.canEnter(int)"
+              ],
+              "weights": {
+                "contract_literal": 0,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": -6,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "status": "candidates",
+          "uncertainties": [
+            "Static use-def and argument expressions, not runtime values."
+          ],
+          "visible_source_hashes": {
+            "AdmissionTest.java": "a75ced07d60753d804c3008ffe22471415b4d45ccf853e993e471b2237e8d53f",
+            "AgeRule.java": "f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee",
+            "Gate.java": "a4c01fcf3737f73ac851ecaf6a1dfbc1a394c92bf9a8476050248e802ce02c0f"
+          }
+        },
+        "problem": "活动向年满 18 岁（含当天）的用户开放，未满 18 岁不能参加。用户刚满 18 岁却被拒绝入场。",
+        "provider": "qwen2:1.5b",
+        "reason": "budget_exhausted",
+        "rev": 19,
+        "schema": "codepilot.m3.v1",
+        "server_version": "transport-double",
+        "started_ms": 1797688038712,
+        "state": "FAILED",
+        "strategy": "e0cd8318e8a881d1e4cc8cbcf17fb6823708763c1c1ba59b1262a84b6fe63886",
+        "task_id": "d0afe4d5bc7541a7ae9ee59d5bf4543b",
+        "updated_ms": 1797688042228,
+        "usage": {
+          "attempts": 2,
+          "calls": 2,
+          "charged_tokens": 30,
+          "input_tokens": 20,
+          "known_input": 20,
+          "known_output": 10,
+          "output_tokens": 10,
+          "unknown_calls": 0,
+          "verifications": 0
+        },
+        "versions": {
+          "config": "55f1c1925500932cea3c1bd3f0f7802ba67c6ae0aead9f29f8e9b41c5ffd48be",
+          "dependencies": {
+            "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+            "examples/admission.json": "440a3db9c330dc35d5816a7817c00cdda3b942d0d3df23a13735451a2ff889ed",
+            "fixtures/admission/README.md": "3aff0d68a25d5700050d7a8f916c4d9c1105084f443b76edf049b75589679c19",
+            "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+            "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+            "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+            "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+            "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+            "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+            "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+            "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+            "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+            "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+            "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+            "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+          },
+          "files": {
+            "AdmissionRegression.java": "f1a2c48252b13396b900f7482e28b37e9166020f64eb81735ce9fc82044c9eae",
+            "AdmissionTest.java": "a75ced07d60753d804c3008ffe22471415b4d45ccf853e993e471b2237e8d53f",
+            "AgeRule.java": "f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee",
+            "Gate.java": "a4c01fcf3737f73ac851ecaf6a1dfbc1a394c92bf9a8476050248e802ce02c0f"
+          },
+          "flags": [
+            "--pull=never",
+            "--rm",
+            "-i",
+            "--network=none",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--user=65534:65534",
+            "--cpus=1",
+            "--memory=384m",
+            "--memory-swap=384m",
+            "--pids-limit=64",
+            "--ulimit=nofile=256:256",
+            "--ulimit=core=0",
+            "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+            "--workdir=/tmp",
+            "--ipc=none",
+            "--log-driver=none",
+            "--entrypoint=/usr/bin/timeout"
+          ],
+          "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+          "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+          "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+          "options": {
+            "num_ctx": 2048,
+            "num_predict": 256,
+            "seed": 42,
+            "temperature": 0
+          },
+          "provider": "qwen2:1.5b",
+          "public": "89604ed02246e48eeec5dae66216199e7e8ea62f27cfd6c11156af95d7570c8a",
+          "python": "3.12.0"
+        },
+        "events": [
+          {
+            "at_ms": 1797688038313,
+            "elapsed_ms": 0,
+            "event": "created",
+            "from": null,
+            "pid": 30744,
+            "seq": 1,
+            "to": "CREATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688038722,
+            "elapsed_ms": 16,
+            "event": "locate_start",
+            "from": "CREATED",
+            "pid": 27836,
+            "seq": 2,
+            "to": "LOCATING",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688040488,
+            "elapsed_ms": 1781,
+            "event": "location_saved",
+            "from": "LOCATING",
+            "pid": 27836,
+            "seq": 3,
+            "to": "LOCATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688040989,
+            "elapsed_ms": 2277,
+            "event": "owner_lost",
+            "from": "LOCATED",
+            "pid": 47624,
+            "seq": 4,
+            "to": "INTERRUPTED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688041004,
+            "elapsed_ms": 2293,
+            "event": "resume",
+            "from": "INTERRUPTED",
+            "pid": 47624,
+            "reused_attempts": 0,
+            "seq": 5,
+            "to": "LOCATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688041042,
+            "elapsed_ms": 2330,
+            "event": "attempt_started",
+            "from": "LOCATED",
+            "pid": 47624,
+            "seq": 6,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 1,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688041085,
+            "elapsed_ms": 2373,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 47624,
+            "prompt_sha256": "ededef60434b71e5bec9212cdc944c937bc086974e5d78567c58040ae831f963",
+            "seq": 7,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 2304,
+              "input_tokens": null,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688041100,
+            "elapsed_ms": 2388,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 47624,
+            "seq": 8,
+            "sha256": "7b57a2acb9c16a21955ee056fc3e6fdb8547706299968fd23ffb29a0d2a1642e",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688041113,
+            "elapsed_ms": 2402,
+            "event": "keyboard_interrupt",
+            "from": "PROPOSED",
+            "pid": 47624,
+            "seq": 9,
+            "to": "INTERRUPTED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688041562,
+            "elapsed_ms": 2850,
+            "event": "resume",
+            "from": "INTERRUPTED",
+            "pid": 11160,
+            "reused_attempts": 1,
+            "seq": 10,
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688041629,
+            "elapsed_ms": 2928,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 11160,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 11,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688041655,
+            "elapsed_ms": 2943,
+            "event": "keyboard_interrupt",
+            "from": "FEEDBACK",
+            "pid": 11160,
+            "seq": 12,
+            "to": "INTERRUPTED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688042042,
+            "elapsed_ms": 3330,
+            "event": "resume",
+            "from": "INTERRUPTED",
+            "pid": 50364,
+            "reused_attempts": 1,
+            "seq": 13,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688042085,
+            "elapsed_ms": 3377,
+            "event": "retry_scheduled",
+            "from": "FEEDBACK",
+            "pid": 50364,
+            "seq": 14,
+            "to": "RETRY",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688042116,
+            "elapsed_ms": 3408,
+            "event": "attempt_started",
+            "from": "RETRY",
+            "pid": 50364,
+            "seq": 15,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 2,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688042164,
+            "elapsed_ms": 3455,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 50364,
+            "prompt_sha256": "4a1e363144c6247d6628199d6615bcf14899ac00c1b244ab05d6a86fba008395",
+            "seq": 16,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 2319,
+              "input_tokens": null,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688042177,
+            "elapsed_ms": 3471,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 50364,
+            "seq": 17,
+            "sha256": "a266236c03cdd3f4354d1eddeec97d1f4775431e77c03568c7a51c4626479504",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688042202,
+            "elapsed_ms": 3490,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 50364,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 18,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688042228,
+            "budget": "attempts",
+            "elapsed_ms": 3518,
+            "event": "budget_exhausted",
+            "from": "FEEDBACK",
+            "pid": 50364,
+            "seq": 19,
+            "to": "FAILED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

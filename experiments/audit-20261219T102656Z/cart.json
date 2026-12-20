@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Basket case 0: expected {a=5}, got {a=3}\n\tat BasketTest.main(BasketTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Basket case 0: expected {y=1, x=0}, got {x=-3, y=1}\n\tat BasketRegression.main(BasketRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "BasketTest.java": "bc5836442a7d80b384055af49fcee6f88dfe639456d9461a80a25c107292f0a8",
+      "Basket.java": "5ace95e89c748c410def76b746328041fd8989049a1b618e4a208ccaa997a611",
+      "BasketRegression.java": "e223937e10c7e297f49d374e6bddf069ddea45847936c767206f4ca0da4e7096"
+    },
+    "elapsed_ms": 2000
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "BasketTest.java": "bc5836442a7d80b384055af49fcee6f88dfe639456d9461a80a25c107292f0a8",
+      "Basket.java": "be99305632af0fb6ca39461e0c850f1f00260a8a6693d8de6d8c29d83316a72e",
+      "BasketRegression.java": "e223937e10c7e297f49d374e6bddf069ddea45847936c767206f4ca0da4e7096"
+    },
+    "elapsed_ms": 2016
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Basket case 0: expected {x=0, y=1}, got {x=6, y=1}\n\tat BasketRegression.main(BasketRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "BasketTest.java": "bc5836442a7d80b384055af49fcee6f88dfe639456d9461a80a25c107292f0a8",
+      "Basket.java": "9bac3677fb71e960b96f80ea98f0e4ced59e1556d4b4f2142f764196457afa9f",
+      "BasketRegression.java": "e223937e10c7e297f49d374e6bddf069ddea45847936c767206f4ca0da4e7096"
+    },
+    "elapsed_ms": 2125
+  }
+}

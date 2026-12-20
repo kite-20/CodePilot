@@ -1,0 +1,575 @@
+{
+  "fixture": "address",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "AddressTest.java": "01d110ed2683f04a8d17ff1b496c3ddc6ed1468ff28b94303e57d5cd726b069a",
+    "Address.java": "533366a9b185be75bceb075c5872dd72d6e366a711737869eda1ef758de2a98e",
+    "Door.java": "7c7cb814062dc5d1f8a26ee5ce28d969763df8f8bffaa673f7007fa75877d65e",
+    "Parser.java": "9738a28e4ceb69eecfa1619ddcbb15de977c6a134653a08546e0d46cecde29bb"
+  },
+  "frames": {
+    "AddressTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "AddressTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Address.label(java.lang.String)",
+      "expression": "Address.label(\"N:7:\")",
+      "role": "guard",
+      "arguments": {
+        "code": "\"N:7:\""
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Address.label(java.lang.String)",
+      "line": 3,
+      "callee": "Door.render(java.lang.String[])",
+      "expression": "Door.render(Parser.parts(code))",
+      "role": "return",
+      "arguments": {
+        "parts": "Parser.parts(\"N:7:\")"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Address.label(java.lang.String)",
+      "line": 3,
+      "callee": "Parser.parts(java.lang.String)",
+      "expression": "Parser.parts(code)",
+      "role": "return",
+      "arguments": {
+        "code": "\"N:7:\""
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Door.render(java.lang.String[])",
+      "file": "fixtures/address/Door.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return parts[2].isEmpty() ? \"Lobby\" : parts[2];",
+      "evidence_line": 4,
+      "score": 17.5,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "AddressTest.main(java.lang.String[]):5 → Address.label(java.lang.String)",
+        "Address.label(java.lang.String):3 → Door.render(java.lang.String[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AddressTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Address.label(java.lang.String)",
+              "expression": "Address.label(\"N:7:\")",
+              "role": "guard",
+              "arguments": {
+                "code": "\"N:7:\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Address.label(java.lang.String)",
+              "line": 3,
+              "callee": "Door.render(java.lang.String[])",
+              "expression": "Door.render(Parser.parts(code))",
+              "role": "return",
+              "arguments": {
+                "parts": "Parser.parts(\"N:7:\")"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "parts": "Parser.parts(\"N:7:\")"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "NOT_EQUAL_TO"
+        ]
+      ],
+      "returns": [
+        3,
+        4
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Parser.parts(java.lang.String)",
+      "file": "fixtures/address/Parser.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return code.split(\":\");",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "AddressTest.main(java.lang.String[]):5 → Address.label(java.lang.String)",
+        "Address.label(java.lang.String):3 → Parser.parts(java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AddressTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Address.label(java.lang.String)",
+              "expression": "Address.label(\"N:7:\")",
+              "role": "guard",
+              "arguments": {
+                "code": "\"N:7:\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Address.label(java.lang.String)",
+              "line": 3,
+              "callee": "Parser.parts(java.lang.String)",
+              "expression": "Parser.parts(code)",
+              "role": "return",
+              "arguments": {
+                "code": "\"N:7:\""
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "code": "\"N:7:\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Address.label(java.lang.String)",
+      "file": "fixtures/address/Address.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Door.render(Parser.parts(code));",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "AddressTest.main(java.lang.String[]):5 → Address.label(java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AddressTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Address.label(java.lang.String)",
+              "expression": "Address.label(\"N:7:\")",
+              "role": "guard",
+              "arguments": {
+                "code": "\"N:7:\""
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "code": "\"N:7:\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Door.render(java.lang.String[])",
+      "file": "fixtures/address/Door.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return parts[2].isEmpty() ? \"Lobby\" : parts[2];",
+      "evidence_line": 4,
+      "score": 17.5,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "AddressTest.main(java.lang.String[]):5 → Address.label(java.lang.String)",
+        "Address.label(java.lang.String):3 → Door.render(java.lang.String[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AddressTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Address.label(java.lang.String)",
+              "expression": "Address.label(\"N:7:\")",
+              "role": "guard",
+              "arguments": {
+                "code": "\"N:7:\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Address.label(java.lang.String)",
+              "line": 3,
+              "callee": "Door.render(java.lang.String[])",
+              "expression": "Door.render(Parser.parts(code))",
+              "role": "return",
+              "arguments": {
+                "parts": "Parser.parts(\"N:7:\")"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "parts": "Parser.parts(\"N:7:\")"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "NOT_EQUAL_TO"
+        ]
+      ],
+      "returns": [
+        3,
+        4
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Parser.parts(java.lang.String)",
+      "file": "fixtures/address/Parser.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return code.split(\":\");",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "AddressTest.main(java.lang.String[]):5 → Address.label(java.lang.String)",
+        "Address.label(java.lang.String):3 → Parser.parts(java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AddressTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Address.label(java.lang.String)",
+              "expression": "Address.label(\"N:7:\")",
+              "role": "guard",
+              "arguments": {
+                "code": "\"N:7:\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Address.label(java.lang.String)",
+              "line": 3,
+              "callee": "Parser.parts(java.lang.String)",
+              "expression": "Parser.parts(code)",
+              "role": "return",
+              "arguments": {
+                "code": "\"N:7:\""
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "code": "\"N:7:\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Address.label(java.lang.String)",
+      "file": "fixtures/address/Address.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Door.render(Parser.parts(code));",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "AddressTest.main(java.lang.String[]):5 → Address.label(java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AddressTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Address.label(java.lang.String)",
+              "expression": "Address.label(\"N:7:\")",
+              "role": "guard",
+              "arguments": {
+                "code": "\"N:7:\""
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "code": "\"N:7:\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1313,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Door.render(java.lang.String[])",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Parser.parts(java.lang.String)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Address.label(java.lang.String)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1459,
+      "prompt_sha256": "a611d89ed255b7d0aa65bbef60d9c93b5d5993147e2fc43c44811428399f3e65"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Door.render(java.lang.String[])",
+          "no legal target"
+        ],
+        [
+          "Parser.parts(java.lang.String)",
+          "no legal target"
+        ],
+        [
+          "Address.label(java.lang.String)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 865,
+      "prompt_sha256": "0b93e9ec22634b6876901a08e437395f5f4cb6b247b8c3f3b83d28f198448f60",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Door.render(java.lang.String[])",
+          "no legal target"
+        ],
+        [
+          "Parser.parts(java.lang.String)",
+          "no legal target"
+        ],
+        [
+          "Address.label(java.lang.String)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 865,
+      "prompt_sha256": "0b93e9ec22634b6876901a08e437395f5f4cb6b247b8c3f3b83d28f198448f60",
+      "stop": "no_editable_target"
+    }
+  }
+}

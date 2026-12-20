@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Training case 0: expected 2, got 3\n\tat TrainingTest.main(TrainingTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Training case 1: expected 0, got 1\n\tat TrainingRegression.main(TrainingRegression.java:11)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "TrainingTest.java": "434e43fe9e7285fb987f470a661cd78053b74c9bce1843f4ca3f7412e3417512",
+      "Training.java": "6734186a4110a6944e6dfb389f9c3769d7538ca81df8cdf191ea33a0b4b52ceb",
+      "TrainingRegression.java": "81b514aa165d80f8b0ba29e91f8be61510bccad44464dc536d186bd6ee48b253"
+    },
+    "elapsed_ms": 1797
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "TrainingTest.java": "434e43fe9e7285fb987f470a661cd78053b74c9bce1843f4ca3f7412e3417512",
+      "Training.java": "5c9351ece19006a3c20eced90c11b0c46c74c3460d53897d2a0b829ca256aa24",
+      "TrainingRegression.java": "81b514aa165d80f8b0ba29e91f8be61510bccad44464dc536d186bd6ee48b253"
+    },
+    "elapsed_ms": 1969
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Training case 0: expected 3, got 1\n\tat TrainingRegression.main(TrainingRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "TrainingTest.java": "434e43fe9e7285fb987f470a661cd78053b74c9bce1843f4ca3f7412e3417512",
+      "Training.java": "01c53a9f037499484cc3931c7037ceefc035ceefcdfbb7a675bbd9e14dcc4e0a",
+      "TrainingRegression.java": "81b514aa165d80f8b0ba29e91f8be61510bccad44464dc536d186bd6ee48b253"
+    },
+    "elapsed_ms": 1844
+  }
+}

@@ -1,0 +1,1425 @@
+{
+  "accepted": true,
+  "accepted_attempt": 2,
+  "arm": "B",
+  "attempts": [
+    {
+      "base": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 3968,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1,
+                2
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 234,
+        "output_tokens": 6,
+        "prompt": "修复 Java。位置按1起编号：[文件,行,偏移,原文]。候选：[choice,位置编号,替换文本]。只选一项，返回 JSON，0 放弃。\n{\"业务\":\"节目单格式为多个非负整数分钟数，用逗号分隔。节目之间插入 5 分钟换场，末场结束后不再计入换场。总时长不超过一天。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Festival case 0: expected 35, got 40\",\"静态调用\":[\"Festival.finish(\\\"10,20\\\")\"],\"源码\":{\"Stage.runtime(int[])\":\"    static int runtime(int[] minutes) {\\n        int sum = java.util.Arrays.stream(minutes).sum();\\n        return sum + minutes.length * 5;\\n    }\"},\"位置\":[[\"Stage.java\",4,139,\"minutes.length\"]],\"候选\":[[1,1,\"(minutes.length + 1)\"],[2,1,\"(minutes.length - 1)\"]]}",
+        "prompt_sha256": "809de66ab1793ca1535e199950f74a83ffbe20ed2104f5a280e42cebddeddda6",
+        "received": true,
+        "response": "{\"choice\":1}",
+        "role": "proposal",
+        "total_ns": 3959212800,
+        "wire_sha256": "14ec9cfd3b1d9a65deaece42e432e8a460fdb1c59161518ff720b1bc786e35cc"
+      },
+      "canonical_choice": 1,
+      "choice": 1,
+      "diff": "--- a/fixtures/festival/Stage.java\n+++ b/fixtures/festival/Stage.java\n@@ -1,7 +1,7 @@\n final class Stage {\n     static int runtime(int[] minutes) {\n         int sum = java.util.Arrays.stream(minutes).sum();\n-        return sum + minutes.length * 5;\n+        return sum + (minutes.length + 1) * 5;\n     }\n     static int cleanup(int count) { return count * 5; }\n }\n",
+      "edit": "(minutes.length + 1)",
+      "excluded": [
+        "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1"
+      ],
+      "failure": "public_failed",
+      "file": "Stage.java",
+      "ids": [
+        "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+        "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115"
+      ],
+      "node_id": "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+      "number": 1,
+      "proposal_sha256": "2487ae5131375b3adb65bcf401058e7e37c3f684775772bd5e09f3676adbacf2",
+      "raw": "{\"choice\":1}",
+      "request_digest": "14ec9cfd3b1d9a65deaece42e432e8a460fdb1c59161518ff720b1bc786e35cc",
+      "role": "proposal",
+      "selection": {
+        "bytes": 787,
+        "ids": [
+          "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+          "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115"
+        ],
+        "included": [
+          "Stage.runtime(int[])"
+        ]
+      },
+      "source": "model",
+      "updated": "efe8a93123e61f1d04018563703cc35d3c103eb0263a971c3d8730d7fc68a5be",
+      "verification": {
+        "hashes": {
+          "Festival.java": "1eb592e5bbed32a09a1771c282979201bb5a7bebddbd0b38ea900fe61805158b",
+          "FestivalRegression.java": "482568349899a9fd3e39f94c38f29a5b653d0d26b7ebba32572d5d7fc7eaee61",
+          "FestivalTest.java": "800f1897f3d1155796c15a5240c89ce1555169cc0abb6c105dc13db51211ad5e",
+          "Program.java": "304010d5acd7fabb40560f2ac810d3ed4164c701627a29d6f278b497054eeff1",
+          "Stage.java": "efe8a93123e61f1d04018563703cc35d3c103eb0263a971c3d8730d7fc68a5be"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 35, got 45\n\tat FestivalTest.main(FestivalTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 30, got 40\n\tat FestivalRegression.main(FestivalRegression.java:7)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "base": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80",
+      "canonical_choice": 2,
+      "choice": 1,
+      "diff": "--- a/fixtures/festival/Stage.java\n+++ b/fixtures/festival/Stage.java\n@@ -1,7 +1,7 @@\n final class Stage {\n     static int runtime(int[] minutes) {\n         int sum = java.util.Arrays.stream(minutes).sum();\n-        return sum + minutes.length * 5;\n+        return sum + (minutes.length - 1) * 5;\n     }\n     static int cleanup(int count) { return count * 5; }\n }\n",
+      "edit": "(minutes.length - 1)",
+      "file": "Stage.java",
+      "ids": [
+        "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115"
+      ],
+      "node_id": "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115",
+      "number": 2,
+      "proposal_sha256": "2487ae5131375b3adb65bcf401058e7e37c3f684775772bd5e09f3676adbacf2",
+      "raw": "{\"choice\":1}",
+      "request_digest": null,
+      "role": "proposal",
+      "selection": {},
+      "source": "singleton_rule",
+      "updated": "93134a39f515b8c964a164e63c204a1ebfd42715a29cd7e40dce1fdb9b32524f",
+      "verification": {
+        "hashes": {
+          "Festival.java": "1eb592e5bbed32a09a1771c282979201bb5a7bebddbd0b38ea900fe61805158b",
+          "FestivalRegression.java": "482568349899a9fd3e39f94c38f29a5b653d0d26b7ebba32572d5d7fc7eaee61",
+          "FestivalTest.java": "800f1897f3d1155796c15a5240c89ce1555169cc0abb6c105dc13db51211ad5e",
+          "Program.java": "304010d5acd7fabb40560f2ac810d3ed4164c701627a29d6f278b497054eeff1",
+          "Stage.java": "93134a39f515b8c964a164e63c204a1ebfd42715a29cd7e40dce1fdb9b32524f"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Festival.java": "1eb592e5bbed32a09a1771c282979201bb5a7bebddbd0b38ea900fe61805158b",
+      "FestivalRegression.java": "482568349899a9fd3e39f94c38f29a5b653d0d26b7ebba32572d5d7fc7eaee61",
+      "FestivalTest.java": "800f1897f3d1155796c15a5240c89ce1555169cc0abb6c105dc13db51211ad5e",
+      "Program.java": "304010d5acd7fabb40560f2ac810d3ed4164c701627a29d6f278b497054eeff1",
+      "Stage.java": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 35, got 40\n\tat FestivalTest.main(FestivalTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 30, got 35\n\tat FestivalRegression.main(FestivalRegression.java:7)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797692006405,
+  "display": [
+    {
+      "after": "(minutes.length + 1)",
+      "base": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80",
+      "before": "minutes.length",
+      "end": 153,
+      "file": "Stage.java",
+      "kind": "MEMBER_SELECT",
+      "line": 4,
+      "method": "Stage.runtime(int[])",
+      "node_id": "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+      "operation": "offset",
+      "parameter": "+1",
+      "scope": "minutes:int[]@43,sum:int@68",
+      "start": 139,
+      "type": "INT"
+    },
+    {
+      "after": "(minutes.length - 1)",
+      "base": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80",
+      "before": "minutes.length",
+      "end": 153,
+      "file": "Stage.java",
+      "kind": "MEMBER_SELECT",
+      "line": 4,
+      "method": "Stage.runtime(int[])",
+      "node_id": "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115",
+      "operation": "offset",
+      "parameter": "-1",
+      "scope": "minutes:int[]@43,sum:int@68",
+      "start": 139,
+      "type": "INT"
+    }
+  ],
+  "elapsed_ms": 20626,
+  "experiment_key": "4a8461dee6dc23974adf920e9906e3302ae48f27198205078592d65d03bf2333",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 35, got 40\n\tat FestivalTest.main(FestivalTest.java:7)",
+  "feedback": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 35, got 45",
+  "fixture": "festival",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [
+          [
+            "4",
+            "sum",
+            "3",
+            "return"
+          ]
+        ],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/festival/Stage.java",
+        "method": "Stage.runtime(int[])",
+        "operations": [
+          [
+            4,
+            "PLUS"
+          ],
+          [
+            4,
+            "MULTIPLY"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "program": "\"10,20\""
+                },
+                "callee": "Festival.finish(java.lang.String)",
+                "caller": "FestivalTest.main(java.lang.String[])",
+                "expression": "Festival.finish(\"10,20\")",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "minutes": "Program.parse(\"10,20\")"
+                },
+                "callee": "Stage.runtime(int[])",
+                "caller": "Festival.finish(java.lang.String)",
+                "expression": "Stage.runtime(Program.parse(program))",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "minutes": "Program.parse(\"10,20\")"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.5",
+          "local_return_dependency +2",
+          "library_transform +2"
+        ],
+        "returns": [
+          4
+        ],
+        "role": "calculation",
+        "score": 14.5,
+        "shared_numbers": [
+          "5"
+        ],
+        "source": "return sum + minutes.length * 5;",
+        "start_line": 2,
+        "trace": [
+          "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)",
+          "Festival.finish(java.lang.String):4 → Stage.runtime(int[])"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "library_transform": 2,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/festival/Program.java",
+        "method": "Program.parse(java.lang.String)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "program": "\"10,20\""
+                },
+                "callee": "Festival.finish(java.lang.String)",
+                "caller": "FestivalTest.main(java.lang.String[])",
+                "expression": "Festival.finish(\"10,20\")",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "text": "\"10,20\""
+                },
+                "callee": "Program.parse(java.lang.String)",
+                "caller": "Festival.finish(java.lang.String)",
+                "expression": "Program.parse(program)",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "text": "\"10,20\""
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5",
+          "local_return_dependency +2",
+          "library_transform +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "transform",
+        "score": 7.5,
+        "shared_numbers": [],
+        "source": "return java.util.Arrays.stream(text.split(\",\")).mapToInt(Integer::parseInt).toArray();",
+        "start_line": 2,
+        "trace": [
+          "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)",
+          "Festival.finish(java.lang.String):4 → Program.parse(java.lang.String)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "library_transform": 2,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [
+          [
+            "5",
+            "runtime",
+            "4",
+            "return"
+          ]
+        ],
+        "end_line": 6,
+        "evidence_line": 5,
+        "file": "fixtures/festival/Festival.java",
+        "method": "Festival.finish(java.lang.String)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "program": "\"10,20\""
+                },
+                "callee": "Festival.finish(java.lang.String)",
+                "caller": "FestivalTest.main(java.lang.String[])",
+                "expression": "Festival.finish(\"10,20\")",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "program": "\"10,20\""
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          5
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return runtime;",
+        "start_line": 2,
+        "trace": [
+          "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "program": "\"10,20\""
+        },
+        "callee": "Festival.finish(java.lang.String)",
+        "caller": "FestivalTest.main(java.lang.String[])",
+        "expression": "Festival.finish(\"10,20\")",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "minutes": "Program.parse(\"10,20\")"
+        },
+        "callee": "Stage.runtime(int[])",
+        "caller": "Festival.finish(java.lang.String)",
+        "expression": "Stage.runtime(Program.parse(program))",
+        "line": 4,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "text": "\"10,20\""
+        },
+        "callee": "Program.parse(java.lang.String)",
+        "caller": "Festival.finish(java.lang.String)",
+        "expression": "Program.parse(program)",
+        "line": 4,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1422,
+    "fixture": "festival",
+    "frames": {
+      "FestivalTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [
+          [
+            "4",
+            "sum",
+            "3",
+            "return"
+          ]
+        ],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/festival/Stage.java",
+        "method": "Stage.runtime(int[])",
+        "operations": [
+          [
+            4,
+            "PLUS"
+          ],
+          [
+            4,
+            "MULTIPLY"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "program": "\"10,20\""
+                },
+                "callee": "Festival.finish(java.lang.String)",
+                "caller": "FestivalTest.main(java.lang.String[])",
+                "expression": "Festival.finish(\"10,20\")",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "minutes": "Program.parse(\"10,20\")"
+                },
+                "callee": "Stage.runtime(int[])",
+                "caller": "Festival.finish(java.lang.String)",
+                "expression": "Stage.runtime(Program.parse(program))",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "minutes": "Program.parse(\"10,20\")"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.5",
+          "local_return_dependency +2",
+          "library_transform +2"
+        ],
+        "returns": [
+          4
+        ],
+        "role": "calculation",
+        "score": 14.5,
+        "shared_numbers": [
+          "5"
+        ],
+        "source": "return sum + minutes.length * 5;",
+        "start_line": 2,
+        "trace": [
+          "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)",
+          "Festival.finish(java.lang.String):4 → Stage.runtime(int[])"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "library_transform": 2,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/festival/Program.java",
+        "method": "Program.parse(java.lang.String)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "program": "\"10,20\""
+                },
+                "callee": "Festival.finish(java.lang.String)",
+                "caller": "FestivalTest.main(java.lang.String[])",
+                "expression": "Festival.finish(\"10,20\")",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "text": "\"10,20\""
+                },
+                "callee": "Program.parse(java.lang.String)",
+                "caller": "Festival.finish(java.lang.String)",
+                "expression": "Program.parse(program)",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "text": "\"10,20\""
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5",
+          "local_return_dependency +2",
+          "library_transform +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "transform",
+        "score": 7.5,
+        "shared_numbers": [],
+        "source": "return java.util.Arrays.stream(text.split(\",\")).mapToInt(Integer::parseInt).toArray();",
+        "start_line": 2,
+        "trace": [
+          "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)",
+          "Festival.finish(java.lang.String):4 → Program.parse(java.lang.String)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "library_transform": 2,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [
+          [
+            "5",
+            "runtime",
+            "4",
+            "return"
+          ]
+        ],
+        "end_line": 6,
+        "evidence_line": 5,
+        "file": "fixtures/festival/Festival.java",
+        "method": "Festival.finish(java.lang.String)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "program": "\"10,20\""
+                },
+                "callee": "Festival.finish(java.lang.String)",
+                "caller": "FestivalTest.main(java.lang.String[])",
+                "expression": "Festival.finish(\"10,20\")",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "program": "\"10,20\""
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          5
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return runtime;",
+        "start_line": 2,
+        "trace": [
+          "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Festival.java": "1eb592e5bbed32a09a1771c282979201bb5a7bebddbd0b38ea900fe61805158b",
+      "FestivalTest.java": "800f1897f3d1155796c15a5240c89ce1555169cc0abb6c105dc13db51211ad5e",
+      "Program.java": "304010d5acd7fabb40560f2ac810d3ed4164c701627a29d6f278b497054eeff1",
+      "Stage.java": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80"
+    }
+  },
+  "menu": [
+    {
+      "after": "(minutes.length + 1)",
+      "base": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80",
+      "before": "minutes.length",
+      "end": 153,
+      "file": "Stage.java",
+      "kind": "MEMBER_SELECT",
+      "line": 4,
+      "method": "Stage.runtime(int[])",
+      "node_id": "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+      "operation": "offset",
+      "parameter": "+1",
+      "scope": "minutes:int[]@43,sum:int@68",
+      "start": 139,
+      "type": "INT"
+    },
+    {
+      "after": "(minutes.length - 1)",
+      "base": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80",
+      "before": "minutes.length",
+      "end": 153,
+      "file": "Stage.java",
+      "kind": "MEMBER_SELECT",
+      "line": 4,
+      "method": "Stage.runtime(int[])",
+      "node_id": "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115",
+      "operation": "offset",
+      "parameter": "-1",
+      "scope": "minutes:int[]@43,sum:int@68",
+      "start": 139,
+      "type": "INT"
+    }
+  ],
+  "node_ids": [
+    "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+    "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "节目单格式为多个非负整数分钟数，用逗号分隔。节目之间插入 5 分钟换场，末场结束后不再计入换场。总时长不超过一天。",
+  "provider": "qwen2:1.5b",
+  "reason": "both_suites_passed",
+  "rev": 20,
+  "rotation": 0,
+  "samples": {
+    "rejected": [],
+    "verified": []
+  },
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797692006429,
+  "state": "SUCCEEDED",
+  "strategy": "c3727de1e4a4172ed91a230974aed625fdbd275866d2683296934ba252cd93cd",
+  "task_id": "d40c4cfbea684ded880ab0b111845e41",
+  "updated_ms": 1797692027055,
+  "usage": {
+    "attempts": 2,
+    "calls": 1,
+    "charged_tokens": 240,
+    "input_tokens": 234,
+    "known_input": 234,
+    "known_output": 6,
+    "output_tokens": 6,
+    "unknown_calls": 0,
+    "verifications": 2
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/festival.json": "6c8942341419d1b5b66a1c0043a3d306abf46dd22800689e29de790dc62737f2",
+      "fixtures/festival/README.md": "ba9b71a3a2fb780341dad2016919845a4ed617ac89859311f3654def9f9830d5",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Festival.java": "1eb592e5bbed32a09a1771c282979201bb5a7bebddbd0b38ea900fe61805158b",
+      "FestivalRegression.java": "482568349899a9fd3e39f94c38f29a5b653d0d26b7ebba32572d5d7fc7eaee61",
+      "FestivalTest.java": "800f1897f3d1155796c15a5240c89ce1555169cc0abb6c105dc13db51211ad5e",
+      "Program.java": "304010d5acd7fabb40560f2ac810d3ed4164c701627a29d6f278b497054eeff1",
+      "Stage.java": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "ff540a54ae19e225d29ef2a9e815e82062f4c05694531bfb6729ff1ff8d4b81d",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797692006405,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 14984,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692006481,
+      "elapsed_ms": 52,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 14984,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692007961,
+      "elapsed_ms": 1532,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 14984,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692008006,
+      "elapsed_ms": 1578,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 14984,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692009590,
+      "elapsed_ms": 3161,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "809de66ab1793ca1535e199950f74a83ffbe20ed2104f5a280e42cebddeddda6",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692013576,
+      "elapsed_ms": 7147,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "node": "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+      "pid": 14984,
+      "position": 1,
+      "seq": 6,
+      "source": "model",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692015182,
+      "elapsed_ms": 8753,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 7,
+      "sha256": "efe8a93123e61f1d04018563703cc35d3c103eb0263a971c3d8730d7fc68a5be",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692015220,
+      "elapsed_ms": 8791,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692020472,
+      "elapsed_ms": 14047,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 14984,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692020545,
+      "elapsed_ms": 14116,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692023048,
+      "elapsed_ms": 16619,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "test_failed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692023120,
+      "elapsed_ms": 16691,
+      "event": "public_failed",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "public_feedback": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 35, got 45",
+      "seq": 12,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692023202,
+      "elapsed_ms": 16773,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 14984,
+      "seq": 13,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692023270,
+      "elapsed_ms": 16843,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 14984,
+      "seq": 14,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692023322,
+      "elapsed_ms": 16893,
+      "event": "proposal_saved",
+      "from": "PROPOSING",
+      "node": "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115",
+      "pid": 14984,
+      "position": 1,
+      "seq": 15,
+      "source": "singleton_rule",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692024699,
+      "elapsed_ms": 18270,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 16,
+      "sha256": "93134a39f515b8c964a164e63c204a1ebfd42715a29cd7e40dce1fdb9b32524f",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692024759,
+      "elapsed_ms": 18330,
+      "event": "baseline_reused",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 17,
+      "to": "READY",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692024802,
+      "elapsed_ms": 18375,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 18,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797692026944,
+      "elapsed_ms": 20515,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "passed",
+      "seq": 19,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797692027055,
+      "elapsed_ms": 20626,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "seq": 20,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 240,
+        "input_tokens": 234,
+        "known_input": 234,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "3195bb7562353ac5ea12100f456670f87e5257e9d027f8ddc585200cff0d2b79",
+      "at_ms": 1797692017887,
+      "receipt": {
+        "hashes": {
+          "Festival.java": "1eb592e5bbed32a09a1771c282979201bb5a7bebddbd0b38ea900fe61805158b",
+          "FestivalRegression.java": "482568349899a9fd3e39f94c38f29a5b653d0d26b7ebba32572d5d7fc7eaee61",
+          "FestivalTest.java": "800f1897f3d1155796c15a5240c89ce1555169cc0abb6c105dc13db51211ad5e",
+          "Program.java": "304010d5acd7fabb40560f2ac810d3ed4164c701627a29d6f278b497054eeff1",
+          "Stage.java": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 35, got 40\n\tat FestivalTest.main(FestivalTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 30, got 35\n\tat FestivalRegression.main(FestivalRegression.java:7)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "judge",
+      "binding": "aaa3229af895c754d549d657412c2f6a20e6a536d41ca0d655c18c7de7226042",
+      "at_ms": 1797692020631,
+      "receipt": {
+        "hashes": {
+          "Festival.java": "1eb592e5bbed32a09a1771c282979201bb5a7bebddbd0b38ea900fe61805158b",
+          "FestivalRegression.java": "482568349899a9fd3e39f94c38f29a5b653d0d26b7ebba32572d5d7fc7eaee61",
+          "FestivalTest.java": "800f1897f3d1155796c15a5240c89ce1555169cc0abb6c105dc13db51211ad5e",
+          "Program.java": "304010d5acd7fabb40560f2ac810d3ed4164c701627a29d6f278b497054eeff1",
+          "Stage.java": "efe8a93123e61f1d04018563703cc35d3c103eb0263a971c3d8730d7fc68a5be"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 35, got 45\n\tat FestivalTest.main(FestivalTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 30, got 40\n\tat FestivalRegression.main(FestivalRegression.java:7)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "kind": "judge",
+      "binding": "6762f89fdf24f0812fb4353addb8da4384fbd361c5f0f33f4c544bb8bf3d540e",
+      "at_ms": 1797692024842,
+      "receipt": {
+        "hashes": {
+          "Festival.java": "1eb592e5bbed32a09a1771c282979201bb5a7bebddbd0b38ea900fe61805158b",
+          "FestivalRegression.java": "482568349899a9fd3e39f94c38f29a5b653d0d26b7ebba32572d5d7fc7eaee61",
+          "FestivalTest.java": "800f1897f3d1155796c15a5240c89ce1555169cc0abb6c105dc13db51211ad5e",
+          "Program.java": "304010d5acd7fabb40560f2ac810d3ed4164c701627a29d6f278b497054eeff1",
+          "Stage.java": "93134a39f515b8c964a164e63c204a1ebfd42715a29cd7e40dce1fdb9b32524f"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ]
+}

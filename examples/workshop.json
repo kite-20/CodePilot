@@ -1,0 +1,21 @@
+{
+  "fixture": "workshop",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71",
+    "Enrol.java": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Enrol example 0: expected false, got true\n\tat EnrolTest.main(EnrolTest.java:4)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

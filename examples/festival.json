@@ -1,0 +1,23 @@
+{
+  "mode": "isolated_original",
+  "fixture": "festival",
+  "model_called": false,
+  "source_hashes": {
+    "FestivalTest.java": "800f1897f3d1155796c15a5240c89ce1555169cc0abb6c105dc13db51211ad5e",
+    "Festival.java": "1eb592e5bbed32a09a1771c282979201bb5a7bebddbd0b38ea900fe61805158b",
+    "Program.java": "304010d5acd7fabb40560f2ac810d3ed4164c701627a29d6f278b497054eeff1",
+    "Stage.java": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 35, got 40\n\tat FestivalTest.main(FestivalTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

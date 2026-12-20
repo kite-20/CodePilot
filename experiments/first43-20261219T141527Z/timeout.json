@@ -1,0 +1,9 @@
+{
+  "fixture": "couponweek",
+  "stage": "Docker boundary probe before baseline",
+  "error": "TimeoutError: Docker deadline reached; cleanup requested",
+  "timeout_seconds": 23,
+  "candidate_ran": false,
+  "model_calls": 0,
+  "source": "recorded from first43.py process traceback; partial audit preserved"
+}

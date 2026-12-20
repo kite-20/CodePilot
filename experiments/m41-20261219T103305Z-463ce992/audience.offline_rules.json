@@ -1,0 +1,9 @@
+{
+  "fixture": "audience",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "集合和字符串规范化",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

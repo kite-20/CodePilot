@@ -1,0 +1,228 @@
+{
+  "fixture": "loan",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "EquipmentTest.java": "391b6de13d87f99310ecce9cccda720d9ac66244aa42edcd3f4afcbf43036818",
+    "Equipment.java": "53fe3ac9ec8333e71eb6fbea96c178f60fb27ae6f4ee48ff05a0ef30f649d7e9"
+  },
+  "frames": {
+    "EquipmentTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "EquipmentTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Equipment.transition(java.lang.String,java.lang.String)",
+      "expression": "Equipment.transition(\"BROKEN\", \"back\")",
+      "role": "guard",
+      "arguments": {
+        "state": "\"BROKEN\"",
+        "action": "\"back\""
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Equipment.transition(java.lang.String,java.lang.String)",
+      "file": "fixtures/loan/Equipment.java",
+      "start_line": 2,
+      "end_line": 6,
+      "source": "return state;",
+      "evidence_line": 5,
+      "score": 15.75,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "EquipmentTest.main(java.lang.String[]):5 → Equipment.transition(java.lang.String,java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "EquipmentTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Equipment.transition(java.lang.String,java.lang.String)",
+              "expression": "Equipment.transition(\"BROKEN\", \"back\")",
+              "role": "guard",
+              "arguments": {
+                "state": "\"BROKEN\"",
+                "action": "\"back\""
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "state": "\"BROKEN\"",
+            "action": "\"back\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "CONDITIONAL_AND"
+        ]
+      ],
+      "returns": [
+        3,
+        4,
+        5
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Equipment.transition(java.lang.String,java.lang.String)",
+      "file": "fixtures/loan/Equipment.java",
+      "start_line": 2,
+      "end_line": 6,
+      "source": "return state;",
+      "evidence_line": 5,
+      "score": 15.75,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "EquipmentTest.main(java.lang.String[]):5 → Equipment.transition(java.lang.String,java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "EquipmentTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Equipment.transition(java.lang.String,java.lang.String)",
+              "expression": "Equipment.transition(\"BROKEN\", \"back\")",
+              "role": "guard",
+              "arguments": {
+                "state": "\"BROKEN\"",
+                "action": "\"back\""
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "state": "\"BROKEN\"",
+            "action": "\"back\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "CONDITIONAL_AND"
+        ]
+      ],
+      "returns": [
+        3,
+        4,
+        5
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1828,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Equipment.transition(java.lang.String,java.lang.String)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1163,
+      "prompt_sha256": "0da2aa82c1f8c659113b72d70fb8de8c6578d70f7a396b841d95f72c3487ef9f"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Equipment.transition(java.lang.String,java.lang.String)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 877,
+      "prompt_sha256": "a117c304b1934463ad6ca45b4ec95f6559926263ad10b6588d3f56130ea32d16",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Equipment.transition(java.lang.String,java.lang.String)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 877,
+      "prompt_sha256": "a117c304b1934463ad6ca45b4ec95f6559926263ad10b6588d3f56130ea32d16",
+      "stop": "no_editable_target"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "streak",
+  "model_called": false,
+  "problem": "true 表示当天完成训练。返回最长连续完成天数，休息日打断连续，空序列返回 0。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Training case 0: expected 2, got 3\n\tat TrainingTest.main(TrainingTest.java:7)",
+  "visible_source_hashes": {
+    "TrainingTest.java": "434e43fe9e7285fb987f470a661cd78053b74c9bce1843f4ca3f7412e3417512",
+    "Training.java": "6734186a4110a6944e6dfb389f9c3769d7538ca81df8cdf191ea33a0b4b52ceb"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/streak/Training.java",
+      "method": "Training.longest(boolean[])",
+      "start_line": 2,
+      "end_line": 10,
+      "evidence_line": 3,
+      "source": "int run = 0, best = 0;",
+      "trace": [
+        "TrainingTest.main(java.lang.String[]):7",
+        "L5 → Training.longest(boolean[])"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达",
+        "与业务说明共有常量：0"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1469
+}

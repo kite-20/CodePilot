@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 0: expected true, got false\n\tat RenewalTest.main(RenewalTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 3: expected true, got false\n\tat RenewalRegression.main(RenewalRegression.java:19)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "RenewalTest.java": "4d12eab63b30b3d851c2d249068ee49cfeac0492125236f3e21adc3e2e67d97c",
+      "Renewal.java": "0385914b01e7bc8570481be1fe80a5c14e773b50e0472c86cf3874fbbfb1fb3f",
+      "RenewalRegression.java": "75ce2266bb7af0f7446631af21902cb4cace8c195fbce7936382f83ab8217eeb"
+    },
+    "elapsed_ms": 1735
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "RenewalTest.java": "4d12eab63b30b3d851c2d249068ee49cfeac0492125236f3e21adc3e2e67d97c",
+      "Renewal.java": "fbe8427251e19b098a7f46ed4d1abad797cd435ffa3a7c4dad3294ecf960a03c",
+      "RenewalRegression.java": "75ce2266bb7af0f7446631af21902cb4cace8c195fbce7936382f83ab8217eeb"
+    },
+    "elapsed_ms": 1625
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 4: expected false, got true\n\tat RenewalRegression.main(RenewalRegression.java:23)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "RenewalTest.java": "4d12eab63b30b3d851c2d249068ee49cfeac0492125236f3e21adc3e2e67d97c",
+      "Renewal.java": "22eedf5a058c5141b3d10d316cc2194a9eb98c9a32f01fb94d5057abaab2a549",
+      "RenewalRegression.java": "75ce2266bb7af0f7446631af21902cb4cace8c195fbce7936382f83ab8217eeb"
+    },
+    "elapsed_ms": 1797
+  }
+}

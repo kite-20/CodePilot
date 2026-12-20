@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "duration",
+  "model_called": false,
+  "source_hashes": {
+    "PlaybackTest.java": "af3604c5008f6256fe9fbd6c65e0e7b1d210b3cecf1e354a1436f43189e3b0c7",
+    "Playback.java": "e50b476b45cae413354dd08d4d1175d07daf514ff3e4062f1548988af457d5db"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: 125 seconds: expected 2 minutes, got 1\n\tat PlaybackTest.main(PlaybackTest.java:5)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

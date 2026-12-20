@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "rain",
+  "model_called": false,
+  "source_hashes": {
+    "RainfallTest.java": "e14baafb9b115d6159db9356f3a94d5d5a44ba6f2be65471e71f38cff5d1f927",
+    "Rainfall.java": "fdaab124e924a9ffc609ae69df40ea4effc636a6dafbb555bf47eb33b4ad2d31"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Rainfall case 0: expected 6, got 4\n\tat RainfallTest.main(RainfallTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Unload example 0: expected true, got false\n\tat UnloadTest.main(UnloadTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Unload example 0: expected true, got false\n\tat UnloadRegression.main(UnloadRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 1906,
+    "hashes": {
+      "UnloadTest.java": "2cfb749ab9f6532df5dc23c20af97cedd9751ef1f9fe709bf4da4bed607e7ca1",
+      "Cooling.java": "8f5b78e940505a51655d22af2c3a749382403eecc5250519663078f00013fc4a",
+      "Sensors.java": "d44b6b5bc3d3b2716390495f381d4b9267d17c290bdf5cb9ff1a393313ab2bb0",
+      "Unload.java": "2eb1462b8905987777d2a6eb95dbbd19363dac71f005ecf99b3576a007b7f2b9",
+      "UnloadRegression.java": "83c90a0986ba63b4412668e394f79f85d1f3f3c88ef89a9b3267f35d3320363e"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 1813,
+    "hashes": {
+      "UnloadTest.java": "2cfb749ab9f6532df5dc23c20af97cedd9751ef1f9fe709bf4da4bed607e7ca1",
+      "Cooling.java": "2ff9de85ee7981a86c1fd921d92378de44d5f15f26a7597ccca935f7a52c2343",
+      "Sensors.java": "d44b6b5bc3d3b2716390495f381d4b9267d17c290bdf5cb9ff1a393313ab2bb0",
+      "Unload.java": "2eb1462b8905987777d2a6eb95dbbd19363dac71f005ecf99b3576a007b7f2b9",
+      "UnloadRegression.java": "83c90a0986ba63b4412668e394f79f85d1f3f3c88ef89a9b3267f35d3320363e"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Unload example 1: expected true, got false\n\tat UnloadRegression.main(UnloadRegression.java:9)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 1812,
+    "hashes": {
+      "UnloadTest.java": "2cfb749ab9f6532df5dc23c20af97cedd9751ef1f9fe709bf4da4bed607e7ca1",
+      "Cooling.java": "b7fc988a5cd663c611b23cc072ec3ac70c4ead490aded1fc358854fd07a4e28e",
+      "Sensors.java": "d44b6b5bc3d3b2716390495f381d4b9267d17c290bdf5cb9ff1a393313ab2bb0",
+      "Unload.java": "2eb1462b8905987777d2a6eb95dbbd19363dac71f005ecf99b3576a007b7f2b9",
+      "UnloadRegression.java": "83c90a0986ba63b4412668e394f79f85d1f3f3c88ef89a9b3267f35d3320363e"
+    }
+  }
+}

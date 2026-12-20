@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: humidity 85: expected true, got false\n\tat HumidityTest.main(HumidityTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: humidity mismatch at 0\n\tat HumidityRegression.main(HumidityRegression.java:6)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "HumidityTest.java": "392d56953ef5d209c9468215cf2e6882def6711c51c06eb94e19bfe7f15cebef",
+      "Humidity.java": "851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a",
+      "HumidityRegression.java": "2dbf80533ce1180f9bbe6774458274d80f8891dab08868b14787fd844f4117a1"
+    },
+    "elapsed_ms": 1969
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "HumidityTest.java": "392d56953ef5d209c9468215cf2e6882def6711c51c06eb94e19bfe7f15cebef",
+      "Humidity.java": "863cdd5240fac0e328e32e3f0988f8d613c95114e6fd01338d1ac52b0637eced",
+      "HumidityRegression.java": "2dbf80533ce1180f9bbe6774458274d80f8891dab08868b14787fd844f4117a1"
+    },
+    "elapsed_ms": 1828
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: humidity mismatch at 80\n\tat HumidityRegression.main(HumidityRegression.java:6)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "HumidityTest.java": "392d56953ef5d209c9468215cf2e6882def6711c51c06eb94e19bfe7f15cebef",
+      "Humidity.java": "bfb3ed8a8492fe8b1ed2bd68e8f916fb0161df9917ec34fb5696d1b6d654dd91",
+      "HumidityRegression.java": "2dbf80533ce1180f9bbe6774458274d80f8891dab08868b14787fd844f4117a1"
+    },
+    "elapsed_ms": 1781
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "fixture": "dispatch",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "布尔组合",
+  "accepted": false,
+  "provider": "qwen2:1.5b"
+}

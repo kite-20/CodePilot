@@ -1,0 +1,907 @@
+{
+  "accepted": true,
+  "accepted_attempt": 1,
+  "arm": "C",
+  "attempts": [
+    {
+      "base": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 390,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 246,
+        "output_tokens": 6,
+        "prompt": "修复 Java。位置按1起编号：[文件,行,偏移,原文]。候选：[choice,位置编号,替换文本]。只选一项，返回 JSON，0 放弃。\n{\"业务\":\"电子书架列出已发布作品中的电子版或试读本。未发布的一律不展示。参数依次表示电子版、试读本、已发布。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Bookshelf(true, false, false) expected false, got true\",\"静态调用\":[\"Bookshelf.list(true, false, false)\"],\"源码\":{\"Bookshelf.list(boolean,boolean,boolean)\":\"    static boolean list(boolean digital, boolean preview, boolean released) {\\n        return digital || preview && released;\\n    }\"},\"位置\":[[\"Bookshelf.java\",3,117,\"digital || preview && released\"],[\"Bookshelf.java\",3,128,\"preview && released\"]],\"候选\":[[1,1,\"digital && (preview && released)\"],[2,1,\"(digital || preview) && released\"],[3,2,\"preview || released\"]]}",
+        "prompt_sha256": "ee8c66a66e2b90664b68a6af3183996cbc985ddd2e881e75bdf38bacdb20d904",
+        "received": true,
+        "response": "{\"choice\":2}",
+        "role": "proposal",
+        "total_ns": 387880600,
+        "wire_sha256": "631afe7bf3dd8a2e3a398db4a233bb2e334cf802c25d794f1c4c4d79f53bae7b"
+      },
+      "canonical_choice": 2,
+      "choice": 2,
+      "diff": "--- a/fixtures/bookshelf/Bookshelf.java\n+++ b/fixtures/bookshelf/Bookshelf.java\n@@ -1,5 +1,5 @@\n final class Bookshelf {\n     static boolean list(boolean digital, boolean preview, boolean released) {\n-        return digital || preview && released;\n+        return (digital || preview) && released;\n     }\n }\n",
+      "edit": "(digital || preview) && released",
+      "file": "Bookshelf.java",
+      "ids": [
+        "90cc25b23081eb09750eb58afe4d6afe81a6892a301b1ae6593d46a24543c9c6",
+        "e0cd0ed04fbacc0c9ccbbd2026643420635677e72aad43ca5d0005b0c837e4ad",
+        "dd4cc82ff68ec88487a4ca29e4f1049c4bbfeecda46f5bbcdbcd4575217f6ac3"
+      ],
+      "node_id": "e0cd0ed04fbacc0c9ccbbd2026643420635677e72aad43ca5d0005b0c837e4ad",
+      "number": 1,
+      "probe": {
+        "mismatches": [],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\nfalse\ntrue"
+          }
+        }
+      },
+      "proposal_sha256": "9538c075e47b680fae023c200689c37091bb1a11c03e06ee4ceb7c9d3e04d652",
+      "raw": "{\"choice\":2}",
+      "request_digest": "631afe7bf3dd8a2e3a398db4a233bb2e334cf802c25d794f1c4c4d79f53bae7b",
+      "role": "proposal",
+      "selection": {
+        "bytes": 918,
+        "ids": [
+          "90cc25b23081eb09750eb58afe4d6afe81a6892a301b1ae6593d46a24543c9c6",
+          "e0cd0ed04fbacc0c9ccbbd2026643420635677e72aad43ca5d0005b0c837e4ad",
+          "dd4cc82ff68ec88487a4ca29e4f1049c4bbfeecda46f5bbcdbcd4575217f6ac3"
+        ],
+        "included": [
+          "Bookshelf.list(boolean,boolean,boolean)"
+        ]
+      },
+      "source": "model",
+      "updated": "d8ef6583372e14f594a666913027c6108d12e07744592e67e652933ad56a486a",
+      "verification": {
+        "hashes": {
+          "Bookshelf.java": "d8ef6583372e14f594a666913027c6108d12e07744592e67e652933ad56a486a",
+          "BookshelfRegression.java": "52091167f7e7b8469fb5792d658dc58066f2dd3091994809887866a5263ad041",
+          "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Bookshelf.java": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "BookshelfRegression.java": "52091167f7e7b8469fb5792d658dc58066f2dd3091994809887866a5263ad041",
+      "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Bookshelf(true, false, false) expected false, got true\n\tat BookshelfTest.main(BookshelfTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: edition 4\n\tat BookshelfRegression.main(BookshelfRegression.java:5)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797692654248,
+  "display": [
+    {
+      "after": "digital && (preview && released)",
+      "base": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "before": "digital || preview && released",
+      "end": 147,
+      "file": "Bookshelf.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Bookshelf.list(boolean,boolean,boolean)",
+      "node_id": "90cc25b23081eb09750eb58afe4d6afe81a6892a301b1ae6593d46a24543c9c6",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "digital:boolean@48,preview:boolean@65,released:boolean@82",
+      "start": 117,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(digital || preview) && released",
+      "base": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "before": "digital || preview && released",
+      "end": 147,
+      "file": "Bookshelf.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Bookshelf.list(boolean,boolean,boolean)",
+      "node_id": "e0cd0ed04fbacc0c9ccbbd2026643420635677e72aad43ca5d0005b0c837e4ad",
+      "operation": "regroup",
+      "parameter": "left",
+      "scope": "digital:boolean@48,preview:boolean@65,released:boolean@82",
+      "start": 117,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "preview || released",
+      "base": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "before": "preview && released",
+      "end": 147,
+      "file": "Bookshelf.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Bookshelf.list(boolean,boolean,boolean)",
+      "node_id": "dd4cc82ff68ec88487a4ca29e4f1049c4bbfeecda46f5bbcdbcd4575217f6ac3",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "digital:boolean@48,preview:boolean@65,released:boolean@82",
+      "start": 128,
+      "type": "BOOLEAN"
+    }
+  ],
+  "elapsed_ms": 13267,
+  "experiment_key": "672f9f9b684c240e20a798c75177811c8eb6a6e4a4e2bc428ce074879c7dcc35",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Bookshelf(true, false, false) expected false, got true\n\tat BookshelfTest.main(BookshelfTest.java:4)",
+  "fixture": "bookshelf",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/bookshelf/Bookshelf.java",
+        "method": "Bookshelf.list(boolean,boolean,boolean)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_OR"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "digital": "true",
+                  "preview": "false",
+                  "released": "false"
+                },
+                "callee": "Bookshelf.list(boolean,boolean,boolean)",
+                "caller": "BookshelfTest.main(java.lang.String[])",
+                "expression": "Bookshelf.list(true, false, false)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "digital": "true",
+              "preview": "false",
+              "released": "false"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 10.75,
+        "shared_numbers": [],
+        "source": "return digital || preview && released;",
+        "start_line": 2,
+        "trace": [
+          "BookshelfTest.main(java.lang.String[]):3 → Bookshelf.list(boolean,boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "digital": "true",
+          "preview": "false",
+          "released": "false"
+        },
+        "callee": "Bookshelf.list(boolean,boolean,boolean)",
+        "caller": "BookshelfTest.main(java.lang.String[])",
+        "expression": "Bookshelf.list(true, false, false)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1203,
+    "fixture": "bookshelf",
+    "frames": {
+      "BookshelfTest.main(java.lang.String[])": 4
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/bookshelf/Bookshelf.java",
+        "method": "Bookshelf.list(boolean,boolean,boolean)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_OR"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "digital": "true",
+                  "preview": "false",
+                  "released": "false"
+                },
+                "callee": "Bookshelf.list(boolean,boolean,boolean)",
+                "caller": "BookshelfTest.main(java.lang.String[])",
+                "expression": "Bookshelf.list(true, false, false)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "digital": "true",
+              "preview": "false",
+              "released": "false"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 10.75,
+        "shared_numbers": [],
+        "source": "return digital || preview && released;",
+        "start_line": 2,
+        "trace": [
+          "BookshelfTest.main(java.lang.String[]):3 → Bookshelf.list(boolean,boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Bookshelf.java": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6"
+    }
+  },
+  "menu": [
+    {
+      "after": "digital && (preview && released)",
+      "base": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "before": "digital || preview && released",
+      "end": 147,
+      "file": "Bookshelf.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Bookshelf.list(boolean,boolean,boolean)",
+      "node_id": "90cc25b23081eb09750eb58afe4d6afe81a6892a301b1ae6593d46a24543c9c6",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "digital:boolean@48,preview:boolean@65,released:boolean@82",
+      "start": 117,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(digital || preview) && released",
+      "base": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "before": "digital || preview && released",
+      "end": 147,
+      "file": "Bookshelf.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Bookshelf.list(boolean,boolean,boolean)",
+      "node_id": "e0cd0ed04fbacc0c9ccbbd2026643420635677e72aad43ca5d0005b0c837e4ad",
+      "operation": "regroup",
+      "parameter": "left",
+      "scope": "digital:boolean@48,preview:boolean@65,released:boolean@82",
+      "start": 117,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "preview || released",
+      "base": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "before": "preview && released",
+      "end": 147,
+      "file": "Bookshelf.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Bookshelf.list(boolean,boolean,boolean)",
+      "node_id": "dd4cc82ff68ec88487a4ca29e4f1049c4bbfeecda46f5bbcdbcd4575217f6ac3",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "digital:boolean@48,preview:boolean@65,released:boolean@82",
+      "start": 128,
+      "type": "BOOLEAN"
+    }
+  ],
+  "node_ids": [
+    "90cc25b23081eb09750eb58afe4d6afe81a6892a301b1ae6593d46a24543c9c6",
+    "e0cd0ed04fbacc0c9ccbbd2026643420635677e72aad43ca5d0005b0c837e4ad",
+    "dd4cc82ff68ec88487a4ca29e4f1049c4bbfeecda46f5bbcdbcd4575217f6ac3"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "电子书架列出已发布作品中的电子版或试读本。未发布的一律不展示。参数依次表示电子版、试读本、已发布。",
+  "provider": "qwen2:1.5b",
+  "reason": "both_suites_passed",
+  "rev": 12,
+  "rotation": 0,
+  "samples": {
+    "rejected": [],
+    "verified": [
+      {
+        "args": [
+          false,
+          false,
+          true
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          true,
+          true,
+          false
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          false,
+          true,
+          true
+        ],
+        "expected": true
+      }
+    ]
+  },
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797692654272,
+  "state": "SUCCEEDED",
+  "strategy": "c3727de1e4a4172ed91a230974aed625fdbd275866d2683296934ba252cd93cd",
+  "task_id": "241e8c9569d341c9b26e291f636e228c",
+  "updated_ms": 1797692667538,
+  "usage": {
+    "attempts": 1,
+    "calls": 1,
+    "charged_tokens": 252,
+    "input_tokens": 246,
+    "known_input": 246,
+    "known_output": 6,
+    "output_tokens": 6,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/bookshelf.json": "53ecddd2a241a02983892c39ec9c9dcae99ceba4ad6aaa725ca9d0d3b08a2f50",
+      "fixtures/bookshelf/README.md": "90fd26b4d6128849ceed1f8ad9deda2ea680747ede847e117a2ca6ec67729a7b",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Bookshelf.java": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "BookshelfRegression.java": "52091167f7e7b8469fb5792d658dc58066f2dd3091994809887866a5263ad041",
+      "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "af762e0901e46a53b219ad54fc6cb985a9aea06e40054529f8c67ffded6d8b2f",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797692654248,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 14984,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692654319,
+      "elapsed_ms": 48,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 14984,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692655554,
+      "elapsed_ms": 1283,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 14984,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692655605,
+      "elapsed_ms": 1333,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 14984,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692656913,
+      "elapsed_ms": 2642,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "ee8c66a66e2b90664b68a6af3183996cbc985ddd2e881e75bdf38bacdb20d904",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692657319,
+      "elapsed_ms": 3048,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "node": "e0cd0ed04fbacc0c9ccbbd2026643420635677e72aad43ca5d0005b0c837e4ad",
+      "pid": 14984,
+      "position": 2,
+      "seq": 6,
+      "source": "model",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 252,
+        "input_tokens": 246,
+        "known_input": 246,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692658551,
+      "elapsed_ms": 4283,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 7,
+      "sha256": "d8ef6583372e14f594a666913027c6108d12e07744592e67e652933ad56a486a",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 252,
+        "input_tokens": 246,
+        "known_input": 246,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692658591,
+      "elapsed_ms": 4319,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 252,
+        "input_tokens": 246,
+        "known_input": 246,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692663433,
+      "elapsed_ms": 9161,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 14984,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 252,
+        "input_tokens": 246,
+        "known_input": 246,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692663492,
+      "elapsed_ms": 9220,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 252,
+        "input_tokens": 246,
+        "known_input": 246,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692667396,
+      "elapsed_ms": 13126,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "passed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 252,
+        "input_tokens": 246,
+        "known_input": 246,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692667538,
+      "elapsed_ms": 13267,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "seq": 12,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 252,
+        "input_tokens": 246,
+        "known_input": 246,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "1e8ac0ee388209202621dcad43be1ba76f878d24654664329e28152c05f3c50b",
+      "at_ms": 1797692661218,
+      "receipt": {
+        "hashes": {
+          "Bookshelf.java": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+          "BookshelfRegression.java": "52091167f7e7b8469fb5792d658dc58066f2dd3091994809887866a5263ad041",
+          "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Bookshelf(true, false, false) expected false, got true\n\tat BookshelfTest.main(BookshelfTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: edition 4\n\tat BookshelfRegression.main(BookshelfRegression.java:5)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "probe",
+      "binding": "e4a27dfb7e869cd6db50f31d2ad36e6d33331b9823e3b529734a07972a219a38",
+      "at_ms": 1797692663553,
+      "receipt": {
+        "mismatches": [],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\nfalse\ntrue"
+          }
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "kind": "judge",
+      "binding": "d397d2984612ac1987b7dfe5166e4575515390c1b3345a32010426ca8eba7af9",
+      "at_ms": 1797692665450,
+      "receipt": {
+        "hashes": {
+          "Bookshelf.java": "d8ef6583372e14f594a666913027c6108d12e07744592e67e652933ad56a486a",
+          "BookshelfRegression.java": "52091167f7e7b8469fb5792d658dc58066f2dd3091994809887866a5263ad041",
+          "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ]
+}

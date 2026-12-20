@@ -1,0 +1,23 @@
+{
+  "mode": "isolated_original",
+  "fixture": "shippingday",
+  "model_called": false,
+  "source_hashes": {
+    "DeliveryTest.java": "50849a71299cbc260d5ae88422a9535af8e669854fb70598df8b8511a53559b6",
+    "CalendarRule.java": "b05a8d0fdf3dd2f80729c49d677b46c7ea50ffedefb6ad06e57f07311b4c63a1",
+    "Delivery.java": "aaf610bfa2bac5a9144767510b1438678b0a5bd0cfed71d633a41976422b1717",
+    "Schedule.java": "15c2ebe19394dca18ef261eec44a24925198cecfb81960847b44ddb12a9b3759"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Delivery case 0: expected Hold, got Ship\n\tat DeliveryTest.main(DeliveryTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

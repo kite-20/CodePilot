@@ -1,0 +1,8 @@
+{
+  "file": "Basket.java",
+  "method": "Basket.net(java.lang.String[],int[])",
+  "before": "result.put(items[i], changes[i]);",
+  "reference": "result.merge(items[i], changes[i], Integer::sum);",
+  "mutant": "result.merge(items[i], Math.abs(changes[i]), Integer::sum);",
+  "alternative": "用 getOrDefault 取旧值再加本次变化。"
+}

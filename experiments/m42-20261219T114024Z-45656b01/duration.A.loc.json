@@ -1,0 +1,55 @@
+{
+  "fixture": "duration",
+  "mode": "original",
+  "visible_source_hashes": {
+    "PlaybackTest.java": "af3604c5008f6256fe9fbd6c65e0e7b1d210b3cecf1e354a1436f43189e3b0c7",
+    "Playback.java": "e50b476b45cae413354dd08d4d1175d07daf514ff3e4062f1548988af457d5db"
+  },
+  "frames": {
+    "PlaybackTest.main(java.lang.String[])": 5
+  },
+  "pool": [
+    {
+      "method": "Playback.wholeMinutes(int)",
+      "file": "fixtures/duration/Playback.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/duration/Playback.java",
+      "method": "Playback.wholeMinutes(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return seconds / 100;",
+      "trace": [
+        "PlaybackTest.main(java.lang.String[]):5",
+        "L3 → Playback.wholeMinutes(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1125,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Playback.wholeMinutes(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1026,
+      "prompt_sha256": "db834e705ff5dabf6988060cc8a39ed468225b6e6262fd562c8ceb6df4cbe2be"
+    }
+  }
+}

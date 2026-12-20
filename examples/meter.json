@@ -1,0 +1,23 @@
+{
+  "fixture": "meter",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "SavingTest.java": "21a5b3f14bf0d433aa4be7f72e15dd8693c83ce9dd163663f022c2829a43a8bf",
+    "Credits.java": "e72b38e0c8366b95390a4e4a4ee7416c83e67a31cc02576d4f28074886cbfa94",
+    "History.java": "513897d6e0a1ef1aebd31deef11fd2a210dec50ba72225f4a6b010436e3a5dd1",
+    "Saving.java": "a88b39e4bc1b1b6163aa240bf489f915f182d28df8eb1a59802e8000feeace02"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Saving example 0: expected 2, got 1\n\tat SavingTest.main(SavingTest.java:5)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

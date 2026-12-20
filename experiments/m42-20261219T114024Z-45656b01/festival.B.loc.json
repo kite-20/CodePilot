@@ -1,0 +1,613 @@
+{
+  "fixture": "festival",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "FestivalTest.java": "800f1897f3d1155796c15a5240c89ce1555169cc0abb6c105dc13db51211ad5e",
+    "Festival.java": "1eb592e5bbed32a09a1771c282979201bb5a7bebddbd0b38ea900fe61805158b",
+    "Program.java": "304010d5acd7fabb40560f2ac810d3ed4164c701627a29d6f278b497054eeff1",
+    "Stage.java": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80"
+  },
+  "frames": {
+    "FestivalTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "FestivalTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Festival.finish(java.lang.String)",
+      "expression": "Festival.finish(\"10,20\")",
+      "role": "guard",
+      "arguments": {
+        "program": "\"10,20\""
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Festival.finish(java.lang.String)",
+      "line": 4,
+      "callee": "Stage.runtime(int[])",
+      "expression": "Stage.runtime(Program.parse(program))",
+      "role": "return",
+      "arguments": {
+        "minutes": "Program.parse(\"10,20\")"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Festival.finish(java.lang.String)",
+      "line": 4,
+      "callee": "Program.parse(java.lang.String)",
+      "expression": "Program.parse(program)",
+      "role": "return",
+      "arguments": {
+        "text": "\"10,20\""
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Stage.runtime(int[])",
+      "file": "fixtures/festival/Stage.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return sum + minutes.length * 5;",
+      "evidence_line": 4,
+      "score": 14.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)",
+        "Festival.finish(java.lang.String):4 → Stage.runtime(int[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FestivalTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Festival.finish(java.lang.String)",
+              "expression": "Festival.finish(\"10,20\")",
+              "role": "guard",
+              "arguments": {
+                "program": "\"10,20\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Festival.finish(java.lang.String)",
+              "line": 4,
+              "callee": "Stage.runtime(int[])",
+              "expression": "Stage.runtime(Program.parse(program))",
+              "role": "return",
+              "arguments": {
+                "minutes": "Program.parse(\"10,20\")"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "minutes": "Program.parse(\"10,20\")"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "4",
+          "sum",
+          "3",
+          "return"
+        ]
+      ],
+      "operations": [
+        [
+          4,
+          "PLUS"
+        ],
+        [
+          4,
+          "MULTIPLY"
+        ]
+      ],
+      "returns": [
+        4
+      ],
+      "shared_numbers": [
+        "5"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Program.parse(java.lang.String)",
+      "file": "fixtures/festival/Program.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return java.util.Arrays.stream(text.split(\",\")).mapToInt(Integer::parseInt).toArray();",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)",
+        "Festival.finish(java.lang.String):4 → Program.parse(java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FestivalTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Festival.finish(java.lang.String)",
+              "expression": "Festival.finish(\"10,20\")",
+              "role": "guard",
+              "arguments": {
+                "program": "\"10,20\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Festival.finish(java.lang.String)",
+              "line": 4,
+              "callee": "Program.parse(java.lang.String)",
+              "expression": "Program.parse(program)",
+              "role": "return",
+              "arguments": {
+                "text": "\"10,20\""
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "text": "\"10,20\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Festival.finish(java.lang.String)",
+      "file": "fixtures/festival/Festival.java",
+      "start_line": 2,
+      "end_line": 6,
+      "source": "return runtime;",
+      "evidence_line": 5,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FestivalTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Festival.finish(java.lang.String)",
+              "expression": "Festival.finish(\"10,20\")",
+              "role": "guard",
+              "arguments": {
+                "program": "\"10,20\""
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "program": "\"10,20\""
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "5",
+          "runtime",
+          "4",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        5
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Stage.runtime(int[])",
+      "file": "fixtures/festival/Stage.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return sum + minutes.length * 5;",
+      "evidence_line": 4,
+      "score": 14.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)",
+        "Festival.finish(java.lang.String):4 → Stage.runtime(int[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FestivalTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Festival.finish(java.lang.String)",
+              "expression": "Festival.finish(\"10,20\")",
+              "role": "guard",
+              "arguments": {
+                "program": "\"10,20\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Festival.finish(java.lang.String)",
+              "line": 4,
+              "callee": "Stage.runtime(int[])",
+              "expression": "Stage.runtime(Program.parse(program))",
+              "role": "return",
+              "arguments": {
+                "minutes": "Program.parse(\"10,20\")"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "minutes": "Program.parse(\"10,20\")"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "4",
+          "sum",
+          "3",
+          "return"
+        ]
+      ],
+      "operations": [
+        [
+          4,
+          "PLUS"
+        ],
+        [
+          4,
+          "MULTIPLY"
+        ]
+      ],
+      "returns": [
+        4
+      ],
+      "shared_numbers": [
+        "5"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Program.parse(java.lang.String)",
+      "file": "fixtures/festival/Program.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return java.util.Arrays.stream(text.split(\",\")).mapToInt(Integer::parseInt).toArray();",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)",
+        "Festival.finish(java.lang.String):4 → Program.parse(java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FestivalTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Festival.finish(java.lang.String)",
+              "expression": "Festival.finish(\"10,20\")",
+              "role": "guard",
+              "arguments": {
+                "program": "\"10,20\""
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Festival.finish(java.lang.String)",
+              "line": 4,
+              "callee": "Program.parse(java.lang.String)",
+              "expression": "Program.parse(program)",
+              "role": "return",
+              "arguments": {
+                "text": "\"10,20\""
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "text": "\"10,20\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Festival.finish(java.lang.String)",
+      "file": "fixtures/festival/Festival.java",
+      "start_line": 2,
+      "end_line": 6,
+      "source": "return runtime;",
+      "evidence_line": 5,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "FestivalTest.main(java.lang.String[]):5 → Festival.finish(java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FestivalTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Festival.finish(java.lang.String)",
+              "expression": "Festival.finish(\"10,20\")",
+              "role": "guard",
+              "arguments": {
+                "program": "\"10,20\""
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "program": "\"10,20\""
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "5",
+          "runtime",
+          "4",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        5
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1375,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Stage.runtime(int[])",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Program.parse(java.lang.String)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Festival.finish(java.lang.String)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1588,
+      "prompt_sha256": "b4b6ce41ce9ff070cb110b7e3c02aa4cf61999b15862e2ff0957288a2ddc30d0"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Stage.runtime(int[])",
+          "no legal target"
+        ],
+        [
+          "Program.parse(java.lang.String)",
+          "no legal target"
+        ],
+        [
+          "Festival.finish(java.lang.String)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 864,
+      "prompt_sha256": "d836baf16a1d453b049b9b0ce08efac9429c8a9ed0c76ec357e1e114afff7472",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Stage.runtime(int[])",
+          "no legal target"
+        ],
+        [
+          "Program.parse(java.lang.String)",
+          "no legal target"
+        ],
+        [
+          "Festival.finish(java.lang.String)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 864,
+      "prompt_sha256": "d836baf16a1d453b049b9b0ce08efac9429c8a9ed0c76ec357e1e114afff7472",
+      "stop": "no_editable_target"
+    }
+  }
+}

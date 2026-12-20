@@ -1,0 +1,36 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "gallery",
+  "model_called": false,
+  "problem": "小时为 0–23。夜展从 21 点开放，次日 5 点闭馆，闭馆时刻不接待。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: NightShow case 0: expected true, got false\n\tat NightShowTest.main(NightShowTest.java:7)",
+  "visible_source_hashes": {
+    "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18",
+    "NightShow.java": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/gallery/NightShow.java",
+      "method": "NightShow.open(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return hour >= 21 && hour < 5;",
+      "trace": [
+        "NightShowTest.main(java.lang.String[]):7",
+        "L5 → NightShow.open(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达",
+        "与业务说明共有常量：21、5"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1469
+}

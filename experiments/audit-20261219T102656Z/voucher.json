@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Invoice case 0: expected 90, got 88\n\tat InvoiceTest.main(InvoiceTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Invoice case 0: expected 74, got 72\n\tat InvoiceRegression.main(InvoiceRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "InvoiceTest.java": "2d3df4a732bda280fead2a643cb9792e3b9b19a2b3d344533772cc633b1199aa",
+      "Coupon.java": "412fef141b5369ada62b5b629a4bc39c4d78358154220b99929e35149c50b40b",
+      "Invoice.java": "f69e53c87808e330e5830878b2f473b369e7584cdea54945c89cf789e2d11835",
+      "Pricing.java": "ee66b6028970938e2bed9eec63a62e1ede02ec636a4b5965f7a5e530566d8740",
+      "InvoiceRegression.java": "464f9d531193d589f03e53bb5f079182e7846966b1b0bdf0471e9f23a43d5485"
+    },
+    "elapsed_ms": 1875
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "InvoiceTest.java": "2d3df4a732bda280fead2a643cb9792e3b9b19a2b3d344533772cc633b1199aa",
+      "Coupon.java": "c30544f4a4241935b4dda606f6931a8c268755b60b0bf0c079ed8657ad76a6c3",
+      "Invoice.java": "f69e53c87808e330e5830878b2f473b369e7584cdea54945c89cf789e2d11835",
+      "Pricing.java": "ee66b6028970938e2bed9eec63a62e1ede02ec636a4b5965f7a5e530566d8740",
+      "InvoiceRegression.java": "464f9d531193d589f03e53bb5f079182e7846966b1b0bdf0471e9f23a43d5485"
+    },
+    "elapsed_ms": 1734
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Invoice case 0: expected 74, got 70\n\tat InvoiceRegression.main(InvoiceRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "InvoiceTest.java": "2d3df4a732bda280fead2a643cb9792e3b9b19a2b3d344533772cc633b1199aa",
+      "Coupon.java": "0604bd251e8ba6d94679a380823d2b3d042d07802bbe39aa46286a972eacd860",
+      "Invoice.java": "f69e53c87808e330e5830878b2f473b369e7584cdea54945c89cf789e2d11835",
+      "Pricing.java": "ee66b6028970938e2bed9eec63a62e1ede02ec636a4b5965f7a5e530566d8740",
+      "InvoiceRegression.java": "464f9d531193d589f03e53bb5f079182e7846966b1b0bdf0471e9f23a43d5485"
+    },
+    "elapsed_ms": 1844
+  }
+}

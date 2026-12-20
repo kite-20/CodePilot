@@ -1,0 +1,21 @@
+{
+  "fixture": "bookshelf",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6",
+    "Bookshelf.java": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Bookshelf(true, false, false) expected false, got true\n\tat BookshelfTest.main(BookshelfTest.java:4)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

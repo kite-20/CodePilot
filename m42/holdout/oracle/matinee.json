@@ -1,0 +1,8 @@
+{
+  "file": "Groups.java",
+  "method": "Groups.index(int)",
+  "before": "return local / 6;",
+  "reference": "return (local - 1) / 6;",
+  "mutant": "return local / 7;",
+  "alternative": "可先算组数再减一。"
+}

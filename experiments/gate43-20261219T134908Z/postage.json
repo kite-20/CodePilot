@@ -1,0 +1,2175 @@
+{
+  "mode": "test_transport_not_model",
+  "trials": [
+    {
+      "runs": [
+        {
+          "pid": 24964,
+          "usage": {
+            "attempts": 2,
+            "calls": 2,
+            "charged_tokens": 30,
+            "input_tokens": 20,
+            "known_input": 20,
+            "known_output": 10,
+            "output_tokens": 10,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "FAILED"
+        }
+      ],
+      "requests": [
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: 501g: expected 600 cents, got 300\\\\n\\\\tat Check.check(Check.java:5)\\\\n\\\\tat Check.main(Check.java:11)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L11 check(501, 600) {'expected': '600', 'grams': '501'}\\\\nL3 Shipping.feeCents(grams) {'grams': '501'}\\\\n调用链:Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static int billableUnits(int grams) {\\\\n        if (grams <= 0) throw new IllegalArgumentException(\\\\\\\"positive weight required\\\\\\\");\\\\n        return grams / 500;\\\\n    }\\\", \\\"原行\\\": \\\"return grams / 500;\\\"}]}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (grams / [0-9]+|\\\\(grams [+-] [0-9]+\\\\) / [0-9]+|Math\\\\.ceilDiv\\\\(grams, [0-9]+\\\\));$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "7fdc780a852b674f3c89b11ea368dd51e0254d38f5866c6c5099715f74d17095",
+          "prompt_sha256": "1486b4ffc804b446e8b2f4bdab8278535d1b3fe5112876807602d16834a93efd",
+          "schema_sha256": "f85c6ae0cbf6f152136298357483635937349fc0ed4f12d1383e07160aea25b1",
+          "target_sha256": "d9a53c3722d5a0c0b50093532dff2f9ab121c00c11f8ce0b6d8ba14c04b22e80"
+        },
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: 501g: expected 600 cents, got 300\\\\n\\\\tat Check.check(Check.java:5)\\\\n\\\\tat Check.main(Check.java:11)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L11 check(501, 600) {'expected': '600', 'grams': '501'}\\\\nL3 Shipping.feeCents(grams) {'grams': '501'}\\\\n调用链:Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}\\\\n只读方法 Shipping.feeCents(int):\\\\n    static int feeCents(int grams) {\\\\n        return Math.multiplyExact(Parcel.billableUnits(grams), 300);\\\\n    }\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static int billableUnits(int grams) {\\\\n        if (grams <= 0) throw new IllegalArgumentException(\\\\\\\"positive weight required\\\\\\\");\\\\n        return grams / 500;\\\\n    }\\\", \\\"原行\\\": \\\"return grams / 500;\\\"}], \\\"上次提案\\\": \\\"return 1;\\\", \\\"反馈\\\": \\\"请返回一个不同于原行且合法的单行 return 语句。\\\"}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (grams / [0-9]+|\\\\(grams [+-] [0-9]+\\\\) / [0-9]+|Math\\\\.ceilDiv\\\\(grams, [0-9]+\\\\));$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "188fe09652af8a1e5483e3ffad3ff573128de27c95cb941a2e6e3ef87d49048f",
+          "prompt_sha256": "a2fbc683b9be7a5a770039186f0600ad2978af42eb97b827ac5c72b8f560ef11",
+          "schema_sha256": "f85c6ae0cbf6f152136298357483635937349fc0ed4f12d1383e07160aea25b1",
+          "target_sha256": "d9a53c3722d5a0c0b50093532dff2f9ab121c00c11f8ce0b6d8ba14c04b22e80"
+        }
+      ],
+      "task": {
+        "accepted": false,
+        "arm": "packed",
+        "attempts": [
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (grams / [0-9]+|\\(grams [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(grams, [0-9]+\\));$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: 501g: expected 600 cents, got 300\\n\\tat Check.check(Check.java:5)\\n\\tat Check.main(Check.java:11)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L11 check(501, 600) {'expected': '600', 'grams': '501'}\\nL3 Shipping.feeCents(grams) {'grams': '501'}\\n调用链:Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int billableUnits(int grams) {\\n        if (grams <= 0) throw new IllegalArgumentException(\\\"positive weight required\\\");\\n        return grams / 500;\\n    }\", \"原行\": \"return grams / 500;\"}]}",
+              "prompt_sha256": "1486b4ffc804b446e8b2f4bdab8278535d1b3fe5112876807602d16834a93efd",
+              "proposal": {
+                "after": "return 1;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 1;\"}",
+              "total_ns": null,
+              "wire_sha256": "7fdc780a852b674f3c89b11ea368dd51e0254d38f5866c6c5099715f74d17095"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 1,
+            "proposal_sha256": "1746c654b26141b80a9875efaf1c4dba821a3ac58391c34749eb60cea31ac4aa",
+            "raw": "{\"file\": \"Parcel.java\", \"line\": 4, \"base\": \"ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2\", \"before\": \"return grams / 500;\", \"after\": \"return 1;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L11 check(501, 600) {'expected': '600', 'grams': '501'}",
+                "L3 Shipping.feeCents(grams) {'grams': '501'}"
+              ],
+              "bytes": 1462,
+              "chain": [
+                "Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}"
+              ],
+              "headroom": 330,
+              "mandatory_bytes": 1179,
+              "omitted": [
+                [
+                  {
+                    "method": "Shipping.feeCents(int)",
+                    "reason": "ranked dependency, not a numbered edit"
+                  },
+                  "serialized budget"
+                ]
+              ],
+              "prompt_sha256": "1486b4ffc804b446e8b2f4bdab8278535d1b3fe5112876807602d16834a93efd",
+              "read_only": [],
+              "reserve": 240,
+              "targets": [
+                {
+                  "method": "Parcel.billableUnits(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1615
+            }
+          },
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (grams / [0-9]+|\\(grams [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(grams, [0-9]+\\));$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: 501g: expected 600 cents, got 300\\n\\tat Check.check(Check.java:5)\\n\\tat Check.main(Check.java:11)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L11 check(501, 600) {'expected': '600', 'grams': '501'}\\nL3 Shipping.feeCents(grams) {'grams': '501'}\\n调用链:Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}\\n只读方法 Shipping.feeCents(int):\\n    static int feeCents(int grams) {\\n        return Math.multiplyExact(Parcel.billableUnits(grams), 300);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int billableUnits(int grams) {\\n        if (grams <= 0) throw new IllegalArgumentException(\\\"positive weight required\\\");\\n        return grams / 500;\\n    }\", \"原行\": \"return grams / 500;\"}], \"上次提案\": \"return 1;\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+              "prompt_sha256": "a2fbc683b9be7a5a770039186f0600ad2978af42eb97b827ac5c72b8f560ef11",
+              "proposal": {
+                "after": "return 2;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 2;\"}",
+              "total_ns": null,
+              "wire_sha256": "188fe09652af8a1e5483e3ffad3ff573128de27c95cb941a2e6e3ef87d49048f"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 2,
+            "proposal_sha256": "1a693ac78810c80e594e7fa1a84268778989e9f95c2f761ca2f8efbef5d91f76",
+            "raw": "{\"file\": \"Parcel.java\", \"line\": 4, \"base\": \"ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2\", \"before\": \"return grams / 500;\", \"after\": \"return 2;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L11 check(501, 600) {'expected': '600', 'grams': '501'}",
+                "L3 Shipping.feeCents(grams) {'grams': '501'}"
+              ],
+              "bytes": 1723,
+              "chain": [
+                "Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}"
+              ],
+              "headroom": 69,
+              "mandatory_bytes": 1287,
+              "omitted": [],
+              "prompt_sha256": "a2fbc683b9be7a5a770039186f0600ad2978af42eb97b827ac5c72b8f560ef11",
+              "read_only": [
+                {
+                  "method": "Shipping.feeCents(int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                }
+              ],
+              "reserve": 0,
+              "targets": [
+                {
+                  "method": "Parcel.billableUnits(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1723
+            }
+          }
+        ],
+        "budget": "attempts",
+        "created_ms": 1797688180703,
+        "elapsed_ms": 1611,
+        "failure": "Exception in thread \"main\" java.lang.AssertionError: 501g: expected 600 cents, got 300\n\tat Check.check(Check.java:5)\n\tat Check.main(Check.java:11)",
+        "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+        "fixture": "postage",
+        "limits": {
+          "attempts": 2,
+          "calls": 2,
+          "operation": 45,
+          "seconds": 180,
+          "tokens": 5000
+        },
+        "location": {
+          "candidates": [
+            {
+              "definitions": [],
+              "end_line": 5,
+              "evidence_line": 4,
+              "file": "fixtures/postage/Parcel.java",
+              "method": "Parcel.billableUnits(int)",
+              "operations": [
+                [
+                  3,
+                  "LESS_THAN_EQUAL"
+                ],
+                [
+                  4,
+                  "DIVIDE"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "600",
+                        "grams": "501"
+                      },
+                      "callee": "Check.check(int,int)",
+                      "caller": "Check.main(java.lang.String[])",
+                      "expression": "check(501, 600)",
+                      "line": 11,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Shipping.feeCents(int)",
+                      "caller": "Check.check(int,int)",
+                      "expression": "Shipping.feeCents(grams)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Parcel.billableUnits(int)",
+                      "caller": "Shipping.feeCents(int)",
+                      "expression": "Parcel.billableUnits(grams)",
+                      "line": 3,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "grams": "501"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "decision +5",
+                "contract_literal +2",
+                "distance -0.75",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                4
+              ],
+              "role": "decision",
+              "score": 21.25,
+              "shared_numbers": [
+                "500"
+              ],
+              "source": "return grams / 500;",
+              "start_line": 2,
+              "trace": [
+                "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+                "Check.check(int,int):3 → Shipping.feeCents(int)",
+                "Shipping.feeCents(int):3 → Parcel.billableUnits(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 5,
+                "distance": -0.75,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/postage/Shipping.java",
+              "method": "Shipping.feeCents(int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "600",
+                        "grams": "501"
+                      },
+                      "callee": "Check.check(int,int)",
+                      "caller": "Check.main(java.lang.String[])",
+                      "expression": "check(501, 600)",
+                      "line": 11,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Shipping.feeCents(int)",
+                      "caller": "Check.check(int,int)",
+                      "expression": "Shipping.feeCents(grams)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "grams": "501"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "library_transform +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "transform",
+              "score": 7.5,
+              "shared_numbers": [
+                "300"
+              ],
+              "source": "return Math.multiplyExact(Parcel.billableUnits(grams), 300);",
+              "start_line": 2,
+              "trace": [
+                "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+                "Check.check(int,int):3 → Shipping.feeCents(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": 0,
+                "library_transform": 2,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "edges": [
+            {
+              "arguments": {
+                "expected": "600",
+                "grams": "501"
+              },
+              "callee": "Check.check(int,int)",
+              "caller": "Check.main(java.lang.String[])",
+              "expression": "check(501, 600)",
+              "line": 11,
+              "public": true,
+              "role": "statement",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "grams": "501"
+              },
+              "callee": "Shipping.feeCents(int)",
+              "caller": "Check.check(int,int)",
+              "expression": "Shipping.feeCents(grams)",
+              "line": 3,
+              "public": true,
+              "role": "guard",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "grams": "501"
+              },
+              "callee": "Parcel.billableUnits(int)",
+              "caller": "Shipping.feeCents(int)",
+              "expression": "Parcel.billableUnits(grams)",
+              "line": 3,
+              "public": false,
+              "role": "return",
+              "static_only": true
+            }
+          ],
+          "elapsed_ms": 1297,
+          "fixture": "postage",
+          "frames": {
+            "Check.check(int,int)": 5,
+            "Check.main(java.lang.String[])": 11
+          },
+          "mode": "flow-v2",
+          "pool": [
+            {
+              "definitions": [],
+              "end_line": 5,
+              "evidence_line": 4,
+              "file": "fixtures/postage/Parcel.java",
+              "method": "Parcel.billableUnits(int)",
+              "operations": [
+                [
+                  3,
+                  "LESS_THAN_EQUAL"
+                ],
+                [
+                  4,
+                  "DIVIDE"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "600",
+                        "grams": "501"
+                      },
+                      "callee": "Check.check(int,int)",
+                      "caller": "Check.main(java.lang.String[])",
+                      "expression": "check(501, 600)",
+                      "line": 11,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Shipping.feeCents(int)",
+                      "caller": "Check.check(int,int)",
+                      "expression": "Shipping.feeCents(grams)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Parcel.billableUnits(int)",
+                      "caller": "Shipping.feeCents(int)",
+                      "expression": "Parcel.billableUnits(grams)",
+                      "line": 3,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "grams": "501"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "decision +5",
+                "contract_literal +2",
+                "distance -0.75",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                4
+              ],
+              "role": "decision",
+              "score": 21.25,
+              "shared_numbers": [
+                "500"
+              ],
+              "source": "return grams / 500;",
+              "start_line": 2,
+              "trace": [
+                "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+                "Check.check(int,int):3 → Shipping.feeCents(int)",
+                "Shipping.feeCents(int):3 → Parcel.billableUnits(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 5,
+                "distance": -0.75,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/postage/Shipping.java",
+              "method": "Shipping.feeCents(int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "600",
+                        "grams": "501"
+                      },
+                      "callee": "Check.check(int,int)",
+                      "caller": "Check.main(java.lang.String[])",
+                      "expression": "check(501, 600)",
+                      "line": 11,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Shipping.feeCents(int)",
+                      "caller": "Check.check(int,int)",
+                      "expression": "Shipping.feeCents(grams)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "grams": "501"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "library_transform +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "transform",
+              "score": 7.5,
+              "shared_numbers": [
+                "300"
+              ],
+              "source": "return Math.multiplyExact(Parcel.billableUnits(grams), 300);",
+              "start_line": 2,
+              "trace": [
+                "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+                "Check.check(int,int):3 → Shipping.feeCents(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": 0,
+                "library_transform": 2,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "status": "candidates",
+          "uncertainties": [
+            "Static use-def and argument expressions, not runtime values."
+          ],
+          "visible_source_hashes": {
+            "Check.java": "d43acf2a2b7af81d35d1b9f498fb08c7f442dd4a7989b8800ee8fac9e1c8e84c",
+            "Parcel.java": "ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2",
+            "Shipping.java": "aac570cb09d7efc4611036fafe188d4694b79a4213cf11b56053d95a67948ef7"
+          }
+        },
+        "problem": "每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。",
+        "provider": "qwen2:1.5b",
+        "reason": "budget_exhausted",
+        "rev": 13,
+        "schema": "codepilot.m3.v1",
+        "server_version": "transport-double",
+        "started_ms": 1797688181052,
+        "state": "FAILED",
+        "strategy": "2c5b133afc9292b560f130b61b2edc7b22785a5897df542361c43615867aa644",
+        "task_id": "ca656132191741d58e6b9a49ff8686a7",
+        "updated_ms": 1797688182663,
+        "usage": {
+          "attempts": 2,
+          "calls": 2,
+          "charged_tokens": 30,
+          "input_tokens": 20,
+          "known_input": 20,
+          "known_output": 10,
+          "output_tokens": 10,
+          "unknown_calls": 0,
+          "verifications": 0
+        },
+        "versions": {
+          "config": "55f1c1925500932cea3c1bd3f0f7802ba67c6ae0aead9f29f8e9b41c5ffd48be",
+          "dependencies": {
+            "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+            "examples/postage.json": "3cf32d90c6f0c2a3a6bb54a74d103334b4173ce2ef193e317f5d10afd22e323b",
+            "fixtures/postage/README.md": "bd02c05a313d0987fe0f36dbeb2ea94bad2f9ed3feede693a09b758d8ddc6739",
+            "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+            "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+            "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+            "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+            "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+            "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+            "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+            "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+            "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+            "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+            "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+            "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+          },
+          "files": {
+            "Check.java": "2bc464d66ce04595bd8a6dc8bea22cf9126d22e5119252d95232b191562bc513",
+            "Parcel.java": "ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2",
+            "Shipping.java": "aac570cb09d7efc4611036fafe188d4694b79a4213cf11b56053d95a67948ef7"
+          },
+          "flags": [
+            "--pull=never",
+            "--rm",
+            "-i",
+            "--network=none",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--user=65534:65534",
+            "--cpus=1",
+            "--memory=384m",
+            "--memory-swap=384m",
+            "--pids-limit=64",
+            "--ulimit=nofile=256:256",
+            "--ulimit=core=0",
+            "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+            "--workdir=/tmp",
+            "--ipc=none",
+            "--log-driver=none",
+            "--entrypoint=/usr/bin/timeout"
+          ],
+          "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+          "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+          "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+          "options": {
+            "num_ctx": 2048,
+            "num_predict": 256,
+            "seed": 42,
+            "temperature": 0
+          },
+          "provider": "qwen2:1.5b",
+          "public": "96d0bea84f5a3e6fda2d8cca6969539c3ec50be02038de06b282402d9d3cd921",
+          "python": "3.12.0"
+        },
+        "events": [
+          {
+            "at_ms": 1797688180703,
+            "elapsed_ms": 0,
+            "event": "created",
+            "from": null,
+            "pid": 28812,
+            "seq": 1,
+            "to": "CREATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688181064,
+            "elapsed_ms": 12,
+            "event": "locate_start",
+            "from": "CREATED",
+            "pid": 24964,
+            "seq": 2,
+            "to": "LOCATING",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688182388,
+            "elapsed_ms": 1336,
+            "event": "location_saved",
+            "from": "LOCATING",
+            "pid": 24964,
+            "seq": 3,
+            "to": "LOCATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688182419,
+            "elapsed_ms": 1367,
+            "event": "attempt_started",
+            "from": "LOCATED",
+            "pid": 24964,
+            "seq": 4,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 1,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688182465,
+            "elapsed_ms": 1413,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 24964,
+            "prompt_sha256": "1486b4ffc804b446e8b2f4bdab8278535d1b3fe5112876807602d16834a93efd",
+            "seq": 5,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 2304,
+              "input_tokens": null,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688182478,
+            "elapsed_ms": 1426,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 24964,
+            "seq": 6,
+            "sha256": "1746c654b26141b80a9875efaf1c4dba821a3ac58391c34749eb60cea31ac4aa",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688182501,
+            "elapsed_ms": 1449,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 24964,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 7,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688182524,
+            "elapsed_ms": 1472,
+            "event": "retry_scheduled",
+            "from": "FEEDBACK",
+            "pid": 24964,
+            "seq": 8,
+            "to": "RETRY",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688182553,
+            "elapsed_ms": 1501,
+            "event": "attempt_started",
+            "from": "RETRY",
+            "pid": 24964,
+            "seq": 9,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 2,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688182588,
+            "elapsed_ms": 1536,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 24964,
+            "prompt_sha256": "a2fbc683b9be7a5a770039186f0600ad2978af42eb97b827ac5c72b8f560ef11",
+            "seq": 10,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 2319,
+              "input_tokens": null,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688182603,
+            "elapsed_ms": 1550,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 24964,
+            "seq": 11,
+            "sha256": "1a693ac78810c80e594e7fa1a84268778989e9f95c2f761ca2f8efbef5d91f76",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688182637,
+            "elapsed_ms": 1585,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 24964,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 12,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688182663,
+            "budget": "attempts",
+            "elapsed_ms": 1611,
+            "event": "budget_exhausted",
+            "from": "FEEDBACK",
+            "pid": 24964,
+            "seq": 13,
+            "to": "FAILED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "runs": [
+        {
+          "pid": 49892,
+          "exit": 73
+        },
+        {
+          "pid": 47164,
+          "usage": {
+            "attempts": 1,
+            "calls": 1,
+            "charged_tokens": 15,
+            "input_tokens": 10,
+            "known_input": 10,
+            "known_output": 5,
+            "output_tokens": 5,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "INTERRUPTED"
+        },
+        {
+          "pid": 44796,
+          "usage": {
+            "attempts": 1,
+            "calls": 1,
+            "charged_tokens": 15,
+            "input_tokens": 10,
+            "known_input": 10,
+            "known_output": 5,
+            "output_tokens": 5,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "INTERRUPTED"
+        },
+        {
+          "pid": 38160,
+          "usage": {
+            "attempts": 2,
+            "calls": 2,
+            "charged_tokens": 30,
+            "input_tokens": 20,
+            "known_input": 20,
+            "known_output": 10,
+            "output_tokens": 10,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "FAILED"
+        },
+        {
+          "pid": 14332,
+          "usage": {
+            "attempts": 2,
+            "calls": 2,
+            "charged_tokens": 30,
+            "input_tokens": 20,
+            "known_input": 20,
+            "known_output": 10,
+            "output_tokens": 10,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "FAILED"
+        }
+      ],
+      "requests": [
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: 501g: expected 600 cents, got 300\\\\n\\\\tat Check.check(Check.java:5)\\\\n\\\\tat Check.main(Check.java:11)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L11 check(501, 600) {'expected': '600', 'grams': '501'}\\\\nL3 Shipping.feeCents(grams) {'grams': '501'}\\\\n调用链:Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static int billableUnits(int grams) {\\\\n        if (grams <= 0) throw new IllegalArgumentException(\\\\\\\"positive weight required\\\\\\\");\\\\n        return grams / 500;\\\\n    }\\\", \\\"原行\\\": \\\"return grams / 500;\\\"}]}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (grams / [0-9]+|\\\\(grams [+-] [0-9]+\\\\) / [0-9]+|Math\\\\.ceilDiv\\\\(grams, [0-9]+\\\\));$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "7fdc780a852b674f3c89b11ea368dd51e0254d38f5866c6c5099715f74d17095",
+          "prompt_sha256": "1486b4ffc804b446e8b2f4bdab8278535d1b3fe5112876807602d16834a93efd",
+          "schema_sha256": "f85c6ae0cbf6f152136298357483635937349fc0ed4f12d1383e07160aea25b1",
+          "target_sha256": "d9a53c3722d5a0c0b50093532dff2f9ab121c00c11f8ce0b6d8ba14c04b22e80"
+        },
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: 501g: expected 600 cents, got 300\\\\n\\\\tat Check.check(Check.java:5)\\\\n\\\\tat Check.main(Check.java:11)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L11 check(501, 600) {'expected': '600', 'grams': '501'}\\\\nL3 Shipping.feeCents(grams) {'grams': '501'}\\\\n调用链:Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}\\\\n只读方法 Shipping.feeCents(int):\\\\n    static int feeCents(int grams) {\\\\n        return Math.multiplyExact(Parcel.billableUnits(grams), 300);\\\\n    }\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static int billableUnits(int grams) {\\\\n        if (grams <= 0) throw new IllegalArgumentException(\\\\\\\"positive weight required\\\\\\\");\\\\n        return grams / 500;\\\\n    }\\\", \\\"原行\\\": \\\"return grams / 500;\\\"}], \\\"上次提案\\\": \\\"return 1;\\\", \\\"反馈\\\": \\\"请返回一个不同于原行且合法的单行 return 语句。\\\"}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (grams / [0-9]+|\\\\(grams [+-] [0-9]+\\\\) / [0-9]+|Math\\\\.ceilDiv\\\\(grams, [0-9]+\\\\));$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "188fe09652af8a1e5483e3ffad3ff573128de27c95cb941a2e6e3ef87d49048f",
+          "prompt_sha256": "a2fbc683b9be7a5a770039186f0600ad2978af42eb97b827ac5c72b8f560ef11",
+          "schema_sha256": "f85c6ae0cbf6f152136298357483635937349fc0ed4f12d1383e07160aea25b1",
+          "target_sha256": "d9a53c3722d5a0c0b50093532dff2f9ab121c00c11f8ce0b6d8ba14c04b22e80"
+        }
+      ],
+      "task": {
+        "accepted": false,
+        "arm": "packed",
+        "attempts": [
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (grams / [0-9]+|\\(grams [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(grams, [0-9]+\\));$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: 501g: expected 600 cents, got 300\\n\\tat Check.check(Check.java:5)\\n\\tat Check.main(Check.java:11)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L11 check(501, 600) {'expected': '600', 'grams': '501'}\\nL3 Shipping.feeCents(grams) {'grams': '501'}\\n调用链:Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int billableUnits(int grams) {\\n        if (grams <= 0) throw new IllegalArgumentException(\\\"positive weight required\\\");\\n        return grams / 500;\\n    }\", \"原行\": \"return grams / 500;\"}]}",
+              "prompt_sha256": "1486b4ffc804b446e8b2f4bdab8278535d1b3fe5112876807602d16834a93efd",
+              "proposal": {
+                "after": "return 1;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 1;\"}",
+              "total_ns": null,
+              "wire_sha256": "7fdc780a852b674f3c89b11ea368dd51e0254d38f5866c6c5099715f74d17095"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 1,
+            "proposal_sha256": "1746c654b26141b80a9875efaf1c4dba821a3ac58391c34749eb60cea31ac4aa",
+            "raw": "{\"file\": \"Parcel.java\", \"line\": 4, \"base\": \"ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2\", \"before\": \"return grams / 500;\", \"after\": \"return 1;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L11 check(501, 600) {'expected': '600', 'grams': '501'}",
+                "L3 Shipping.feeCents(grams) {'grams': '501'}"
+              ],
+              "bytes": 1462,
+              "chain": [
+                "Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}"
+              ],
+              "headroom": 330,
+              "mandatory_bytes": 1179,
+              "omitted": [
+                [
+                  {
+                    "method": "Shipping.feeCents(int)",
+                    "reason": "ranked dependency, not a numbered edit"
+                  },
+                  "serialized budget"
+                ]
+              ],
+              "prompt_sha256": "1486b4ffc804b446e8b2f4bdab8278535d1b3fe5112876807602d16834a93efd",
+              "read_only": [],
+              "reserve": 240,
+              "targets": [
+                {
+                  "method": "Parcel.billableUnits(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1615
+            }
+          },
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (grams / [0-9]+|\\(grams [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(grams, [0-9]+\\));$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: 501g: expected 600 cents, got 300\\n\\tat Check.check(Check.java:5)\\n\\tat Check.main(Check.java:11)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L11 check(501, 600) {'expected': '600', 'grams': '501'}\\nL3 Shipping.feeCents(grams) {'grams': '501'}\\n调用链:Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}\\n只读方法 Shipping.feeCents(int):\\n    static int feeCents(int grams) {\\n        return Math.multiplyExact(Parcel.billableUnits(grams), 300);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int billableUnits(int grams) {\\n        if (grams <= 0) throw new IllegalArgumentException(\\\"positive weight required\\\");\\n        return grams / 500;\\n    }\", \"原行\": \"return grams / 500;\"}], \"上次提案\": \"return 1;\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+              "prompt_sha256": "a2fbc683b9be7a5a770039186f0600ad2978af42eb97b827ac5c72b8f560ef11",
+              "proposal": {
+                "after": "return 2;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 2;\"}",
+              "total_ns": null,
+              "wire_sha256": "188fe09652af8a1e5483e3ffad3ff573128de27c95cb941a2e6e3ef87d49048f"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 2,
+            "proposal_sha256": "1a693ac78810c80e594e7fa1a84268778989e9f95c2f761ca2f8efbef5d91f76",
+            "raw": "{\"file\": \"Parcel.java\", \"line\": 4, \"base\": \"ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2\", \"before\": \"return grams / 500;\", \"after\": \"return 2;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L11 check(501, 600) {'expected': '600', 'grams': '501'}",
+                "L3 Shipping.feeCents(grams) {'grams': '501'}"
+              ],
+              "bytes": 1723,
+              "chain": [
+                "Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}"
+              ],
+              "headroom": 69,
+              "mandatory_bytes": 1287,
+              "omitted": [],
+              "prompt_sha256": "a2fbc683b9be7a5a770039186f0600ad2978af42eb97b827ac5c72b8f560ef11",
+              "read_only": [
+                {
+                  "method": "Shipping.feeCents(int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                }
+              ],
+              "reserve": 0,
+              "targets": [
+                {
+                  "method": "Parcel.billableUnits(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1723
+            }
+          }
+        ],
+        "budget": "attempts",
+        "created_ms": 1797688182719,
+        "elapsed_ms": 3010,
+        "failure": "Exception in thread \"main\" java.lang.AssertionError: 501g: expected 600 cents, got 300\n\tat Check.check(Check.java:5)\n\tat Check.main(Check.java:11)",
+        "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+        "fixture": "postage",
+        "limits": {
+          "attempts": 2,
+          "calls": 2,
+          "operation": 45,
+          "seconds": 180,
+          "tokens": 5000
+        },
+        "location": {
+          "candidates": [
+            {
+              "definitions": [],
+              "end_line": 5,
+              "evidence_line": 4,
+              "file": "fixtures/postage/Parcel.java",
+              "method": "Parcel.billableUnits(int)",
+              "operations": [
+                [
+                  3,
+                  "LESS_THAN_EQUAL"
+                ],
+                [
+                  4,
+                  "DIVIDE"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "600",
+                        "grams": "501"
+                      },
+                      "callee": "Check.check(int,int)",
+                      "caller": "Check.main(java.lang.String[])",
+                      "expression": "check(501, 600)",
+                      "line": 11,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Shipping.feeCents(int)",
+                      "caller": "Check.check(int,int)",
+                      "expression": "Shipping.feeCents(grams)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Parcel.billableUnits(int)",
+                      "caller": "Shipping.feeCents(int)",
+                      "expression": "Parcel.billableUnits(grams)",
+                      "line": 3,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "grams": "501"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "decision +5",
+                "contract_literal +2",
+                "distance -0.75",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                4
+              ],
+              "role": "decision",
+              "score": 21.25,
+              "shared_numbers": [
+                "500"
+              ],
+              "source": "return grams / 500;",
+              "start_line": 2,
+              "trace": [
+                "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+                "Check.check(int,int):3 → Shipping.feeCents(int)",
+                "Shipping.feeCents(int):3 → Parcel.billableUnits(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 5,
+                "distance": -0.75,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/postage/Shipping.java",
+              "method": "Shipping.feeCents(int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "600",
+                        "grams": "501"
+                      },
+                      "callee": "Check.check(int,int)",
+                      "caller": "Check.main(java.lang.String[])",
+                      "expression": "check(501, 600)",
+                      "line": 11,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Shipping.feeCents(int)",
+                      "caller": "Check.check(int,int)",
+                      "expression": "Shipping.feeCents(grams)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "grams": "501"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "library_transform +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "transform",
+              "score": 7.5,
+              "shared_numbers": [
+                "300"
+              ],
+              "source": "return Math.multiplyExact(Parcel.billableUnits(grams), 300);",
+              "start_line": 2,
+              "trace": [
+                "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+                "Check.check(int,int):3 → Shipping.feeCents(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": 0,
+                "library_transform": 2,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "edges": [
+            {
+              "arguments": {
+                "expected": "600",
+                "grams": "501"
+              },
+              "callee": "Check.check(int,int)",
+              "caller": "Check.main(java.lang.String[])",
+              "expression": "check(501, 600)",
+              "line": 11,
+              "public": true,
+              "role": "statement",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "grams": "501"
+              },
+              "callee": "Shipping.feeCents(int)",
+              "caller": "Check.check(int,int)",
+              "expression": "Shipping.feeCents(grams)",
+              "line": 3,
+              "public": true,
+              "role": "guard",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "grams": "501"
+              },
+              "callee": "Parcel.billableUnits(int)",
+              "caller": "Shipping.feeCents(int)",
+              "expression": "Parcel.billableUnits(grams)",
+              "line": 3,
+              "public": false,
+              "role": "return",
+              "static_only": true
+            }
+          ],
+          "elapsed_ms": 1359,
+          "fixture": "postage",
+          "frames": {
+            "Check.check(int,int)": 5,
+            "Check.main(java.lang.String[])": 11
+          },
+          "mode": "flow-v2",
+          "pool": [
+            {
+              "definitions": [],
+              "end_line": 5,
+              "evidence_line": 4,
+              "file": "fixtures/postage/Parcel.java",
+              "method": "Parcel.billableUnits(int)",
+              "operations": [
+                [
+                  3,
+                  "LESS_THAN_EQUAL"
+                ],
+                [
+                  4,
+                  "DIVIDE"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "600",
+                        "grams": "501"
+                      },
+                      "callee": "Check.check(int,int)",
+                      "caller": "Check.main(java.lang.String[])",
+                      "expression": "check(501, 600)",
+                      "line": 11,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Shipping.feeCents(int)",
+                      "caller": "Check.check(int,int)",
+                      "expression": "Shipping.feeCents(grams)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Parcel.billableUnits(int)",
+                      "caller": "Shipping.feeCents(int)",
+                      "expression": "Parcel.billableUnits(grams)",
+                      "line": 3,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "grams": "501"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "decision +5",
+                "contract_literal +2",
+                "distance -0.75",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                4
+              ],
+              "role": "decision",
+              "score": 21.25,
+              "shared_numbers": [
+                "500"
+              ],
+              "source": "return grams / 500;",
+              "start_line": 2,
+              "trace": [
+                "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+                "Check.check(int,int):3 → Shipping.feeCents(int)",
+                "Shipping.feeCents(int):3 → Parcel.billableUnits(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 5,
+                "distance": -0.75,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/postage/Shipping.java",
+              "method": "Shipping.feeCents(int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "expected": "600",
+                        "grams": "501"
+                      },
+                      "callee": "Check.check(int,int)",
+                      "caller": "Check.main(java.lang.String[])",
+                      "expression": "check(501, 600)",
+                      "line": 11,
+                      "public": true,
+                      "role": "statement",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "grams": "501"
+                      },
+                      "callee": "Shipping.feeCents(int)",
+                      "caller": "Check.check(int,int)",
+                      "expression": "Shipping.feeCents(grams)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "grams": "501"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "library_transform +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "transform",
+              "score": 7.5,
+              "shared_numbers": [
+                "300"
+              ],
+              "source": "return Math.multiplyExact(Parcel.billableUnits(grams), 300);",
+              "start_line": 2,
+              "trace": [
+                "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+                "Check.check(int,int):3 → Shipping.feeCents(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": 0,
+                "library_transform": 2,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "status": "candidates",
+          "uncertainties": [
+            "Static use-def and argument expressions, not runtime values."
+          ],
+          "visible_source_hashes": {
+            "Check.java": "d43acf2a2b7af81d35d1b9f498fb08c7f442dd4a7989b8800ee8fac9e1c8e84c",
+            "Parcel.java": "ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2",
+            "Shipping.java": "aac570cb09d7efc4611036fafe188d4694b79a4213cf11b56053d95a67948ef7"
+          }
+        },
+        "problem": "每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。",
+        "provider": "qwen2:1.5b",
+        "reason": "budget_exhausted",
+        "rev": 19,
+        "schema": "codepilot.m3.v1",
+        "server_version": "transport-double",
+        "started_ms": 1797688183061,
+        "state": "FAILED",
+        "strategy": "2c5b133afc9292b560f130b61b2edc7b22785a5897df542361c43615867aa644",
+        "task_id": "761c89270efe49659020813ff44fde4c",
+        "updated_ms": 1797688186069,
+        "usage": {
+          "attempts": 2,
+          "calls": 2,
+          "charged_tokens": 30,
+          "input_tokens": 20,
+          "known_input": 20,
+          "known_output": 10,
+          "output_tokens": 10,
+          "unknown_calls": 0,
+          "verifications": 0
+        },
+        "versions": {
+          "config": "55f1c1925500932cea3c1bd3f0f7802ba67c6ae0aead9f29f8e9b41c5ffd48be",
+          "dependencies": {
+            "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+            "examples/postage.json": "3cf32d90c6f0c2a3a6bb54a74d103334b4173ce2ef193e317f5d10afd22e323b",
+            "fixtures/postage/README.md": "bd02c05a313d0987fe0f36dbeb2ea94bad2f9ed3feede693a09b758d8ddc6739",
+            "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+            "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+            "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+            "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+            "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+            "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+            "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+            "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+            "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+            "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+            "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+            "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+          },
+          "files": {
+            "Check.java": "2bc464d66ce04595bd8a6dc8bea22cf9126d22e5119252d95232b191562bc513",
+            "Parcel.java": "ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2",
+            "Shipping.java": "aac570cb09d7efc4611036fafe188d4694b79a4213cf11b56053d95a67948ef7"
+          },
+          "flags": [
+            "--pull=never",
+            "--rm",
+            "-i",
+            "--network=none",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--user=65534:65534",
+            "--cpus=1",
+            "--memory=384m",
+            "--memory-swap=384m",
+            "--pids-limit=64",
+            "--ulimit=nofile=256:256",
+            "--ulimit=core=0",
+            "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+            "--workdir=/tmp",
+            "--ipc=none",
+            "--log-driver=none",
+            "--entrypoint=/usr/bin/timeout"
+          ],
+          "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+          "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+          "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+          "options": {
+            "num_ctx": 2048,
+            "num_predict": 256,
+            "seed": 42,
+            "temperature": 0
+          },
+          "provider": "qwen2:1.5b",
+          "public": "96d0bea84f5a3e6fda2d8cca6969539c3ec50be02038de06b282402d9d3cd921",
+          "python": "3.12.0"
+        },
+        "events": [
+          {
+            "at_ms": 1797688182719,
+            "elapsed_ms": 0,
+            "event": "created",
+            "from": null,
+            "pid": 28812,
+            "seq": 1,
+            "to": "CREATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688183074,
+            "elapsed_ms": 15,
+            "event": "locate_start",
+            "from": "CREATED",
+            "pid": 49892,
+            "seq": 2,
+            "to": "LOCATING",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688184466,
+            "elapsed_ms": 1406,
+            "event": "location_saved",
+            "from": "LOCATING",
+            "pid": 49892,
+            "seq": 3,
+            "to": "LOCATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688184938,
+            "elapsed_ms": 1877,
+            "event": "owner_lost",
+            "from": "LOCATED",
+            "pid": 47164,
+            "seq": 4,
+            "to": "INTERRUPTED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688184951,
+            "elapsed_ms": 1892,
+            "event": "resume",
+            "from": "INTERRUPTED",
+            "pid": 47164,
+            "reused_attempts": 0,
+            "seq": 5,
+            "to": "LOCATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688184996,
+            "elapsed_ms": 1939,
+            "event": "attempt_started",
+            "from": "LOCATED",
+            "pid": 47164,
+            "seq": 6,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 1,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688185040,
+            "elapsed_ms": 1986,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 47164,
+            "prompt_sha256": "1486b4ffc804b446e8b2f4bdab8278535d1b3fe5112876807602d16834a93efd",
+            "seq": 7,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 2304,
+              "input_tokens": null,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688185052,
+            "elapsed_ms": 2002,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 47164,
+            "seq": 8,
+            "sha256": "1746c654b26141b80a9875efaf1c4dba821a3ac58391c34749eb60cea31ac4aa",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688185067,
+            "elapsed_ms": 2017,
+            "event": "keyboard_interrupt",
+            "from": "PROPOSED",
+            "pid": 47164,
+            "seq": 9,
+            "to": "INTERRUPTED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688185474,
+            "elapsed_ms": 2413,
+            "event": "resume",
+            "from": "INTERRUPTED",
+            "pid": 44796,
+            "reused_attempts": 1,
+            "seq": 10,
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688185511,
+            "elapsed_ms": 2450,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 44796,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 11,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688185524,
+            "elapsed_ms": 2463,
+            "event": "keyboard_interrupt",
+            "from": "FEEDBACK",
+            "pid": 44796,
+            "seq": 12,
+            "to": "INTERRUPTED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688185915,
+            "elapsed_ms": 2854,
+            "event": "resume",
+            "from": "INTERRUPTED",
+            "pid": 38160,
+            "reused_attempts": 1,
+            "seq": 13,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688185948,
+            "elapsed_ms": 2887,
+            "event": "retry_scheduled",
+            "from": "FEEDBACK",
+            "pid": 38160,
+            "seq": 14,
+            "to": "RETRY",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688185974,
+            "elapsed_ms": 2917,
+            "event": "attempt_started",
+            "from": "RETRY",
+            "pid": 38160,
+            "seq": 15,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 2,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688186011,
+            "elapsed_ms": 2950,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 38160,
+            "prompt_sha256": "a2fbc683b9be7a5a770039186f0600ad2978af42eb97b827ac5c72b8f560ef11",
+            "seq": 16,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 2319,
+              "input_tokens": null,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688186022,
+            "elapsed_ms": 2963,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 38160,
+            "seq": 17,
+            "sha256": "1a693ac78810c80e594e7fa1a84268778989e9f95c2f761ca2f8efbef5d91f76",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688186044,
+            "elapsed_ms": 2983,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 38160,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 18,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688186069,
+            "budget": "attempts",
+            "elapsed_ms": 3010,
+            "event": "budget_exhausted",
+            "from": "FEEDBACK",
+            "pid": 38160,
+            "seq": 19,
+            "to": "FAILED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

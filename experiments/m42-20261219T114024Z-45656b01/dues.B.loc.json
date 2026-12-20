@@ -1,0 +1,649 @@
+{
+  "fixture": "dues",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "DuesTest.java": "4871f60d66e0db4a342fc4ac2b568d89182306957c5a253dc2c1f0d9c1d001d7",
+    "Accounts.java": "a3d1014d32bd5601eae955c34203e1c527d22537995841ec13237e708a3793ca",
+    "Benefit.java": "e076764df2d8e88f70b91210283348f03c5629b2d6e3517720b5cfc1c9d7f633",
+    "Dues.java": "aeb2062d6334ff348e2751508f8605ff410741cebf7ae55507f7f53fa175c6f2"
+  },
+  "frames": {
+    "DuesTest.main(java.lang.String[])": 5
+  },
+  "edges": [
+    {
+      "caller": "DuesTest.main(java.lang.String[])",
+      "line": 3,
+      "callee": "Dues.bill(int,int,boolean)",
+      "expression": "Dues.bill(100, 10, true)",
+      "role": "guard",
+      "arguments": {
+        "annual": "100",
+        "event": "10",
+        "volunteer": "true"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Dues.bill(int,int,boolean)",
+      "line": 3,
+      "callee": "Accounts.net(int,int,boolean)",
+      "expression": "Accounts.net(annual, event, volunteer)",
+      "role": "return",
+      "arguments": {
+        "annual": "100",
+        "event": "10",
+        "volunteer": "true"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Accounts.net(int,int,boolean)",
+      "line": 3,
+      "callee": "Benefit.half(int)",
+      "expression": "Benefit.half(annual + event)",
+      "role": "return",
+      "arguments": {
+        "price": "(100+10)"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Benefit.half(int)",
+      "file": "fixtures/dues/Benefit.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return price / 2;",
+      "evidence_line": 3,
+      "score": 14.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "DuesTest.main(java.lang.String[]):3 → Dues.bill(int,int,boolean)",
+        "Dues.bill(int,int,boolean):3 → Accounts.net(int,int,boolean)",
+        "Accounts.net(int,int,boolean):3 → Benefit.half(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DuesTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Dues.bill(int,int,boolean)",
+              "expression": "Dues.bill(100, 10, true)",
+              "role": "guard",
+              "arguments": {
+                "annual": "100",
+                "event": "10",
+                "volunteer": "true"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Dues.bill(int,int,boolean)",
+              "line": 3,
+              "callee": "Accounts.net(int,int,boolean)",
+              "expression": "Accounts.net(annual, event, volunteer)",
+              "role": "return",
+              "arguments": {
+                "annual": "100",
+                "event": "10",
+                "volunteer": "true"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Accounts.net(int,int,boolean)",
+              "line": 3,
+              "callee": "Benefit.half(int)",
+              "expression": "Benefit.half(annual + event)",
+              "role": "return",
+              "arguments": {
+                "price": "(100+10)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "price": "(100+10)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Accounts.net(int,int,boolean)",
+      "file": "fixtures/dues/Accounts.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return volunteer ? Benefit.half(annual + event) : annual + event;",
+      "evidence_line": 3,
+      "score": 8.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5"
+      ],
+      "trace": [
+        "DuesTest.main(java.lang.String[]):3 → Dues.bill(int,int,boolean)",
+        "Dues.bill(int,int,boolean):3 → Accounts.net(int,int,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DuesTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Dues.bill(int,int,boolean)",
+              "expression": "Dues.bill(100, 10, true)",
+              "role": "guard",
+              "arguments": {
+                "annual": "100",
+                "event": "10",
+                "volunteer": "true"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Dues.bill(int,int,boolean)",
+              "line": 3,
+              "callee": "Accounts.net(int,int,boolean)",
+              "expression": "Accounts.net(annual, event, volunteer)",
+              "role": "return",
+              "arguments": {
+                "annual": "100",
+                "event": "10",
+                "volunteer": "true"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "annual": "100",
+            "event": "10",
+            "volunteer": "true"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "PLUS"
+        ],
+        [
+          3,
+          "PLUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Dues.bill(int,int,boolean)",
+      "file": "fixtures/dues/Dues.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Accounts.net(annual, event, volunteer);",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "DuesTest.main(java.lang.String[]):3 → Dues.bill(int,int,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DuesTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Dues.bill(int,int,boolean)",
+              "expression": "Dues.bill(100, 10, true)",
+              "role": "guard",
+              "arguments": {
+                "annual": "100",
+                "event": "10",
+                "volunteer": "true"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "annual": "100",
+            "event": "10",
+            "volunteer": "true"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Benefit.half(int)",
+      "file": "fixtures/dues/Benefit.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return price / 2;",
+      "evidence_line": 3,
+      "score": 14.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "DuesTest.main(java.lang.String[]):3 → Dues.bill(int,int,boolean)",
+        "Dues.bill(int,int,boolean):3 → Accounts.net(int,int,boolean)",
+        "Accounts.net(int,int,boolean):3 → Benefit.half(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DuesTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Dues.bill(int,int,boolean)",
+              "expression": "Dues.bill(100, 10, true)",
+              "role": "guard",
+              "arguments": {
+                "annual": "100",
+                "event": "10",
+                "volunteer": "true"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Dues.bill(int,int,boolean)",
+              "line": 3,
+              "callee": "Accounts.net(int,int,boolean)",
+              "expression": "Accounts.net(annual, event, volunteer)",
+              "role": "return",
+              "arguments": {
+                "annual": "100",
+                "event": "10",
+                "volunteer": "true"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Accounts.net(int,int,boolean)",
+              "line": 3,
+              "callee": "Benefit.half(int)",
+              "expression": "Benefit.half(annual + event)",
+              "role": "return",
+              "arguments": {
+                "price": "(100+10)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "price": "(100+10)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Accounts.net(int,int,boolean)",
+      "file": "fixtures/dues/Accounts.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return volunteer ? Benefit.half(annual + event) : annual + event;",
+      "evidence_line": 3,
+      "score": 8.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5"
+      ],
+      "trace": [
+        "DuesTest.main(java.lang.String[]):3 → Dues.bill(int,int,boolean)",
+        "Dues.bill(int,int,boolean):3 → Accounts.net(int,int,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DuesTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Dues.bill(int,int,boolean)",
+              "expression": "Dues.bill(100, 10, true)",
+              "role": "guard",
+              "arguments": {
+                "annual": "100",
+                "event": "10",
+                "volunteer": "true"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Dues.bill(int,int,boolean)",
+              "line": 3,
+              "callee": "Accounts.net(int,int,boolean)",
+              "expression": "Accounts.net(annual, event, volunteer)",
+              "role": "return",
+              "arguments": {
+                "annual": "100",
+                "event": "10",
+                "volunteer": "true"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "annual": "100",
+            "event": "10",
+            "volunteer": "true"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "PLUS"
+        ],
+        [
+          3,
+          "PLUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Dues.bill(int,int,boolean)",
+      "file": "fixtures/dues/Dues.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Accounts.net(annual, event, volunteer);",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "DuesTest.main(java.lang.String[]):3 → Dues.bill(int,int,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DuesTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Dues.bill(int,int,boolean)",
+              "expression": "Dues.bill(100, 10, true)",
+              "role": "guard",
+              "arguments": {
+                "annual": "100",
+                "event": "10",
+                "volunteer": "true"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "annual": "100",
+            "event": "10",
+            "volunteer": "true"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1406,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Benefit.half(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Accounts.net(int,int,boolean)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Dues.bill(int,int,boolean)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1473,
+      "prompt_sha256": "b6157a1de0691d858de79011d422323fa0454ffd5c35d53531cb70ba6c36fd0d"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Benefit.half(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Accounts.net(int,int,boolean)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Dues.bill(int,int,boolean)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [],
+      "chain": [
+        "Dues.bill(int,int,boolean):3 → Accounts.net(int,int,boolean)",
+        "Accounts.net(int,int,boolean):3 → Benefit.half(int)"
+      ],
+      "bytes": 1538,
+      "prompt_sha256": "d635661f7bf4620300847373d3ab04757089d95491c9471f116b4afa17b15fa7"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Benefit.half(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Accounts.net(int,int,boolean)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Dues.bill(int,int,boolean)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [
+        "L3 Dues.bill(100, 10, true) {'annual': '100', 'event': '10', 'volunteer': 'true'}"
+      ],
+      "chain": [
+        "Dues.bill(int,int,boolean):3 → Accounts.net(int,int,boolean) 静态绑定:{'annual': '100', 'event': '10', 'volunteer': 'true'}",
+        "Accounts.net(int,int,boolean):3 → Benefit.half(int) 静态绑定:{'price': '(100+10)'}"
+      ],
+      "bytes": 1763,
+      "prompt_sha256": "fe9acc31984029954d6c9af6e9d3ec63ac06b799e18b3939337e2e388eefd47c"
+    }
+  }
+}

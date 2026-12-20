@@ -1,0 +1,108 @@
+{
+  "fixture": "bindery",
+  "mode": "original",
+  "visible_source_hashes": {
+    "BinderyTest.java": "392f620862072324e922ee00a5f04adb4a25dcb41a96d413b735c5807e6dc2ef",
+    "Bindery.java": "c2c2d5b0b99b1f8bfabb8fe38c8dfa10f86891082bf89080a6e0d7c7dd96d5f1",
+    "Leaves.java": "e877649dac65ec356892c2a17489dabe96d30751ba9572640fa96204916c1a14",
+    "Spine.java": "e8cc830dac6ddb5f1240d71eb17242b8211831fda17214d49c994933fd168402"
+  },
+  "frames": {
+    "BinderyTest.main(java.lang.String[])": 5
+  },
+  "pool": [
+    {
+      "method": "Bindery.style(int)",
+      "file": "fixtures/bindery/Bindery.java"
+    },
+    {
+      "method": "Spine.reinforce(int)",
+      "file": "fixtures/bindery/Spine.java"
+    },
+    {
+      "method": "Leaves.count(int)",
+      "file": "fixtures/bindery/Leaves.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/bindery/Spine.java",
+      "method": "Spine.reinforce(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return sheets < 40;",
+      "trace": [
+        "BinderyTest.main(java.lang.String[]):5",
+        "L3 → Bindery.style(int)",
+        "L3 → Spine.reinforce(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达",
+        "与业务说明共有常量：40"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/bindery/Bindery.java",
+      "method": "Bindery.style(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Spine.reinforce(Leaves.count(pages)) ? \"HEAVY\" : \"LIGHT\";",
+      "trace": [
+        "BinderyTest.main(java.lang.String[]):5",
+        "L3 → Bindery.style(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    },
+    {
+      "rank": 3,
+      "file": "fixtures/bindery/Leaves.java",
+      "method": "Leaves.count(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Math.ceilDiv(pages, 2);",
+      "trace": [
+        "BinderyTest.main(java.lang.String[]):5",
+        "L3 → Bindery.style(int)",
+        "L3 → Leaves.count(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1360,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Spine.reinforce(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Bindery.style(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Leaves.count(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1413,
+      "prompt_sha256": "2d08d52d7b92f88c96f2d6f283efaa38a555452842a7a5bd68673b0a48b035ec"
+    }
+  }
+}

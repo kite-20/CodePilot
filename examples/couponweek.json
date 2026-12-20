@@ -1,0 +1,21 @@
+{
+  "fixture": "couponweek",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4",
+    "Special.java": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Special example 0: expected false, got true\n\tat SpecialTest.main(SpecialTest.java:4)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

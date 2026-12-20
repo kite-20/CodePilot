@@ -1,0 +1,493 @@
+{
+  "fixture": "postage",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "Check.java": "d43acf2a2b7af81d35d1b9f498fb08c7f442dd4a7989b8800ee8fac9e1c8e84c",
+    "Shipping.java": "aac570cb09d7efc4611036fafe188d4694b79a4213cf11b56053d95a67948ef7",
+    "Parcel.java": "ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2"
+  },
+  "frames": {
+    "Check.check(int,int)": 5,
+    "Check.main(java.lang.String[])": 11
+  },
+  "edges": [
+    {
+      "caller": "Check.main(java.lang.String[])",
+      "line": 11,
+      "callee": "Check.check(int,int)",
+      "expression": "check(501, 600)",
+      "role": "statement",
+      "arguments": {
+        "grams": "501",
+        "expected": "600"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Check.check(int,int)",
+      "line": 3,
+      "callee": "Shipping.feeCents(int)",
+      "expression": "Shipping.feeCents(grams)",
+      "role": "guard",
+      "arguments": {
+        "grams": "501"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Shipping.feeCents(int)",
+      "line": 3,
+      "callee": "Parcel.billableUnits(int)",
+      "expression": "Parcel.billableUnits(grams)",
+      "role": "return",
+      "arguments": {
+        "grams": "501"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Parcel.billableUnits(int)",
+      "file": "fixtures/postage/Parcel.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return grams / 500;",
+      "evidence_line": 4,
+      "score": 21.25,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "contract_literal +2",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+        "Check.check(int,int):3 → Shipping.feeCents(int)",
+        "Shipping.feeCents(int):3 → Parcel.billableUnits(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "Check.main(java.lang.String[])",
+              "line": 11,
+              "callee": "Check.check(int,int)",
+              "expression": "check(501, 600)",
+              "role": "statement",
+              "arguments": {
+                "grams": "501",
+                "expected": "600"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Check.check(int,int)",
+              "line": 3,
+              "callee": "Shipping.feeCents(int)",
+              "expression": "Shipping.feeCents(grams)",
+              "role": "guard",
+              "arguments": {
+                "grams": "501"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Shipping.feeCents(int)",
+              "line": 3,
+              "callee": "Parcel.billableUnits(int)",
+              "expression": "Parcel.billableUnits(grams)",
+              "role": "return",
+              "arguments": {
+                "grams": "501"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "grams": "501"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "LESS_THAN_EQUAL"
+        ],
+        [
+          4,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        4
+      ],
+      "shared_numbers": [
+        "500"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Shipping.feeCents(int)",
+      "file": "fixtures/postage/Shipping.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Math.multiplyExact(Parcel.billableUnits(grams), 300);",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "library_transform +2"
+      ],
+      "trace": [
+        "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+        "Check.check(int,int):3 → Shipping.feeCents(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "Check.main(java.lang.String[])",
+              "line": 11,
+              "callee": "Check.check(int,int)",
+              "expression": "check(501, 600)",
+              "role": "statement",
+              "arguments": {
+                "grams": "501",
+                "expected": "600"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Check.check(int,int)",
+              "line": 3,
+              "callee": "Shipping.feeCents(int)",
+              "expression": "Shipping.feeCents(grams)",
+              "role": "guard",
+              "arguments": {
+                "grams": "501"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "grams": "501"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "300"
+      ],
+      "rank": 2
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Parcel.billableUnits(int)",
+      "file": "fixtures/postage/Parcel.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return grams / 500;",
+      "evidence_line": 4,
+      "score": 21.25,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "contract_literal +2",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+        "Check.check(int,int):3 → Shipping.feeCents(int)",
+        "Shipping.feeCents(int):3 → Parcel.billableUnits(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "Check.main(java.lang.String[])",
+              "line": 11,
+              "callee": "Check.check(int,int)",
+              "expression": "check(501, 600)",
+              "role": "statement",
+              "arguments": {
+                "grams": "501",
+                "expected": "600"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Check.check(int,int)",
+              "line": 3,
+              "callee": "Shipping.feeCents(int)",
+              "expression": "Shipping.feeCents(grams)",
+              "role": "guard",
+              "arguments": {
+                "grams": "501"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Shipping.feeCents(int)",
+              "line": 3,
+              "callee": "Parcel.billableUnits(int)",
+              "expression": "Parcel.billableUnits(grams)",
+              "role": "return",
+              "arguments": {
+                "grams": "501"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "grams": "501"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "LESS_THAN_EQUAL"
+        ],
+        [
+          4,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        4
+      ],
+      "shared_numbers": [
+        "500"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Shipping.feeCents(int)",
+      "file": "fixtures/postage/Shipping.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Math.multiplyExact(Parcel.billableUnits(grams), 300);",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "library_transform +2"
+      ],
+      "trace": [
+        "Check.main(java.lang.String[]):11 → Check.check(int,int)",
+        "Check.check(int,int):3 → Shipping.feeCents(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "Check.main(java.lang.String[])",
+              "line": 11,
+              "callee": "Check.check(int,int)",
+              "expression": "check(501, 600)",
+              "role": "statement",
+              "arguments": {
+                "grams": "501",
+                "expected": "600"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Check.check(int,int)",
+              "line": 3,
+              "callee": "Shipping.feeCents(int)",
+              "expression": "Shipping.feeCents(grams)",
+              "role": "guard",
+              "arguments": {
+                "grams": "501"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "grams": "501"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "300"
+      ],
+      "rank": 2
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1312,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Parcel.billableUnits(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Shipping.feeCents(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1401,
+      "prompt_sha256": "158d5c70e514a5c9ac5e5f6028e4a49f8a7611996a71db905797ed80c747a6c9"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Parcel.billableUnits(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Shipping.feeCents(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [],
+      "chain": [
+        "Shipping.feeCents(int):3 → Parcel.billableUnits(int)"
+      ],
+      "bytes": 1442,
+      "prompt_sha256": "8e558ccb88513a627521a1abf9d5c27b4f0d4483e34b6dffa8a599dce0c72a6f"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Parcel.billableUnits(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Shipping.feeCents(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [
+        "L11 check(501, 600) {'grams': '501', 'expected': '600'}",
+        "L3 Shipping.feeCents(grams) {'grams': '501'}"
+      ],
+      "chain": [
+        "Shipping.feeCents(int):3 → Parcel.billableUnits(int) 静态绑定:{'grams': '501'}"
+      ],
+      "bytes": 1615,
+      "prompt_sha256": "9fd5d39e329694c1a989cb98104f6682451893b1ba073daa5fc133ee6a4e9561"
+    }
+  }
+}

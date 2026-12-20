@@ -1,0 +1,851 @@
+{
+  "accepted": false,
+  "arm": "E",
+  "attempts": [
+    {
+      "base": "247528625f02d15c2df1565296496d650cac830eae45006737354d6739dc91b7",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 7328,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (level (>|<|>=|<=) [0-9]+);$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 296,
+        "load_ns": 39714400,
+        "output_tokens": 76,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"潮位以基准面的有符号厘米数表示，低于 15 厘米才预警，等于 15 厘米时安全。传感器负数是正常读数。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Tide case 0: expected true, got false\\n\\tat TideTest.main(TideTest.java:7)\\n公开调用（静态，非运行值）:L5 Tide.shallow(7) {'level': '7'}\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean shallow(int level) {\\n        return level > 15;\\n    }\", \"原行\": \"return level > 15;\"}]}",
+        "prompt_sha256": "ee1fec050c6c04f3ee56843fa05b1228ff59baa0799b3b579ae1ddee41ea124e",
+        "proposal": {
+          "after": "return level >= 15;",
+          "cause": "低于 15 厘米才预警，等于 15 厘米时安全。传感器负数是正常读数。",
+          "plan": "修改 return 行为使其满足业务约定和公开失败的条件。",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"低于 15 厘米才预警，等于 15 厘米时安全。传感器负数是正常读数。\", \"plan\": \"修改 return 行为使其满足业务约定和公开失败的条件。\", \"after\": \"return level >= 15;\"}",
+        "total_ns": 7331448200
+      },
+      "diff": "--- a/fixtures/tidal/Tide.java\n+++ b/fixtures/tidal/Tide.java\n@@ -1,5 +1,5 @@\n final class Tide {\n     static boolean shallow(int level) {\n-        return level > 15;\n+        return level >= 15;\n     }\n }\n",
+      "failure": "public_failed",
+      "file": "Tide.java",
+      "number": 1,
+      "proposal_sha256": "9eef35c00199636c412663527b4f861402170876927ec9f76294269704724900",
+      "raw": "{\"file\": \"Tide.java\", \"line\": 3, \"base\": \"247528625f02d15c2df1565296496d650cac830eae45006737354d6739dc91b7\", \"before\": \"return level > 15;\", \"after\": \"return level >= 15;\", \"plan\": \"修改 return 行为使其满足业务约定和公开失败的条件。\"}",
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L5 Tide.shallow(7) {'level': '7'}"
+        ],
+        "bytes": 1043,
+        "chain": [],
+        "headroom": 749,
+        "mandatory_bytes": 968,
+        "omitted": [],
+        "prompt_sha256": "ee1fec050c6c04f3ee56843fa05b1228ff59baa0799b3b579ae1ddee41ea124e",
+        "read_only": [],
+        "reserve": 240,
+        "targets": [
+          {
+            "method": "Tide.shallow(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1043
+      },
+      "updated": "4825f49e94e8b24f3d90c4cd5d27a14e29a17a2f8db68a9730d55e852bf1c69d",
+      "verification": {
+        "hashes": {
+          "Tide.java": "4825f49e94e8b24f3d90c4cd5d27a14e29a17a2f8db68a9730d55e852bf1c69d",
+          "TideRegression.java": "d78a8dddf95199f91f7a11e2d1beda94cdd95276814d7c394ab3895b27f993ce",
+          "TideTest.java": "3bfd2d31340345a61b57759d8c294e0a387957e2c37abcfef415eaf15a38aff9"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Tide case 0: expected true, got false\n\tat TideTest.main(TideTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Tide case 0: expected true, got false\n\tat TideRegression.main(TideRegression.java:7)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 4437,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (level (>|<|>=|<=) [0-9]+);$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 335,
+        "load_ns": 45495300,
+        "output_tokens": 65,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"潮位以基准面的有符号厘米数表示，低于 15 厘米才预警，等于 15 厘米时安全。传感器负数是正常读数。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Tide case 0: expected true, got false\\n\\tat TideTest.main(TideTest.java:7)\\n公开调用（静态，非运行值）:L5 Tide.shallow(7) {'level': '7'}\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean shallow(int level) {\\n        return level > 15;\\n    }\", \"原行\": \"return level > 15;\"}], \"上次提案\": \"return level >= 15;\", \"反馈\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Tide case 0: expected true, got false\"}",
+        "prompt_sha256": "8ee752316466fdaec0b22a5d265002bdb62bfa72ea71501ba1c998b93827c81a",
+        "proposal": {
+          "after": "return level >= 15;",
+          "cause": "潮位低于 15 厘米才预警，等于 15 厘米时安全。",
+          "plan": "修改 return 行为：return level >= 15;",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"潮位低于 15 厘米才预警，等于 15 厘米时安全。\", \"plan\": \"修改 return 行为：return level >= 15;\", \"after\": \"return level >= 15;\"}",
+        "total_ns": 4429225500
+      },
+      "number": 2,
+      "proposal_sha256": "2f07f8088928d3d09e5fcbb3ca34b2ca4b2c3c7fc24c33ae05cb019026924e20",
+      "raw": "{\"file\": \"Tide.java\", \"line\": 3, \"base\": \"247528625f02d15c2df1565296496d650cac830eae45006737354d6739dc91b7\", \"before\": \"return level > 15;\", \"after\": \"return level >= 15;\", \"plan\": \"修改 return 行为：return level >= 15;\"}",
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L5 Tide.shallow(7) {'level': '7'}"
+        ],
+        "bytes": 1188,
+        "chain": [],
+        "headroom": 604,
+        "mandatory_bytes": 1113,
+        "omitted": [],
+        "prompt_sha256": "8ee752316466fdaec0b22a5d265002bdb62bfa72ea71501ba1c998b93827c81a",
+        "read_only": [],
+        "reserve": 0,
+        "targets": [
+          {
+            "method": "Tide.shallow(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1188
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Tide.java": "247528625f02d15c2df1565296496d650cac830eae45006737354d6739dc91b7",
+      "TideRegression.java": "d78a8dddf95199f91f7a11e2d1beda94cdd95276814d7c394ab3895b27f993ce",
+      "TideTest.java": "3bfd2d31340345a61b57759d8c294e0a387957e2c37abcfef415eaf15a38aff9"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Tide case 0: expected true, got false\n\tat TideTest.main(TideTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Tide case 0: expected true, got false\n\tat TideRegression.main(TideRegression.java:7)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797683670343,
+  "elapsed_ms": 21656,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Tide case 0: expected true, got false\n\tat TideTest.main(TideTest.java:7)",
+  "feedback": "Exception in thread \"main\" java.lang.AssertionError: Tide case 0: expected true, got false",
+  "fixture": "tidal",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/tidal/Tide.java",
+        "method": "Tide.shallow(int)",
+        "operations": [
+          [
+            3,
+            "GREATER_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "level": "7"
+                },
+                "callee": "Tide.shallow(int)",
+                "caller": "TideTest.main(java.lang.String[])",
+                "expression": "Tide.shallow(7)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "level": "7"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.75,
+        "shared_numbers": [
+          "15"
+        ],
+        "source": "return level > 15;",
+        "start_line": 2,
+        "trace": [
+          "TideTest.main(java.lang.String[]):5 → Tide.shallow(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "level": "7"
+        },
+        "callee": "Tide.shallow(int)",
+        "caller": "TideTest.main(java.lang.String[])",
+        "expression": "Tide.shallow(7)",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1640,
+    "fixture": "tidal",
+    "frames": {
+      "TideTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/tidal/Tide.java",
+        "method": "Tide.shallow(int)",
+        "operations": [
+          [
+            3,
+            "GREATER_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "level": "7"
+                },
+                "callee": "Tide.shallow(int)",
+                "caller": "TideTest.main(java.lang.String[])",
+                "expression": "Tide.shallow(7)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "level": "7"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.75,
+        "shared_numbers": [
+          "15"
+        ],
+        "source": "return level > 15;",
+        "start_line": 2,
+        "trace": [
+          "TideTest.main(java.lang.String[]):5 → Tide.shallow(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Tide.java": "247528625f02d15c2df1565296496d650cac830eae45006737354d6739dc91b7",
+      "TideTest.java": "3bfd2d31340345a61b57759d8c294e0a387957e2c37abcfef415eaf15a38aff9"
+    }
+  },
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "潮位以基准面的有符号厘米数表示，低于 15 厘米才预警，等于 15 厘米时安全。传感器负数是正常读数。",
+  "provider": "qwen2:1.5b",
+  "reason": "repeated_patch",
+  "rev": 17,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797683670365,
+  "state": "FAILED",
+  "strategy": "13259678af726bad1877be0fa3f6ede9f27fc13acbc745c5439922829b57ac92",
+  "task_id": "3215344496614377a89a444738ca7e6e",
+  "updated_ms": 1797683692021,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 772,
+    "input_tokens": 631,
+    "known_input": 631,
+    "known_output": 141,
+    "output_tokens": 141,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/tidal.json": "132fef69eee4e59d5ff80beeb3d3e37feab4027b0d242007692c2b60889cc375",
+      "fixtures/tidal/README.md": "749f74ddc4da61886c103fb283a64c6f791de7ace4d07563bec68ee6f8c75000",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Tide.java": "247528625f02d15c2df1565296496d650cac830eae45006737354d6739dc91b7",
+      "TideRegression.java": "d78a8dddf95199f91f7a11e2d1beda94cdd95276814d7c394ab3895b27f993ce",
+      "TideTest.java": "3bfd2d31340345a61b57759d8c294e0a387957e2c37abcfef415eaf15a38aff9"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "db94e1e7fe25ef77e407748b6e9050030690b2f7e7cba5ba9469a02160b15456",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797683670343,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 26156,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683670390,
+      "elapsed_ms": 25,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 26156,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683672077,
+      "elapsed_ms": 1712,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 26156,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683672112,
+      "elapsed_ms": 1750,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 26156,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683672162,
+      "elapsed_ms": 1797,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 26156,
+      "prompt_sha256": "ee1fec050c6c04f3ee56843fa05b1228ff59baa0799b3b579ae1ddee41ea124e",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683679513,
+      "elapsed_ms": 9148,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 26156,
+      "seq": 6,
+      "sha256": "9eef35c00199636c412663527b4f861402170876927ec9f76294269704724900",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 372,
+        "input_tokens": 296,
+        "known_input": 296,
+        "known_output": 76,
+        "output_tokens": 76,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683679548,
+      "elapsed_ms": 9183,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 26156,
+      "seq": 7,
+      "sha256": "4825f49e94e8b24f3d90c4cd5d27a14e29a17a2f8db68a9730d55e852bf1c69d",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 372,
+        "input_tokens": 296,
+        "known_input": 296,
+        "known_output": 76,
+        "output_tokens": 76,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683679575,
+      "elapsed_ms": 9210,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 26156,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 372,
+        "input_tokens": 296,
+        "known_input": 296,
+        "known_output": 76,
+        "output_tokens": 76,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683684824,
+      "elapsed_ms": 14459,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 26156,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 372,
+        "input_tokens": 296,
+        "known_input": 296,
+        "known_output": 76,
+        "output_tokens": 76,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683684868,
+      "elapsed_ms": 14503,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 26156,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 372,
+        "input_tokens": 296,
+        "known_input": 296,
+        "known_output": 76,
+        "output_tokens": 76,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683687343,
+      "elapsed_ms": 16978,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 26156,
+      "result": "test_failed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 372,
+        "input_tokens": 296,
+        "known_input": 296,
+        "known_output": 76,
+        "output_tokens": 76,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683687377,
+      "elapsed_ms": 17012,
+      "event": "public_failed",
+      "from": "VERIFIED",
+      "pid": 26156,
+      "public_feedback": "Exception in thread \"main\" java.lang.AssertionError: Tide case 0: expected true, got false",
+      "seq": 12,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 372,
+        "input_tokens": 296,
+        "known_input": 296,
+        "known_output": 76,
+        "output_tokens": 76,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683687422,
+      "elapsed_ms": 17057,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 26156,
+      "seq": 13,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 372,
+        "input_tokens": 296,
+        "known_input": 296,
+        "known_output": 76,
+        "output_tokens": 76,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683687464,
+      "elapsed_ms": 17099,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 26156,
+      "seq": 14,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 372,
+        "input_tokens": 296,
+        "known_input": 296,
+        "known_output": 76,
+        "output_tokens": 76,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683687542,
+      "elapsed_ms": 17177,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 26156,
+      "prompt_sha256": "8ee752316466fdaec0b22a5d265002bdb62bfa72ea71501ba1c998b93827c81a",
+      "seq": 15,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2676,
+        "input_tokens": null,
+        "known_input": 296,
+        "known_output": 76,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683691995,
+      "elapsed_ms": 21630,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 26156,
+      "seq": 16,
+      "sha256": "2f07f8088928d3d09e5fcbb3ca34b2ca4b2c3c7fc24c33ae05cb019026924e20",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 772,
+        "input_tokens": 631,
+        "known_input": 631,
+        "known_output": 141,
+        "output_tokens": 141,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683692021,
+      "elapsed_ms": 21656,
+      "event": "repeated_patch",
+      "from": "PROPOSED",
+      "pid": 26156,
+      "seq": 17,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 772,
+        "input_tokens": 631,
+        "known_input": 631,
+        "known_output": 141,
+        "output_tokens": 141,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: SpoolBook example 0: expected 1, got 2\n\tat SpoolBookTest.main(SpoolBookTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: SpoolBook example 1: expected 0, got 1\n\tat SpoolBookRegression.main(SpoolBookRegression.java:9)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 1938,
+    "hashes": {
+      "SpoolBookTest.java": "b73838b8219fa898f4c774e3af3de9bb9a5a0c4dbe38f7a8a80fb0a8da139b48",
+      "Cutter.java": "87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5",
+      "Packing.java": "a9894b8c60976d5aaaca6a5aad19aed558b4fd4663b9eb5b2aee79a002a60280",
+      "SpoolBook.java": "7a72decb594a6acd1d4460a76cba04a3ce765031ce4a4f2bd8b8f44dcbaa28c3",
+      "Workshop.java": "a7577293c2ed90e58f47f54940d9baa2914cfc9d2179c033131ae6871a7c5bc0",
+      "SpoolBookRegression.java": "c6fca5694dac9ac484536ce7e1faff5b573f0b880021b0611589ece91e6758a2"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2047,
+    "hashes": {
+      "SpoolBookTest.java": "b73838b8219fa898f4c774e3af3de9bb9a5a0c4dbe38f7a8a80fb0a8da139b48",
+      "Cutter.java": "87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5",
+      "Packing.java": "44bca88cbc6fa5bc11d049bc99d7a8a94be28a704c388a31ebd6879db6c10bf2",
+      "SpoolBook.java": "7a72decb594a6acd1d4460a76cba04a3ce765031ce4a4f2bd8b8f44dcbaa28c3",
+      "Workshop.java": "a7577293c2ed90e58f47f54940d9baa2914cfc9d2179c033131ae6871a7c5bc0",
+      "SpoolBookRegression.java": "c6fca5694dac9ac484536ce7e1faff5b573f0b880021b0611589ece91e6758a2"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: SpoolBook example 2: expected 1, got 0\n\tat SpoolBookRegression.main(SpoolBookRegression.java:13)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2250,
+    "hashes": {
+      "SpoolBookTest.java": "b73838b8219fa898f4c774e3af3de9bb9a5a0c4dbe38f7a8a80fb0a8da139b48",
+      "Cutter.java": "87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5",
+      "Packing.java": "80b23e45d575eafb28465958e6d335a5a7f0d38ff8743dfc7dbdadd8dff71ec5",
+      "SpoolBook.java": "7a72decb594a6acd1d4460a76cba04a3ce765031ce4a4f2bd8b8f44dcbaa28c3",
+      "Workshop.java": "a7577293c2ed90e58f47f54940d9baa2914cfc9d2179c033131ae6871a7c5bc0",
+      "SpoolBookRegression.java": "c6fca5694dac9ac484536ce7e1faff5b573f0b880021b0611589ece91e6758a2"
+    }
+  }
+}

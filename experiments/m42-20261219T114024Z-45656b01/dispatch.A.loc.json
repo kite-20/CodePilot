@@ -1,0 +1,55 @@
+{
+  "fixture": "dispatch",
+  "mode": "original",
+  "visible_source_hashes": {
+    "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3",
+    "Dispatch.java": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f"
+  },
+  "frames": {
+    "DispatchTest.main(java.lang.String[])": 7
+  },
+  "pool": [
+    {
+      "method": "Dispatch.release(boolean,boolean,boolean)",
+      "file": "fixtures/dispatch/Dispatch.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/dispatch/Dispatch.java",
+      "method": "Dispatch.release(boolean,boolean,boolean)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 2,
+      "source": "static boolean release(boolean frozen, boolean paid, boolean credit) {",
+      "trace": [
+        "DispatchTest.main(java.lang.String[]):7",
+        "L5 → Dispatch.release(boolean,boolean,boolean)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1125,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Dispatch.release(boolean,boolean,boolean)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1053,
+      "prompt_sha256": "9e2150058ce38aa9accf27c5072829a1dc1293351b81ddb908e128c718fe0308"
+    }
+  }
+}

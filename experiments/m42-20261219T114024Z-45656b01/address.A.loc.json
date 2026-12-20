@@ -1,0 +1,107 @@
+{
+  "fixture": "address",
+  "mode": "original",
+  "visible_source_hashes": {
+    "AddressTest.java": "01d110ed2683f04a8d17ff1b496c3ddc6ed1468ff28b94303e57d5cd726b069a",
+    "Address.java": "533366a9b185be75bceb075c5872dd72d6e366a711737869eda1ef758de2a98e",
+    "Door.java": "7c7cb814062dc5d1f8a26ee5ce28d969763df8f8bffaa673f7007fa75877d65e",
+    "Parser.java": "9738a28e4ceb69eecfa1619ddcbb15de977c6a134653a08546e0d46cecde29bb"
+  },
+  "frames": {
+    "AddressTest.main(java.lang.String[])": 7
+  },
+  "pool": [
+    {
+      "method": "Address.label(java.lang.String)",
+      "file": "fixtures/address/Address.java"
+    },
+    {
+      "method": "Door.render(java.lang.String[])",
+      "file": "fixtures/address/Door.java"
+    },
+    {
+      "method": "Parser.parts(java.lang.String)",
+      "file": "fixtures/address/Parser.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/address/Address.java",
+      "method": "Address.label(java.lang.String)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Door.render(Parser.parts(code));",
+      "trace": [
+        "AddressTest.main(java.lang.String[]):7",
+        "L5 → Address.label(java.lang.String)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/address/Door.java",
+      "method": "Door.render(java.lang.String[])",
+      "start_line": 2,
+      "end_line": 5,
+      "evidence_line": 4,
+      "source": "return parts[2].isEmpty() ? \"Lobby\" : parts[2];",
+      "trace": [
+        "AddressTest.main(java.lang.String[]):7",
+        "L5 → Address.label(java.lang.String)",
+        "L3 → Door.render(java.lang.String[])"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    },
+    {
+      "rank": 3,
+      "file": "fixtures/address/Parser.java",
+      "method": "Parser.parts(java.lang.String)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return code.split(\":\");",
+      "trace": [
+        "AddressTest.main(java.lang.String[]):7",
+        "L5 → Address.label(java.lang.String)",
+        "L3 → Parser.parts(java.lang.String)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1203,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Address.label(java.lang.String)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Door.render(java.lang.String[])",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Parser.parts(java.lang.String)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1459,
+      "prompt_sha256": "b930bd7d3f127b9e2013a7fcefd9580165d57f4d73e7bd98c73cbc3a7d23dced"
+    }
+  }
+}

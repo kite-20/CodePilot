@@ -1,0 +1,1185 @@
+{
+  "accepted": false,
+  "arm": "E",
+  "attempts": [
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 12422,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (cm / [0-9]+|\\(cm [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(cm, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 463,
+        "load_ns": 38425100,
+        "output_tokens": 105,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: SpoolBook example 0: expected 1, got 2\\n\\tat SpoolBookTest.main(SpoolBookTest.java:5)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 SpoolBook.receive(670) {'length': '670'}\\n调用链:SpoolBook.receive(int):3 → Workshop.finished(int) 静态绑定:{'length': '670'}\\n调用链:Workshop.finished(int):3 → Packing.complete(int) 静态绑定:{'cm': 'Cutter.usable(670)'}\\n只读方法 Cutter.usable(int):\\n    static int usable(int cm) {\\n        return cm - 20;\\n    }\\n只读方法 SpoolBook.receive(int):\\n    static int receive(int length) {\\n        return Workshop.finished(length);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int complete(int cm) {\\n        return cm / 300;\\n    }\", \"原行\": \"return cm / 300;\"}]}",
+        "prompt_sha256": "ed0f6013bcccaec4c1c66e10d97e18545086963753f806e86f8d97390036c564",
+        "proposal": {
+          "after": "return cm / 300;",
+          "cause": "批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。",
+          "plan": "修改 SpoolBook.receive 方法返回值为：int cm = usable(cm - 20);",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。\", \"plan\": \"修改 SpoolBook.receive 方法返回值为：int cm = usable(cm - 20);\", \"after\": \"return cm / 300;\"}",
+        "total_ns": 12413597900
+      },
+      "error": "unsupported or unchanged return",
+      "failure": "invalid_patch",
+      "number": 1,
+      "proposal_sha256": "6c4a3b30b4b5fbd1bdfbe87729bed351fd8c33e458dcceb84b11164b6b61afe0",
+      "raw": "{\"file\": \"Packing.java\", \"line\": 3, \"base\": \"a9894b8c60976d5aaaca6a5aad19aed558b4fd4663b9eb5b2aee79a002a60280\", \"before\": \"return cm / 300;\", \"after\": \"return cm / 300;\", \"plan\": \"修改 SpoolBook.receive 方法返回值为：int cm = usable(cm - 20);\"}",
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L3 SpoolBook.receive(670) {'length': '670'}"
+        ],
+        "bytes": 1544,
+        "chain": [
+          "SpoolBook.receive(int):3 → Workshop.finished(int) 静态绑定:{'length': '670'}",
+          "Workshop.finished(int):3 → Packing.complete(int) 静态绑定:{'cm': 'Cutter.usable(670)'}"
+        ],
+        "headroom": 248,
+        "mandatory_bytes": 992,
+        "omitted": [
+          [
+            {
+              "method": "Workshop.finished(int)",
+              "reason": "ranked dependency, not a numbered edit"
+            },
+            "serialized budget"
+          ]
+        ],
+        "prompt_sha256": "ed0f6013bcccaec4c1c66e10d97e18545086963753f806e86f8d97390036c564",
+        "read_only": [
+          {
+            "method": "Cutter.usable(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          {
+            "method": "SpoolBook.receive(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          }
+        ],
+        "reserve": 240,
+        "targets": [
+          {
+            "method": "Packing.complete(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1685
+      }
+    },
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 8250,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (cm / [0-9]+|\\(cm [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(cm, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 497,
+        "load_ns": 35724800,
+        "output_tokens": 139,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: SpoolBook example 0: expected 1, got 2\\n\\tat SpoolBookTest.main(SpoolBookTest.java:5)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 SpoolBook.receive(670) {'length': '670'}\\n调用链:SpoolBook.receive(int):3 → Workshop.finished(int) 静态绑定:{'length': '670'}\\n调用链:Workshop.finished(int):3 → Packing.complete(int) 静态绑定:{'cm': 'Cutter.usable(670)'}\\n只读方法 Cutter.usable(int):\\n    static int usable(int cm) {\\n        return cm - 20;\\n    }\\n只读方法 SpoolBook.receive(int):\\n    static int receive(int length) {\\n        return Workshop.finished(length);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int complete(int cm) {\\n        return cm / 300;\\n    }\", \"原行\": \"return cm / 300;\"}], \"上次提案\": \"return cm / 300;\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+        "prompt_sha256": "aebef6e471fcba2324118fc6b9462a6c35797efffc7aefd34034890860a22bf3",
+        "proposal": {
+          "after": "return cm / 300;",
+          "cause": "批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。",
+          "plan": "return cm / 300; return cm - 20; return cm % 350 == 0 ? cm / 300 : (cm - 20) / 350 * 350 + 20;",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。\", \"plan\": \"return cm / 300; return cm - 20; return cm % 350 == 0 ? cm / 300 : (cm - 20) / 350 * 350 + 20;\", \"after\": \"return cm / 300;\"}",
+        "total_ns": 8247938200
+      },
+      "number": 2,
+      "proposal_sha256": "f9d04ee10bb60cc7e78a7d7dcc2188686bac4cda70e2bfe9d3781373063a20c3",
+      "raw": "{\"file\": \"Packing.java\", \"line\": 3, \"base\": \"a9894b8c60976d5aaaca6a5aad19aed558b4fd4663b9eb5b2aee79a002a60280\", \"before\": \"return cm / 300;\", \"after\": \"return cm / 300;\", \"plan\": \"return cm / 300; return cm - 20; return cm % 350 == 0 ? cm / 300 : (cm - 20) / 350 * 350 + 20;\"}",
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L3 SpoolBook.receive(670) {'length': '670'}"
+        ],
+        "bytes": 1659,
+        "chain": [
+          "SpoolBook.receive(int):3 → Workshop.finished(int) 静态绑定:{'length': '670'}",
+          "Workshop.finished(int):3 → Packing.complete(int) 静态绑定:{'cm': 'Cutter.usable(670)'}"
+        ],
+        "headroom": 133,
+        "mandatory_bytes": 1107,
+        "omitted": [
+          [
+            {
+              "method": "Workshop.finished(int)",
+              "reason": "ranked dependency, not a numbered edit"
+            },
+            "serialized budget"
+          ]
+        ],
+        "prompt_sha256": "aebef6e471fcba2324118fc6b9462a6c35797efffc7aefd34034890860a22bf3",
+        "read_only": [
+          {
+            "method": "Cutter.usable(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          {
+            "method": "SpoolBook.receive(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          }
+        ],
+        "reserve": 0,
+        "targets": [
+          {
+            "method": "Packing.complete(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1800
+      }
+    }
+  ],
+  "created_ms": 1797683872600,
+  "elapsed_ms": 23173,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: SpoolBook example 0: expected 1, got 2\n\tat SpoolBookTest.main(SpoolBookTest.java:5)",
+  "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+  "fixture": "spools",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/spools/Packing.java",
+        "method": "Packing.complete(int)",
+        "operations": [
+          [
+            3,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "SpoolBook.receive(int)",
+                "caller": "SpoolBookTest.main(java.lang.String[])",
+                "expression": "SpoolBook.receive(670)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "Workshop.finished(int)",
+                "caller": "SpoolBook.receive(int)",
+                "expression": "Workshop.finished(length)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "cm": "Cutter.usable(670)"
+                },
+                "callee": "Packing.complete(int)",
+                "caller": "Workshop.finished(int)",
+                "expression": "Packing.complete(Cutter.usable(length))",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "cm": "Cutter.usable(670)"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.75",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 14.25,
+        "shared_numbers": [],
+        "source": "return cm / 300;",
+        "start_line": 2,
+        "trace": [
+          "SpoolBookTest.main(java.lang.String[]):3 → SpoolBook.receive(int)",
+          "SpoolBook.receive(int):3 → Workshop.finished(int)",
+          "Workshop.finished(int):3 → Packing.complete(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/spools/Cutter.java",
+        "method": "Cutter.usable(int)",
+        "operations": [
+          [
+            3,
+            "MINUS"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "SpoolBook.receive(int)",
+                "caller": "SpoolBookTest.main(java.lang.String[])",
+                "expression": "SpoolBook.receive(670)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "Workshop.finished(int)",
+                "caller": "SpoolBook.receive(int)",
+                "expression": "Workshop.finished(length)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "cm": "670"
+                },
+                "callee": "Cutter.usable(int)",
+                "caller": "Workshop.finished(int)",
+                "expression": "Cutter.usable(length)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "cm": "670"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.75",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 12.25,
+        "shared_numbers": [
+          "20"
+        ],
+        "source": "return cm - 20;",
+        "start_line": 2,
+        "trace": [
+          "SpoolBookTest.main(java.lang.String[]):3 → SpoolBook.receive(int)",
+          "SpoolBook.receive(int):3 → Workshop.finished(int)",
+          "Workshop.finished(int):3 → Cutter.usable(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/spools/SpoolBook.java",
+        "method": "SpoolBook.receive(int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "SpoolBook.receive(int)",
+                "caller": "SpoolBookTest.main(java.lang.String[])",
+                "expression": "SpoolBook.receive(670)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "length": "670"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Workshop.finished(length);",
+        "start_line": 2,
+        "trace": [
+          "SpoolBookTest.main(java.lang.String[]):3 → SpoolBook.receive(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "length": "670"
+        },
+        "callee": "SpoolBook.receive(int)",
+        "caller": "SpoolBookTest.main(java.lang.String[])",
+        "expression": "SpoolBook.receive(670)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "length": "670"
+        },
+        "callee": "Workshop.finished(int)",
+        "caller": "SpoolBook.receive(int)",
+        "expression": "Workshop.finished(length)",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "cm": "Cutter.usable(670)"
+        },
+        "callee": "Packing.complete(int)",
+        "caller": "Workshop.finished(int)",
+        "expression": "Packing.complete(Cutter.usable(length))",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "cm": "670"
+        },
+        "callee": "Cutter.usable(int)",
+        "caller": "Workshop.finished(int)",
+        "expression": "Cutter.usable(length)",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 2109,
+    "fixture": "spools",
+    "frames": {
+      "SpoolBookTest.main(java.lang.String[])": 5
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/spools/Packing.java",
+        "method": "Packing.complete(int)",
+        "operations": [
+          [
+            3,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "SpoolBook.receive(int)",
+                "caller": "SpoolBookTest.main(java.lang.String[])",
+                "expression": "SpoolBook.receive(670)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "Workshop.finished(int)",
+                "caller": "SpoolBook.receive(int)",
+                "expression": "Workshop.finished(length)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "cm": "Cutter.usable(670)"
+                },
+                "callee": "Packing.complete(int)",
+                "caller": "Workshop.finished(int)",
+                "expression": "Packing.complete(Cutter.usable(length))",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "cm": "Cutter.usable(670)"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.75",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 14.25,
+        "shared_numbers": [],
+        "source": "return cm / 300;",
+        "start_line": 2,
+        "trace": [
+          "SpoolBookTest.main(java.lang.String[]):3 → SpoolBook.receive(int)",
+          "SpoolBook.receive(int):3 → Workshop.finished(int)",
+          "Workshop.finished(int):3 → Packing.complete(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/spools/Cutter.java",
+        "method": "Cutter.usable(int)",
+        "operations": [
+          [
+            3,
+            "MINUS"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "SpoolBook.receive(int)",
+                "caller": "SpoolBookTest.main(java.lang.String[])",
+                "expression": "SpoolBook.receive(670)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "Workshop.finished(int)",
+                "caller": "SpoolBook.receive(int)",
+                "expression": "Workshop.finished(length)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "cm": "670"
+                },
+                "callee": "Cutter.usable(int)",
+                "caller": "Workshop.finished(int)",
+                "expression": "Cutter.usable(length)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "cm": "670"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.75",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 12.25,
+        "shared_numbers": [
+          "20"
+        ],
+        "source": "return cm - 20;",
+        "start_line": 2,
+        "trace": [
+          "SpoolBookTest.main(java.lang.String[]):3 → SpoolBook.receive(int)",
+          "SpoolBook.receive(int):3 → Workshop.finished(int)",
+          "Workshop.finished(int):3 → Cutter.usable(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/spools/SpoolBook.java",
+        "method": "SpoolBook.receive(int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "SpoolBook.receive(int)",
+                "caller": "SpoolBookTest.main(java.lang.String[])",
+                "expression": "SpoolBook.receive(670)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "length": "670"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Workshop.finished(length);",
+        "start_line": 2,
+        "trace": [
+          "SpoolBookTest.main(java.lang.String[]):3 → SpoolBook.receive(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/spools/Workshop.java",
+        "method": "Workshop.finished(int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "SpoolBook.receive(int)",
+                "caller": "SpoolBookTest.main(java.lang.String[])",
+                "expression": "SpoolBook.receive(670)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "length": "670"
+                },
+                "callee": "Workshop.finished(int)",
+                "caller": "SpoolBook.receive(int)",
+                "expression": "Workshop.finished(length)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "length": "670"
+            }
+          }
+        ],
+        "rank": 4,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.5"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "forwarder",
+        "score": -2.5,
+        "shared_numbers": [],
+        "source": "return Packing.complete(Cutter.usable(length));",
+        "start_line": 2,
+        "trace": [
+          "SpoolBookTest.main(java.lang.String[]):3 → SpoolBook.receive(int)",
+          "SpoolBook.receive(int):3 → Workshop.finished(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Cutter.java": "87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5",
+      "Packing.java": "a9894b8c60976d5aaaca6a5aad19aed558b4fd4663b9eb5b2aee79a002a60280",
+      "SpoolBook.java": "7a72decb594a6acd1d4460a76cba04a3ce765031ce4a4f2bd8b8f44dcbaa28c3",
+      "SpoolBookTest.java": "b73838b8219fa898f4c774e3af3de9bb9a5a0c4dbe38f7a8a80fb0a8da139b48",
+      "Workshop.java": "a7577293c2ed90e58f47f54940d9baa2914cfc9d2179c033131ae6871a7c5bc0"
+    }
+  },
+  "problem": "批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。",
+  "provider": "qwen2:1.5b",
+  "reason": "repeated_patch",
+  "rev": 12,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797683872620,
+  "state": "FAILED",
+  "strategy": "13259678af726bad1877be0fa3f6ede9f27fc13acbc745c5439922829b57ac92",
+  "task_id": "0562353c919940f2b55ba80bad1e4ac2",
+  "updated_ms": 1797683895793,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 1204,
+    "input_tokens": 960,
+    "known_input": 960,
+    "known_output": 244,
+    "output_tokens": 244,
+    "unknown_calls": 0,
+    "verifications": 0
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/spools.json": "8d0bd23d01971ed02ee74911dc5b8ac7f3524de8e3e270eb0c078f03b744ecbb",
+      "fixtures/spools/README.md": "4d157cd918b9dd693c0e36c7255ded2044194fb6574f77ae4ca98eff70c37eb6",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Cutter.java": "87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5",
+      "Packing.java": "a9894b8c60976d5aaaca6a5aad19aed558b4fd4663b9eb5b2aee79a002a60280",
+      "SpoolBook.java": "7a72decb594a6acd1d4460a76cba04a3ce765031ce4a4f2bd8b8f44dcbaa28c3",
+      "SpoolBookRegression.java": "c6fca5694dac9ac484536ce7e1faff5b573f0b880021b0611589ece91e6758a2",
+      "SpoolBookTest.java": "b73838b8219fa898f4c774e3af3de9bb9a5a0c4dbe38f7a8a80fb0a8da139b48",
+      "Workshop.java": "a7577293c2ed90e58f47f54940d9baa2914cfc9d2179c033131ae6871a7c5bc0"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "c5268004450709206b9d3f5f5287c21a4b54407f6565b727f68917c24cd8b859",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797683872600,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 26156,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683872644,
+      "elapsed_ms": 31,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 26156,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683874798,
+      "elapsed_ms": 2178,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 26156,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683874838,
+      "elapsed_ms": 2219,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 26156,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683874892,
+      "elapsed_ms": 2272,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 26156,
+      "prompt_sha256": "ed0f6013bcccaec4c1c66e10d97e18545086963753f806e86f8d97390036c564",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683887325,
+      "elapsed_ms": 14705,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 26156,
+      "seq": 6,
+      "sha256": "6c4a3b30b4b5fbd1bdfbe87729bed351fd8c33e458dcceb84b11164b6b61afe0",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 568,
+        "input_tokens": 463,
+        "known_input": 463,
+        "known_output": 105,
+        "output_tokens": 105,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683887352,
+      "elapsed_ms": 14735,
+      "event": "invalid_patch",
+      "from": "PROPOSED",
+      "pid": 26156,
+      "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+      "seq": 7,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 568,
+        "input_tokens": 463,
+        "known_input": 463,
+        "known_output": 105,
+        "output_tokens": 105,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683887379,
+      "elapsed_ms": 14766,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 26156,
+      "seq": 8,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 568,
+        "input_tokens": 463,
+        "known_input": 463,
+        "known_output": 105,
+        "output_tokens": 105,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683887408,
+      "elapsed_ms": 14788,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 26156,
+      "seq": 9,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 568,
+        "input_tokens": 463,
+        "known_input": 463,
+        "known_output": 105,
+        "output_tokens": 105,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683887489,
+      "elapsed_ms": 14875,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 26156,
+      "prompt_sha256": "aebef6e471fcba2324118fc6b9462a6c35797efffc7aefd34034890860a22bf3",
+      "seq": 10,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2872,
+        "input_tokens": null,
+        "known_input": 463,
+        "known_output": 105,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683895760,
+      "elapsed_ms": 23141,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 26156,
+      "seq": 11,
+      "sha256": "f9d04ee10bb60cc7e78a7d7dcc2188686bac4cda70e2bfe9d3781373063a20c3",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 1204,
+        "input_tokens": 960,
+        "known_input": 960,
+        "known_output": 244,
+        "output_tokens": 244,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683895793,
+      "elapsed_ms": 23173,
+      "event": "repeated_patch",
+      "from": "PROPOSED",
+      "pid": 26156,
+      "seq": 12,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 1204,
+        "input_tokens": 960,
+        "known_input": 960,
+        "known_output": 244,
+        "output_tokens": 244,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    }
+  ]
+}

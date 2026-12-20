@@ -1,0 +1,551 @@
+{
+  "accepted": false,
+  "attempts": [
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 8156,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (grams / [0-9]+|\\(grams [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(grams, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 417,
+        "load_ns": 44340100,
+        "output_tokens": 65,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"入库记录以克为单位，先扣除秤盘皮重，净重非负。每完整 2500 克记一袋，每袋支付 7 元。尾料留仓暂不付款，重量不超过 100000 克。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Granary case 0: expected 14, got 35\\n\\tat GranaryTest.main(GranaryTest.java:7)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int pay(int gross, int tray) {\\n        int net = Weighing.net(gross, tray);\\n        return Settlement.bags(net) * 7;\\n    }\", \"原行\": \"return Settlement.bags(net) * 7;\"}, {\"target\": 2, \"方法源码\": \"    static int bags(int grams) {\\n        return grams / 1000;\\n    }\", \"原行\": \"return grams / 1000;\"}, {\"target\": 3, \"方法源码\": \"    static int net(int gross, int tray) {\\n        return gross - tray;\\n    }\", \"原行\": \"static int net(int gross, int tray) {\"}]}",
+        "prompt_sha256": "925133a02a21705442b5eccc00ff69d27609e797d555cb165a1cd3cd77c5a611",
+        "proposal": {
+          "after": "return (grams - 2500) / 1000;",
+          "cause": "未考虑秤盘皮重，导致计数错误。",
+          "plan": "修改 pay 方法，将秤盘皮重计算在内。",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"未考虑秤盘皮重，导致计数错误。\", \"plan\": \"修改 pay 方法，将秤盘皮重计算在内。\", \"after\": \"return (grams - 2500) / 1000;\"}",
+        "total_ns": 8135789400
+      },
+      "error": "unsupported or unchanged return",
+      "failure": "invalid_patch",
+      "number": 1,
+      "proposal_sha256": "c4392de4a5add3dd3ba6661542f4e43c464c23125a990fab890102245647df9b",
+      "raw": "{\"file\": \"Granary.java\", \"line\": 4, \"base\": \"2b656bfc7763fed7070f541a349ecfdb6778c49e4eef33c79c50eb831d5ed5db\", \"before\": \"return Settlement.bags(net) * 7;\", \"after\": \"return (grams - 2500) / 1000;\", \"plan\": \"修改 pay 方法，将秤盘皮重计算在内。\"}"
+    },
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 3953,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (grams / [0-9]+|\\(grams [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(grams, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 459,
+        "load_ns": 45232000,
+        "output_tokens": 55,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"入库记录以克为单位，先扣除秤盘皮重，净重非负。每完整 2500 克记一袋，每袋支付 7 元。尾料留仓暂不付款，重量不超过 100000 克。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Granary case 0: expected 14, got 35\\n\\tat GranaryTest.main(GranaryTest.java:7)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int pay(int gross, int tray) {\\n        int net = Weighing.net(gross, tray);\\n        return Settlement.bags(net) * 7;\\n    }\", \"原行\": \"return Settlement.bags(net) * 7;\"}, {\"target\": 2, \"方法源码\": \"    static int bags(int grams) {\\n        return grams / 1000;\\n    }\", \"原行\": \"return grams / 1000;\"}, {\"target\": 3, \"方法源码\": \"    static int net(int gross, int tray) {\\n        return gross - tray;\\n    }\", \"原行\": \"static int net(int gross, int tray) {\"}], \"上次提案\": \"return (grams - 2500) / 1000;\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+        "prompt_sha256": "578f927f9cdaedda3f926ba6dfa2d8562ffcf1d8dd79cb439c9daf9443c999de",
+        "proposal": {
+          "after": "return (grams - 2500) / 1000;",
+          "cause": "将原行中的",
+          "plan": "static int net(int gross, int tray) {",
+          "target": 3
+        },
+        "received": true,
+        "response": "{\"target\": 3, \"cause\": \"将原行中的\" ,\"plan\": \"static int net(int gross, int tray) {\" , \"after\": \"return (grams - 2500) / 1000;\"} ",
+        "total_ns": 3938884800
+      },
+      "error": "unsupported or unchanged return",
+      "failure": "invalid_patch",
+      "number": 2,
+      "proposal_sha256": "7dadb70f4ea9ee2ce12b6e85cbf0b3dfc0288df4ed05caa90f3b7edbb74612d6",
+      "raw": "{\"file\": \"Weighing.java\", \"line\": 2, \"base\": \"07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d\", \"before\": \"static int net(int gross, int tray) {\", \"after\": \"return (grams - 2500) / 1000;\", \"plan\": \"static int net(int gross, int tray) {\"}"
+    }
+  ],
+  "budget": "attempts",
+  "created_ms": 1797676510822,
+  "elapsed_ms": 13984,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Granary case 0: expected 14, got 35\n\tat GranaryTest.main(GranaryTest.java:7)",
+  "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+  "fixture": "granary",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/granary/Granary.java",
+        "method": "Granary.pay(int,int)",
+        "rank": 1,
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达",
+          "与业务说明共有常量：7"
+        ],
+        "source": "return Settlement.bags(net) * 7;",
+        "start_line": 2,
+        "trace": [
+          "GranaryTest.main(java.lang.String[]):7",
+          "L5 → Granary.pay(int,int)"
+        ]
+      },
+      {
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/granary/Settlement.java",
+        "method": "Settlement.bags(int)",
+        "rank": 2,
+        "reasons": [
+          "从失败栈沿源码调用 2 跳可达"
+        ],
+        "source": "return grams / 1000;",
+        "start_line": 2,
+        "trace": [
+          "GranaryTest.main(java.lang.String[]):7",
+          "L5 → Granary.pay(int,int)",
+          "L4 → Settlement.bags(int)"
+        ]
+      },
+      {
+        "end_line": 4,
+        "evidence_line": 2,
+        "file": "fixtures/granary/Weighing.java",
+        "method": "Weighing.net(int,int)",
+        "rank": 3,
+        "reasons": [
+          "从失败栈沿源码调用 2 跳可达"
+        ],
+        "source": "static int net(int gross, int tray) {",
+        "start_line": 2,
+        "trace": [
+          "GranaryTest.main(java.lang.String[]):7",
+          "L5 → Granary.pay(int,int)",
+          "L3 → Weighing.net(int,int)"
+        ]
+      }
+    ],
+    "failure": "Exception in thread \"main\" java.lang.AssertionError: Granary case 0: expected 14, got 35\n\tat GranaryTest.main(GranaryTest.java:7)",
+    "fixture": "granary",
+    "mode": "static_java_m1",
+    "model_called": false,
+    "problem": "入库记录以克为单位，先扣除秤盘皮重，净重非负。每完整 2500 克记一袋，每袋支付 7 元。尾料留仓暂不付款，重量不超过 100000 克。",
+    "status": "candidates",
+    "uncertainties": [
+      "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+      "常量和运算符只用于排序，未验证因果关系或补丁"
+    ],
+    "visible_source_hashes": {
+      "Granary.java": "2b656bfc7763fed7070f541a349ecfdb6778c49e4eef33c79c50eb831d5ed5db",
+      "GranaryTest.java": "db5e8489f7607c2239c0bb16551a217ed1c4a86886d7523b71873f40be37a94e",
+      "Settlement.java": "ab07de0be2eece395217e09756b3a06463b8e3e823bca1ffc8287b482fbc7929",
+      "Weighing.java": "07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d"
+    }
+  },
+  "problem": "入库记录以克为单位，先扣除秤盘皮重，净重非负。每完整 2500 克记一袋，每袋支付 7 元。尾料留仓暂不付款，重量不超过 100000 克。",
+  "provider": "qwen2:1.5b",
+  "reason": "budget_exhausted",
+  "rev": 13,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797676510847,
+  "state": "FAILED",
+  "task_id": "eecf51ed5a924ef9999bcc2b3b03a346",
+  "updated_ms": 1797676524831,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 996,
+    "input_tokens": 876,
+    "known_input": 876,
+    "known_output": 120,
+    "output_tokens": 120,
+    "unknown_calls": 0,
+    "verifications": 0
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/granary.json": "6cd944438fdb8d16da5758933cb666031385ed09fc815739a8ec5d4c54f8cdb9",
+      "fixtures/granary/README.md": "2df575f754dd587d4603d8188a823d648ae955279cba20784201c991b969ffa9",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Granary.java": "2b656bfc7763fed7070f541a349ecfdb6778c49e4eef33c79c50eb831d5ed5db",
+      "GranaryRegression.java": "3eacbc00ff5eaf53d798089dfa64c276cbddbaf9c61a9a1475378ec5a9aefcf7",
+      "GranaryTest.java": "db5e8489f7607c2239c0bb16551a217ed1c4a86886d7523b71873f40be37a94e",
+      "Settlement.java": "ab07de0be2eece395217e09756b3a06463b8e3e823bca1ffc8287b482fbc7929",
+      "Weighing.java": "07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "3bacfc57cfe0cb48169adc52c9430e431055573835500f7337941c5c63df2f49",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797676510822,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 24960,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676510856,
+      "elapsed_ms": 9,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 24960,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676512485,
+      "elapsed_ms": 1638,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 24960,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676512509,
+      "elapsed_ms": 1662,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 24960,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676512549,
+      "elapsed_ms": 1702,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 24960,
+      "prompt_sha256": "925133a02a21705442b5eccc00ff69d27609e797d555cb165a1cd3cd77c5a611",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676520706,
+      "elapsed_ms": 9859,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 24960,
+      "seq": 6,
+      "sha256": "c4392de4a5add3dd3ba6661542f4e43c464c23125a990fab890102245647df9b",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 482,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 65,
+        "output_tokens": 65,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676520730,
+      "elapsed_ms": 9883,
+      "event": "invalid_patch",
+      "from": "PROPOSED",
+      "pid": 24960,
+      "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+      "seq": 7,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 482,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 65,
+        "output_tokens": 65,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676520755,
+      "elapsed_ms": 9908,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 24960,
+      "seq": 8,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 482,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 65,
+        "output_tokens": 65,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676520779,
+      "elapsed_ms": 9932,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 24960,
+      "seq": 9,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 482,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 65,
+        "output_tokens": 65,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676520824,
+      "elapsed_ms": 9977,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 24960,
+      "prompt_sha256": "578f927f9cdaedda3f926ba6dfa2d8562ffcf1d8dd79cb439c9daf9443c999de",
+      "seq": 10,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2786,
+        "input_tokens": null,
+        "known_input": 417,
+        "known_output": 65,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676524785,
+      "elapsed_ms": 13938,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 24960,
+      "seq": 11,
+      "sha256": "7dadb70f4ea9ee2ce12b6e85cbf0b3dfc0288df4ed05caa90f3b7edbb74612d6",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 996,
+        "input_tokens": 876,
+        "known_input": 876,
+        "known_output": 120,
+        "output_tokens": 120,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676524808,
+      "elapsed_ms": 13961,
+      "event": "invalid_patch",
+      "from": "PROPOSED",
+      "pid": 24960,
+      "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+      "seq": 12,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 996,
+        "input_tokens": 876,
+        "known_input": 876,
+        "known_output": 120,
+        "output_tokens": 120,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676524831,
+      "budget": "attempts",
+      "elapsed_ms": 13984,
+      "event": "budget_exhausted",
+      "from": "FEEDBACK",
+      "pid": 24960,
+      "seq": 13,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 996,
+        "input_tokens": 876,
+        "known_input": 876,
+        "known_output": 120,
+        "output_tokens": 120,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    }
+  ]
+}

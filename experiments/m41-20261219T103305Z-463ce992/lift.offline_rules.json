@@ -1,0 +1,643 @@
+{
+  "accepted": true,
+  "accepted_attempt": 2,
+  "attempts": [
+    {
+      "base": "d0091c783c5d8fed698d2cfd22142797e363cb16a5a8bffef8612bba77f0c960",
+      "diff": "--- a/fixtures/lift/Lift.java\n+++ b/fixtures/lift/Lift.java\n@@ -1,5 +1,5 @@\n final class Lift {\n     static int trips(int people) {\n-        return people / 8;\n+        return (people + 7) / 8;\n     }\n }\n",
+      "failure": "regression_failed",
+      "file": "Lift.java",
+      "number": 1,
+      "proposal_sha256": "8a28d412221c53e37da9c45eca8b109748e27d64e659f2d98bf21aacdc51889e",
+      "raw": "{\"file\": \"Lift.java\", \"base\": \"d0091c783c5d8fed698d2cfd22142797e363cb16a5a8bffef8612bba77f0c960\", \"line\": 3, \"before\": \"return people / 8;\", \"after\": \"return (people + 7) / 8;\", \"plan\": \"尝试正整数偏移取整，需验证加法溢出风险\"}",
+      "updated": "acdcb032c2484de74e41a81a4f6217b35428a779a8ee96c3ca3825bc7fa71376",
+      "verification": {
+        "hashes": {
+          "Lift.java": "acdcb032c2484de74e41a81a4f6217b35428a779a8ee96c3ca3825bc7fa71376",
+          "LiftRegression.java": "3163a8343f1a4c2a795d9043107d142dd0e1a270629c59c6f862506fde0a3600",
+          "LiftTest.java": "db82c98f1a4b3b54eb45432f40cc1d8aeae41615869408599eef26911d9f8ff6"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Lift case 4: expected 268435456, got -268435455\n\tat LiftRegression.main(LiftRegression.java:23)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "base": "d0091c783c5d8fed698d2cfd22142797e363cb16a5a8bffef8612bba77f0c960",
+      "diff": "--- a/fixtures/lift/Lift.java\n+++ b/fixtures/lift/Lift.java\n@@ -1,5 +1,5 @@\n final class Lift {\n     static int trips(int people) {\n-        return people / 8;\n+        return Math.ceilDiv(people, 8);\n     }\n }\n",
+      "file": "Lift.java",
+      "number": 2,
+      "proposal_sha256": "144a6f3bffc9a6084b14e31ffb688b9c9121205ad98a0aa7bb7e8953480c4a34",
+      "raw": "{\"file\": \"Lift.java\", \"base\": \"d0091c783c5d8fed698d2cfd22142797e363cb16a5a8bffef8612bba77f0c960\", \"line\": 3, \"before\": \"return people / 8;\", \"after\": \"return Math.ceilDiv(people, 8);\", \"plan\": \"改用 JDK 整数上取整，避免中间加法溢出\"}",
+      "updated": "222b31cc9ed926933c6031c59ed4b4dc70e1d7415bf961dca6fac4d0b9a220c7",
+      "verification": {
+        "hashes": {
+          "Lift.java": "222b31cc9ed926933c6031c59ed4b4dc70e1d7415bf961dca6fac4d0b9a220c7",
+          "LiftRegression.java": "3163a8343f1a4c2a795d9043107d142dd0e1a270629c59c6f862506fde0a3600",
+          "LiftTest.java": "db82c98f1a4b3b54eb45432f40cc1d8aeae41615869408599eef26911d9f8ff6"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Lift.java": "d0091c783c5d8fed698d2cfd22142797e363cb16a5a8bffef8612bba77f0c960",
+      "LiftRegression.java": "3163a8343f1a4c2a795d9043107d142dd0e1a270629c59c6f862506fde0a3600",
+      "LiftTest.java": "db82c98f1a4b3b54eb45432f40cc1d8aeae41615869408599eef26911d9f8ff6"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Lift case 0: expected 2, got 1\n\tat LiftTest.main(LiftTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Lift case 1: expected 1, got 0\n\tat LiftRegression.main(LiftRegression.java:11)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797676440710,
+  "elapsed_ms": 10390,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Lift case 0: expected 2, got 1\n\tat LiftTest.main(LiftTest.java:7)",
+  "feedback": "",
+  "fixture": "lift",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/lift/Lift.java",
+        "method": "Lift.trips(int)",
+        "rank": 1,
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达",
+          "与业务说明共有常量：8",
+          "整数除法以业务常量 8 为除数，需核对余数如何计入结果"
+        ],
+        "source": "return people / 8;",
+        "start_line": 2,
+        "trace": [
+          "LiftTest.main(java.lang.String[]):7",
+          "L5 → Lift.trips(int)"
+        ]
+      }
+    ],
+    "failure": "Exception in thread \"main\" java.lang.AssertionError: Lift case 0: expected 2, got 1\n\tat LiftTest.main(LiftTest.java:7)",
+    "fixture": "lift",
+    "mode": "static_java_m1",
+    "model_called": false,
+    "problem": "一趟可运送 8 人。等候人数是非负 int，全部运完最少需要多少趟？不足一趟也要运行，没人时不发车。",
+    "status": "candidates",
+    "uncertainties": [
+      "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+      "常量和运算符只用于排序，未验证因果关系或补丁"
+    ],
+    "visible_source_hashes": {
+      "Lift.java": "d0091c783c5d8fed698d2cfd22142797e363cb16a5a8bffef8612bba77f0c960",
+      "LiftTest.java": "db82c98f1a4b3b54eb45432f40cc1d8aeae41615869408599eef26911d9f8ff6"
+    }
+  },
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "一趟可运送 8 人。等候人数是非负 int，全部运完最少需要多少趟？不足一趟也要运行，没人时不发车。",
+  "provider": "offline_rules",
+  "reason": "both_suites_passed",
+  "rev": 19,
+  "schema": "codepilot.m3.v1",
+  "started_ms": 1797676440734,
+  "state": "SUCCEEDED",
+  "task_id": "2a3f8f0256a340f9b631c9f90a1aae86",
+  "updated_ms": 1797676451112,
+  "usage": {
+    "attempts": 2,
+    "calls": 0,
+    "charged_tokens": 0,
+    "input_tokens": 0,
+    "known_input": 0,
+    "known_output": 0,
+    "output_tokens": 0,
+    "unknown_calls": 0,
+    "verifications": 2
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/lift.json": "a4deb41feb25aa80ecb22dba25c550670a7871405d0fb4f4f886da0817e0f6ab",
+      "fixtures/lift/README.md": "4084aeaa575a390aa3397fcd965fa2e2b234ef8e86e89ba5b741403ff34f7a5e",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Lift.java": "d0091c783c5d8fed698d2cfd22142797e363cb16a5a8bffef8612bba77f0c960",
+      "LiftRegression.java": "3163a8343f1a4c2a795d9043107d142dd0e1a270629c59c6f862506fde0a3600",
+      "LiftTest.java": "db82c98f1a4b3b54eb45432f40cc1d8aeae41615869408599eef26911d9f8ff6"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": null,
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "offline_rules",
+    "public": "df308aa5365292768814d281a02cbc17127fc8eee25142aba1a63c1b0abaad83",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797676440710,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 24960,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676440744,
+      "elapsed_ms": 15,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 24960,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676442329,
+      "elapsed_ms": 1595,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 24960,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676442353,
+      "elapsed_ms": 1625,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 24960,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676442376,
+      "elapsed_ms": 1642,
+      "event": "proposal_saved",
+      "from": "PROPOSING",
+      "pid": 24960,
+      "seq": 5,
+      "sha256": "8a28d412221c53e37da9c45eca8b109748e27d64e659f2d98bf21aacdc51889e",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676442401,
+      "elapsed_ms": 1671,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 24960,
+      "seq": 6,
+      "sha256": "acdcb032c2484de74e41a81a4f6217b35428a779a8ee96c3ca3825bc7fa71376",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676442425,
+      "elapsed_ms": 1703,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 24960,
+      "seq": 7,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676446758,
+      "elapsed_ms": 6031,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 24960,
+      "seq": 8,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676446789,
+      "elapsed_ms": 6062,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 24960,
+      "seq": 9,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797676448915,
+      "elapsed_ms": 8187,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 24960,
+      "result": "test_failed",
+      "seq": 10,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797676448943,
+      "elapsed_ms": 8218,
+      "event": "regression_failed",
+      "from": "VERIFIED",
+      "pid": 24960,
+      "public_feedback": "",
+      "seq": 11,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797676448969,
+      "elapsed_ms": 8235,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 24960,
+      "seq": 12,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797676449019,
+      "elapsed_ms": 8296,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 24960,
+      "seq": 13,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797676449063,
+      "elapsed_ms": 8329,
+      "event": "proposal_saved",
+      "from": "PROPOSING",
+      "pid": 24960,
+      "seq": 14,
+      "sha256": "144a6f3bffc9a6084b14e31ffb688b9c9121205ad98a0aa7bb7e8953480c4a34",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797676449098,
+      "elapsed_ms": 8375,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 24960,
+      "seq": 15,
+      "sha256": "222b31cc9ed926933c6031c59ed4b4dc70e1d7415bf961dca6fac4d0b9a220c7",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 2,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797676449125,
+      "elapsed_ms": 8391,
+      "event": "baseline_reused",
+      "from": "VALIDATED",
+      "pid": 24960,
+      "seq": 16,
+      "to": "READY",
+      "usage": {
+        "attempts": 2,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797676449154,
+      "elapsed_ms": 8421,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 24960,
+      "seq": 17,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 2,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797676451072,
+      "elapsed_ms": 10343,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 24960,
+      "result": "passed",
+      "seq": 18,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 2,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797676451112,
+      "elapsed_ms": 10390,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 24960,
+      "seq": 19,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 2,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    }
+  ]
+}

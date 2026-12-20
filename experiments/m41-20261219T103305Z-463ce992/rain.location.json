@@ -1,0 +1,36 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "rain",
+  "model_called": false,
+  "problem": "每天一条整数记录，负值表示缺测，0 是有效观测。求所有有效观测平均值并舍去小数，无有效观测返回 -1。最多 366 条，每条不超过 10000。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Rainfall case 0: expected 6, got 4\n\tat RainfallTest.main(RainfallTest.java:7)",
+  "visible_source_hashes": {
+    "RainfallTest.java": "e14baafb9b115d6159db9356f3a94d5d5a44ba6f2be65471e71f38cff5d1f927",
+    "Rainfall.java": "fdaab124e924a9ffc609ae69df40ea4effc636a6dafbb555bf47eb33b4ad2d31"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/rain/Rainfall.java",
+      "method": "Rainfall.daily(int[])",
+      "start_line": 2,
+      "end_line": 8,
+      "evidence_line": 5,
+      "source": "if (mm >= 0) { sum += mm; count++; }",
+      "trace": [
+        "RainfallTest.main(java.lang.String[]):7",
+        "L5 → Rainfall.daily(int[])"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达",
+        "与业务说明共有常量：0"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1891
+}

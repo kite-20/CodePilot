@@ -1,0 +1,175 @@
+{
+  "schema": "codepilot.m2.5.v1",
+  "fixture": "postage",
+  "provider": "ollama",
+  "model_called": true,
+  "call_count": 2,
+  "input_tokens": 843,
+  "output_tokens": 153,
+  "budget": {
+    "max_attempts": 2,
+    "seconds": 90
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "status": "rejected",
+      "proposal": {
+        "target": 1,
+        "cause": "用户发现计费偏低，需要修改方法以正确计算费用。",
+        "plan": "将 billableUnits 方法的返回值更改为 500 而不是 250 或者其他任何非整数值。",
+        "after": "return 500;"
+      },
+      "reason": "outside pure expression grammar"
+    },
+    {
+      "number": 2,
+      "status": "rejected",
+      "proposal": {
+        "target": 1,
+        "cause": "重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。",
+        "plan": "修改 billableUnits 方法以处理非正数输入和返回正确的结果。",
+        "after": "return Math.multiplyExact(Parcel.billableUnits(grams), 300);"
+      },
+      "reason": "outside pure expression grammar"
+    }
+  ],
+  "status": "rejected",
+  "accepted": false,
+  "input": {
+    "problem": "每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。",
+    "failure": "Exception in thread \"main\" java.lang.AssertionError: 501g: expected 600 cents, got 300\n\tat Check.check(Check.java:5)\n\tat Check.main(Check.java:11)",
+    "targets": [
+      {
+        "file": "Parcel.java",
+        "base": "ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2",
+        "method": "Parcel.billableUnits(int)",
+        "snippet": "    static int billableUnits(int grams) {\n        if (grams <= 0) throw new IllegalArgumentException(\"positive weight required\");\n        return grams / 500;\n    }",
+        "line": 4,
+        "before": "return grams / 500;",
+        "reasons": [
+          "从失败栈沿源码调用 2 跳可达",
+          "与业务说明共有常量：500",
+          "整数除法以业务常量 500 为除数，需核对余数如何计入结果"
+        ]
+      },
+      {
+        "file": "Shipping.java",
+        "base": "aac570cb09d7efc4611036fafe188d4694b79a4213cf11b56053d95a67948ef7",
+        "method": "Shipping.feeCents(int)",
+        "snippet": "    static int feeCents(int grams) {\n        return Math.multiplyExact(Parcel.billableUnits(grams), 300);\n    }",
+        "line": 3,
+        "before": "return Math.multiplyExact(Parcel.billableUnits(grams), 300);",
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达",
+          "与业务说明共有常量：300"
+        ]
+      }
+    ],
+    "feedback": ""
+  },
+  "location": {
+    "mode": "static_java_m1",
+    "fixture": "postage",
+    "model_called": false,
+    "problem": "每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。",
+    "failure": "Exception in thread \"main\" java.lang.AssertionError: 501g: expected 600 cents, got 300\n\tat Check.check(Check.java:5)\n\tat Check.main(Check.java:11)",
+    "visible_source_hashes": {
+      "Check.java": "d43acf2a2b7af81d35d1b9f498fb08c7f442dd4a7989b8800ee8fac9e1c8e84c",
+      "Shipping.java": "aac570cb09d7efc4611036fafe188d4694b79a4213cf11b56053d95a67948ef7",
+      "Parcel.java": "ce57ac4f55c5ff1d87ff5325ae9ea8a9771c734577a86e2894cfe7e90684cef2"
+    },
+    "status": "candidates",
+    "candidates": [
+      {
+        "rank": 1,
+        "file": "fixtures/postage/Parcel.java",
+        "method": "Parcel.billableUnits(int)",
+        "start_line": 2,
+        "end_line": 5,
+        "evidence_line": 4,
+        "source": "return grams / 500;",
+        "trace": [
+          "Check.check(int,int):5",
+          "L3 → Shipping.feeCents(int)",
+          "L3 → Parcel.billableUnits(int)"
+        ],
+        "reasons": [
+          "从失败栈沿源码调用 2 跳可达",
+          "与业务说明共有常量：500",
+          "整数除法以业务常量 500 为除数，需核对余数如何计入结果"
+        ]
+      },
+      {
+        "rank": 2,
+        "file": "fixtures/postage/Shipping.java",
+        "method": "Shipping.feeCents(int)",
+        "start_line": 2,
+        "end_line": 4,
+        "evidence_line": 3,
+        "source": "return Math.multiplyExact(Parcel.billableUnits(grams), 300);",
+        "trace": [
+          "Check.check(int,int):5",
+          "L3 → Shipping.feeCents(int)"
+        ],
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达",
+          "与业务说明共有常量：300"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+      "常量和运算符只用于排序，未验证因果关系或补丁"
+    ]
+  },
+  "stop": "attempt_budget",
+  "model": "qwen2:1.5b",
+  "model_digest": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+  "ollama_version": "0.6.5",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 256,
+    "num_ctx": 2048
+  },
+  "calls": [
+    {
+      "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: 501g: expected 600 cents, got 300\\n\\tat Check.check(Check.java:5)\\n\\tat Check.main(Check.java:11)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int billableUnits(int grams) {\\n        if (grams <= 0) throw new IllegalArgumentException(\\\"positive weight required\\\");\\n        return grams / 500;\\n    }\", \"原行\": \"return grams / 500;\"}, {\"target\": 2, \"方法源码\": \"    static int feeCents(int grams) {\\n        return Math.multiplyExact(Parcel.billableUnits(grams), 300);\\n    }\", \"原行\": \"return Math.multiplyExact(Parcel.billableUnits(grams), 300);\"}]}",
+      "prompt_sha256": "158d5c70e514a5c9ac5e5f6028e4a49f8a7611996a71db905797ed80c747a6c9",
+      "input_tokens": 402,
+      "output_tokens": 73,
+      "received": true,
+      "total_ns": 8770044000,
+      "load_ns": 46977600,
+      "done_reason": "stop",
+      "response": "{\"target\": 1, \"cause\": \"用户发现计费偏低，需要修改方法以正确计算费用。\", \"plan\": \"将 billableUnits 方法的返回值更改为 500 而不是 250 或者其他任何非整数值。\", \"after\": \"return 500;\"}",
+      "proposal": {
+        "target": 1,
+        "cause": "用户发现计费偏低，需要修改方法以正确计算费用。",
+        "plan": "将 billableUnits 方法的返回值更改为 500 而不是 250 或者其他任何非整数值。",
+        "after": "return 500;"
+      },
+      "elapsed_ms": 8797
+    },
+    {
+      "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"每开始一个 500 克计费单位收 300 分，不足 500 克也收一个单位。重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。Shipping 是公开入口，不能修改价格和测试。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: 501g: expected 600 cents, got 300\\n\\tat Check.check(Check.java:5)\\n\\tat Check.main(Check.java:11)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int billableUnits(int grams) {\\n        if (grams <= 0) throw new IllegalArgumentException(\\\"positive weight required\\\");\\n        return grams / 500;\\n    }\", \"原行\": \"return grams / 500;\"}, {\"target\": 2, \"方法源码\": \"    static int feeCents(int grams) {\\n        return Math.multiplyExact(Parcel.billableUnits(grams), 300);\\n    }\", \"原行\": \"return Math.multiplyExact(Parcel.billableUnits(grams), 300);\"}], \"上次提案\": \"return 500;\", \"反馈\": \"需要不同于原行的单条 return 语句，只能使用原参数及允许的整数运算。\"}",
+      "prompt_sha256": "e19522ad1ce6f7de211e2cec2c574bd841051263db8fdc72e65b32a213881bf0",
+      "input_tokens": 441,
+      "output_tokens": 80,
+      "received": true,
+      "total_ns": 5223392700,
+      "load_ns": 42584300,
+      "done_reason": "stop",
+      "response": "{\"target\": 1, \"cause\": \"重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。\", \"plan\": \"修改 billableUnits 方法以处理非正数输入和返回正确的结果。\", \"after\": \"return Math.multiplyExact(Parcel.billableUnits(grams), 300);\"}",
+      "proposal": {
+        "target": 1,
+        "cause": "重量为正的 Java int，非正数报参数错误。用户发现 501 克计费偏低。",
+        "plan": "修改 billableUnits 方法以处理非正数输入和返回正确的结果。",
+        "after": "return Math.multiplyExact(Parcel.billableUnits(grams), 300);"
+      },
+      "elapsed_ms": 5235
+    }
+  ],
+  "elapsed_ms": 15610
+}

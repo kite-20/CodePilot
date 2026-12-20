@@ -1,0 +1,57 @@
+{
+  "fixture": "seating",
+  "mode": "original",
+  "visible_source_hashes": {
+    "SeatingTest.java": "e33c429ccb41453a00c71b12b74b4f7f6127dd95d87ab09548337006cdda6261",
+    "Seating.java": "94c9df7aab1f4a3c9e8e9bd4a290e11f33c018b3e7283e1af9d076a69eb1b4c7"
+  },
+  "frames": {
+    "SeatingTest.main(java.lang.String[])": 7
+  },
+  "pool": [
+    {
+      "method": "Seating.row(int)",
+      "file": "fixtures/seating/Seating.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/seating/Seating.java",
+      "method": "Seating.row(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return seat / 12;",
+      "trace": [
+        "SeatingTest.main(java.lang.String[]):7",
+        "L5 → Seating.row(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达",
+        "与业务说明共有常量：12",
+        "整数除法以业务常量 12 为除数，需核对余数如何计入结果"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1250,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Seating.row(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 919,
+      "prompt_sha256": "096c0792c59963c8149f2634078574d775e5c8cc200c7fd4a974ba301039d8fd"
+    }
+  }
+}

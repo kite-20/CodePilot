@@ -1,0 +1,223 @@
+{
+  "fixture": "queue",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "DeskTest.java": "ad4cf7ad1cf5bba0d1d8ac1726847699533e1b4486dc1fdd11b32051b469434d",
+    "Desk.java": "b0d3e95cbdab4b59576b610b82866443b339c2143fc9537b22e2f35c9977ef63"
+  },
+  "frames": {
+    "DeskTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "DeskTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Desk.next(java.util.List<Desk.Ticket>)",
+      "expression": "Desk.next(List.of(new Desk.Ticket(1, false), new Desk.Ticket(9, true)))",
+      "role": "guard",
+      "arguments": {
+        "tickets": "List.of(new Desk.Ticket(1, false), new Desk.Ticket(9, true))"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Desk.next(java.util.List<Desk.Ticket>)",
+      "file": "fixtures/queue/Desk.java",
+      "start_line": 5,
+      "end_line": 9,
+      "source": "return tickets.stream().min(order).orElseThrow().id();",
+      "evidence_line": 8,
+      "score": 7.75,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "DeskTest.main(java.lang.String[]):5 → Desk.next(java.util.List<Desk.Ticket>)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DeskTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Desk.next(java.util.List<Desk.Ticket>)",
+              "expression": "Desk.next(List.of(new Desk.Ticket(1, false), new Desk.Ticket(9, true)))",
+              "role": "guard",
+              "arguments": {
+                "tickets": "List.of(new Desk.Ticket(1, false), new Desk.Ticket(9, true))"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "tickets": "List.of(new Desk.Ticket(1, false), new Desk.Ticket(9, true))"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "8",
+          "order",
+          "6",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        8
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Desk.next(java.util.List<Desk.Ticket>)",
+      "file": "fixtures/queue/Desk.java",
+      "start_line": 5,
+      "end_line": 9,
+      "source": "return tickets.stream().min(order).orElseThrow().id();",
+      "evidence_line": 8,
+      "score": 7.75,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "DeskTest.main(java.lang.String[]):5 → Desk.next(java.util.List<Desk.Ticket>)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DeskTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Desk.next(java.util.List<Desk.Ticket>)",
+              "expression": "Desk.next(List.of(new Desk.Ticket(1, false), new Desk.Ticket(9, true)))",
+              "role": "guard",
+              "arguments": {
+                "tickets": "List.of(new Desk.Ticket(1, false), new Desk.Ticket(9, true))"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "tickets": "List.of(new Desk.Ticket(1, false), new Desk.Ticket(9, true))"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "8",
+          "order",
+          "6",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        8
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1453,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Desk.next(java.util.List<Desk.Ticket>)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1146,
+      "prompt_sha256": "6a59cbcd976707c32d505956a95759d691dadc14039414e1e803f63eadca053e"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Desk.next(java.util.List<Desk.Ticket>)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 814,
+      "prompt_sha256": "48e748a4b5a6f2cdb9ffdfb9fbe7a37c9736bb70fc1b258cdc2e66e9d07cdaf0",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Desk.next(java.util.List<Desk.Ticket>)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 814,
+      "prompt_sha256": "48e748a4b5a6f2cdb9ffdfb9fbe7a37c9736bb70fc1b258cdc2e66e9d07cdaf0",
+      "stop": "no_editable_target"
+    }
+  }
+}

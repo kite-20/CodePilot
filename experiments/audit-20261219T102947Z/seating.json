@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Seating case 0: expected 0, got 1\n\tat SeatingTest.main(SeatingTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Seating case 2: expected 1, got 2\n\tat SeatingRegression.main(SeatingRegression.java:15)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "SeatingTest.java": "e33c429ccb41453a00c71b12b74b4f7f6127dd95d87ab09548337006cdda6261",
+      "Seating.java": "94c9df7aab1f4a3c9e8e9bd4a290e11f33c018b3e7283e1af9d076a69eb1b4c7",
+      "SeatingRegression.java": "e4d98e0f1770890190034c03a2ebcd4d16240c7ea8e39f87097b099d2353a3d5"
+    },
+    "elapsed_ms": 1891
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "SeatingTest.java": "e33c429ccb41453a00c71b12b74b4f7f6127dd95d87ab09548337006cdda6261",
+      "Seating.java": "26ac06282bfc5376bac9e4a11f0f2096ee68da891a179c328853d170ebf6f5a6",
+      "SeatingRegression.java": "e4d98e0f1770890190034c03a2ebcd4d16240c7ea8e39f87097b099d2353a3d5"
+    },
+    "elapsed_ms": 2000
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Seating case 3: expected 2, got 1\n\tat SeatingRegression.main(SeatingRegression.java:19)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "SeatingTest.java": "e33c429ccb41453a00c71b12b74b4f7f6127dd95d87ab09548337006cdda6261",
+      "Seating.java": "bc786f8221ffd310364028ea9c0ea13ba423b418d887db8dc21d35e2aeb7296e",
+      "SeatingRegression.java": "e4d98e0f1770890190034c03a2ebcd4d16240c7ea8e39f87097b099d2353a3d5"
+    },
+    "elapsed_ms": 2032
+  }
+}

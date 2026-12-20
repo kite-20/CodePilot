@@ -1,0 +1,119 @@
+{
+  "fixture": "spools",
+  "mode": "original",
+  "visible_source_hashes": {
+    "SpoolBookTest.java": "b73838b8219fa898f4c774e3af3de9bb9a5a0c4dbe38f7a8a80fb0a8da139b48",
+    "Cutter.java": "87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5",
+    "Packing.java": "a9894b8c60976d5aaaca6a5aad19aed558b4fd4663b9eb5b2aee79a002a60280",
+    "SpoolBook.java": "7a72decb594a6acd1d4460a76cba04a3ce765031ce4a4f2bd8b8f44dcbaa28c3",
+    "Workshop.java": "a7577293c2ed90e58f47f54940d9baa2914cfc9d2179c033131ae6871a7c5bc0"
+  },
+  "frames": {
+    "SpoolBookTest.main(java.lang.String[])": 5
+  },
+  "pool": [
+    {
+      "method": "SpoolBook.receive(int)",
+      "file": "fixtures/spools/SpoolBook.java"
+    },
+    {
+      "method": "Workshop.finished(int)",
+      "file": "fixtures/spools/Workshop.java"
+    },
+    {
+      "method": "Packing.complete(int)",
+      "file": "fixtures/spools/Packing.java"
+    },
+    {
+      "method": "Cutter.usable(int)",
+      "file": "fixtures/spools/Cutter.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/spools/Cutter.java",
+      "method": "Cutter.usable(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return cm - 20;",
+      "trace": [
+        "SpoolBookTest.main(java.lang.String[]):5",
+        "L3 → SpoolBook.receive(int)",
+        "L3 → Workshop.finished(int)",
+        "L3 → Cutter.usable(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 3 跳可达",
+        "与业务说明共有常量：20"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/spools/SpoolBook.java",
+      "method": "SpoolBook.receive(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Workshop.finished(length);",
+      "trace": [
+        "SpoolBookTest.main(java.lang.String[]):5",
+        "L3 → SpoolBook.receive(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    },
+    {
+      "rank": 3,
+      "file": "fixtures/spools/Workshop.java",
+      "method": "Workshop.finished(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Packing.complete(Cutter.usable(length));",
+      "trace": [
+        "SpoolBookTest.main(java.lang.String[]):5",
+        "L3 → SpoolBook.receive(int)",
+        "L3 → Workshop.finished(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1250,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Cutter.usable(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "SpoolBook.receive(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Workshop.finished(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [
+        [
+          "Packing.complete(int)",
+          "outside top-3"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1353,
+      "prompt_sha256": "24a6dd649c05b26703c02ececfb4e6bfea00528b8e275ab511f704528df8674e"
+    }
+  }
+}

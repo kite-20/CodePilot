@@ -1,0 +1,235 @@
+{
+  "fixture": "audience",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "AttendanceTest.java": "102fa2ffef657312384a0298b65387694edf8e983db7a385ed233a3dac05489e",
+    "Attendance.java": "da90ceddee43a88b1944d1cd44fb92c0c15fe4717655578e0919ea410209c725"
+  },
+  "frames": {
+    "AttendanceTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "AttendanceTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Attendance.visitors(java.util.List<java.lang.String>)",
+      "expression": "Attendance.visitors(List.of(\"A\", \" A \", \"B\"))",
+      "role": "guard",
+      "arguments": {
+        "scans": "List.of(\"A\", \" A \", \"B\")"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Attendance.visitors(java.util.List<java.lang.String>)",
+      "file": "fixtures/audience/Attendance.java",
+      "start_line": 4,
+      "end_line": 10,
+      "source": "return ids.size();",
+      "evidence_line": 9,
+      "score": 16.75,
+      "role": "aggregation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 0,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 9,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0,
+        "library_transform": 2
+      },
+      "reasons": [
+        "static_binding +1",
+        "decision +5",
+        "loop_or_switch +9",
+        "distance -0.25",
+        "library_transform +2"
+      ],
+      "trace": [
+        "AttendanceTest.main(java.lang.String[]):5 → Attendance.visitors(java.util.List<java.lang.String>)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AttendanceTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Attendance.visitors(java.util.List<java.lang.String>)",
+              "expression": "Attendance.visitors(List.of(\"A\", \" A \", \"B\"))",
+              "role": "guard",
+              "arguments": {
+                "scans": "List.of(\"A\", \" A \", \"B\")"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "scans": "List.of(\"A\", \" A \", \"B\")"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "7",
+          "ids",
+          "5",
+          "statement"
+        ],
+        [
+          "9",
+          "ids",
+          "5",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        9
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Attendance.visitors(java.util.List<java.lang.String>)",
+      "file": "fixtures/audience/Attendance.java",
+      "start_line": 4,
+      "end_line": 10,
+      "source": "return ids.size();",
+      "evidence_line": 9,
+      "score": 16.75,
+      "role": "aggregation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 0,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 9,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0,
+        "library_transform": 2
+      },
+      "reasons": [
+        "static_binding +1",
+        "decision +5",
+        "loop_or_switch +9",
+        "distance -0.25",
+        "library_transform +2"
+      ],
+      "trace": [
+        "AttendanceTest.main(java.lang.String[]):5 → Attendance.visitors(java.util.List<java.lang.String>)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "AttendanceTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Attendance.visitors(java.util.List<java.lang.String>)",
+              "expression": "Attendance.visitors(List.of(\"A\", \" A \", \"B\"))",
+              "role": "guard",
+              "arguments": {
+                "scans": "List.of(\"A\", \" A \", \"B\")"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "scans": "List.of(\"A\", \" A \", \"B\")"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "7",
+          "ids",
+          "5",
+          "statement"
+        ],
+        [
+          "9",
+          "ids",
+          "5",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        9
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1297,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Attendance.visitors(java.util.List<java.lang.String>)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1142,
+      "prompt_sha256": "7c0d35d178944745d2664f59f77967a031bb9728ef138e2a011953b35ff00c2b"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Attendance.visitors(java.util.List<java.lang.String>)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 856,
+      "prompt_sha256": "808c2f71a87281e9aefdc43033b1d72cd882f033ec860c3641d8bbe6decacc3b",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Attendance.visitors(java.util.List<java.lang.String>)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 856,
+      "prompt_sha256": "808c2f71a87281e9aefdc43033b1d72cd882f033ec860c3641d8bbe6decacc3b",
+      "stop": "no_editable_target"
+    }
+  }
+}

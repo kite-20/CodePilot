@@ -1,0 +1,8 @@
+{
+  "file": "Parcel.java",
+  "method": "Parcel.billableUnits(int)",
+  "before": "return grams / 500;",
+  "reference": "return Math.ceilDiv(grams, 500);",
+  "mutant": "return (grams + 499) / 500;",
+  "alternative": "正数可先减一整除再加一。"
+}

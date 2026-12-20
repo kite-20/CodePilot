@@ -1,0 +1,843 @@
+{
+  "accepted": false,
+  "arm": "D",
+  "attempts": [
+    {
+      "base": "851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 6063,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (percent (>|<|>=|<=) [0-9]+);$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 311,
+        "load_ns": 42259300,
+        "output_tokens": 89,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"传感器返回 0 到 100 之间的整数湿度百分比。只有湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: humidity 85: expected true, got false\\n\\tat HumidityTest.main(HumidityTest.java:5)\\n公开调用（静态，非运行值）:L3 Humidity.alarm(85) {'percent': '85'}\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean alarm(int percent) {\\n        return percent < 80;\\n    }\", \"原行\": \"return percent < 80;\"}]}",
+        "prompt_sha256": "b3b3520e0977817a38c37b3b98ebf26bc65adec99bf42238f464a7db66554039",
+        "proposal": {
+          "after": "return percent >= 80;",
+          "cause": "湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。",
+          "plan": "修改 alarm 方法的 return 条件语句，使其只返回 true 当前湿度大于等于 80 时。",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。\", \"plan\": \"修改 alarm 方法的 return 条件语句，使其只返回 true 当前湿度大于等于 80 时。\", \"after\": \"return percent >= 80;\"}",
+        "total_ns": 6050532400
+      },
+      "diff": "--- a/fixtures/humidity/Humidity.java\n+++ b/fixtures/humidity/Humidity.java\n@@ -1,5 +1,5 @@\n final class Humidity {\n     static boolean alarm(int percent) {\n-        return percent < 80;\n+        return percent >= 80;\n     }\n }\n",
+      "failure": "regression_failed",
+      "file": "Humidity.java",
+      "number": 1,
+      "proposal_sha256": "b433e4d08a59c3b41c59243c5b893c3fa60b5bb2137dff400d09667e664e0d13",
+      "raw": "{\"file\": \"Humidity.java\", \"line\": 3, \"base\": \"851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a\", \"before\": \"return percent < 80;\", \"after\": \"return percent >= 80;\", \"plan\": \"修改 alarm 方法的 return 条件语句，使其只返回 true 当前湿度大于等于 80 时。\"}",
+      "selection": {
+        "arm": "D",
+        "bindings": [
+          "L3 Humidity.alarm(85) {'percent': '85'}"
+        ],
+        "bytes": 1096,
+        "chain": [],
+        "omitted": [],
+        "prompt_sha256": "b3b3520e0977817a38c37b3b98ebf26bc65adec99bf42238f464a7db66554039",
+        "read_only": [],
+        "targets": [
+          {
+            "method": "Humidity.alarm(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ]
+      },
+      "updated": "bfb3ed8a8492fe8b1ed2bd68e8f916fb0161df9917ec34fb5696d1b6d654dd91",
+      "verification": {
+        "hashes": {
+          "Humidity.java": "bfb3ed8a8492fe8b1ed2bd68e8f916fb0161df9917ec34fb5696d1b6d654dd91",
+          "HumidityRegression.java": "2dbf80533ce1180f9bbe6774458274d80f8891dab08868b14787fd844f4117a1",
+          "HumidityTest.java": "392d56953ef5d209c9468215cf2e6882def6711c51c06eb94e19bfe7f15cebef"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: humidity mismatch at 80\n\tat HumidityRegression.main(HumidityRegression.java:6)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 5453,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (percent (>|<|>=|<=) [0-9]+);$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 324,
+        "load_ns": 42764400,
+        "output_tokens": 99,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"传感器返回 0 到 100 之间的整数湿度百分比。只有湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: humidity 85: expected true, got false\\n\\tat HumidityTest.main(HumidityTest.java:5)\\n公开调用（静态，非运行值）:L3 Humidity.alarm(85) {'percent': '85'}\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean alarm(int percent) {\\n        return percent < 80;\\n    }\", \"原行\": \"return percent < 80;\"}], \"上次提案\": \"return percent >= 80;\"}",
+        "prompt_sha256": "a0d4176aacb71edcba4b856b5411b322702759807a67db0d25c665535fc95fa2",
+        "proposal": {
+          "after": "return percent >= 80;",
+          "cause": "湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。",
+          "plan": "修改 alarm 方法的 return 条件语句，使其在湿度超过 80 时返回 true, 在湿度等于或小于 80 时返回 false。",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。\", \"plan\": \"修改 alarm 方法的 return 条件语句，使其在湿度超过 80 时返回 true, 在湿度等于或小于 80 时返回 false。\", \"after\": \"return percent >= 80;\"}",
+        "total_ns": 5444742400
+      },
+      "number": 2,
+      "proposal_sha256": "6b3ee4a263ee2b7901d2aee294840f9d3b0f9f9aeaf95ea93c65c6494ba459cb",
+      "raw": "{\"file\": \"Humidity.java\", \"line\": 3, \"base\": \"851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a\", \"before\": \"return percent < 80;\", \"after\": \"return percent >= 80;\", \"plan\": \"修改 alarm 方法的 return 条件语句，使其在湿度超过 80 时返回 true, 在湿度等于或小于 80 时返回 false。\"}",
+      "selection": {
+        "arm": "D",
+        "bindings": [
+          "L3 Humidity.alarm(85) {'percent': '85'}"
+        ],
+        "bytes": 1137,
+        "chain": [],
+        "omitted": [],
+        "prompt_sha256": "a0d4176aacb71edcba4b856b5411b322702759807a67db0d25c665535fc95fa2",
+        "read_only": [],
+        "targets": [
+          {
+            "method": "Humidity.alarm(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ]
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Humidity.java": "851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a",
+      "HumidityRegression.java": "2dbf80533ce1180f9bbe6774458274d80f8891dab08868b14787fd844f4117a1",
+      "HumidityTest.java": "392d56953ef5d209c9468215cf2e6882def6711c51c06eb94e19bfe7f15cebef"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: humidity 85: expected true, got false\n\tat HumidityTest.main(HumidityTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: humidity mismatch at 0\n\tat HumidityRegression.main(HumidityRegression.java:6)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797681219912,
+  "elapsed_ms": 20365,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: humidity 85: expected true, got false\n\tat HumidityTest.main(HumidityTest.java:5)",
+  "feedback": "",
+  "fixture": "humidity",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/humidity/Humidity.java",
+        "method": "Humidity.alarm(int)",
+        "operations": [
+          [
+            3,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "percent": "85"
+                },
+                "callee": "Humidity.alarm(int)",
+                "caller": "HumidityTest.main(java.lang.String[])",
+                "expression": "Humidity.alarm(85)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "percent": "85"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.75,
+        "shared_numbers": [
+          "80"
+        ],
+        "source": "return percent < 80;",
+        "start_line": 2,
+        "trace": [
+          "HumidityTest.main(java.lang.String[]):3 → Humidity.alarm(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "percent": "85"
+        },
+        "callee": "Humidity.alarm(int)",
+        "caller": "HumidityTest.main(java.lang.String[])",
+        "expression": "Humidity.alarm(85)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1562,
+    "fixture": "humidity",
+    "frames": {
+      "HumidityTest.main(java.lang.String[])": 5
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/humidity/Humidity.java",
+        "method": "Humidity.alarm(int)",
+        "operations": [
+          [
+            3,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "percent": "85"
+                },
+                "callee": "Humidity.alarm(int)",
+                "caller": "HumidityTest.main(java.lang.String[])",
+                "expression": "Humidity.alarm(85)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "percent": "85"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.75,
+        "shared_numbers": [
+          "80"
+        ],
+        "source": "return percent < 80;",
+        "start_line": 2,
+        "trace": [
+          "HumidityTest.main(java.lang.String[]):3 → Humidity.alarm(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Humidity.java": "851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a",
+      "HumidityTest.java": "392d56953ef5d209c9468215cf2e6882def6711c51c06eb94e19bfe7f15cebef"
+    }
+  },
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "传感器返回 0 到 100 之间的整数湿度百分比。只有湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。",
+  "provider": "qwen2:1.5b",
+  "reason": "repeated_patch",
+  "rev": 17,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797681219928,
+  "state": "FAILED",
+  "strategy": "b42bbf888809e5a834996b8e0952784601979d170878a70fdb92f852da7d9b5e",
+  "task_id": "a06d7a62103f43ef829dd961ad831b6c",
+  "updated_ms": 1797681240293,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 823,
+    "input_tokens": 635,
+    "known_input": 635,
+    "known_output": 188,
+    "output_tokens": 188,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/humidity.json": "67e7a215441cacaf03de470abfaf5ed62cb2fe25f20e32202bd3b96838b23a43",
+      "fixtures/humidity/README.md": "56420dde4cc02751d212355a2b0d5aaa49c7381709724beca75a9a96c6e13e2c",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Humidity.java": "851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a",
+      "HumidityRegression.java": "2dbf80533ce1180f9bbe6774458274d80f8891dab08868b14787fd844f4117a1",
+      "HumidityTest.java": "392d56953ef5d209c9468215cf2e6882def6711c51c06eb94e19bfe7f15cebef"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "d7678ff83c7ad7c08ccbaddf3e388d3d27c67fde3e41eaf69527c26cd761642f",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797681219912,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 6732,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681219937,
+      "elapsed_ms": 9,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 6732,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681221523,
+      "elapsed_ms": 1595,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 6732,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681221564,
+      "elapsed_ms": 1636,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 6732,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681221639,
+      "elapsed_ms": 1711,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "b3b3520e0977817a38c37b3b98ebf26bc65adec99bf42238f464a7db66554039",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681227715,
+      "elapsed_ms": 7787,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 6,
+      "sha256": "b433e4d08a59c3b41c59243c5b893c3fa60b5bb2137dff400d09667e664e0d13",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 400,
+        "input_tokens": 311,
+        "known_input": 311,
+        "known_output": 89,
+        "output_tokens": 89,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681227749,
+      "elapsed_ms": 7821,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "seq": 7,
+      "sha256": "bfb3ed8a8492fe8b1ed2bd68e8f916fb0161df9917ec34fb5696d1b6d654dd91",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 400,
+        "input_tokens": 311,
+        "known_input": 311,
+        "known_output": 89,
+        "output_tokens": 89,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681227777,
+      "elapsed_ms": 7849,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 6732,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 400,
+        "input_tokens": 311,
+        "known_input": 311,
+        "known_output": 89,
+        "output_tokens": 89,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681232441,
+      "elapsed_ms": 12515,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 6732,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 400,
+        "input_tokens": 311,
+        "known_input": 311,
+        "known_output": 89,
+        "output_tokens": 89,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681232487,
+      "elapsed_ms": 12562,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 6732,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 400,
+        "input_tokens": 311,
+        "known_input": 311,
+        "known_output": 89,
+        "output_tokens": 89,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797681234576,
+      "elapsed_ms": 14648,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 6732,
+      "result": "test_failed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 400,
+        "input_tokens": 311,
+        "known_input": 311,
+        "known_output": 89,
+        "output_tokens": 89,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797681234623,
+      "elapsed_ms": 14695,
+      "event": "regression_failed",
+      "from": "VERIFIED",
+      "pid": 6732,
+      "public_feedback": "",
+      "seq": 12,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 400,
+        "input_tokens": 311,
+        "known_input": 311,
+        "known_output": 89,
+        "output_tokens": 89,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797681234666,
+      "elapsed_ms": 14738,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 6732,
+      "seq": 13,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 400,
+        "input_tokens": 311,
+        "known_input": 311,
+        "known_output": 89,
+        "output_tokens": 89,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797681234701,
+      "elapsed_ms": 14773,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 6732,
+      "seq": 14,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 400,
+        "input_tokens": 311,
+        "known_input": 311,
+        "known_output": 89,
+        "output_tokens": 89,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797681234800,
+      "elapsed_ms": 14875,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "a0d4176aacb71edcba4b856b5411b322702759807a67db0d25c665535fc95fa2",
+      "seq": 15,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2704,
+        "input_tokens": null,
+        "known_input": 311,
+        "known_output": 89,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797681240270,
+      "elapsed_ms": 20343,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 16,
+      "sha256": "6b3ee4a263ee2b7901d2aee294840f9d3b0f9f9aeaf95ea93c65c6494ba459cb",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 823,
+        "input_tokens": 635,
+        "known_input": 635,
+        "known_output": 188,
+        "output_tokens": 188,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797681240293,
+      "elapsed_ms": 20365,
+      "event": "repeated_patch",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "seq": 17,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 823,
+        "input_tokens": 635,
+        "known_input": 635,
+        "known_output": 188,
+        "output_tokens": 188,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ]
+}

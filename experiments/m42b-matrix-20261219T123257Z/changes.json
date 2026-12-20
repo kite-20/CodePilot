@@ -1,0 +1,149 @@
+{
+  "D->E": {
+    "better": [],
+    "worse": [],
+    "same_pass": [
+      "seating",
+      "printing",
+      "granary",
+      "admission",
+      "postage",
+      "ferry",
+      "bindery"
+    ],
+    "same_fail": [
+      "archive",
+      "dial",
+      "lift",
+      "tidal",
+      "shippingday",
+      "duration",
+      "humidity",
+      "kiln",
+      "spools",
+      "meter",
+      "matinee"
+    ],
+    "still_unsupported": [
+      "gallery",
+      "locker",
+      "dispatch",
+      "audience",
+      "queue",
+      "nickname",
+      "loan",
+      "rain",
+      "cart",
+      "streak",
+      "voucher",
+      "address",
+      "itinerary",
+      "market",
+      "festival",
+      "payout",
+      "crate",
+      "dues"
+    ],
+    "new_not_fixed": []
+  },
+  "D->F": {
+    "better": [
+      "rain",
+      "streak",
+      "market",
+      "payout"
+    ],
+    "worse": [
+      "granary"
+    ],
+    "same_pass": [
+      "seating",
+      "printing",
+      "admission",
+      "postage",
+      "ferry",
+      "bindery"
+    ],
+    "same_fail": [
+      "archive",
+      "dial",
+      "lift",
+      "tidal",
+      "shippingday",
+      "duration",
+      "humidity",
+      "kiln",
+      "spools",
+      "meter",
+      "matinee"
+    ],
+    "still_unsupported": [
+      "locker",
+      "audience",
+      "queue",
+      "nickname",
+      "loan",
+      "cart",
+      "voucher",
+      "address",
+      "itinerary",
+      "crate",
+      "dues"
+    ],
+    "new_not_fixed": [
+      "gallery",
+      "dispatch",
+      "festival"
+    ]
+  },
+  "E->F": {
+    "better": [
+      "rain",
+      "streak",
+      "market",
+      "payout"
+    ],
+    "worse": [
+      "granary"
+    ],
+    "same_pass": [
+      "seating",
+      "printing",
+      "admission",
+      "postage",
+      "ferry",
+      "bindery"
+    ],
+    "same_fail": [
+      "archive",
+      "dial",
+      "lift",
+      "tidal",
+      "shippingday",
+      "duration",
+      "humidity",
+      "kiln",
+      "spools",
+      "meter",
+      "matinee"
+    ],
+    "still_unsupported": [
+      "locker",
+      "audience",
+      "queue",
+      "nickname",
+      "loan",
+      "cart",
+      "voucher",
+      "address",
+      "itinerary",
+      "crate",
+      "dues"
+    ],
+    "new_not_fixed": [
+      "gallery",
+      "dispatch",
+      "festival"
+    ]
+  }
+}

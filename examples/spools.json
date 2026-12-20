@@ -1,0 +1,24 @@
+{
+  "fixture": "spools",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "SpoolBookTest.java": "b73838b8219fa898f4c774e3af3de9bb9a5a0c4dbe38f7a8a80fb0a8da139b48",
+    "Cutter.java": "87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5",
+    "Packing.java": "a9894b8c60976d5aaaca6a5aad19aed558b4fd4663b9eb5b2aee79a002a60280",
+    "SpoolBook.java": "7a72decb594a6acd1d4460a76cba04a3ce765031ce4a4f2bd8b8f44dcbaa28c3",
+    "Workshop.java": "a7577293c2ed90e58f47f54940d9baa2914cfc9d2179c033131ae6871a7c5bc0"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: SpoolBook example 0: expected 1, got 2\n\tat SpoolBookTest.main(SpoolBookTest.java:5)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

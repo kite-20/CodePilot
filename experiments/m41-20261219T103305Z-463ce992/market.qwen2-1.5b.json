@@ -1,0 +1,8 @@
+{
+  "fixture": "market",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "分支优先级",
+  "accepted": false,
+  "provider": "qwen2:1.5b"
+}

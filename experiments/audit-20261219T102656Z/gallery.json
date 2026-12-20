@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: NightShow case 0: expected true, got false\n\tat NightShowTest.main(NightShowTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: NightShow case 0: expected true, got false\n\tat NightShowRegression.main(NightShowRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18",
+      "NightShow.java": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079",
+      "NightShowRegression.java": "449f543c5e64a86a4a0147fc4a3f5b9ffad49510a8b12d43e0f6f6ad3ad558ec"
+    },
+    "elapsed_ms": 2156
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18",
+      "NightShow.java": "17e9bab8ba5ac33b85def2c635b03cfda47d841805ef42e8d4bc1d60f60a1366",
+      "NightShowRegression.java": "449f543c5e64a86a4a0147fc4a3f5b9ffad49510a8b12d43e0f6f6ad3ad558ec"
+    },
+    "elapsed_ms": 1875
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: NightShow case 3: expected false, got true\n\tat NightShowRegression.main(NightShowRegression.java:19)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18",
+      "NightShow.java": "58dd509ff74268ce9af7a656c512b54045313e88e26d8eb22ab127db2e6efcbb",
+      "NightShowRegression.java": "449f543c5e64a86a4a0147fc4a3f5b9ffad49510a8b12d43e0f6f6ad3ad558ec"
+    },
+    "elapsed_ms": 2172
+  }
+}

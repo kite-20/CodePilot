@@ -1,0 +1,8 @@
+{
+  "fixture": "nickname",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "空值与回退",
+  "accepted": false,
+  "provider": "qwen2:1.5b"
+}

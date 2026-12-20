@@ -1,0 +1,84 @@
+{
+  "fixture": "admission",
+  "mode": "original",
+  "visible_source_hashes": {
+    "AdmissionTest.java": "a75ced07d60753d804c3008ffe22471415b4d45ccf853e993e471b2237e8d53f",
+    "Gate.java": "a4c01fcf3737f73ac851ecaf6a1dfbc1a394c92bf9a8476050248e802ce02c0f",
+    "AgeRule.java": "f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee"
+  },
+  "frames": {
+    "AdmissionTest.verify(int,boolean)": 5,
+    "AdmissionTest.main(java.lang.String[])": 12
+  },
+  "pool": [
+    {
+      "method": "Gate.canEnter(int)",
+      "file": "fixtures/admission/Gate.java"
+    },
+    {
+      "method": "AgeRule.allows(int)",
+      "file": "fixtures/admission/AgeRule.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/admission/AgeRule.java",
+      "method": "AgeRule.allows(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return years > 18;",
+      "trace": [
+        "AdmissionTest.verify(int,boolean):5",
+        "L3 → Gate.canEnter(int)",
+        "L3 → AgeRule.allows(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达",
+        "与业务说明共有常量：18",
+        "失败日志和业务说明都含边界值 18，严格比较不含等号"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/admission/Gate.java",
+      "method": "Gate.canEnter(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return AgeRule.allows(age);",
+      "trace": [
+        "AdmissionTest.verify(int,boolean):5",
+        "L3 → Gate.canEnter(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1218,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "AgeRule.allows(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Gate.canEnter(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1166,
+      "prompt_sha256": "28095b1cd8c70e8fa02d0f7567a5b4f651731120489e2fe9821bae8d01020aef"
+    }
+  }
+}

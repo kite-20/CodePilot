@@ -1,0 +1,35 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "loan",
+  "model_called": false,
+  "problem": "READY 状态接到 take 才进入 OUT，OUT 接到 back 回到 READY。BROKEN 不响应任何动作。未知动作和重复动作保持现状。状态和动作非空。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Equipment case 0: expected BROKEN, got READY\n\tat EquipmentTest.main(EquipmentTest.java:7)",
+  "visible_source_hashes": {
+    "EquipmentTest.java": "391b6de13d87f99310ecce9cccda720d9ac66244aa42edcd3f4afcbf43036818",
+    "Equipment.java": "53fe3ac9ec8333e71eb6fbea96c178f60fb27ae6f4ee48ff05a0ef30f649d7e9"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/loan/Equipment.java",
+      "method": "Equipment.transition(java.lang.String,java.lang.String)",
+      "start_line": 2,
+      "end_line": 6,
+      "evidence_line": 3,
+      "source": "if (state.equals(\"READY\") && action.equals(\"take\")) return \"OUT\";",
+      "trace": [
+        "EquipmentTest.main(java.lang.String[]):7",
+        "L5 → Equipment.transition(java.lang.String,java.lang.String)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1469
+}

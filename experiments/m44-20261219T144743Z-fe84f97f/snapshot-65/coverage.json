@@ -1,0 +1,23 @@
+{
+  "planned": 72,
+  "sealed": 65,
+  "missing": [
+    "studio.2.B",
+    "studio.2.C",
+    "studio.2.D",
+    "festival.1.first",
+    "festival.1.B",
+    "festival.1.C",
+    "festival.1.D"
+  ],
+  "primary_terminal": 60,
+  "unconfirmed": [
+    "orchard.0.B"
+  ],
+  "incomplete_verification": [
+    "orchard.0.B",
+    "studio.1.D",
+    "studio.2.first"
+  ],
+  "paired_orders": 16
+}

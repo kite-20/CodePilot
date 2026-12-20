@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 0: expected false, got true\n\tat RefundTest.main(RefundTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 1: expected false, got true\n\tat RefundRegression.main(RefundRegression.java:6)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c",
+      "Refund.java": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c",
+      "Refund.java": "11c6d275f0a6297f49b4ae74e973e9b7439fd7156fdb87ca40f292a78a5320fb",
+      "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 0: expected true, got false\n\tat RefundRegression.main(RefundRegression.java:4)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c",
+      "Refund.java": "66e941495416db718778d772606420f488d75e8d44889bed4f8761787ff9670d",
+      "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897"
+    }
+  }
+}

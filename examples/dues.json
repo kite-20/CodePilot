@@ -1,0 +1,23 @@
+{
+  "fixture": "dues",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "DuesTest.java": "4871f60d66e0db4a342fc4ac2b568d89182306957c5a253dc2c1f0d9c1d001d7",
+    "Accounts.java": "a3d1014d32bd5601eae955c34203e1c527d22537995841ec13237e708a3793ca",
+    "Benefit.java": "e076764df2d8e88f70b91210283348f03c5629b2d6e3517720b5cfc1c9d7f633",
+    "Dues.java": "aeb2062d6334ff348e2751508f8605ff410741cebf7ae55507f7f53fa175c6f2"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Dues example 0: expected 60, got 55\n\tat DuesTest.main(DuesTest.java:5)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

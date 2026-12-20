@@ -1,0 +1,1245 @@
+{
+  "accepted": false,
+  "arm": "F",
+  "attempts": [
+    {
+      "base": "e72b38e0c8366b95390a4e4a4ee7416c83e67a31cc02576d4f28074886cbfa94",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 11531,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (amount / [0-9]+|\\(amount [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(amount, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 422,
+        "load_ns": 42299200,
+        "output_tokens": 115,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"上期表数不大于本期表数，均为非负整数升。每节约 100 升得一分，总积分按最接近的整数四舍五入，半百向上。节约量是两期差值，最多 1000000 升。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Saving example 0: expected 2, got 1\\n\\tat SavingTest.main(SavingTest.java:5)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 Saving.points(400, 550) {'prior': '400', 'now': '550'}\\n调用链:Saving.points(int,int):4 → Credits.convert(int) 静态绑定:{'amount': 'History.delta(400, 550)'}\\n只读方法 History.delta(int,int):\\n    static int delta(int prior, int now) {\\n        return now - prior;\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int convert(int amount) {\\n        return amount / 100;\\n    }\", \"原行\": \"return amount / 100;\"}]}",
+        "prompt_sha256": "586f7cb1a3c5dfb22f55d7cb5490c58e25e773c55b87121c5524d6387c6e2041",
+        "proposal": {
+          "after": "return Math.ceilDiv(amount, 100);",
+          "cause": "上期表数不大于本期表数，均为非负整数升。每节约 100 升得一分，总积分按最接近的整数四舍五入，半百向上。节约量是两期差值，最多 1000000 升。",
+          "plan": "修改方法源码为：return Math.ceil(amount / 100);",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"上期表数不大于本期表数，均为非负整数升。每节约 100 升得一分，总积分按最接近的整数四舍五入，半百向上。节约量是两期差值，最多 1000000 升。\", \"plan\": \"修改方法源码为：return Math.ceil(amount / 100);\", \"after\": \"return Math.ceilDiv(amount, 100);\"}",
+        "total_ns": 11514918100
+      },
+      "diff": "--- a/fixtures/meter/Credits.java\n+++ b/fixtures/meter/Credits.java\n@@ -1,6 +1,6 @@\n final class Credits {\n     static int convert(int amount) {\n-        return amount / 100;\n+        return Math.ceilDiv(amount, 100);\n     }\n     static int gift(int months) { return months / 12; }\n }\n",
+      "failure": "regression_failed",
+      "file": "Credits.java",
+      "number": 1,
+      "proposal_sha256": "b0d4f82771581e8e02dcd4ab597f96d882b5014ef6daf5a92f3ad4b7e97c0c59",
+      "raw": "{\"file\": \"Credits.java\", \"line\": 3, \"base\": \"e72b38e0c8366b95390a4e4a4ee7416c83e67a31cc02576d4f28074886cbfa94\", \"before\": \"return amount / 100;\", \"after\": \"return Math.ceilDiv(amount, 100);\", \"plan\": \"修改方法源码为：return Math.ceil(amount / 100);\"}",
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L3 Saving.points(400, 550) {'prior': '400', 'now': '550'}"
+        ],
+        "bytes": 1404,
+        "chain": [
+          "Saving.points(int,int):4 → Credits.convert(int) 静态绑定:{'amount': 'History.delta(400, 550)'}"
+        ],
+        "headroom": 388,
+        "mandatory_bytes": 1031,
+        "omitted": [
+          [
+            {
+              "method": "Saving.points(int,int)",
+              "reason": "ranked dependency, not a numbered edit"
+            },
+            "serialized budget"
+          ]
+        ],
+        "prompt_sha256": "586f7cb1a3c5dfb22f55d7cb5490c58e25e773c55b87121c5524d6387c6e2041",
+        "read_only": [
+          {
+            "method": "History.delta(int,int)",
+            "reason": "ranked dependency, not a numbered edit"
+          }
+        ],
+        "reserve": 240,
+        "targets": [
+          {
+            "method": "Credits.convert(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1584
+      },
+      "updated": "075c3d606eccb8ef1516e03ce9f1f35031d55dca7f8fd4ec6db0b9c545431249",
+      "verification": {
+        "hashes": {
+          "Credits.java": "075c3d606eccb8ef1516e03ce9f1f35031d55dca7f8fd4ec6db0b9c545431249",
+          "History.java": "513897d6e0a1ef1aebd31deef11fd2a210dec50ba72225f4a6b010436e3a5dd1",
+          "Saving.java": "a88b39e4bc1b1b6163aa240bf489f915f182d28df8eb1a59802e8000feeace02",
+          "SavingRegression.java": "59628a0330fbe38c31baa739b525fb9c078dfaf22f8f30817c5452fa60802c34",
+          "SavingTest.java": "21a5b3f14bf0d433aa4be7f72e15dd8693c83ce9dd163663f022c2829a43a8bf"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Saving example 1: expected 0, got 1\n\tat SavingRegression.main(SavingRegression.java:9)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 9109,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (amount / [0-9]+|\\(amount [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(amount, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 482,
+        "load_ns": 42864400,
+        "output_tokens": 106,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"上期表数不大于本期表数，均为非负整数升。每节约 100 升得一分，总积分按最接近的整数四舍五入，半百向上。节约量是两期差值，最多 1000000 升。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Saving example 0: expected 2, got 1\\n\\tat SavingTest.main(SavingTest.java:5)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 Saving.points(400, 550) {'prior': '400', 'now': '550'}\\n调用链:Saving.points(int,int):4 → Credits.convert(int) 静态绑定:{'amount': 'History.delta(400, 550)'}\\n只读方法 History.delta(int,int):\\n    static int delta(int prior, int now) {\\n        return now - prior;\\n    }\\n只读方法 Saving.points(int,int):\\n    static int points(int prior, int now) {\\n        int amount = History.delta(prior, now);\\n        return Credits.convert(amount);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int convert(int amount) {\\n        return amount / 100;\\n    }\", \"原行\": \"return amount / 100;\"}], \"上次提案\": \"return Math.ceilDiv(amount, 100);\"}",
+        "prompt_sha256": "6b8d6922d544804ef0d19f1371f64e27df6f902e9f5aa82ea347977d4c3a310c",
+        "proposal": {
+          "after": "return Math.ceilDiv(amount, 100);",
+          "cause": "上期表数不大于本期表数，均为非负整数升。每节约 100 升得一分，总积分按最接近的整数四舍五入，半百向上。节约量是两期差值，最多 1000000 升。",
+          "plan": "修改 convert 方法返回类型为 int；",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"上期表数不大于本期表数，均为非负整数升。每节约 100 升得一分，总积分按最接近的整数四舍五入，半百向上。节约量是两期差值，最多 1000000 升。\", \"plan\": \"修改 convert 方法返回类型为 int；\", \"after\": \"return Math.ceilDiv(amount, 100);\"}",
+        "total_ns": 9081540600
+      },
+      "number": 2,
+      "proposal_sha256": "64c348ad513f9eb31e7a76eebc111910845c00a55d0b1f8b9ba1bb1809d3da31",
+      "raw": "{\"file\": \"Credits.java\", \"line\": 3, \"base\": \"e72b38e0c8366b95390a4e4a4ee7416c83e67a31cc02576d4f28074886cbfa94\", \"before\": \"return amount / 100;\", \"after\": \"return Math.ceilDiv(amount, 100);\", \"plan\": \"修改 convert 方法返回类型为 int；\"}",
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L3 Saving.points(400, 550) {'prior': '400', 'now': '550'}"
+        ],
+        "bytes": 1637,
+        "chain": [
+          "Saving.points(int,int):4 → Credits.convert(int) 静态绑定:{'amount': 'History.delta(400, 550)'}"
+        ],
+        "headroom": 155,
+        "mandatory_bytes": 1084,
+        "omitted": [],
+        "prompt_sha256": "6b8d6922d544804ef0d19f1371f64e27df6f902e9f5aa82ea347977d4c3a310c",
+        "read_only": [
+          {
+            "method": "History.delta(int,int)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          {
+            "method": "Saving.points(int,int)",
+            "reason": "ranked dependency, not a numbered edit"
+          }
+        ],
+        "reserve": 0,
+        "targets": [
+          {
+            "method": "Credits.convert(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1637
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Credits.java": "e72b38e0c8366b95390a4e4a4ee7416c83e67a31cc02576d4f28074886cbfa94",
+      "History.java": "513897d6e0a1ef1aebd31deef11fd2a210dec50ba72225f4a6b010436e3a5dd1",
+      "Saving.java": "a88b39e4bc1b1b6163aa240bf489f915f182d28df8eb1a59802e8000feeace02",
+      "SavingRegression.java": "59628a0330fbe38c31baa739b525fb9c078dfaf22f8f30817c5452fa60802c34",
+      "SavingTest.java": "21a5b3f14bf0d433aa4be7f72e15dd8693c83ce9dd163663f022c2829a43a8bf"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Saving example 0: expected 2, got 1\n\tat SavingTest.main(SavingTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Saving example 2: expected 1, got 0\n\tat SavingRegression.main(SavingRegression.java:13)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797686489136,
+  "elapsed_ms": 32094,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Saving example 0: expected 2, got 1\n\tat SavingTest.main(SavingTest.java:5)",
+  "feedback": "",
+  "fixture": "meter",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/meter/Credits.java",
+        "method": "Credits.convert(int)",
+        "operations": [
+          [
+            3,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "now": "550",
+                  "prior": "400"
+                },
+                "callee": "Saving.points(int,int)",
+                "caller": "SavingTest.main(java.lang.String[])",
+                "expression": "Saving.points(400, 550)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "amount": "History.delta(400, 550)"
+                },
+                "callee": "Credits.convert(int)",
+                "caller": "Saving.points(int,int)",
+                "expression": "Credits.convert(amount)",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "amount": "History.delta(400, 550)"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.5",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.5,
+        "shared_numbers": [
+          "100"
+        ],
+        "source": "return amount / 100;",
+        "start_line": 2,
+        "trace": [
+          "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)",
+          "Saving.points(int,int):4 → Credits.convert(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/meter/History.java",
+        "method": "History.delta(int,int)",
+        "operations": [
+          [
+            3,
+            "MINUS"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "now": "550",
+                  "prior": "400"
+                },
+                "callee": "Saving.points(int,int)",
+                "caller": "SavingTest.main(java.lang.String[])",
+                "expression": "Saving.points(400, 550)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "now": "550",
+                  "prior": "400"
+                },
+                "callee": "History.delta(int,int)",
+                "caller": "Saving.points(int,int)",
+                "expression": "History.delta(prior, now)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "now": "550",
+              "prior": "400"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 10.5,
+        "shared_numbers": [],
+        "source": "return now - prior;",
+        "start_line": 2,
+        "trace": [
+          "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)",
+          "Saving.points(int,int):3 → History.delta(int,int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [
+          [
+            "4",
+            "amount",
+            "3",
+            "return"
+          ]
+        ],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/meter/Saving.java",
+        "method": "Saving.points(int,int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "now": "550",
+                  "prior": "400"
+                },
+                "callee": "Saving.points(int,int)",
+                "caller": "SavingTest.main(java.lang.String[])",
+                "expression": "Saving.points(400, 550)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "now": "550",
+              "prior": "400"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          4
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Credits.convert(amount);",
+        "start_line": 2,
+        "trace": [
+          "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "now": "550",
+          "prior": "400"
+        },
+        "callee": "Saving.points(int,int)",
+        "caller": "SavingTest.main(java.lang.String[])",
+        "expression": "Saving.points(400, 550)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "amount": "History.delta(400, 550)"
+        },
+        "callee": "Credits.convert(int)",
+        "caller": "Saving.points(int,int)",
+        "expression": "Credits.convert(amount)",
+        "line": 4,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "now": "550",
+          "prior": "400"
+        },
+        "callee": "History.delta(int,int)",
+        "caller": "Saving.points(int,int)",
+        "expression": "History.delta(prior, now)",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1782,
+    "fixture": "meter",
+    "frames": {
+      "SavingTest.main(java.lang.String[])": 5
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/meter/Credits.java",
+        "method": "Credits.convert(int)",
+        "operations": [
+          [
+            3,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "now": "550",
+                  "prior": "400"
+                },
+                "callee": "Saving.points(int,int)",
+                "caller": "SavingTest.main(java.lang.String[])",
+                "expression": "Saving.points(400, 550)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "amount": "History.delta(400, 550)"
+                },
+                "callee": "Credits.convert(int)",
+                "caller": "Saving.points(int,int)",
+                "expression": "Credits.convert(amount)",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "amount": "History.delta(400, 550)"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.5",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.5,
+        "shared_numbers": [
+          "100"
+        ],
+        "source": "return amount / 100;",
+        "start_line": 2,
+        "trace": [
+          "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)",
+          "Saving.points(int,int):4 → Credits.convert(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/meter/History.java",
+        "method": "History.delta(int,int)",
+        "operations": [
+          [
+            3,
+            "MINUS"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "now": "550",
+                  "prior": "400"
+                },
+                "callee": "Saving.points(int,int)",
+                "caller": "SavingTest.main(java.lang.String[])",
+                "expression": "Saving.points(400, 550)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "now": "550",
+                  "prior": "400"
+                },
+                "callee": "History.delta(int,int)",
+                "caller": "Saving.points(int,int)",
+                "expression": "History.delta(prior, now)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "now": "550",
+              "prior": "400"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 10.5,
+        "shared_numbers": [],
+        "source": "return now - prior;",
+        "start_line": 2,
+        "trace": [
+          "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)",
+          "Saving.points(int,int):3 → History.delta(int,int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [
+          [
+            "4",
+            "amount",
+            "3",
+            "return"
+          ]
+        ],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/meter/Saving.java",
+        "method": "Saving.points(int,int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "now": "550",
+                  "prior": "400"
+                },
+                "callee": "Saving.points(int,int)",
+                "caller": "SavingTest.main(java.lang.String[])",
+                "expression": "Saving.points(400, 550)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "now": "550",
+              "prior": "400"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          4
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Credits.convert(amount);",
+        "start_line": 2,
+        "trace": [
+          "SavingTest.main(java.lang.String[]):3 → Saving.points(int,int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Credits.java": "e72b38e0c8366b95390a4e4a4ee7416c83e67a31cc02576d4f28074886cbfa94",
+      "History.java": "513897d6e0a1ef1aebd31deef11fd2a210dec50ba72225f4a6b010436e3a5dd1",
+      "Saving.java": "a88b39e4bc1b1b6163aa240bf489f915f182d28df8eb1a59802e8000feeace02",
+      "SavingTest.java": "21a5b3f14bf0d433aa4be7f72e15dd8693c83ce9dd163663f022c2829a43a8bf"
+    }
+  },
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "上期表数不大于本期表数，均为非负整数升。每节约 100 升得一分，总积分按最接近的整数四舍五入，半百向上。节约量是两期差值，最多 1000000 升。",
+  "provider": "qwen2:1.5b",
+  "reason": "repeated_patch",
+  "rev": 17,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797686489152,
+  "state": "FAILED",
+  "strategy": "13259678af726bad1877be0fa3f6ede9f27fc13acbc745c5439922829b57ac92",
+  "task_id": "fbeb8be6d263490faa1fc3c8542314b3",
+  "updated_ms": 1797686521244,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 1125,
+    "input_tokens": 904,
+    "known_input": 904,
+    "known_output": 221,
+    "output_tokens": 221,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/meter.json": "189597753526fa32b05b4cc4be28eef41f3fd3f8624e2879da8d5e950638ac9a",
+      "fixtures/meter/README.md": "e60452fb135e23ef4f2844dd501a282b6a1a36520ce48cfb75f91d78443909fc",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Credits.java": "e72b38e0c8366b95390a4e4a4ee7416c83e67a31cc02576d4f28074886cbfa94",
+      "History.java": "513897d6e0a1ef1aebd31deef11fd2a210dec50ba72225f4a6b010436e3a5dd1",
+      "Saving.java": "a88b39e4bc1b1b6163aa240bf489f915f182d28df8eb1a59802e8000feeace02",
+      "SavingRegression.java": "59628a0330fbe38c31baa739b525fb9c078dfaf22f8f30817c5452fa60802c34",
+      "SavingTest.java": "21a5b3f14bf0d433aa4be7f72e15dd8693c83ce9dd163663f022c2829a43a8bf"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "35877225e4767db3c8bf5c1ecc5a903ad56ae874beda384aa13f08c196748954",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797686489136,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 4852,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686489164,
+      "elapsed_ms": 16,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 4852,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686490974,
+      "elapsed_ms": 1829,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 4852,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686491008,
+      "elapsed_ms": 1860,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 4852,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686491090,
+      "elapsed_ms": 1938,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 4852,
+      "prompt_sha256": "586f7cb1a3c5dfb22f55d7cb5490c58e25e773c55b87121c5524d6387c6e2041",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686502631,
+      "elapsed_ms": 13485,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 4852,
+      "seq": 6,
+      "sha256": "b0d4f82771581e8e02dcd4ab597f96d882b5014ef6daf5a92f3ad4b7e97c0c59",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 537,
+        "input_tokens": 422,
+        "known_input": 422,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686502689,
+      "elapsed_ms": 13537,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 4852,
+      "seq": 7,
+      "sha256": "075c3d606eccb8ef1516e03ce9f1f35031d55dca7f8fd4ec6db0b9c545431249",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 537,
+        "input_tokens": 422,
+        "known_input": 422,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686502714,
+      "elapsed_ms": 13563,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 4852,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 537,
+        "input_tokens": 422,
+        "known_input": 422,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686508779,
+      "elapsed_ms": 19627,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 4852,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 537,
+        "input_tokens": 422,
+        "known_input": 422,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797686508812,
+      "elapsed_ms": 19660,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 4852,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 537,
+        "input_tokens": 422,
+        "known_input": 422,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797686511591,
+      "elapsed_ms": 22439,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 4852,
+      "result": "test_failed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 537,
+        "input_tokens": 422,
+        "known_input": 422,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797686511639,
+      "elapsed_ms": 22487,
+      "event": "regression_failed",
+      "from": "VERIFIED",
+      "pid": 4852,
+      "public_feedback": "",
+      "seq": 12,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 537,
+        "input_tokens": 422,
+        "known_input": 422,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797686511682,
+      "elapsed_ms": 22532,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 4852,
+      "seq": 13,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 537,
+        "input_tokens": 422,
+        "known_input": 422,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797686511730,
+      "elapsed_ms": 22579,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 4852,
+      "seq": 14,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 537,
+        "input_tokens": 422,
+        "known_input": 422,
+        "known_output": 115,
+        "output_tokens": 115,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797686511826,
+      "elapsed_ms": 22674,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 4852,
+      "prompt_sha256": "6b8d6922d544804ef0d19f1371f64e27df6f902e9f5aa82ea347977d4c3a310c",
+      "seq": 15,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2841,
+        "input_tokens": null,
+        "known_input": 422,
+        "known_output": 115,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797686521195,
+      "elapsed_ms": 32047,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 4852,
+      "seq": 16,
+      "sha256": "64c348ad513f9eb31e7a76eebc111910845c00a55d0b1f8b9ba1bb1809d3da31",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 1125,
+        "input_tokens": 904,
+        "known_input": 904,
+        "known_output": 221,
+        "output_tokens": 221,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797686521244,
+      "elapsed_ms": 32094,
+      "event": "repeated_patch",
+      "from": "PROPOSED",
+      "pid": 4852,
+      "seq": 17,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 1125,
+        "input_tokens": 904,
+        "known_input": 904,
+        "known_output": 221,
+        "output_tokens": 221,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ]
+}

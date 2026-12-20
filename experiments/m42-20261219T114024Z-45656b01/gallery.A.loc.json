@@ -1,0 +1,56 @@
+{
+  "fixture": "gallery",
+  "mode": "original",
+  "visible_source_hashes": {
+    "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18",
+    "NightShow.java": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079"
+  },
+  "frames": {
+    "NightShowTest.main(java.lang.String[])": 7
+  },
+  "pool": [
+    {
+      "method": "NightShow.open(int)",
+      "file": "fixtures/gallery/NightShow.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/gallery/NightShow.java",
+      "method": "NightShow.open(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return hour >= 21 && hour < 5;",
+      "trace": [
+        "NightShowTest.main(java.lang.String[]):7",
+        "L5 → NightShow.open(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达",
+        "与业务说明共有常量：21、5"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1188,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "NightShow.open(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 955,
+      "prompt_sha256": "7c6da5ee637dadb9d6ce6c3c1c60a6a4d61526a70709df2860e0be79937fe2cc"
+    }
+  }
+}

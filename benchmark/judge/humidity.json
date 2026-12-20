@@ -1,0 +1,8 @@
+{
+  "file": "Humidity.java",
+  "method": "Humidity.alarm(int)",
+  "before": "return percent < 80;",
+  "reference": "return percent > 80;",
+  "mutant": "return percent >= 80;",
+  "alternative": "也可判断不小于 81。"
+}

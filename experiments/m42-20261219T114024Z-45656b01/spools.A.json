@@ -1,0 +1,601 @@
+{
+  "accepted": false,
+  "arm": "A",
+  "attempts": [
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 10344,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 382,
+        "load_ns": 46000300,
+        "output_tokens": 109,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: SpoolBook example 0: expected 1, got 2\\n\\tat SpoolBookTest.main(SpoolBookTest.java:5)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int usable(int cm) {\\n        return cm - 20;\\n    }\", \"原行\": \"return cm - 20;\"}, {\"target\": 2, \"方法源码\": \"    static int receive(int length) {\\n        return Workshop.finished(length);\\n    }\", \"原行\": \"return Workshop.finished(length);\"}, {\"target\": 3, \"方法源码\": \"    static int finished(int length) {\\n        return Packing.complete(Cutter.usable(length));\\n    }\", \"原行\": \"return Packing.complete(Cutter.usable(length));\"}]}",
+        "prompt_sha256": "24a6dd649c05b26703c02ececfb4e6bfea00528b8e275ab511f704528df8674e",
+        "proposal": {
+          "after": "    static int usable(int cm) {\n        return cm - 40;\n    }",
+          "cause": "批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。",
+          "plan": "修改 usable 方法返回值：return cm - 40;",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。\", \"plan\": \"修改 usable 方法返回值：return cm - 40;\", \"after\": \"    static int usable(int cm) {\\n        return cm - 40;\\n    }\"}",
+        "total_ns": 10336361600
+      },
+      "error": "unsupported or unchanged return",
+      "failure": "invalid_patch",
+      "number": 1,
+      "proposal_sha256": "cbada098159af2abbf14babbbd41a0884f492b86bc4cd1d23dd36e1d809bea00",
+      "raw": "{\"file\": \"Cutter.java\", \"line\": 3, \"base\": \"87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5\", \"before\": \"return cm - 20;\", \"after\": \"    static int usable(int cm) {\\n        return cm - 40;\\n    }\", \"plan\": \"修改 usable 方法返回值：return cm - 40;\"}",
+      "selection": {
+        "arm": "A",
+        "bindings": [],
+        "bytes": 1353,
+        "chain": [],
+        "omitted": [
+          [
+            "Packing.complete(int)",
+            "outside top-3"
+          ]
+        ],
+        "prompt_sha256": "24a6dd649c05b26703c02ececfb4e6bfea00528b8e275ab511f704528df8674e",
+        "read_only": [],
+        "targets": [
+          {
+            "method": "Cutter.usable(int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "SpoolBook.receive(int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "Workshop.finished(int)",
+            "reason": "unfiltered control"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 6625,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 429,
+        "load_ns": 46218700,
+        "output_tokens": 103,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: SpoolBook example 0: expected 1, got 2\\n\\tat SpoolBookTest.main(SpoolBookTest.java:5)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int usable(int cm) {\\n        return cm - 20;\\n    }\", \"原行\": \"return cm - 20;\"}, {\"target\": 2, \"方法源码\": \"    static int receive(int length) {\\n        return Workshop.finished(length);\\n    }\", \"原行\": \"return Workshop.finished(length);\"}, {\"target\": 3, \"方法源码\": \"    static int finished(int length) {\\n        return Packing.complete(Cutter.usable(length));\\n    }\", \"原行\": \"return Packing.complete(Cutter.usable(length));\"}], \"上次提案\": \"    static int usable(int cm) {\\n        return cm - 40;\\n    }\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+        "prompt_sha256": "7fa4039503bd8d796e549f2b69adcff8a0e843c0e78b1f198b2ac7b5471d2d2f",
+        "proposal": {
+          "after": "    static int usable(int cm) {\n        return cm - 40;\n    }",
+          "cause": "批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。",
+          "plan": "return usable(usable(target));",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。\", \"plan\": \"return usable(usable(target));\", \"after\": \"    static int usable(int cm) {\\n        return cm - 40;\\n    }\"}",
+        "total_ns": 6606325200
+      },
+      "number": 2,
+      "proposal_sha256": "244531e5bd05d1654ea9cf87a9f7b3b16db0ed37b628b80419f8b2e4e5feb9e6",
+      "raw": "{\"file\": \"Cutter.java\", \"line\": 3, \"base\": \"87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5\", \"before\": \"return cm - 20;\", \"after\": \"    static int usable(int cm) {\\n        return cm - 40;\\n    }\", \"plan\": \"return usable(usable(target));\"}",
+      "selection": {
+        "arm": "A",
+        "bindings": [],
+        "bytes": 1515,
+        "chain": [],
+        "omitted": [
+          [
+            "Packing.complete(int)",
+            "outside top-3"
+          ]
+        ],
+        "prompt_sha256": "7fa4039503bd8d796e549f2b69adcff8a0e843c0e78b1f198b2ac7b5471d2d2f",
+        "read_only": [],
+        "targets": [
+          {
+            "method": "Cutter.usable(int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "SpoolBook.receive(int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "Workshop.finished(int)",
+            "reason": "unfiltered control"
+          }
+        ]
+      }
+    }
+  ],
+  "created_ms": 1797681438771,
+  "elapsed_ms": 18391,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: SpoolBook example 0: expected 1, got 2\n\tat SpoolBookTest.main(SpoolBookTest.java:5)",
+  "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+  "fixture": "spools",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/spools/Cutter.java",
+        "method": "Cutter.usable(int)",
+        "rank": 1,
+        "reasons": [
+          "从失败栈沿源码调用 3 跳可达",
+          "与业务说明共有常量：20"
+        ],
+        "source": "return cm - 20;",
+        "start_line": 2,
+        "trace": [
+          "SpoolBookTest.main(java.lang.String[]):5",
+          "L3 → SpoolBook.receive(int)",
+          "L3 → Workshop.finished(int)",
+          "L3 → Cutter.usable(int)"
+        ]
+      },
+      {
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/spools/SpoolBook.java",
+        "method": "SpoolBook.receive(int)",
+        "rank": 2,
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达"
+        ],
+        "source": "return Workshop.finished(length);",
+        "start_line": 2,
+        "trace": [
+          "SpoolBookTest.main(java.lang.String[]):5",
+          "L3 → SpoolBook.receive(int)"
+        ]
+      },
+      {
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/spools/Workshop.java",
+        "method": "Workshop.finished(int)",
+        "rank": 3,
+        "reasons": [
+          "从失败栈沿源码调用 2 跳可达"
+        ],
+        "source": "return Packing.complete(Cutter.usable(length));",
+        "start_line": 2,
+        "trace": [
+          "SpoolBookTest.main(java.lang.String[]):5",
+          "L3 → SpoolBook.receive(int)",
+          "L3 → Workshop.finished(int)"
+        ]
+      }
+    ],
+    "edges": [],
+    "elapsed_ms": 1125,
+    "fixture": "spools",
+    "frames": {
+      "SpoolBookTest.main(java.lang.String[])": 5
+    },
+    "mode": "original",
+    "pool": [
+      {
+        "file": "fixtures/spools/SpoolBook.java",
+        "method": "SpoolBook.receive(int)"
+      },
+      {
+        "file": "fixtures/spools/Workshop.java",
+        "method": "Workshop.finished(int)"
+      },
+      {
+        "file": "fixtures/spools/Packing.java",
+        "method": "Packing.complete(int)"
+      },
+      {
+        "file": "fixtures/spools/Cutter.java",
+        "method": "Cutter.usable(int)"
+      }
+    ],
+    "status": "candidates",
+    "visible_source_hashes": {
+      "Cutter.java": "87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5",
+      "Packing.java": "a9894b8c60976d5aaaca6a5aad19aed558b4fd4663b9eb5b2aee79a002a60280",
+      "SpoolBook.java": "7a72decb594a6acd1d4460a76cba04a3ce765031ce4a4f2bd8b8f44dcbaa28c3",
+      "SpoolBookTest.java": "b73838b8219fa898f4c774e3af3de9bb9a5a0c4dbe38f7a8a80fb0a8da139b48",
+      "Workshop.java": "a7577293c2ed90e58f47f54940d9baa2914cfc9d2179c033131ae6871a7c5bc0"
+    }
+  },
+  "problem": "批次长度单位为厘米，先扣除两端各 10 厘米的试样，余量每完整 350 厘米计一卷；不足整卷不入账。总长度至少 20 厘米。",
+  "provider": "qwen2:1.5b",
+  "reason": "repeated_patch",
+  "rev": 12,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797681438786,
+  "state": "FAILED",
+  "strategy": "b42bbf888809e5a834996b8e0952784601979d170878a70fdb92f852da7d9b5e",
+  "task_id": "a248cfd946b0481fbe664e6d660e1e75",
+  "updated_ms": 1797681457177,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 1023,
+    "input_tokens": 811,
+    "known_input": 811,
+    "known_output": 212,
+    "output_tokens": 212,
+    "unknown_calls": 0,
+    "verifications": 0
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/spools.json": "8d0bd23d01971ed02ee74911dc5b8ac7f3524de8e3e270eb0c078f03b744ecbb",
+      "fixtures/spools/README.md": "4d157cd918b9dd693c0e36c7255ded2044194fb6574f77ae4ca98eff70c37eb6",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Cutter.java": "87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5",
+      "Packing.java": "a9894b8c60976d5aaaca6a5aad19aed558b4fd4663b9eb5b2aee79a002a60280",
+      "SpoolBook.java": "7a72decb594a6acd1d4460a76cba04a3ce765031ce4a4f2bd8b8f44dcbaa28c3",
+      "SpoolBookRegression.java": "c6fca5694dac9ac484536ce7e1faff5b573f0b880021b0611589ece91e6758a2",
+      "SpoolBookTest.java": "b73838b8219fa898f4c774e3af3de9bb9a5a0c4dbe38f7a8a80fb0a8da139b48",
+      "Workshop.java": "a7577293c2ed90e58f47f54940d9baa2914cfc9d2179c033131ae6871a7c5bc0"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "c5268004450709206b9d3f5f5287c21a4b54407f6565b727f68917c24cd8b859",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797681438771,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 6732,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681438801,
+      "elapsed_ms": 16,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 6732,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681439943,
+      "elapsed_ms": 1157,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 6732,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681439970,
+      "elapsed_ms": 1184,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 6732,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681440013,
+      "elapsed_ms": 1227,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "24a6dd649c05b26703c02ececfb4e6bfea00528b8e275ab511f704528df8674e",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681450372,
+      "elapsed_ms": 11586,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 6,
+      "sha256": "cbada098159af2abbf14babbbd41a0884f492b86bc4cd1d23dd36e1d809bea00",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 491,
+        "input_tokens": 382,
+        "known_input": 382,
+        "known_output": 109,
+        "output_tokens": 109,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681450397,
+      "elapsed_ms": 11611,
+      "event": "invalid_patch",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+      "seq": 7,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 491,
+        "input_tokens": 382,
+        "known_input": 382,
+        "known_output": 109,
+        "output_tokens": 109,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681450424,
+      "elapsed_ms": 11641,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 6732,
+      "seq": 8,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 491,
+        "input_tokens": 382,
+        "known_input": 382,
+        "known_output": 109,
+        "output_tokens": 109,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681450449,
+      "elapsed_ms": 11663,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 6732,
+      "seq": 9,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 491,
+        "input_tokens": 382,
+        "known_input": 382,
+        "known_output": 109,
+        "output_tokens": 109,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681450519,
+      "elapsed_ms": 11734,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "7fa4039503bd8d796e549f2b69adcff8a0e843c0e78b1f198b2ac7b5471d2d2f",
+      "seq": 10,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2795,
+        "input_tokens": null,
+        "known_input": 382,
+        "known_output": 109,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681457147,
+      "elapsed_ms": 18361,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 11,
+      "sha256": "244531e5bd05d1654ea9cf87a9f7b3b16db0ed37b628b80419f8b2e4e5feb9e6",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 1023,
+        "input_tokens": 811,
+        "known_input": 811,
+        "known_output": 212,
+        "output_tokens": 212,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681457177,
+      "elapsed_ms": 18391,
+      "event": "repeated_patch",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "seq": 12,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 1023,
+        "input_tokens": 811,
+        "known_input": 811,
+        "known_output": 212,
+        "output_tokens": 212,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    }
+  ]
+}

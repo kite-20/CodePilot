@@ -1,0 +1,8 @@
+{
+  "file": "Tide.java",
+  "method": "Tide.shallow(int)",
+  "before": "return level > 15;",
+  "reference": "return level < 15;",
+  "mutant": "return level <= 15;",
+  "alternative": "整数输入可改为不高于 14。"
+}

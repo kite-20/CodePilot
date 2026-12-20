@@ -1,0 +1,466 @@
+{
+  "protocol": "fceabe694e079da350759f08ae32c5269e24abb40f8799d65007d9cb7bf09744",
+  "inventory": {
+    "archive": {
+      "route": "legacy"
+    },
+    "dial": {
+      "route": "legacy"
+    },
+    "lift": {
+      "route": "legacy"
+    },
+    "gallery": {
+      "route": "structured",
+      "all_nodes": [
+        {
+          "file": "NightShow.java",
+          "method": "NightShow.open(int)",
+          "start": 75,
+          "end": 97,
+          "line": 3,
+          "kind": "CONDITIONAL_AND",
+          "type": "BOOLEAN",
+          "scope": "hour:int@48",
+          "operation": "logic",
+          "parameter": "||",
+          "before": "hour >= 21 && hour < 5",
+          "after": "hour >= 21 || hour < 5",
+          "base": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079",
+          "node_id": "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4"
+        }
+      ],
+      "pool": [
+        "NightShow.open(int)"
+      ],
+      "located_nodes": [
+        "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4"
+      ]
+    },
+    "seating": {
+      "route": "legacy"
+    },
+    "tidal": {
+      "route": "legacy"
+    },
+    "printing": {
+      "route": "legacy"
+    },
+    "locker": {
+      "route": "unsupported",
+      "all_nodes": [],
+      "pool": [
+        "Locker.cost(int)"
+      ],
+      "located_nodes": []
+    },
+    "dispatch": {
+      "route": "structured",
+      "all_nodes": [
+        {
+          "file": "Dispatch.java",
+          "method": "Dispatch.release(boolean,boolean,boolean)",
+          "start": 113,
+          "end": 138,
+          "line": 3,
+          "kind": "CONDITIONAL_OR",
+          "type": "BOOLEAN",
+          "scope": "frozen:boolean@50,paid:boolean@66,credit:boolean@80",
+          "operation": "logic",
+          "parameter": "&&",
+          "before": "!frozen && paid || credit",
+          "after": "(!frozen && paid) && credit",
+          "base": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+          "node_id": "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc"
+        },
+        {
+          "file": "Dispatch.java",
+          "method": "Dispatch.release(boolean,boolean,boolean)",
+          "start": 113,
+          "end": 138,
+          "line": 3,
+          "kind": "CONDITIONAL_OR",
+          "type": "BOOLEAN",
+          "scope": "frozen:boolean@50,paid:boolean@66,credit:boolean@80",
+          "operation": "regroup",
+          "parameter": "right",
+          "before": "!frozen && paid || credit",
+          "after": "!frozen && (paid || credit)",
+          "base": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+          "node_id": "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f"
+        },
+        {
+          "file": "Dispatch.java",
+          "method": "Dispatch.release(boolean,boolean,boolean)",
+          "start": 113,
+          "end": 128,
+          "line": 3,
+          "kind": "CONDITIONAL_AND",
+          "type": "BOOLEAN",
+          "scope": "frozen:boolean@50,paid:boolean@66,credit:boolean@80",
+          "operation": "logic",
+          "parameter": "||",
+          "before": "!frozen && paid",
+          "after": "!frozen || paid",
+          "base": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+          "node_id": "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd"
+        }
+      ],
+      "pool": [
+        "Dispatch.release(boolean,boolean,boolean)"
+      ],
+      "located_nodes": [
+        "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+        "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+        "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f"
+      ]
+    },
+    "audience": {
+      "route": "unsupported",
+      "all_nodes": [],
+      "pool": [
+        "Attendance.visitors(java.util.List<java.lang.String>)"
+      ],
+      "located_nodes": []
+    },
+    "queue": {
+      "route": "unsupported",
+      "all_nodes": [],
+      "pool": [
+        "Desk.next(java.util.List<Desk.Ticket>)"
+      ],
+      "located_nodes": []
+    },
+    "nickname": {
+      "route": "unsupported",
+      "all_nodes": [],
+      "pool": [
+        "Nameplate.label(java.lang.String,java.lang.String)"
+      ],
+      "located_nodes": []
+    },
+    "loan": {
+      "route": "unsupported",
+      "all_nodes": [],
+      "pool": [
+        "Equipment.transition(java.lang.String,java.lang.String)"
+      ],
+      "located_nodes": []
+    },
+    "rain": {
+      "route": "structured",
+      "all_nodes": [
+        {
+          "file": "Rainfall.java",
+          "method": "Rainfall.daily(int[])",
+          "start": 226,
+          "end": 241,
+          "line": 7,
+          "kind": "MEMBER_SELECT",
+          "type": "INT",
+          "scope": "readings:int[]@44,sum:int@70,count:int@70",
+          "operation": "divisor",
+          "parameter": "count",
+          "before": "readings.length",
+          "after": "count",
+          "base": "fdaab124e924a9ffc609ae69df40ea4effc636a6dafbb555bf47eb33b4ad2d31",
+          "node_id": "c8cf87447d44b30fe68d2905c5fd9108c61207c728155b17662c58a1827ea3f7"
+        }
+      ],
+      "pool": [
+        "Rainfall.daily(int[])"
+      ],
+      "located_nodes": [
+        "c8cf87447d44b30fe68d2905c5fd9108c61207c728155b17662c58a1827ea3f7"
+      ]
+    },
+    "cart": {
+      "route": "unsupported",
+      "all_nodes": [],
+      "pool": [
+        "Basket.net(java.lang.String[],int[])"
+      ],
+      "located_nodes": []
+    },
+    "streak": {
+      "route": "structured",
+      "all_nodes": [
+        {
+          "file": "Training.java",
+          "method": "Training.longest(boolean[])",
+          "start": 183,
+          "end": 184,
+          "line": 6,
+          "kind": "INT_LITERAL",
+          "type": "INT",
+          "scope": "days:boolean[]@46,run:int@72,best:int@72",
+          "operation": "reset",
+          "parameter": "0",
+          "before": "1",
+          "after": "0",
+          "base": "6734186a4110a6944e6dfb389f9c3769d7538ca81df8cdf191ea33a0b4b52ceb",
+          "node_id": "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779"
+        }
+      ],
+      "pool": [
+        "Training.longest(boolean[])"
+      ],
+      "located_nodes": [
+        "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779"
+      ]
+    },
+    "granary": {
+      "route": "legacy"
+    },
+    "voucher": {
+      "route": "unsupported",
+      "all_nodes": [],
+      "pool": [
+        "Pricing.discount(int)",
+        "Coupon.net(int,int,int)",
+        "Invoice.total(int,int,int)"
+      ],
+      "located_nodes": []
+    },
+    "address": {
+      "route": "unsupported",
+      "all_nodes": [],
+      "pool": [
+        "Door.render(java.lang.String[])",
+        "Parser.parts(java.lang.String)",
+        "Address.label(java.lang.String)"
+      ],
+      "located_nodes": []
+    },
+    "itinerary": {
+      "route": "unsupported",
+      "all_nodes": [],
+      "pool": [
+        "Planner.reverse(java.lang.String[])",
+        "RouteText.render(java.util.List<java.lang.String>)",
+        "Itinerary.back(java.lang.String[])"
+      ],
+      "located_nodes": []
+    },
+    "shippingday": {
+      "route": "legacy"
+    },
+    "market": {
+      "route": "structured",
+      "all_nodes": [
+        {
+          "file": "Routing.java",
+          "method": "Routing.choose(boolean,boolean)",
+          "start": 93,
+          "end": 98,
+          "line": 3,
+          "kind": "IDENTIFIER",
+          "type": "BOOLEAN",
+          "scope": "chilled:boolean@47,large:boolean@64",
+          "operation": "guard",
+          "parameter": "&&chilled",
+          "before": "large",
+          "after": "large && chilled",
+          "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+          "node_id": "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655"
+        },
+        {
+          "file": "Routing.java",
+          "method": "Routing.choose(boolean,boolean)",
+          "start": 93,
+          "end": 98,
+          "line": 3,
+          "kind": "IDENTIFIER",
+          "type": "BOOLEAN",
+          "scope": "chilled:boolean@47,large:boolean@64",
+          "operation": "guard",
+          "parameter": "&&!chilled",
+          "before": "large",
+          "after": "large && !chilled",
+          "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+          "node_id": "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203"
+        },
+        {
+          "file": "Routing.java",
+          "method": "Routing.choose(boolean,boolean)",
+          "start": 93,
+          "end": 98,
+          "line": 3,
+          "kind": "IDENTIFIER",
+          "type": "BOOLEAN",
+          "scope": "chilled:boolean@47,large:boolean@64",
+          "operation": "guard",
+          "parameter": "||chilled",
+          "before": "large",
+          "after": "large || chilled",
+          "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+          "node_id": "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28"
+        },
+        {
+          "file": "Routing.java",
+          "method": "Routing.choose(boolean,boolean)",
+          "start": 93,
+          "end": 98,
+          "line": 3,
+          "kind": "IDENTIFIER",
+          "type": "BOOLEAN",
+          "scope": "chilled:boolean@47,large:boolean@64",
+          "operation": "guard",
+          "parameter": "||!chilled",
+          "before": "large",
+          "after": "large || !chilled",
+          "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+          "node_id": "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec"
+        }
+      ],
+      "pool": [
+        "Routing.choose(boolean,boolean)",
+        "Market.zone(boolean,boolean)",
+        "Sections.bulk()",
+        "Sections.cold()",
+        "Sections.shelf()"
+      ],
+      "located_nodes": [
+        "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+        "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+        "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+        "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28"
+      ]
+    },
+    "festival": {
+      "route": "structured",
+      "all_nodes": [
+        {
+          "file": "Stage.java",
+          "method": "Stage.runtime(int[])",
+          "start": 139,
+          "end": 153,
+          "line": 4,
+          "kind": "MEMBER_SELECT",
+          "type": "INT",
+          "scope": "minutes:int[]@43,sum:int@68",
+          "operation": "offset",
+          "parameter": "+1",
+          "before": "minutes.length",
+          "after": "(minutes.length + 1)",
+          "base": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80",
+          "node_id": "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1"
+        },
+        {
+          "file": "Stage.java",
+          "method": "Stage.runtime(int[])",
+          "start": 139,
+          "end": 153,
+          "line": 4,
+          "kind": "MEMBER_SELECT",
+          "type": "INT",
+          "scope": "minutes:int[]@43,sum:int@68",
+          "operation": "offset",
+          "parameter": "-1",
+          "before": "minutes.length",
+          "after": "(minutes.length - 1)",
+          "base": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80",
+          "node_id": "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115"
+        }
+      ],
+      "pool": [
+        "Stage.runtime(int[])",
+        "Program.parse(java.lang.String)",
+        "Festival.finish(java.lang.String)"
+      ],
+      "located_nodes": [
+        "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+        "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115"
+      ]
+    },
+    "payout": {
+      "route": "structured",
+      "all_nodes": [
+        {
+          "file": "Shares.java",
+          "method": "Shares.balance(int,int)",
+          "start": 82,
+          "end": 94,
+          "line": 3,
+          "kind": "DIVIDE",
+          "type": "INT",
+          "scope": "pool:int@44,count:int@54",
+          "operation": "arithmetic",
+          "parameter": "%",
+          "before": "pool / count",
+          "after": "pool % count",
+          "base": "6a2bd8c270dde4c50b01384dd6f7d9e2f73a0ed2ee1f4dedfd4c954b115d3457",
+          "node_id": "cecab060530de5271d9590b12216814a309eafc6ef3b638540f1de4f6ba9980b"
+        }
+      ],
+      "pool": [
+        "Shares.balance(int,int)",
+        "Concert.remaining(int,int,int)",
+        "Ledger.remainder(int,int)",
+        "Allocation.unspent(int,int)"
+      ],
+      "located_nodes": [
+        "cecab060530de5271d9590b12216814a309eafc6ef3b638540f1de4f6ba9980b"
+      ]
+    },
+    "admission": {
+      "route": "legacy"
+    },
+    "duration": {
+      "route": "legacy"
+    },
+    "humidity": {
+      "route": "legacy"
+    },
+    "postage": {
+      "route": "legacy"
+    },
+    "kiln": {
+      "route": "legacy"
+    },
+    "ferry": {
+      "route": "legacy"
+    },
+    "spools": {
+      "route": "legacy"
+    },
+    "meter": {
+      "route": "legacy"
+    },
+    "bindery": {
+      "route": "legacy"
+    },
+    "matinee": {
+      "route": "legacy"
+    },
+    "crate": {
+      "route": "unsupported",
+      "all_nodes": [],
+      "pool": [
+        "Selection.unique(java.lang.String[])",
+        "Sticker.join(java.util.Set<java.lang.String>)",
+        "Crate.label(java.lang.String)"
+      ],
+      "located_nodes": []
+    },
+    "dues": {
+      "route": "unsupported",
+      "all_nodes": [],
+      "pool": [
+        "Benefit.half(int)",
+        "Accounts.net(int,int,boolean)",
+        "Dues.bill(int,int,boolean)"
+      ],
+      "located_nodes": []
+    }
+  },
+  "located": [
+    "gallery",
+    "dispatch",
+    "rain",
+    "streak",
+    "market",
+    "festival",
+    "payout"
+  ]
+}

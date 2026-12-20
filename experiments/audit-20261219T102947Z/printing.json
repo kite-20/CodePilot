@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Press case 0: expected true, got false\n\tat PressTest.main(PressTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Press case 2: expected true, got false\n\tat PressRegression.main(PressRegression.java:15)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "PressTest.java": "73a6142a92ef233f76ead5a1047d972ff327681c171951634e696b42466d1220",
+      "Press.java": "211e5c252cc4580500b26d5a5a92054697b82359ee0a1f37bd44c53f3d0d5329",
+      "PressRegression.java": "6652ad41def39af7ed4b98e70581e4f8fbf3d67ac8cb6a75f6b931c4e4403c75"
+    },
+    "elapsed_ms": 1766
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "PressTest.java": "73a6142a92ef233f76ead5a1047d972ff327681c171951634e696b42466d1220",
+      "Press.java": "5e84198a57bcda565cda681c7836fb93dc2344ab932067633176c2aa315c6872",
+      "PressRegression.java": "6652ad41def39af7ed4b98e70581e4f8fbf3d67ac8cb6a75f6b931c4e4403c75"
+    },
+    "elapsed_ms": 1781
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Press case 2: expected true, got false\n\tat PressRegression.main(PressRegression.java:15)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "PressTest.java": "73a6142a92ef233f76ead5a1047d972ff327681c171951634e696b42466d1220",
+      "Press.java": "9d0a931663f7b15a72033714ca66f63fa93808c9c3d3db16361e56790fb46ef1",
+      "PressRegression.java": "6652ad41def39af7ed4b98e70581e4f8fbf3d67ac8cb6a75f6b931c4e4403c75"
+    },
+    "elapsed_ms": 2031
+  }
+}

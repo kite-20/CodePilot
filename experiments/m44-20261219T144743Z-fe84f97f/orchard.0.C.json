@@ -1,0 +1,913 @@
+{
+  "accepted": true,
+  "accepted_attempt": 1,
+  "arm": "C",
+  "attempts": [
+    {
+      "base": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 484,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1,
+                2
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 291,
+        "output_tokens": 6,
+        "prompt": "修复 Java。位置按1起编号：[文件,行,偏移,原文]。候选：[choice,位置编号,替换文本]。只选一项，返回 JSON，0 放弃。\n{\"业务\":\"果园按季内第 1 至 30 天安排采摘。上半月仅第 4 到 7 天可采摘，下半月仅第 20 天和第 28 天可采摘，其余日期不开放。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Orchard(20) expected true, got false\",\"静态调用\":[\"Orchard.collect(20)\"],\"源码\":{\"Orchard.collect(int)\":\"    static boolean collect(int day) {\\n        if (day <= 15) return day >= 4 && day <= 7;\\n        return day == 20 && day == 28;\\n    }\"},\"位置\":[[\"Orchard.java\",3,90,\"day >= 4 && day <= 7\"],[\"Orchard.java\",4,127,\"day == 20 && day == 28\"]],\"候选\":[[1,1,\"day >= 4 || day <= 7\"],[2,2,\"day == 20 || day == 28\"]]}",
+        "prompt_sha256": "5a1195d8ce588327bd860abdc36c905ca229904ae539a6ad14f21a3380097d48",
+        "received": true,
+        "response": "{\"choice\":2}",
+        "role": "proposal",
+        "total_ns": 462659100,
+        "wire_sha256": "64e58009fc54667e0daa4828674ac9dfe03dcaac80023cb01b455d204c1992bc"
+      },
+      "canonical_choice": 2,
+      "choice": 2,
+      "diff": "--- a/fixtures/orchard/Orchard.java\n+++ b/fixtures/orchard/Orchard.java\n@@ -1,6 +1,6 @@\n final class Orchard {\n     static boolean collect(int day) {\n         if (day <= 15) return day >= 4 && day <= 7;\n-        return day == 20 && day == 28;\n+        return day == 20 || day == 28;\n     }\n }\n",
+      "edit": "day == 20 || day == 28",
+      "file": "Orchard.java",
+      "ids": [
+        "16a5f439714a309ee72b3de1d86fda9e90936ee766f12eb348ead07369a3e5a7",
+        "12436889338ead8c77a324187ad70e5c3bd90e607472b055f98e7481d456bcd4"
+      ],
+      "node_id": "12436889338ead8c77a324187ad70e5c3bd90e607472b055f98e7481d456bcd4",
+      "number": 1,
+      "probe": {
+        "mismatches": [],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\nfalse\ntrue"
+          }
+        }
+      },
+      "proposal_sha256": "9538c075e47b680fae023c200689c37091bb1a11c03e06ee4ceb7c9d3e04d652",
+      "raw": "{\"choice\":2}",
+      "request_digest": "64e58009fc54667e0daa4828674ac9dfe03dcaac80023cb01b455d204c1992bc",
+      "role": "proposal",
+      "selection": {
+        "bytes": 818,
+        "ids": [
+          "16a5f439714a309ee72b3de1d86fda9e90936ee766f12eb348ead07369a3e5a7",
+          "12436889338ead8c77a324187ad70e5c3bd90e607472b055f98e7481d456bcd4"
+        ],
+        "included": [
+          "Orchard.collect(int)"
+        ]
+      },
+      "source": "model",
+      "updated": "92f9d3dadc028cef685d44f280db308ee99201c134ecccd7477c6199a747a846",
+      "verification": {
+        "hashes": {
+          "Orchard.java": "92f9d3dadc028cef685d44f280db308ee99201c134ecccd7477c6199a747a846",
+          "OrchardRegression.java": "e4b1061031f5d32984e144c85a7aaa0e88a683883625919a39292442a2ab95e3",
+          "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Orchard.java": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+      "OrchardRegression.java": "e4b1061031f5d32984e144c85a7aaa0e88a683883625919a39292442a2ab95e3",
+      "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Orchard(20) expected true, got false\n\tat OrchardTest.main(OrchardTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: day 20\n\tat OrchardRegression.main(OrchardRegression.java:5)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797693262769,
+  "display": [
+    {
+      "after": "day >= 4 || day <= 7",
+      "base": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+      "before": "day >= 4 && day <= 7",
+      "end": 110,
+      "file": "Orchard.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Orchard.collect(int)",
+      "node_id": "16a5f439714a309ee72b3de1d86fda9e90936ee766f12eb348ead07369a3e5a7",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "day:int@49",
+      "start": 90,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "day == 20 || day == 28",
+      "base": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+      "before": "day == 20 && day == 28",
+      "end": 149,
+      "file": "Orchard.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 4,
+      "method": "Orchard.collect(int)",
+      "node_id": "12436889338ead8c77a324187ad70e5c3bd90e607472b055f98e7481d456bcd4",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "day:int@49",
+      "start": 127,
+      "type": "BOOLEAN"
+    }
+  ],
+  "elapsed_ms": 13977,
+  "experiment_key": "66ea426e6a53ab639ef0ec375f861eed896565438d5725b3ac1f58cc9ab2d10c",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Orchard(20) expected true, got false\n\tat OrchardTest.main(OrchardTest.java:4)",
+  "fixture": "orchard",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 3,
+        "file": "fixtures/orchard/Orchard.java",
+        "method": "Orchard.collect(int)",
+        "operations": [
+          [
+            3,
+            "LESS_THAN_EQUAL"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ],
+          [
+            3,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            3,
+            "LESS_THAN_EQUAL"
+          ],
+          [
+            4,
+            "CONDITIONAL_AND"
+          ],
+          [
+            4,
+            "EQUAL_TO"
+          ],
+          [
+            4,
+            "EQUAL_TO"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "day": "20"
+                },
+                "callee": "Orchard.collect(int)",
+                "caller": "OrchardTest.main(java.lang.String[])",
+                "expression": "Orchard.collect(20)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "day": "20"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 21.75,
+        "shared_numbers": [
+          "20",
+          "28",
+          "4",
+          "7"
+        ],
+        "source": "if (day <= 15) return day >= 4 && day <= 7;",
+        "start_line": 2,
+        "trace": [
+          "OrchardTest.main(java.lang.String[]):3 → Orchard.collect(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "day": "20"
+        },
+        "callee": "Orchard.collect(int)",
+        "caller": "OrchardTest.main(java.lang.String[])",
+        "expression": "Orchard.collect(20)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1390,
+    "fixture": "orchard",
+    "frames": {
+      "OrchardTest.main(java.lang.String[])": 4
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 3,
+        "file": "fixtures/orchard/Orchard.java",
+        "method": "Orchard.collect(int)",
+        "operations": [
+          [
+            3,
+            "LESS_THAN_EQUAL"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ],
+          [
+            3,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            3,
+            "LESS_THAN_EQUAL"
+          ],
+          [
+            4,
+            "CONDITIONAL_AND"
+          ],
+          [
+            4,
+            "EQUAL_TO"
+          ],
+          [
+            4,
+            "EQUAL_TO"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "day": "20"
+                },
+                "callee": "Orchard.collect(int)",
+                "caller": "OrchardTest.main(java.lang.String[])",
+                "expression": "Orchard.collect(20)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "day": "20"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 21.75,
+        "shared_numbers": [
+          "20",
+          "28",
+          "4",
+          "7"
+        ],
+        "source": "if (day <= 15) return day >= 4 && day <= 7;",
+        "start_line": 2,
+        "trace": [
+          "OrchardTest.main(java.lang.String[]):3 → Orchard.collect(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Orchard.java": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+      "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10"
+    }
+  },
+  "menu": [
+    {
+      "after": "day >= 4 || day <= 7",
+      "base": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+      "before": "day >= 4 && day <= 7",
+      "end": 110,
+      "file": "Orchard.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Orchard.collect(int)",
+      "node_id": "16a5f439714a309ee72b3de1d86fda9e90936ee766f12eb348ead07369a3e5a7",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "day:int@49",
+      "start": 90,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "day == 20 || day == 28",
+      "base": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+      "before": "day == 20 && day == 28",
+      "end": 149,
+      "file": "Orchard.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 4,
+      "method": "Orchard.collect(int)",
+      "node_id": "12436889338ead8c77a324187ad70e5c3bd90e607472b055f98e7481d456bcd4",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "day:int@49",
+      "start": 127,
+      "type": "BOOLEAN"
+    }
+  ],
+  "node_ids": [
+    "16a5f439714a309ee72b3de1d86fda9e90936ee766f12eb348ead07369a3e5a7",
+    "12436889338ead8c77a324187ad70e5c3bd90e607472b055f98e7481d456bcd4"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "果园按季内第 1 至 30 天安排采摘。上半月仅第 4 到 7 天可采摘，下半月仅第 20 天和第 28 天可采摘，其余日期不开放。",
+  "provider": "qwen2:1.5b",
+  "reason": "both_suites_passed",
+  "rev": 12,
+  "rotation": 0,
+  "samples": {
+    "rejected": [],
+    "verified": [
+      {
+        "args": [
+          1
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          30
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": true
+      }
+    ]
+  },
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797693262790,
+  "state": "SUCCEEDED",
+  "strategy": "c3727de1e4a4172ed91a230974aed625fdbd275866d2683296934ba252cd93cd",
+  "task_id": "17cc2bcab8234adaab14d33410f65f08",
+  "updated_ms": 1797693276767,
+  "usage": {
+    "attempts": 1,
+    "calls": 1,
+    "charged_tokens": 297,
+    "input_tokens": 291,
+    "known_input": 291,
+    "known_output": 6,
+    "output_tokens": 6,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/orchard.json": "de1335b0ccf952cb042c7d680b27137dc335869176b81c8e87da9fea83b61555",
+      "fixtures/orchard/README.md": "5dd9b6bd6d596d22357388a0cec196d2db4b56f6d837192341f6b30135a84d08",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Orchard.java": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+      "OrchardRegression.java": "e4b1061031f5d32984e144c85a7aaa0e88a683883625919a39292442a2ab95e3",
+      "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "4c1c96016783c76d6144273ae996d8fd38f7294447cea8a8aad73e7aca55d633",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797693262769,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 11056,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797693262814,
+      "elapsed_ms": 24,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 11056,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797693264251,
+      "elapsed_ms": 1461,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 11056,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797693264291,
+      "elapsed_ms": 1501,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 11056,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797693265780,
+      "elapsed_ms": 2990,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 11056,
+      "prompt_sha256": "5a1195d8ce588327bd860abdc36c905ca229904ae539a6ad14f21a3380097d48",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797693266282,
+      "elapsed_ms": 3492,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "node": "12436889338ead8c77a324187ad70e5c3bd90e607472b055f98e7481d456bcd4",
+      "pid": 11056,
+      "position": 2,
+      "seq": 6,
+      "source": "model",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 297,
+        "input_tokens": 291,
+        "known_input": 291,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797693267658,
+      "elapsed_ms": 4868,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 11056,
+      "seq": 7,
+      "sha256": "92f9d3dadc028cef685d44f280db308ee99201c134ecccd7477c6199a747a846",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 297,
+        "input_tokens": 291,
+        "known_input": 291,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797693267706,
+      "elapsed_ms": 4922,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 11056,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 297,
+        "input_tokens": 291,
+        "known_input": 291,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797693272513,
+      "elapsed_ms": 9723,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 11056,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 297,
+        "input_tokens": 291,
+        "known_input": 291,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797693272594,
+      "elapsed_ms": 9804,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 11056,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 297,
+        "input_tokens": 291,
+        "known_input": 291,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797693276623,
+      "elapsed_ms": 13833,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 11056,
+      "result": "passed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 297,
+        "input_tokens": 291,
+        "known_input": 291,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797693276767,
+      "elapsed_ms": 13977,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 11056,
+      "seq": 12,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 297,
+        "input_tokens": 291,
+        "known_input": 291,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "c53791ba26467d7f09584ba20ec1416bef9ec597ef5010eed9f9926448832b24",
+      "at_ms": 1797693270370,
+      "receipt": {
+        "hashes": {
+          "Orchard.java": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+          "OrchardRegression.java": "e4b1061031f5d32984e144c85a7aaa0e88a683883625919a39292442a2ab95e3",
+          "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Orchard(20) expected true, got false\n\tat OrchardTest.main(OrchardTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: day 20\n\tat OrchardRegression.main(OrchardRegression.java:5)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "probe",
+      "binding": "71c315c5d0995171f21adcade0a92e4d2fdb4223ff75fa640be3874725944a69",
+      "at_ms": 1797693272672,
+      "receipt": {
+        "mismatches": [],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\nfalse\ntrue"
+          }
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "kind": "judge",
+      "binding": "d3bc42ab0c4666e6b8207f85752a628356ea8e48ed456c524dea652eb9acc117",
+      "at_ms": 1797693274576,
+      "receipt": {
+        "hashes": {
+          "Orchard.java": "92f9d3dadc028cef685d44f280db308ee99201c134ecccd7477c6199a747a846",
+          "OrchardRegression.java": "e4b1061031f5d32984e144c85a7aaa0e88a683883625919a39292442a2ab95e3",
+          "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ]
+}

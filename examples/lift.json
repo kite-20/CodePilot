@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "lift",
+  "model_called": false,
+  "source_hashes": {
+    "LiftTest.java": "db82c98f1a4b3b54eb45432f40cc1d8aeae41615869408599eef26911d9f8ff6",
+    "Lift.java": "d0091c783c5d8fed698d2cfd22142797e363cb16a5a8bffef8612bba77f0c960"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Lift case 0: expected 2, got 1\n\tat LiftTest.main(LiftTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

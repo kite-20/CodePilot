@@ -1,0 +1,8 @@
+{
+  "file": "Equipment.java",
+  "method": "Equipment.transition(java.lang.String,java.lang.String)",
+  "before": "if (action.equals(\"back\"))",
+  "reference": "if (state.equals(\"OUT\") && action.equals(\"back\"))",
+  "mutant": "if (state.equals(\"OUT\"))",
+  "alternative": "使用按状态分派的 switch，未定义动作返回原状态。"
+}

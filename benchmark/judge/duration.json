@@ -1,0 +1,8 @@
+{
+  "file": "Playback.java",
+  "method": "Playback.wholeMinutes(int)",
+  "before": "return seconds / 100;",
+  "reference": "return seconds / 60;",
+  "mutant": "return (seconds - 1) / 60;",
+  "alternative": "用非负整数的 floorDiv。"
+}

@@ -1,0 +1,16 @@
+{
+  "version": "M4.2B-v1",
+  "baseline": "0a9f4eb72603176a5bb1e89dae25e34ffaba400c",
+  "historical": "m42-20261219T114024Z-45656b01",
+  "model":"qwen2:1.5b",
+  "options":{"temperature":0,"seed":42,"num_predict":256,"num_ctx":2048},
+  "limits":{"attempts":2,"calls":2,"tokens":5000,"seconds":90,"operation":45},
+  "maximum":{"tasks":63,"calls":126,"tokens":315000,"seconds":7200,"concurrency":1},
+  "replication":{"names":["granary","bindery","lift"],"rounds":3,"arm":"D","seconds":1200,"order":"round then name; independent ids; no selection"},
+  "matrix":{"seconds":6000,"order":"context E first on original supported 18; F independent repeat on those 18 then F structured on publicly selected additions; one run per cell; no replacement","tasks":54,"tokens":270000,"calls":108},
+  "stop":"stop on stale, unavailable service, environmental failure, timeout, uncertain response or budget admission failure; terminal failures retained",
+  "context":{"max_utf8_bytes":1792,"retry_reserve":240,"priority":"immutable target payload, visible failure and constraints; preserve actual retry data; remove duplicates and low priority read-only evidence first"},
+  "eligibility":"legacy M2 untouched on the original supported cohort. F extension only on previously unsupported cases, using reachable production methods and symbols, never oracle or reference text. No target means unsupported. No code supplied by model in extension.",
+  "structures":["pure boolean return: flip &&/|| or regroup a three-term logical chain", "single boolean parameter guard: conjoin or disjoin another same-scope boolean parameter, optionally negated", "integer return: division and remainder interchange between int identifiers", "integer return: array length as divisor replaced by definitely initialized in-scope int local or parameter", "integer return: offset array length in product by one", "plain local integer assignment: switch 0 and 1 in loop branch"],
+  "forbidden":"no calls, member access except existing array length, new identifiers, arbitrary text, test files, multi-edits or new statements. Exact unique source span with type and symbol proof. M2 legacy edits remain subject to their pre-existing policy."
+}

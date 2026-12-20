@@ -1,0 +1,109 @@
+{
+  "fixture": "meter",
+  "mode": "original",
+  "visible_source_hashes": {
+    "SavingTest.java": "21a5b3f14bf0d433aa4be7f72e15dd8693c83ce9dd163663f022c2829a43a8bf",
+    "Credits.java": "e72b38e0c8366b95390a4e4a4ee7416c83e67a31cc02576d4f28074886cbfa94",
+    "History.java": "513897d6e0a1ef1aebd31deef11fd2a210dec50ba72225f4a6b010436e3a5dd1",
+    "Saving.java": "a88b39e4bc1b1b6163aa240bf489f915f182d28df8eb1a59802e8000feeace02"
+  },
+  "frames": {
+    "SavingTest.main(java.lang.String[])": 5
+  },
+  "pool": [
+    {
+      "method": "Saving.points(int,int)",
+      "file": "fixtures/meter/Saving.java"
+    },
+    {
+      "method": "Credits.convert(int)",
+      "file": "fixtures/meter/Credits.java"
+    },
+    {
+      "method": "History.delta(int,int)",
+      "file": "fixtures/meter/History.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/meter/Credits.java",
+      "method": "Credits.convert(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return amount / 100;",
+      "trace": [
+        "SavingTest.main(java.lang.String[]):5",
+        "L3 → Saving.points(int,int)",
+        "L4 → Credits.convert(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达",
+        "与业务说明共有常量：100",
+        "整数除法以业务常量 100 为除数，需核对余数如何计入结果"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/meter/Saving.java",
+      "method": "Saving.points(int,int)",
+      "start_line": 2,
+      "end_line": 5,
+      "evidence_line": 4,
+      "source": "return Credits.convert(amount);",
+      "trace": [
+        "SavingTest.main(java.lang.String[]):5",
+        "L3 → Saving.points(int,int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    },
+    {
+      "rank": 3,
+      "file": "fixtures/meter/History.java",
+      "method": "History.delta(int,int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 2,
+      "source": "static int delta(int prior, int now) {",
+      "trace": [
+        "SavingTest.main(java.lang.String[]):5",
+        "L3 → Saving.points(int,int)",
+        "L3 → History.delta(int,int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1219,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Credits.convert(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Saving.points(int,int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "History.delta(int,int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1416,
+      "prompt_sha256": "eb2d678dc22bffac5f5c54c78bdef51dac534cbe4f38331d66a35ce031214bb1"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "file": "Shares.java",
+  "method": "Shares.balance(int,int)",
+  "before": "return pool / count;",
+  "reference": "return pool % count;",
+  "mutant": "return pool % 3;",
+  "alternative": "从池金额减去人均整数金额乘人数。"
+}

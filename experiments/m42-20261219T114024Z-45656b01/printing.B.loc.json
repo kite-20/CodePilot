@@ -1,0 +1,219 @@
+{
+  "fixture": "printing",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "PressTest.java": "73a6142a92ef233f76ead5a1047d972ff327681c171951634e696b42466d1220",
+    "Press.java": "211e5c252cc4580500b26d5a5a92054697b82359ee0a1f37bd44c53f3d0d5329"
+  },
+  "frames": {
+    "PressTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "PressTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Press.discount(int)",
+      "expression": "Press.discount(60)",
+      "role": "guard",
+      "arguments": {
+        "pages": "60"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Press.discount(int)",
+      "file": "fixtures/printing/Press.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return pages > 90;",
+      "evidence_line": 3,
+      "score": 14.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "PressTest.main(java.lang.String[]):5 → Press.discount(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "PressTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Press.discount(int)",
+              "expression": "Press.discount(60)",
+              "role": "guard",
+              "arguments": {
+                "pages": "60"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "pages": "60"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "GREATER_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Press.discount(int)",
+      "file": "fixtures/printing/Press.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return pages > 90;",
+      "evidence_line": 3,
+      "score": 14.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "PressTest.main(java.lang.String[]):5 → Press.discount(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "PressTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Press.discount(int)",
+              "expression": "Press.discount(60)",
+              "role": "guard",
+              "arguments": {
+                "pages": "60"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "pages": "60"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "GREATER_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1375,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Press.discount(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 981,
+      "prompt_sha256": "543824e5a645ebf2804738dc2865b73b5901caaaf199ad01761addfbb8612ae2"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Press.discount(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 981,
+      "prompt_sha256": "543824e5a645ebf2804738dc2865b73b5901caaaf199ad01761addfbb8612ae2"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Press.discount(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [
+        "L5 Press.discount(60) {'pages': '60'}"
+      ],
+      "chain": [],
+      "bytes": 1060,
+      "prompt_sha256": "90ed23fa9f67ffa41caff96aa4115d6b3498c00146df8e1cbba90f6d05f23f67"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "file": "Nameplate.java",
+  "method": "Nameplate.label(java.lang.String,java.lang.String)",
+  "before": "!nick.isEmpty()",
+  "reference": "!nick.isBlank()",
+  "mutant": "nick.strip().length() > 1",
+  "alternative": "将两项依次过滤空值与空白，再取第一项。"
+}

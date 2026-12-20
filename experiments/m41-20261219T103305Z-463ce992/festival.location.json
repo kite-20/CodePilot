@@ -1,0 +1,37 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "festival",
+  "model_called": false,
+  "problem": "节目单格式为多个非负整数分钟数，用逗号分隔。节目之间插入 5 分钟换场，末场结束后不再计入换场。总时长不超过一天。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Festival case 0: expected 35, got 40\n\tat FestivalTest.main(FestivalTest.java:7)",
+  "visible_source_hashes": {
+    "FestivalTest.java": "800f1897f3d1155796c15a5240c89ce1555169cc0abb6c105dc13db51211ad5e",
+    "Festival.java": "1eb592e5bbed32a09a1771c282979201bb5a7bebddbd0b38ea900fe61805158b",
+    "Program.java": "304010d5acd7fabb40560f2ac810d3ed4164c701627a29d6f278b497054eeff1",
+    "Stage.java": "82206f31edb1d7a7c02b20962ca7dfb9a856e0d4741c3ce7e75d6b79613e7e80"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/festival/Festival.java",
+      "method": "Festival.finish(java.lang.String)",
+      "start_line": 2,
+      "end_line": 6,
+      "evidence_line": 2,
+      "source": "static int finish(String program) {",
+      "trace": [
+        "FestivalTest.main(java.lang.String[]):7",
+        "L5 → Festival.finish(java.lang.String)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1532
+}

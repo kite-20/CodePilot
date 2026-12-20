@@ -1,0 +1,8 @@
+{
+  "file": "Fleet.java",
+  "method": "Fleet.boats(int)",
+  "before": "return waiting / 14;",
+  "reference": "return Math.ceilDiv(waiting, 14);",
+  "mutant": "return (waiting + 13) / 14;",
+  "alternative": "整商加余数非零指示量，避免中间加法。"
+}

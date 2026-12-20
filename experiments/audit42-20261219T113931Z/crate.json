@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Crate example 0: expected Z|A, got A|Z\n\tat CrateTest.main(CrateTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Crate example 0: expected B|A|C, got A|B|C\n\tat CrateRegression.main(CrateRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2219,
+    "hashes": {
+      "CrateTest.java": "c6bbd5a50db5bef65e3812ccdf554747208defb7f171a1a537c4e5d843bf23ab",
+      "Crate.java": "4c63bd0bb68b2035fbfad7e9f43027cae9b5e964fc83c40e52a1c2a20bd900d9",
+      "Selection.java": "f113b7980b2791173bd4050086a8ac273bbfa0b4632bf837cb4df79bc0793c4c",
+      "Sticker.java": "f0db2942cfa147b09038d735a0a4a3b75cb08b6a2e789192386ca710e9a4a9d4",
+      "CrateRegression.java": "7063a7c3205fe2b436745156960d9d46d09f87385ab3f5c7dd82afcaa0c27eca"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2000,
+    "hashes": {
+      "CrateTest.java": "c6bbd5a50db5bef65e3812ccdf554747208defb7f171a1a537c4e5d843bf23ab",
+      "Crate.java": "4c63bd0bb68b2035fbfad7e9f43027cae9b5e964fc83c40e52a1c2a20bd900d9",
+      "Selection.java": "d3321c46d2ad82b589f868b372005c9f0eee7bc2a7d6b3e0016699c0375157da",
+      "Sticker.java": "f0db2942cfa147b09038d735a0a4a3b75cb08b6a2e789192386ca710e9a4a9d4",
+      "CrateRegression.java": "7063a7c3205fe2b436745156960d9d46d09f87385ab3f5c7dd82afcaa0c27eca"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Crate example 0: expected B|A|C, got B|A\n\tat CrateRegression.main(CrateRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2109,
+    "hashes": {
+      "CrateTest.java": "c6bbd5a50db5bef65e3812ccdf554747208defb7f171a1a537c4e5d843bf23ab",
+      "Crate.java": "4c63bd0bb68b2035fbfad7e9f43027cae9b5e964fc83c40e52a1c2a20bd900d9",
+      "Selection.java": "a1367f778ba452569f67969eccd39dbbc1c196be224a0f1b762b04b6a26b6016",
+      "Sticker.java": "f0db2942cfa147b09038d735a0a4a3b75cb08b6a2e789192386ca710e9a4a9d4",
+      "CrateRegression.java": "7063a7c3205fe2b436745156960d9d46d09f87385ab3f5c7dd82afcaa0c27eca"
+    }
+  }
+}

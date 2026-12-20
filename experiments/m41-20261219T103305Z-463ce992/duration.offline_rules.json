@@ -1,0 +1,235 @@
+{
+  "accepted": false,
+  "attempts": [
+    {
+      "number": 1
+    }
+  ],
+  "created_ms": 1797676741744,
+  "elapsed_ms": 1672,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: 125 seconds: expected 2 minutes, got 1\n\tat PlaybackTest.main(PlaybackTest.java:5)",
+  "fixture": "duration",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/duration/Playback.java",
+        "method": "Playback.wholeMinutes(int)",
+        "rank": 1,
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达"
+        ],
+        "source": "return seconds / 100;",
+        "start_line": 2,
+        "trace": [
+          "PlaybackTest.main(java.lang.String[]):5",
+          "L3 → Playback.wholeMinutes(int)"
+        ]
+      }
+    ],
+    "failure": "Exception in thread \"main\" java.lang.AssertionError: 125 seconds: expected 2 minutes, got 1\n\tat PlaybackTest.main(PlaybackTest.java:5)",
+    "fixture": "duration",
+    "mode": "static_java_m1",
+    "model_called": false,
+    "problem": "播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。",
+    "status": "candidates",
+    "uncertainties": [
+      "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+      "常量和运算符只用于排序，未验证因果关系或补丁"
+    ],
+    "visible_source_hashes": {
+      "Playback.java": "e50b476b45cae413354dd08d4d1175d07daf514ff3e4062f1548988af457d5db",
+      "PlaybackTest.java": "af3604c5008f6256fe9fbd6c65e0e7b1d210b3cecf1e354a1436f43189e3b0c7"
+    }
+  },
+  "problem": "播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。",
+  "provider": "offline_rules",
+  "reason": "no_proposal",
+  "rev": 5,
+  "schema": "codepilot.m3.v1",
+  "started_ms": 1797676741767,
+  "state": "FAILED",
+  "task_id": "ea549571ba3347d8ab72d29ec5870daa",
+  "updated_ms": 1797676743434,
+  "usage": {
+    "attempts": 1,
+    "calls": 0,
+    "charged_tokens": 0,
+    "input_tokens": 0,
+    "known_input": 0,
+    "known_output": 0,
+    "output_tokens": 0,
+    "unknown_calls": 0,
+    "verifications": 0
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/duration.json": "2b2a83c73dd5f9e95ba869730be4d3e03d3d8ac05eee04c858b711d8dd0ed2b4",
+      "fixtures/duration/README.md": "e743d2e0b85cc0992c01aaee02a85c6e74da99b5f729f56039d3e1922f4e69d4",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Playback.java": "e50b476b45cae413354dd08d4d1175d07daf514ff3e4062f1548988af457d5db",
+      "PlaybackRegression.java": "4596a06c534a1018d3cd8bf8cda151b92b664b23945bd494035721b2c8c2c3d0",
+      "PlaybackTest.java": "af3604c5008f6256fe9fbd6c65e0e7b1d210b3cecf1e354a1436f43189e3b0c7"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": null,
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "offline_rules",
+    "public": "0d7e23fde7f2b454e4f2ccdb76dac0adc27ec67eaa43e7175824ecf07632a8c9",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797676741744,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 35388,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676741774,
+      "elapsed_ms": 15,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 35388,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676743392,
+      "elapsed_ms": 1625,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 35388,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676743414,
+      "elapsed_ms": 1656,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 35388,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797676743434,
+      "elapsed_ms": 1672,
+      "event": "no_proposal",
+      "from": "PROPOSING",
+      "pid": 35388,
+      "seq": 5,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    }
+  ]
+}

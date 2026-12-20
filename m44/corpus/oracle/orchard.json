@@ -1,0 +1,6 @@
+{
+  "file": "Orchard.java",
+  "before": "day == 20 && day == 28",
+  "reference": "day == 20 || day == 28",
+  "mutant": "day == 20"
+}

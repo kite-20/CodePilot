@@ -1,0 +1,8 @@
+{
+  "file": "Locker.java",
+  "method": "Locker.cost(int)",
+  "before": "Math.max(15, extra * 3)",
+  "reference": "Math.min(15, extra * 3)",
+  "mutant": "extra * 3",
+  "alternative": "先将超时小时数限制在 5 以内，再乘单价。"
+}

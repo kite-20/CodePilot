@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dues example 0: expected 60, got 55\n\tat DuesTest.main(DuesTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dues example 0: expected 53, got 52\n\tat DuesRegression.main(DuesRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2187,
+    "hashes": {
+      "DuesTest.java": "4871f60d66e0db4a342fc4ac2b568d89182306957c5a253dc2c1f0d9c1d001d7",
+      "Accounts.java": "a3d1014d32bd5601eae955c34203e1c527d22537995841ec13237e708a3793ca",
+      "Benefit.java": "e076764df2d8e88f70b91210283348f03c5629b2d6e3517720b5cfc1c9d7f633",
+      "Dues.java": "aeb2062d6334ff348e2751508f8605ff410741cebf7ae55507f7f53fa175c6f2",
+      "DuesRegression.java": "0b34cca330dad8fcbc85e1ee0ace89700ac6b701b7c9a7e7844bcee2f2546f66"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2672,
+    "hashes": {
+      "DuesTest.java": "4871f60d66e0db4a342fc4ac2b568d89182306957c5a253dc2c1f0d9c1d001d7",
+      "Accounts.java": "99fac7ab55f783344c37de54b3441b2d060b0c76d40e8b99625f9e399442ce05",
+      "Benefit.java": "e076764df2d8e88f70b91210283348f03c5629b2d6e3517720b5cfc1c9d7f633",
+      "Dues.java": "aeb2062d6334ff348e2751508f8605ff410741cebf7ae55507f7f53fa175c6f2",
+      "DuesRegression.java": "0b34cca330dad8fcbc85e1ee0ace89700ac6b701b7c9a7e7844bcee2f2546f66"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dues example 0: expected 53, got 60\n\tat DuesRegression.main(DuesRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2141,
+    "hashes": {
+      "DuesTest.java": "4871f60d66e0db4a342fc4ac2b568d89182306957c5a253dc2c1f0d9c1d001d7",
+      "Accounts.java": "0f521d4bdd923ffffe5fa9a8889780867a3074de80eee02fcd441625a8142d86",
+      "Benefit.java": "e076764df2d8e88f70b91210283348f03c5629b2d6e3517720b5cfc1c9d7f633",
+      "Dues.java": "aeb2062d6334ff348e2751508f8605ff410741cebf7ae55507f7f53fa175c6f2",
+      "DuesRegression.java": "0b34cca330dad8fcbc85e1ee0ace89700ac6b701b7c9a7e7844bcee2f2546f66"
+    }
+  }
+}

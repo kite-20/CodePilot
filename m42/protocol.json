@@ -1,0 +1,45 @@
+{
+  "version": "flow-context-v2",
+  "baseline": "df56bbbcc884280c94b29756fc7b9f49ce375470",
+  "arms": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "definition": {
+    "A": "M4.1 ranking + original prompt/control",
+    "B": "flow ranking + original prompt/control",
+    "C": "flow + policy targets and read-only context",
+    "D": "C + static public arguments and propagated bindings"
+  },
+  "model": "qwen2:1.5b",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "seconds": 90,
+    "operation": 45,
+    "tokens": 5000
+  },
+  "batch": {
+    "tasks": 80,
+    "calls": 160,
+    "tokens": 400000,
+    "seconds": 7200,
+    "concurrency": 1
+  },
+  "order": [
+    "dev",
+    "frozen",
+    "history",
+    "holdout"
+  ],
+  "stop": "No replacement. Halt on version mismatch, uncertain model request, environment failure or timeout. No blind replay on resume.",
+  "scope": "Original 28 including 12 supported, plus 8 later-authored cross-file cases, up to 8 supported. Unsupported remain in denominator. A and B reproduce unfiltered target controls under unchanged M2 guard. No execution outside M2.",
+  "metrics": {
+    "location": "exact relative path + full method. top1/top3/MRR@3 and internal pool recall over all tasks; cross-file=old L3 or new holdout.",
+    "offered": "Initial target slots are those in serialized request. Hit requires annotated method and exact line under unchanged M2 return grammar. Invalid slots / all slots. Count all, supported and unsupported separately.",
+    "repair": "Same supported ids all arms. Ever validated diff / N, full acceptance / N. Public pass regression fail / public pass candidates. All-attempt token and time costs divided by successes. Zero denominator null. Pairwise delta by id.",
+    "timing": "Independent static A and B wall times. C and D share B. Separate M3 end to end including own static node, not reused cached time."
+  }
+}

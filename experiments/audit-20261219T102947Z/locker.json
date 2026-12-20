@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Locker case 0: expected 6, got 15\n\tat LockerTest.main(LockerTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Locker case 0: expected 0, got 15\n\tat LockerRegression.main(LockerRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "LockerTest.java": "722028685b99d0c3b4696208909cf410ba6657eb7b7d67312c1247952b04aa62",
+      "Locker.java": "6a4fa0bc2d965b9f27fd310b80c286998e8da6c7fdfdc65a5ce1b3faafe3627f",
+      "LockerRegression.java": "722d0102cd4047ebddc1475fabb0cf5cc1ea02982c45f2bde845c6db0dd9f65d"
+    },
+    "elapsed_ms": 1829
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "LockerTest.java": "722028685b99d0c3b4696208909cf410ba6657eb7b7d67312c1247952b04aa62",
+      "Locker.java": "01e01be6142dde9565305b623caa051da8d84b211e291b5ad29bef7cbddc8033",
+      "LockerRegression.java": "722d0102cd4047ebddc1475fabb0cf5cc1ea02982c45f2bde845c6db0dd9f65d"
+    },
+    "elapsed_ms": 1859
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Locker case 3: expected 15, got 18\n\tat LockerRegression.main(LockerRegression.java:19)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "LockerTest.java": "722028685b99d0c3b4696208909cf410ba6657eb7b7d67312c1247952b04aa62",
+      "Locker.java": "d178bbd73b6a0422d9b3b5fef912564cf41316e4a4a335134ce6a047d36caccd",
+      "LockerRegression.java": "722d0102cd4047ebddc1475fabb0cf5cc1ea02982c45f2bde845c6db0dd9f65d"
+    },
+    "elapsed_ms": 1750
+  }
+}

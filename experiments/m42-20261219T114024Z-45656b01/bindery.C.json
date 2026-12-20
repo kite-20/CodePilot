@@ -1,0 +1,1007 @@
+{
+  "accepted": false,
+  "arm": "C",
+  "attempts": [
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 5687,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (sheets (>|<|>=|<=) [0-9]+);$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 387,
+        "load_ns": 47438700,
+        "output_tokens": 46,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"内页数为正，封面不计入内页。两面印刷，每张纸承载两页；超过 40 张纸才需要加固书脊。按是否需要加固返回 HEAVY 或 LIGHT。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Bindery example 0: expected HEAVY, got LIGHT\\n\\tat BinderyTest.main(BinderyTest.java:5)\\n仅编号候选可编辑；以下只读。\\n调用链:Bindery.style(int):3 → Spine.reinforce(int)\\n只读方法 Leaves.count(int):\\n    static int count(int pages) {\\n        return Math.ceilDiv(pages, 2);\\n    }\\n只读方法 Bindery.style(int):\\n    static String style(int pages) {\\n        return Spine.reinforce(Leaves.count(pages)) ? \\\"HEAVY\\\" : \\\"LIGHT\\\";\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean reinforce(int sheets) {\\n        return sheets < 40;\\n    }\", \"原行\": \"return sheets < 40;\"}]}",
+        "prompt_sha256": "6c8188c4f6c0fe3f0eccc3d2097869ff1c079a435b9831418877345a7dce02a3",
+        "proposal": {
+          "after": "return sheets < 40;",
+          "cause": "expected HEAVY, got LIGHT",
+          "plan": "sheets = Math.ceilDiv(pages, 2);",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"expected HEAVY, got LIGHT\", \"plan\": \"sheets = Math.ceilDiv(pages, 2);\", \"after\": \"return sheets < 40;\"}",
+        "total_ns": 5661380800
+      },
+      "error": "unsupported or unchanged return",
+      "failure": "invalid_patch",
+      "number": 1,
+      "proposal_sha256": "7e7b8cd62270cc1a4334c857e366d18e1fa32e4c4aa259e64455a0971fc38544",
+      "raw": "{\"file\": \"Spine.java\", \"line\": 3, \"base\": \"e8cc830dac6ddb5f1240d71eb17242b8211831fda17214d49c994933fd168402\", \"before\": \"return sheets < 40;\", \"after\": \"return sheets < 40;\", \"plan\": \"sheets = Math.ceilDiv(pages, 2);\"}",
+      "selection": {
+        "arm": "C",
+        "bindings": [],
+        "bytes": 1389,
+        "chain": [
+          "Bindery.style(int):3 → Spine.reinforce(int)"
+        ],
+        "omitted": [],
+        "prompt_sha256": "6c8188c4f6c0fe3f0eccc3d2097869ff1c079a435b9831418877345a7dce02a3",
+        "read_only": [
+          {
+            "method": "Leaves.count(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          {
+            "method": "Bindery.style(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          }
+        ],
+        "targets": [
+          {
+            "method": "Spine.reinforce(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 5406,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (sheets (>|<|>=|<=) [0-9]+);$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 420,
+        "load_ns": 41408400,
+        "output_tokens": 86,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"内页数为正，封面不计入内页。两面印刷，每张纸承载两页；超过 40 张纸才需要加固书脊。按是否需要加固返回 HEAVY 或 LIGHT。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Bindery example 0: expected HEAVY, got LIGHT\\n\\tat BinderyTest.main(BinderyTest.java:5)\\n仅编号候选可编辑；以下只读。\\n调用链:Bindery.style(int):3 → Spine.reinforce(int)\\n只读方法 Leaves.count(int):\\n    static int count(int pages) {\\n        return Math.ceilDiv(pages, 2);\\n    }\\n只读方法 Bindery.style(int):\\n    static String style(int pages) {\\n        return Spine.reinforce(Leaves.count(pages)) ? \\\"HEAVY\\\" : \\\"LIGHT\\\";\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean reinforce(int sheets) {\\n        return sheets < 40;\\n    }\", \"原行\": \"return sheets < 40;\"}], \"上次提案\": \"return sheets < 40;\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+        "prompt_sha256": "b3f4b1f24de855530ab2ee87fcea40d1c8127a2d25ca25d8874fc4fe29a5ae0c",
+        "proposal": {
+          "after": "return sheets < 40;",
+          "cause": "未提供足够的信息来确定候选编号和具体修改方案",
+          "plan": "在候选编号为 1 的情况下，需要进一步了解如何使用 Spine.reinforce() 方法来判断是否需要加固书脊。请提供额外的上下文或代码片段以便进行更准确的分析。",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"未提供足够的信息来确定候选编号和具体修改方案\", \"plan\": \"在候选编号为 1 的情况下，需要进一步了解如何使用 Spine.reinforce() 方法来判断是否需要加固书脊。请提供额外的上下文或代码片段以便进行更准确的分析。\", \"after\": \"return sheets < 40;\"}",
+        "total_ns": 5377422100
+      },
+      "number": 2,
+      "proposal_sha256": "57f4daa64a017861c1b58813ba894712e5668cdaab186d4912833fc19df0fbad",
+      "raw": "{\"file\": \"Spine.java\", \"line\": 3, \"base\": \"e8cc830dac6ddb5f1240d71eb17242b8211831fda17214d49c994933fd168402\", \"before\": \"return sheets < 40;\", \"after\": \"return sheets < 40;\", \"plan\": \"在候选编号为 1 的情况下，需要进一步了解如何使用 Spine.reinforce() 方法来判断是否需要加固书脊。请提供额外的上下文或代码片段以便进行更准确的分析。\"}",
+      "selection": {
+        "arm": "C",
+        "bindings": [],
+        "bytes": 1507,
+        "chain": [
+          "Bindery.style(int):3 → Spine.reinforce(int)"
+        ],
+        "omitted": [],
+        "prompt_sha256": "b3f4b1f24de855530ab2ee87fcea40d1c8127a2d25ca25d8874fc4fe29a5ae0c",
+        "read_only": [
+          {
+            "method": "Leaves.count(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          {
+            "method": "Bindery.style(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          }
+        ],
+        "targets": [
+          {
+            "method": "Spine.reinforce(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ]
+      }
+    }
+  ],
+  "created_ms": 1797681667325,
+  "elapsed_ms": 12656,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Bindery example 0: expected HEAVY, got LIGHT\n\tat BinderyTest.main(BinderyTest.java:5)",
+  "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+  "fixture": "bindery",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/bindery/Spine.java",
+        "method": "Spine.reinforce(int)",
+        "operations": [
+          [
+            3,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "pages": "81"
+                },
+                "callee": "Bindery.style(int)",
+                "caller": "BinderyTest.main(java.lang.String[])",
+                "expression": "Bindery.style(81)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "sheets": "Leaves.count(81)"
+                },
+                "callee": "Spine.reinforce(int)",
+                "caller": "Bindery.style(int)",
+                "expression": "Spine.reinforce(Leaves.count(pages))",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "sheets": "Leaves.count(81)"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.5",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.5,
+        "shared_numbers": [
+          "40"
+        ],
+        "source": "return sheets < 40;",
+        "start_line": 2,
+        "trace": [
+          "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)",
+          "Bindery.style(int):3 → Spine.reinforce(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/bindery/Leaves.java",
+        "method": "Leaves.count(int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "pages": "81"
+                },
+                "callee": "Bindery.style(int)",
+                "caller": "BinderyTest.main(java.lang.String[])",
+                "expression": "Bindery.style(81)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "pages": "81"
+                },
+                "callee": "Leaves.count(int)",
+                "caller": "Bindery.style(int)",
+                "expression": "Leaves.count(pages)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "pages": "81"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5",
+          "local_return_dependency +2",
+          "library_transform +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "transform",
+        "score": 7.5,
+        "shared_numbers": [],
+        "source": "return Math.ceilDiv(pages, 2);",
+        "start_line": 2,
+        "trace": [
+          "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)",
+          "Bindery.style(int):3 → Leaves.count(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "library_transform": 2,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/bindery/Bindery.java",
+        "method": "Bindery.style(int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "pages": "81"
+                },
+                "callee": "Bindery.style(int)",
+                "caller": "BinderyTest.main(java.lang.String[])",
+                "expression": "Bindery.style(81)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "pages": "81"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Spine.reinforce(Leaves.count(pages)) ? \"HEAVY\" : \"LIGHT\";",
+        "start_line": 2,
+        "trace": [
+          "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "pages": "81"
+        },
+        "callee": "Bindery.style(int)",
+        "caller": "BinderyTest.main(java.lang.String[])",
+        "expression": "Bindery.style(81)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "sheets": "Leaves.count(81)"
+        },
+        "callee": "Spine.reinforce(int)",
+        "caller": "Bindery.style(int)",
+        "expression": "Spine.reinforce(Leaves.count(pages))",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "pages": "81"
+        },
+        "callee": "Leaves.count(int)",
+        "caller": "Bindery.style(int)",
+        "expression": "Leaves.count(pages)",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1250,
+    "fixture": "bindery",
+    "frames": {
+      "BinderyTest.main(java.lang.String[])": 5
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/bindery/Spine.java",
+        "method": "Spine.reinforce(int)",
+        "operations": [
+          [
+            3,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "pages": "81"
+                },
+                "callee": "Bindery.style(int)",
+                "caller": "BinderyTest.main(java.lang.String[])",
+                "expression": "Bindery.style(81)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "sheets": "Leaves.count(81)"
+                },
+                "callee": "Spine.reinforce(int)",
+                "caller": "Bindery.style(int)",
+                "expression": "Spine.reinforce(Leaves.count(pages))",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "sheets": "Leaves.count(81)"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.5",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.5,
+        "shared_numbers": [
+          "40"
+        ],
+        "source": "return sheets < 40;",
+        "start_line": 2,
+        "trace": [
+          "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)",
+          "Bindery.style(int):3 → Spine.reinforce(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/bindery/Leaves.java",
+        "method": "Leaves.count(int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "pages": "81"
+                },
+                "callee": "Bindery.style(int)",
+                "caller": "BinderyTest.main(java.lang.String[])",
+                "expression": "Bindery.style(81)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "pages": "81"
+                },
+                "callee": "Leaves.count(int)",
+                "caller": "Bindery.style(int)",
+                "expression": "Leaves.count(pages)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "pages": "81"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5",
+          "local_return_dependency +2",
+          "library_transform +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "transform",
+        "score": 7.5,
+        "shared_numbers": [],
+        "source": "return Math.ceilDiv(pages, 2);",
+        "start_line": 2,
+        "trace": [
+          "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)",
+          "Bindery.style(int):3 → Leaves.count(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "library_transform": 2,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/bindery/Bindery.java",
+        "method": "Bindery.style(int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "pages": "81"
+                },
+                "callee": "Bindery.style(int)",
+                "caller": "BinderyTest.main(java.lang.String[])",
+                "expression": "Bindery.style(81)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "pages": "81"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Spine.reinforce(Leaves.count(pages)) ? \"HEAVY\" : \"LIGHT\";",
+        "start_line": 2,
+        "trace": [
+          "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Bindery.java": "c2c2d5b0b99b1f8bfabb8fe38c8dfa10f86891082bf89080a6e0d7c7dd96d5f1",
+      "BinderyTest.java": "392f620862072324e922ee00a5f04adb4a25dcb41a96d413b735c5807e6dc2ef",
+      "Leaves.java": "e877649dac65ec356892c2a17489dabe96d30751ba9572640fa96204916c1a14",
+      "Spine.java": "e8cc830dac6ddb5f1240d71eb17242b8211831fda17214d49c994933fd168402"
+    }
+  },
+  "problem": "内页数为正，封面不计入内页。两面印刷，每张纸承载两页；超过 40 张纸才需要加固书脊。按是否需要加固返回 HEAVY 或 LIGHT。",
+  "provider": "qwen2:1.5b",
+  "reason": "repeated_patch",
+  "rev": 12,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797681667339,
+  "state": "FAILED",
+  "strategy": "b42bbf888809e5a834996b8e0952784601979d170878a70fdb92f852da7d9b5e",
+  "task_id": "bbc70989fbc447e8a0eca3da61e64375",
+  "updated_ms": 1797681679988,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 939,
+    "input_tokens": 807,
+    "known_input": 807,
+    "known_output": 132,
+    "output_tokens": 132,
+    "unknown_calls": 0,
+    "verifications": 0
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/bindery.json": "e7639acf8940c567e7437015947a1dfd838acbc6b3caa80bb2cb2f7999e9d789",
+      "fixtures/bindery/README.md": "e385bad38018eb14ba1ee16bfebb16fb01e7576f5bcdbbb5c1b3aa8553ca79f7",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Bindery.java": "c2c2d5b0b99b1f8bfabb8fe38c8dfa10f86891082bf89080a6e0d7c7dd96d5f1",
+      "BinderyRegression.java": "d2ff47b7551b49dcab387b0e26ee6b162cb6aaeceb704869fef89114ff23ba36",
+      "BinderyTest.java": "392f620862072324e922ee00a5f04adb4a25dcb41a96d413b735c5807e6dc2ef",
+      "Leaves.java": "e877649dac65ec356892c2a17489dabe96d30751ba9572640fa96204916c1a14",
+      "Spine.java": "e8cc830dac6ddb5f1240d71eb17242b8211831fda17214d49c994933fd168402"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "417cce727968475e53310bdd1cbdce6cf28ad67eed897d872f047dffa5d19ada",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797681667325,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 6732,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681667349,
+      "elapsed_ms": 16,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 6732,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681668614,
+      "elapsed_ms": 1281,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 6732,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681668645,
+      "elapsed_ms": 1312,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 6732,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681668720,
+      "elapsed_ms": 1381,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "6c8188c4f6c0fe3f0eccc3d2097869ff1c079a435b9831418877345a7dce02a3",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681674420,
+      "elapsed_ms": 7081,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 6,
+      "sha256": "7e7b8cd62270cc1a4334c857e366d18e1fa32e4c4aa259e64455a0971fc38544",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 433,
+        "input_tokens": 387,
+        "known_input": 387,
+        "known_output": 46,
+        "output_tokens": 46,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681674444,
+      "elapsed_ms": 7109,
+      "event": "invalid_patch",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+      "seq": 7,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 433,
+        "input_tokens": 387,
+        "known_input": 387,
+        "known_output": 46,
+        "output_tokens": 46,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681674466,
+      "elapsed_ms": 7127,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 6732,
+      "seq": 8,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 433,
+        "input_tokens": 387,
+        "known_input": 387,
+        "known_output": 46,
+        "output_tokens": 46,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681674493,
+      "elapsed_ms": 7156,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 6732,
+      "seq": 9,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 433,
+        "input_tokens": 387,
+        "known_input": 387,
+        "known_output": 46,
+        "output_tokens": 46,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681674537,
+      "elapsed_ms": 7203,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "b3f4b1f24de855530ab2ee87fcea40d1c8127a2d25ca25d8874fc4fe29a5ae0c",
+      "seq": 10,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2737,
+        "input_tokens": null,
+        "known_input": 387,
+        "known_output": 46,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681679962,
+      "elapsed_ms": 12625,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 11,
+      "sha256": "57f4daa64a017861c1b58813ba894712e5668cdaab186d4912833fc19df0fbad",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 939,
+        "input_tokens": 807,
+        "known_input": 807,
+        "known_output": 132,
+        "output_tokens": 132,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797681679988,
+      "elapsed_ms": 12656,
+      "event": "repeated_patch",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "seq": 12,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 939,
+        "input_tokens": 807,
+        "known_input": 807,
+        "known_output": 132,
+        "output_tokens": 132,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    }
+  ]
+}

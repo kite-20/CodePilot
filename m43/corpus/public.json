@@ -1,0 +1,155 @@
+[
+  {
+    "id": "workshop",
+    "spec": [
+      "member, invited, seats: boolean",
+      "boolean",
+      3,
+      "boolean",
+      {
+        "positive": [
+          "101",
+          "011",
+          "111"
+        ]
+      }
+    ],
+    "expr": "Enrol.allow(b[0],b[1],b[2])",
+    "test": "EnrolTest.java",
+    "regression": "EnrolRegression.java",
+    "sources": [
+      "Enrol.java"
+    ],
+    "pins": {
+      "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71",
+      "EnrolRegression.java": "6d85bee9102659fd4d606767ee46dbb9cf4e298f03ced3b746b8c6cc5a422872",
+      "Enrol.java": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567"
+    },
+    "problem": "09946bbb7a0f15ae97b214e436850bd3f2256a841a4d49cf240dd00a9a9262f6",
+    "public": "d1eff4e8cece2fdfe94b570ec9fc27d281e1f97e83658a1e8b8a8782b712b3bf",
+    "node_ids": [
+      "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+      "d059e4aedd88a790462245a2a3908009d975c238ecb6ab0e1369c3c46d46b1f0",
+      "cab2ef8394de78c9552b3f053c7318cb0b2ce78b379a37ddf7d83b3a0d950388"
+    ]
+  },
+  {
+    "id": "studio",
+    "spec": [
+      "hour: integer 0..23",
+      "int",
+      1,
+      "boolean",
+      {
+        "min": 0,
+        "max": 23,
+        "intervals": [
+          [
+            9,
+            11
+          ],
+          [
+            14,
+            16
+          ]
+        ]
+      }
+    ],
+    "expr": "Studio.open(i[0])",
+    "test": "StudioTest.java",
+    "regression": "StudioRegression.java",
+    "sources": [
+      "Studio.java"
+    ],
+    "pins": {
+      "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5",
+      "StudioRegression.java": "6f39d2702b9ec8b2ae19de01b22f7241336a6b56492f66f9c8cfb8a3a56f13fb",
+      "Studio.java": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c"
+    },
+    "problem": "2b49f6977e5ddf48d13d23e254813f43361d2129e9e5f89c5bf1eb2834b34b5e",
+    "public": "6a33956649368b0a404781fb9985ee022e369df8ee3aba4fd4fdee4a3b622a7f",
+    "node_ids": [
+      "b38fe1e356f7b770d6e388dc070c1161e61566c26fdbb75547b9bd07dd7b1738",
+      "2e042360971b0a1ece641539777adf03ec450fcf5910473e2ac927baab059131",
+      "bac142dc0e6a92c3e86029f89955f4b7bd1c82a928dd8147511d71ecba7e47c7"
+    ]
+  },
+  {
+    "id": "deposit",
+    "spec": [
+      "returned, broken, premium: boolean",
+      "boolean",
+      3,
+      "boolean",
+      {
+        "positive": [
+          "100",
+          "101"
+        ]
+      }
+    ],
+    "expr": "Refund.eligible(b[0],b[1],b[2])",
+    "test": "RefundTest.java",
+    "regression": "RefundRegression.java",
+    "sources": [
+      "Refund.java"
+    ],
+    "pins": {
+      "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c",
+      "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897",
+      "Refund.java": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36"
+    },
+    "problem": "9432d1fc30c78cb14a90d187df8d4963a20d06a34edb33d0b8af37d8c90f140c",
+    "public": "451000286a8781f84245effec4795abf23080c34169eda571c11f1ae94d96ec2",
+    "node_ids": [
+      "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+      "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+      "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+      "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+      "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+      "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+      "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+      "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c"
+    ]
+  },
+  {
+    "id": "couponweek",
+    "spec": [
+      "day: integer 1..30",
+      "int",
+      1,
+      "boolean",
+      {
+        "min": 1,
+        "max": 30,
+        "intervals": [
+          [
+            2,
+            5
+          ],
+          [
+            12,
+            12
+          ]
+        ]
+      }
+    ],
+    "expr": "Special.available(i[0])",
+    "test": "SpecialTest.java",
+    "regression": "SpecialRegression.java",
+    "sources": [
+      "Special.java"
+    ],
+    "pins": {
+      "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4",
+      "SpecialRegression.java": "b4a4c571a3a36b6060341a437e4e1ec8c2762793614dfcb45cf7d22aafa86991",
+      "Special.java": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f"
+    },
+    "problem": "0d7752b17f08915a612d4722824823496859531a83e9717a83e42ca343f5462b",
+    "public": "0880bb426bb3933d6e9e7e809791e41ce7f2326f810226d1c386d752e247fe50",
+    "node_ids": [
+      "dab2d7e5d44ac423576b8f788eb1c1613af94118e0256bc86ae4d9a2c31452fe",
+      "1ba4eabf7499a6c0522d03c565eb811816ba133028b81c16a8d65719c4062547"
+    ]
+  }
+]

@@ -1,0 +1,161 @@
+[
+  {
+    "id": "courier",
+    "spec": [
+      "express, weekend, remote: boolean",
+      "boolean",
+      3,
+      "boolean",
+      {
+        "positive": [
+          "001",
+          "011",
+          "101",
+          "110",
+          "111"
+        ]
+      }
+    ],
+    "expr": "Courier.surcharge(b[0],b[1],b[2])",
+    "test": "CourierTest.java",
+    "regression": "CourierRegression.java",
+    "sources": [
+      "Courier.java"
+    ],
+    "pins": {
+      "Courier.java": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d",
+      "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f"
+    },
+    "problem": "088f5313d736e0f6ac5123d35e2cc7f7a731a9c92a86bbe816738376294c4126",
+    "public": "d2eb09fb8023388ccc28e9ec5d9a5ee92011de275bb74235d10ed04d82948060",
+    "node_ids": [
+      "7358dfa240cca8e36adc87e11220fccbfbee66ead79da073fd14988cad04cf4b",
+      "84d7fd1b70da633fb8572fb59d7cda2734e14b520a2153dd102a7605b164b7df",
+      "9258450462c6e4cabebffcd9f9b2385825e4da007fc95ac9d87170fc21382293",
+      "8c909ed6d7a3f441e65efe52a10217e6c00481e52e927b8ff2293e6933702fd1",
+      "f48e27fb400cf783794a72ee1b8f005ad5cb1b5d3ed01460a3f3f85dfface252",
+      "db294c0d902347000aca895251a70777f38c8f877db06142c05bbe6bee07fd5b",
+      "e5e3349c24470d0568b91eb69152aa1368adec3bb2406a11c102b7c6caca4085",
+      "db1dbf0d8cbda81109a9ca5ec16a99ac0e3278414b52a4ac6f6af56aede77a45"
+    ]
+  },
+  {
+    "id": "roast",
+    "spec": [
+      "percent: integer 0..100",
+      "int",
+      1,
+      "boolean",
+      {
+        "min": 0,
+        "max": 100,
+        "intervals": [
+          [
+            60,
+            85
+          ],
+          [
+            100,
+            100
+          ]
+        ]
+      }
+    ],
+    "expr": "Roast.sample(i[0])",
+    "test": "RoastTest.java",
+    "regression": "RoastRegression.java",
+    "sources": [
+      "Roast.java"
+    ],
+    "pins": {
+      "Roast.java": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+      "RoastTest.java": "486c82a4d6705accdacd84e67b746a43a927cdb9da1adb5020f83812f1de570f",
+      "RoastRegression.java": "c93b91278d02e91cc56fa31ad399dc45f62173dcad10711ab0173b7d706fdb0f"
+    },
+    "problem": "e513a67c097dd89f7f72e5f3ddd4a5c5ecf0865124c808a4d6eba7d0fc6c5e04",
+    "public": "8b7fb32193b56a53bf960a49485e2b78468f3027e3699b3a54a508697b5cfbe4",
+    "node_ids": [
+      "e3c53951df26272616b09b00eeec9a03a6f3dd9921131d94c38875e85705ab10",
+      "94dc5dd81a6e8c58cf140e2bd0e198044dc94a09a8e4112c635706e9dbfb67ab"
+    ]
+  },
+  {
+    "id": "bookshelf",
+    "spec": [
+      "digital, preview, released: boolean",
+      "boolean",
+      3,
+      "boolean",
+      {
+        "positive": [
+          "011",
+          "101",
+          "111"
+        ]
+      }
+    ],
+    "expr": "Bookshelf.list(b[0],b[1],b[2])",
+    "test": "BookshelfTest.java",
+    "regression": "BookshelfRegression.java",
+    "sources": [
+      "Bookshelf.java"
+    ],
+    "pins": {
+      "Bookshelf.java": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6",
+      "BookshelfRegression.java": "52091167f7e7b8469fb5792d658dc58066f2dd3091994809887866a5263ad041"
+    },
+    "problem": "bda28c331cb4420839fc1cfa13dab31aa506e039772fee93d20d056e52ff8c7b",
+    "public": "af762e0901e46a53b219ad54fc6cb985a9aea06e40054529f8c67ffded6d8b2f",
+    "node_ids": [
+      "90cc25b23081eb09750eb58afe4d6afe81a6892a301b1ae6593d46a24543c9c6",
+      "e0cd0ed04fbacc0c9ccbbd2026643420635677e72aad43ca5d0005b0c837e4ad",
+      "dd4cc82ff68ec88487a4ca29e4f1049c4bbfeecda46f5bbcdbcd4575217f6ac3"
+    ]
+  },
+  {
+    "id": "orchard",
+    "spec": [
+      "day: integer 1..30",
+      "int",
+      1,
+      "boolean",
+      {
+        "min": 1,
+        "max": 30,
+        "intervals": [
+          [
+            4,
+            7
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            28,
+            28
+          ]
+        ]
+      }
+    ],
+    "expr": "Orchard.collect(i[0])",
+    "test": "OrchardTest.java",
+    "regression": "OrchardRegression.java",
+    "sources": [
+      "Orchard.java"
+    ],
+    "pins": {
+      "Orchard.java": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed",
+      "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10",
+      "OrchardRegression.java": "e4b1061031f5d32984e144c85a7aaa0e88a683883625919a39292442a2ab95e3"
+    },
+    "problem": "d3021311571bf002c669275c19e3e25bc03ad199d7f838371b472614ef24ccd5",
+    "public": "4c1c96016783c76d6144273ae996d8fd38f7294447cea8a8aad73e7aca55d633",
+    "node_ids": [
+      "16a5f439714a309ee72b3de1d86fda9e90936ee766f12eb348ead07369a3e5a7",
+      "12436889338ead8c77a324187ad70e5c3bd90e607472b055f98e7481d456bcd4"
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "fixture": "payout",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "双变量取余",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

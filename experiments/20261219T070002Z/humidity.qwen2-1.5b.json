@@ -1,0 +1,142 @@
+{
+  "schema": "codepilot.m2.5.v1",
+  "fixture": "humidity",
+  "provider": "ollama",
+  "model_called": true,
+  "call_count": 2,
+  "input_tokens": 603,
+  "output_tokens": 160,
+  "budget": {
+    "max_attempts": 2,
+    "seconds": 90
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "status": "rejected",
+      "proposal": {
+        "target": 1,
+        "cause": "湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。",
+        "plan": "修改方法返回值为 true 或 false 根据湿度是否超过 80%。",
+        "after": "    return humidity > 80;"
+      },
+      "reason": "outside pure expression grammar"
+    },
+    {
+      "number": 2,
+      "status": "rejected",
+      "proposal": {
+        "target": 1,
+        "cause": "湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。",
+        "plan": "修改 return 语句以满足业务约定和公开失败条件。",
+        "after": "return humidity > 80;"
+      },
+      "reason": "outside pure expression grammar"
+    }
+  ],
+  "status": "rejected",
+  "accepted": false,
+  "input": {
+    "problem": "传感器返回 0 到 100 之间的整数湿度百分比。只有湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。",
+    "failure": "Exception in thread \"main\" java.lang.AssertionError: humidity 85: expected true, got false\n\tat HumidityTest.main(HumidityTest.java:5)",
+    "targets": [
+      {
+        "file": "Humidity.java",
+        "base": "851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a",
+        "method": "Humidity.alarm(int)",
+        "snippet": "    static boolean alarm(int percent) {\n        return percent < 80;\n    }",
+        "line": 3,
+        "before": "return percent < 80;",
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达",
+          "与业务说明共有常量：80"
+        ]
+      }
+    ],
+    "feedback": ""
+  },
+  "location": {
+    "mode": "static_java_m1",
+    "fixture": "humidity",
+    "model_called": false,
+    "problem": "传感器返回 0 到 100 之间的整数湿度百分比。只有湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。",
+    "failure": "Exception in thread \"main\" java.lang.AssertionError: humidity 85: expected true, got false\n\tat HumidityTest.main(HumidityTest.java:5)",
+    "visible_source_hashes": {
+      "HumidityTest.java": "392d56953ef5d209c9468215cf2e6882def6711c51c06eb94e19bfe7f15cebef",
+      "Humidity.java": "851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a"
+    },
+    "status": "candidates",
+    "candidates": [
+      {
+        "rank": 1,
+        "file": "fixtures/humidity/Humidity.java",
+        "method": "Humidity.alarm(int)",
+        "start_line": 2,
+        "end_line": 4,
+        "evidence_line": 3,
+        "source": "return percent < 80;",
+        "trace": [
+          "HumidityTest.main(java.lang.String[]):5",
+          "L3 → Humidity.alarm(int)"
+        ],
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达",
+          "与业务说明共有常量：80"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+      "常量和运算符只用于排序，未验证因果关系或补丁"
+    ]
+  },
+  "stop": "attempt_budget",
+  "model": "qwen2:1.5b",
+  "model_digest": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+  "ollama_version": "0.6.5",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 256,
+    "num_ctx": 2048
+  },
+  "calls": [
+    {
+      "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"传感器返回 0 到 100 之间的整数湿度百分比。只有湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: humidity 85: expected true, got false\\n\\tat HumidityTest.main(HumidityTest.java:5)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean alarm(int percent) {\\n        return percent < 80;\\n    }\", \"原行\": \"return percent < 80;\"}]}",
+      "prompt_sha256": "ab7bab90e48bdee351231479b0402d1cf4c0214cafad02010a0a4d2a65e52709",
+      "input_tokens": 281,
+      "output_tokens": 83,
+      "received": true,
+      "total_ns": 6681295000,
+      "load_ns": 47248900,
+      "done_reason": "stop",
+      "response": "{\"target\": 1, \"cause\": \"湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。\", \"plan\": \"修改方法返回值为 true 或 false 根据湿度是否超过 80%。\", \"after\": \"    return humidity > 80;\"}",
+      "proposal": {
+        "target": 1,
+        "cause": "湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。",
+        "plan": "修改方法返回值为 true 或 false 根据湿度是否超过 80%。",
+        "after": "    return humidity > 80;"
+      },
+      "elapsed_ms": 6703
+    },
+    {
+      "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"传感器返回 0 到 100 之间的整数湿度百分比。只有湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: humidity 85: expected true, got false\\n\\tat HumidityTest.main(HumidityTest.java:5)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean alarm(int percent) {\\n        return percent < 80;\\n    }\", \"原行\": \"return percent < 80;\"}], \"上次提案\": \"    return humidity > 80;\", \"反馈\": \"需要不同于原行的单条 return 语句，只能使用原参数及允许的整数运算。\"}",
+      "prompt_sha256": "c7b2080c6083b39e83befa33195cc37eee9f63e4ab9a77c7daee626901c04461",
+      "input_tokens": 322,
+      "output_tokens": 77,
+      "received": true,
+      "total_ns": 4714783500,
+      "load_ns": 49828200,
+      "done_reason": "stop",
+      "response": "{\"target\": 1, \"cause\": \"湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。\", \"plan\": \"修改 return 语句以满足业务约定和公开失败条件。\", \"after\": \"return humidity > 80;\"}",
+      "proposal": {
+        "target": 1,
+        "cause": "湿度超过 80 时才发出高湿告警，正好 80 时不告警。当前湿度 85，系统没有告警。",
+        "plan": "修改 return 语句以满足业务约定和公开失败条件。",
+        "after": "return humidity > 80;"
+      },
+      "elapsed_ms": 4734
+    }
+  ],
+  "elapsed_ms": 12687
+}

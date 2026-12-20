@@ -1,0 +1,8 @@
+{
+  "file": "Coupon.java",
+  "method": "Coupon.net(int,int,int)",
+  "before": "Pricing.discount(goods - voucher + service)",
+  "reference": "Pricing.discount(goods - voucher) + service",
+  "mutant": "Pricing.discount(goods) - voucher + service",
+  "alternative": "分离不可折扣的费用行，逐项汇总。"
+}

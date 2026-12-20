@@ -1,0 +1,21 @@
+{
+  "fixture": "courier",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d",
+    "Courier.java": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\n\tat CourierTest.main(CourierTest.java:4)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "fixture": "ferry",
+  "mode": "original",
+  "visible_source_hashes": {
+    "FerryTest.java": "598cfcabf1a5fce39d464a3b9487a54587954dd0015a1873c9971d0723cea90c",
+    "Ferry.java": "d8480f603037a9a97c702b66c2540a0ba382ee0c1b0446627961b8e89b0e678d",
+    "Fleet.java": "d7e869607889fade8e92e6c96ccb103138250d65986dac555e9104b07b51fa31",
+    "Manifest.java": "0d56f28d8696e221526dd6f79ff9c28a53d9651555caeaf861f58a4efeb94276"
+  },
+  "frames": {
+    "FerryTest.main(java.lang.String[])": 5
+  },
+  "pool": [
+    {
+      "method": "Ferry.extras(int,int)",
+      "file": "fixtures/ferry/Ferry.java"
+    },
+    {
+      "method": "Fleet.boats(int)",
+      "file": "fixtures/ferry/Fleet.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/ferry/Fleet.java",
+      "method": "Fleet.boats(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return waiting / 14;",
+      "trace": [
+        "FerryTest.main(java.lang.String[]):5",
+        "L3 → Ferry.extras(int,int)",
+        "L5 → Fleet.boats(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达",
+        "与业务说明共有常量：14",
+        "整数除法以业务常量 14 为除数，需核对余数如何计入结果"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/ferry/Ferry.java",
+      "method": "Ferry.extras(int,int)",
+      "start_line": 2,
+      "end_line": 6,
+      "evidence_line": 5,
+      "source": "return Fleet.boats(waiting);",
+      "trace": [
+        "FerryTest.main(java.lang.String[]):5",
+        "L3 → Ferry.extras(int,int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1125,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Fleet.boats(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Ferry.extras(int,int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1293,
+      "prompt_sha256": "8bb5d50315340f0e2f8058a15f2b8eeb77cb15cbede67e9858659b81079c8bc3"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Courier(true, false, false) expected false, got true\n\tat CourierTest.main(CourierTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: zone mask 4\n\tat CourierRegression.main(CourierRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d",
+      "Courier.java": "bb887d3cfb58b43e4a724d090fe822e761df6cd36295f23e71c10b43ba7832fb",
+      "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d",
+      "Courier.java": "aaabbf1d0030ccf483247f125a224ab1a6c6d76d64ca60febb71169178f8e02b",
+      "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: zone mask 6\n\tat CourierRegression.main(CourierRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "CourierTest.java": "0d02c49de401fb52840ab2b60392860528aefdbf962223fd4d1d039698dfdb8d",
+      "Courier.java": "eb61f61df39909b2ef92abf8048fff416e25509d3d8fc809271aa8c82ab005fd",
+      "CourierRegression.java": "b498330f06d885969d67c8c2e5e33c67b0747bddb524ecb1f26420829f0e115f"
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "fixture": "tidal",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "TideTest.java": "3bfd2d31340345a61b57759d8c294e0a387957e2c37abcfef415eaf15a38aff9",
+    "Tide.java": "247528625f02d15c2df1565296496d650cac830eae45006737354d6739dc91b7"
+  },
+  "frames": {
+    "TideTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "TideTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Tide.shallow(int)",
+      "expression": "Tide.shallow(7)",
+      "role": "guard",
+      "arguments": {
+        "level": "7"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Tide.shallow(int)",
+      "file": "fixtures/tidal/Tide.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return level > 15;",
+      "evidence_line": 3,
+      "score": 16.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "TideTest.main(java.lang.String[]):5 → Tide.shallow(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "TideTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Tide.shallow(int)",
+              "expression": "Tide.shallow(7)",
+              "role": "guard",
+              "arguments": {
+                "level": "7"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "level": "7"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "GREATER_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "15"
+      ],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Tide.shallow(int)",
+      "file": "fixtures/tidal/Tide.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return level > 15;",
+      "evidence_line": 3,
+      "score": 16.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "TideTest.main(java.lang.String[]):5 → Tide.shallow(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "TideTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Tide.shallow(int)",
+              "expression": "Tide.shallow(7)",
+              "role": "guard",
+              "arguments": {
+                "level": "7"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "level": "7"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "GREATER_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "15"
+      ],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1391,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Tide.shallow(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 968,
+      "prompt_sha256": "bfd4e067924bbff078456691ded641b6ae917c9f9efc7801df03e043daa77eef"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Tide.shallow(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 968,
+      "prompt_sha256": "bfd4e067924bbff078456691ded641b6ae917c9f9efc7801df03e043daa77eef"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Tide.shallow(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [
+        "L5 Tide.shallow(7) {'level': '7'}"
+      ],
+      "chain": [],
+      "bytes": 1043,
+      "prompt_sha256": "ee1fec050c6c04f3ee56843fa05b1228ff59baa0799b3b579ae1ddee41ea124e"
+    }
+  }
+}

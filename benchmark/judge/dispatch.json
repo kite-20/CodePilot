@@ -1,0 +1,8 @@
+{
+  "file": "Dispatch.java",
+  "method": "Dispatch.release(boolean,boolean,boolean)",
+  "before": "!frozen && paid || credit",
+  "reference": "!frozen && (paid || credit)",
+  "mutant": "!frozen && paid",
+  "alternative": "先排除冻结，再分别接受已付或授信。"
+}

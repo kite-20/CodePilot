@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Attendance case 0: expected 2, got 3\n\tat AttendanceTest.main(AttendanceTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Attendance case 1: expected 2, got 3\n\tat AttendanceRegression.main(AttendanceRegression.java:11)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "AttendanceTest.java": "102fa2ffef657312384a0298b65387694edf8e983db7a385ed233a3dac05489e",
+      "Attendance.java": "da90ceddee43a88b1944d1cd44fb92c0c15fe4717655578e0919ea410209c725",
+      "AttendanceRegression.java": "fac251e18cfdfdd28202368cea8e278742aea52f920cdbdf34ae66577176338a"
+    },
+    "elapsed_ms": 1891
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "AttendanceTest.java": "102fa2ffef657312384a0298b65387694edf8e983db7a385ed233a3dac05489e",
+      "Attendance.java": "35dda5fdc7ad2c99adf3902cc74c2d5dbc8448c48eab971e9b44acf3af15cd2c",
+      "AttendanceRegression.java": "fac251e18cfdfdd28202368cea8e278742aea52f920cdbdf34ae66577176338a"
+    },
+    "elapsed_ms": 1750
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Attendance case 1: expected 2, got 1\n\tat AttendanceRegression.main(AttendanceRegression.java:11)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "AttendanceTest.java": "102fa2ffef657312384a0298b65387694edf8e983db7a385ed233a3dac05489e",
+      "Attendance.java": "fe1502f9fe306c88a07635e0fbf10525cf17f7861cc87830563612ab75cefb21",
+      "AttendanceRegression.java": "fac251e18cfdfdd28202368cea8e278742aea52f920cdbdf34ae66577176338a"
+    },
+    "elapsed_ms": 1843
+  }
+}

@@ -1,0 +1,2439 @@
+{
+  "mode": "test_transport_not_model",
+  "trials": [
+    {
+      "runs": [
+        {
+          "pid": 43560,
+          "usage": {
+            "attempts": 2,
+            "calls": 2,
+            "charged_tokens": 30,
+            "input_tokens": 20,
+            "known_input": 20,
+            "known_output": 10,
+            "output_tokens": 10,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "FAILED"
+        }
+      ],
+      "requests": [
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"已预约的旅客有固定座位。对余下的现场旅客，每艘船有 14 个可用座位，需增开的最少班次数按人数向上取整。已覆盖全部旅客时为 0。两种人数均为非负 int。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: Ferry example 0: expected 2, got 1\\\\n\\\\tat FerryTest.main(FerryTest.java:5)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}\\\\n调用链:Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}\\\\n只读方法 Manifest.uncovered(int,int):\\\\n    static int uncovered(int total, int booked) {\\\\n        return Math.max(total - booked, 0);\\\\n    }\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static int boats(int waiting) {\\\\n        return waiting / 14;\\\\n    }\\\", \\\"原行\\\": \\\"return waiting / 14;\\\"}]}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (waiting / [0-9]+|\\\\(waiting [+-] [0-9]+\\\\) / [0-9]+|Math\\\\.ceilDiv\\\\(waiting, [0-9]+\\\\));$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "57a181810c7b2c3e564d7f7aa53f6f229b8cb03d603ede3b2f6707371d07269d",
+          "prompt_sha256": "d0c429e28cf7699540fb9a81d1283ed5ef4997ed617af1a0106529a5bb4f4725",
+          "schema_sha256": "890a23cb5b7423b242f12e5bb4307c66f3de1148239fc580865658f8c036d921",
+          "target_sha256": "3338508346fc3058419d0edc92e4960a45aefd8f1bc9c2ad7b50f14269548c8e"
+        },
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"已预约的旅客有固定座位。对余下的现场旅客，每艘船有 14 个可用座位，需增开的最少班次数按人数向上取整。已覆盖全部旅客时为 0。两种人数均为非负 int。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: Ferry example 0: expected 2, got 1\\\\n\\\\tat FerryTest.main(FerryTest.java:5)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}\\\\n调用链:Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}\\\\n只读方法 Manifest.uncovered(int,int):\\\\n    static int uncovered(int total, int booked) {\\\\n        return Math.max(total - booked, 0);\\\\n    }\\\\n只读方法 Ferry.extras(int,int):\\\\n    static int extras(int total, int booked) {\\\\n        int waiting = total;\\\\n        waiting = Manifest.uncovered(total, booked);\\\\n        return Fleet.boats(waiting);\\\\n    }\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static int boats(int waiting) {\\\\n        return waiting / 14;\\\\n    }\\\", \\\"原行\\\": \\\"return waiting / 14;\\\"}], \\\"上次提案\\\": \\\"return 1;\\\", \\\"反馈\\\": \\\"请返回一个不同于原行且合法的单行 return 语句。\\\"}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (waiting / [0-9]+|\\\\(waiting [+-] [0-9]+\\\\) / [0-9]+|Math\\\\.ceilDiv\\\\(waiting, [0-9]+\\\\));$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "20094decf9f612d4131c3a1d8317394f2538fd7358ee34ca145d962d5126f087",
+          "prompt_sha256": "8b8e536b005d007f322b347f314bbea5eb87ca7b1d10664f76adf2df38b2c39c",
+          "schema_sha256": "890a23cb5b7423b242f12e5bb4307c66f3de1148239fc580865658f8c036d921",
+          "target_sha256": "3338508346fc3058419d0edc92e4960a45aefd8f1bc9c2ad7b50f14269548c8e"
+        }
+      ],
+      "task": {
+        "accepted": false,
+        "arm": "packed",
+        "attempts": [
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (waiting / [0-9]+|\\(waiting [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(waiting, [0-9]+\\));$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"已预约的旅客有固定座位。对余下的现场旅客，每艘船有 14 个可用座位，需增开的最少班次数按人数向上取整。已覆盖全部旅客时为 0。两种人数均为非负 int。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Ferry example 0: expected 2, got 1\\n\\tat FerryTest.main(FerryTest.java:5)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}\\n调用链:Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}\\n只读方法 Manifest.uncovered(int,int):\\n    static int uncovered(int total, int booked) {\\n        return Math.max(total - booked, 0);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int boats(int waiting) {\\n        return waiting / 14;\\n    }\", \"原行\": \"return waiting / 14;\"}]}",
+              "prompt_sha256": "d0c429e28cf7699540fb9a81d1283ed5ef4997ed617af1a0106529a5bb4f4725",
+              "proposal": {
+                "after": "return 1;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 1;\"}",
+              "total_ns": null,
+              "wire_sha256": "57a181810c7b2c3e564d7f7aa53f6f229b8cb03d603ede3b2f6707371d07269d"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 1,
+            "proposal_sha256": "b3974894583ddcaf018dc6c0e6c3203c11067bc2de1a1e47c25382dc2f282fe9",
+            "raw": "{\"file\": \"Fleet.java\", \"line\": 3, \"base\": \"d7e869607889fade8e92e6c96ccb103138250d65986dac555e9104b07b51fa31\", \"before\": \"return waiting / 14;\", \"after\": \"return 1;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}"
+              ],
+              "bytes": 1436,
+              "chain": [
+                "Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}"
+              ],
+              "headroom": 356,
+              "mandatory_bytes": 1041,
+              "omitted": [
+                [
+                  {
+                    "method": "Ferry.extras(int,int)",
+                    "reason": "ranked dependency, not a numbered edit"
+                  },
+                  "serialized budget"
+                ]
+              ],
+              "prompt_sha256": "d0c429e28cf7699540fb9a81d1283ed5ef4997ed617af1a0106529a5bb4f4725",
+              "read_only": [
+                {
+                  "method": "Manifest.uncovered(int,int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                }
+              ],
+              "reserve": 240,
+              "targets": [
+                {
+                  "method": "Fleet.boats(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1650
+            }
+          },
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (waiting / [0-9]+|\\(waiting [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(waiting, [0-9]+\\));$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"已预约的旅客有固定座位。对余下的现场旅客，每艘船有 14 个可用座位，需增开的最少班次数按人数向上取整。已覆盖全部旅客时为 0。两种人数均为非负 int。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Ferry example 0: expected 2, got 1\\n\\tat FerryTest.main(FerryTest.java:5)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}\\n调用链:Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}\\n只读方法 Manifest.uncovered(int,int):\\n    static int uncovered(int total, int booked) {\\n        return Math.max(total - booked, 0);\\n    }\\n只读方法 Ferry.extras(int,int):\\n    static int extras(int total, int booked) {\\n        int waiting = total;\\n        waiting = Manifest.uncovered(total, booked);\\n        return Fleet.boats(waiting);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int boats(int waiting) {\\n        return waiting / 14;\\n    }\", \"原行\": \"return waiting / 14;\"}], \"上次提案\": \"return 1;\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+              "prompt_sha256": "8b8e536b005d007f322b347f314bbea5eb87ca7b1d10664f76adf2df38b2c39c",
+              "proposal": {
+                "after": "return 2;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 2;\"}",
+              "total_ns": null,
+              "wire_sha256": "20094decf9f612d4131c3a1d8317394f2538fd7358ee34ca145d962d5126f087"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 2,
+            "proposal_sha256": "9b27bbeaf9df9e92e8369755618c4e46f521de2e715cfd4c331f6c7291f2ba73",
+            "raw": "{\"file\": \"Fleet.java\", \"line\": 3, \"base\": \"d7e869607889fade8e92e6c96ccb103138250d65986dac555e9104b07b51fa31\", \"before\": \"return waiting / 14;\", \"after\": \"return 2;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}"
+              ],
+              "bytes": 1758,
+              "chain": [
+                "Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}"
+              ],
+              "headroom": 34,
+              "mandatory_bytes": 1149,
+              "omitted": [],
+              "prompt_sha256": "8b8e536b005d007f322b347f314bbea5eb87ca7b1d10664f76adf2df38b2c39c",
+              "read_only": [
+                {
+                  "method": "Manifest.uncovered(int,int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                },
+                {
+                  "method": "Ferry.extras(int,int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                }
+              ],
+              "reserve": 0,
+              "targets": [
+                {
+                  "method": "Fleet.boats(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1758
+            }
+          }
+        ],
+        "budget": "attempts",
+        "created_ms": 1797688049091,
+        "elapsed_ms": 1657,
+        "failure": "Exception in thread \"main\" java.lang.AssertionError: Ferry example 0: expected 2, got 1\n\tat FerryTest.main(FerryTest.java:5)",
+        "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+        "fixture": "ferry",
+        "limits": {
+          "attempts": 2,
+          "calls": 2,
+          "operation": 45,
+          "seconds": 180,
+          "tokens": 5000
+        },
+        "location": {
+          "candidates": [
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/ferry/Fleet.java",
+              "method": "Fleet.boats(int)",
+              "operations": [
+                [
+                  3,
+                  "DIVIDE"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "waiting": "Manifest.uncovered(19, 4)"
+                      },
+                      "callee": "Fleet.boats(int)",
+                      "caller": "Ferry.extras(int,int)",
+                      "expression": "Fleet.boats(waiting)",
+                      "line": 5,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "waiting": "Manifest.uncovered(19, 4)"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 16.5,
+              "shared_numbers": [
+                "14"
+              ],
+              "source": "return waiting / 14;",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+                "Ferry.extras(int,int):5 → Fleet.boats(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/ferry/Manifest.java",
+              "method": "Manifest.uncovered(int,int)",
+              "operations": [
+                [
+                  3,
+                  "MINUS"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Manifest.uncovered(int,int)",
+                      "caller": "Ferry.extras(int,int)",
+                      "expression": "Manifest.uncovered(total, booked)",
+                      "line": 4,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "booked": "4",
+                    "total": "19"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "returned_operation +5",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "local_return_dependency +2",
+                "library_transform +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 14.5,
+              "shared_numbers": [
+                "0"
+              ],
+              "source": "return Math.max(total - booked, 0);",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+                "Ferry.extras(int,int):4 → Manifest.uncovered(int,int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": 0,
+                "library_transform": 2,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [
+                [
+                  "5",
+                  "waiting",
+                  "4",
+                  "return"
+                ]
+              ],
+              "end_line": 6,
+              "evidence_line": 5,
+              "file": "fixtures/ferry/Ferry.java",
+              "method": "Ferry.extras(int,int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "booked": "4",
+                    "total": "19"
+                  }
+                }
+              ],
+              "rank": 3,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "forwarder -6",
+                "distance -0.25"
+              ],
+              "returns": [
+                5
+              ],
+              "role": "forwarder",
+              "score": -2.25,
+              "shared_numbers": [],
+              "source": "return Fleet.boats(waiting);",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)"
+              ],
+              "weights": {
+                "contract_literal": 0,
+                "decision": 0,
+                "distance": -0.25,
+                "division_or_comparison": 0,
+                "forwarder": -6,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "edges": [
+            {
+              "arguments": {
+                "booked": "4",
+                "total": "19"
+              },
+              "callee": "Ferry.extras(int,int)",
+              "caller": "FerryTest.main(java.lang.String[])",
+              "expression": "Ferry.extras(19, 4)",
+              "line": 3,
+              "public": true,
+              "role": "guard",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "waiting": "Manifest.uncovered(19, 4)"
+              },
+              "callee": "Fleet.boats(int)",
+              "caller": "Ferry.extras(int,int)",
+              "expression": "Fleet.boats(waiting)",
+              "line": 5,
+              "public": false,
+              "role": "return",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "booked": "4",
+                "total": "19"
+              },
+              "callee": "Manifest.uncovered(int,int)",
+              "caller": "Ferry.extras(int,int)",
+              "expression": "Manifest.uncovered(total, booked)",
+              "line": 4,
+              "public": false,
+              "role": "return",
+              "static_only": true
+            }
+          ],
+          "elapsed_ms": 1313,
+          "fixture": "ferry",
+          "frames": {
+            "FerryTest.main(java.lang.String[])": 5
+          },
+          "mode": "flow-v2",
+          "pool": [
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/ferry/Fleet.java",
+              "method": "Fleet.boats(int)",
+              "operations": [
+                [
+                  3,
+                  "DIVIDE"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "waiting": "Manifest.uncovered(19, 4)"
+                      },
+                      "callee": "Fleet.boats(int)",
+                      "caller": "Ferry.extras(int,int)",
+                      "expression": "Fleet.boats(waiting)",
+                      "line": 5,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "waiting": "Manifest.uncovered(19, 4)"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 16.5,
+              "shared_numbers": [
+                "14"
+              ],
+              "source": "return waiting / 14;",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+                "Ferry.extras(int,int):5 → Fleet.boats(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/ferry/Manifest.java",
+              "method": "Manifest.uncovered(int,int)",
+              "operations": [
+                [
+                  3,
+                  "MINUS"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Manifest.uncovered(int,int)",
+                      "caller": "Ferry.extras(int,int)",
+                      "expression": "Manifest.uncovered(total, booked)",
+                      "line": 4,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "booked": "4",
+                    "total": "19"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "returned_operation +5",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "local_return_dependency +2",
+                "library_transform +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 14.5,
+              "shared_numbers": [
+                "0"
+              ],
+              "source": "return Math.max(total - booked, 0);",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+                "Ferry.extras(int,int):4 → Manifest.uncovered(int,int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": 0,
+                "library_transform": 2,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [
+                [
+                  "5",
+                  "waiting",
+                  "4",
+                  "return"
+                ]
+              ],
+              "end_line": 6,
+              "evidence_line": 5,
+              "file": "fixtures/ferry/Ferry.java",
+              "method": "Ferry.extras(int,int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "booked": "4",
+                    "total": "19"
+                  }
+                }
+              ],
+              "rank": 3,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "forwarder -6",
+                "distance -0.25"
+              ],
+              "returns": [
+                5
+              ],
+              "role": "forwarder",
+              "score": -2.25,
+              "shared_numbers": [],
+              "source": "return Fleet.boats(waiting);",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)"
+              ],
+              "weights": {
+                "contract_literal": 0,
+                "decision": 0,
+                "distance": -0.25,
+                "division_or_comparison": 0,
+                "forwarder": -6,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "status": "candidates",
+          "uncertainties": [
+            "Static use-def and argument expressions, not runtime values."
+          ],
+          "visible_source_hashes": {
+            "Ferry.java": "d8480f603037a9a97c702b66c2540a0ba382ee0c1b0446627961b8e89b0e678d",
+            "FerryTest.java": "598cfcabf1a5fce39d464a3b9487a54587954dd0015a1873c9971d0723cea90c",
+            "Fleet.java": "d7e869607889fade8e92e6c96ccb103138250d65986dac555e9104b07b51fa31",
+            "Manifest.java": "0d56f28d8696e221526dd6f79ff9c28a53d9651555caeaf861f58a4efeb94276"
+          }
+        },
+        "problem": "已预约的旅客有固定座位。对余下的现场旅客，每艘船有 14 个可用座位，需增开的最少班次数按人数向上取整。已覆盖全部旅客时为 0。两种人数均为非负 int。",
+        "provider": "qwen2:1.5b",
+        "reason": "budget_exhausted",
+        "rev": 13,
+        "schema": "codepilot.m3.v1",
+        "server_version": "transport-double",
+        "started_ms": 1797688049822,
+        "state": "FAILED",
+        "strategy": "e0cd8318e8a881d1e4cc8cbcf17fb6823708763c1c1ba59b1262a84b6fe63886",
+        "task_id": "8116fe278ee0494fb391bfe265c3fb94",
+        "updated_ms": 1797688051478,
+        "usage": {
+          "attempts": 2,
+          "calls": 2,
+          "charged_tokens": 30,
+          "input_tokens": 20,
+          "known_input": 20,
+          "known_output": 10,
+          "output_tokens": 10,
+          "unknown_calls": 0,
+          "verifications": 0
+        },
+        "versions": {
+          "config": "55f1c1925500932cea3c1bd3f0f7802ba67c6ae0aead9f29f8e9b41c5ffd48be",
+          "dependencies": {
+            "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+            "examples/ferry.json": "4dcdf0e4fa8aa62c3875487e2116e42497957f03a0e6bd2f3b2d398a542a7c96",
+            "fixtures/ferry/README.md": "d2670908c521ec22a35d03b919f19379798860bc5b5a6abc4a7e42e457569b0b",
+            "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+            "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+            "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+            "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+            "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+            "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+            "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+            "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+            "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+            "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+            "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+            "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+          },
+          "files": {
+            "Ferry.java": "d8480f603037a9a97c702b66c2540a0ba382ee0c1b0446627961b8e89b0e678d",
+            "FerryRegression.java": "bfb316afdb76dcb888fb32b757a618a67b3edd8dd869cca5f41332d1bc9b138d",
+            "FerryTest.java": "598cfcabf1a5fce39d464a3b9487a54587954dd0015a1873c9971d0723cea90c",
+            "Fleet.java": "d7e869607889fade8e92e6c96ccb103138250d65986dac555e9104b07b51fa31",
+            "Manifest.java": "0d56f28d8696e221526dd6f79ff9c28a53d9651555caeaf861f58a4efeb94276"
+          },
+          "flags": [
+            "--pull=never",
+            "--rm",
+            "-i",
+            "--network=none",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--user=65534:65534",
+            "--cpus=1",
+            "--memory=384m",
+            "--memory-swap=384m",
+            "--pids-limit=64",
+            "--ulimit=nofile=256:256",
+            "--ulimit=core=0",
+            "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+            "--workdir=/tmp",
+            "--ipc=none",
+            "--log-driver=none",
+            "--entrypoint=/usr/bin/timeout"
+          ],
+          "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+          "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+          "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+          "options": {
+            "num_ctx": 2048,
+            "num_predict": 256,
+            "seed": 42,
+            "temperature": 0
+          },
+          "provider": "qwen2:1.5b",
+          "public": "55c69be4674f5f81d587de89626e64b511aa04ec753707d79a44ca20989f1f76",
+          "python": "3.12.0"
+        },
+        "events": [
+          {
+            "at_ms": 1797688049091,
+            "elapsed_ms": 0,
+            "event": "created",
+            "from": null,
+            "pid": 30744,
+            "seq": 1,
+            "to": "CREATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688049842,
+            "elapsed_ms": 20,
+            "event": "locate_start",
+            "from": "CREATED",
+            "pid": 43560,
+            "seq": 2,
+            "to": "LOCATING",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051186,
+            "elapsed_ms": 1364,
+            "event": "location_saved",
+            "from": "LOCATING",
+            "pid": 43560,
+            "seq": 3,
+            "to": "LOCATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051217,
+            "elapsed_ms": 1395,
+            "event": "attempt_started",
+            "from": "LOCATED",
+            "pid": 43560,
+            "seq": 4,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 1,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051264,
+            "elapsed_ms": 1442,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 43560,
+            "prompt_sha256": "d0c429e28cf7699540fb9a81d1283ed5ef4997ed617af1a0106529a5bb4f4725",
+            "seq": 5,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 2304,
+              "input_tokens": null,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051277,
+            "elapsed_ms": 1455,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 43560,
+            "seq": 6,
+            "sha256": "b3974894583ddcaf018dc6c0e6c3203c11067bc2de1a1e47c25382dc2f282fe9",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051307,
+            "elapsed_ms": 1485,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 43560,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 7,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051336,
+            "elapsed_ms": 1516,
+            "event": "retry_scheduled",
+            "from": "FEEDBACK",
+            "pid": 43560,
+            "seq": 8,
+            "to": "RETRY",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051359,
+            "elapsed_ms": 1537,
+            "event": "attempt_started",
+            "from": "RETRY",
+            "pid": 43560,
+            "seq": 9,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 2,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051394,
+            "elapsed_ms": 1578,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 43560,
+            "prompt_sha256": "8b8e536b005d007f322b347f314bbea5eb87ca7b1d10664f76adf2df38b2c39c",
+            "seq": 10,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 2319,
+              "input_tokens": null,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051407,
+            "elapsed_ms": 1585,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 43560,
+            "seq": 11,
+            "sha256": "9b27bbeaf9df9e92e8369755618c4e46f521de2e715cfd4c331f6c7291f2ba73",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051444,
+            "elapsed_ms": 1625,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 43560,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 12,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051478,
+            "budget": "attempts",
+            "elapsed_ms": 1657,
+            "event": "budget_exhausted",
+            "from": "FEEDBACK",
+            "pid": 43560,
+            "seq": 13,
+            "to": "FAILED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "runs": [
+        {
+          "pid": 46304,
+          "exit": 73
+        },
+        {
+          "pid": 29976,
+          "usage": {
+            "attempts": 1,
+            "calls": 1,
+            "charged_tokens": 15,
+            "input_tokens": 10,
+            "known_input": 10,
+            "known_output": 5,
+            "output_tokens": 5,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "INTERRUPTED"
+        },
+        {
+          "pid": 26576,
+          "usage": {
+            "attempts": 1,
+            "calls": 1,
+            "charged_tokens": 15,
+            "input_tokens": 10,
+            "known_input": 10,
+            "known_output": 5,
+            "output_tokens": 5,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "INTERRUPTED"
+        },
+        {
+          "pid": 26160,
+          "usage": {
+            "attempts": 2,
+            "calls": 2,
+            "charged_tokens": 30,
+            "input_tokens": 20,
+            "known_input": 20,
+            "known_output": 10,
+            "output_tokens": 10,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "FAILED"
+        },
+        {
+          "pid": 47808,
+          "usage": {
+            "attempts": 2,
+            "calls": 2,
+            "charged_tokens": 30,
+            "input_tokens": 20,
+            "known_input": 20,
+            "known_output": 10,
+            "output_tokens": 10,
+            "unknown_calls": 0,
+            "verifications": 0
+          },
+          "state": "FAILED"
+        }
+      ],
+      "requests": [
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"已预约的旅客有固定座位。对余下的现场旅客，每艘船有 14 个可用座位，需增开的最少班次数按人数向上取整。已覆盖全部旅客时为 0。两种人数均为非负 int。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: Ferry example 0: expected 2, got 1\\\\n\\\\tat FerryTest.main(FerryTest.java:5)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}\\\\n调用链:Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}\\\\n只读方法 Manifest.uncovered(int,int):\\\\n    static int uncovered(int total, int booked) {\\\\n        return Math.max(total - booked, 0);\\\\n    }\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static int boats(int waiting) {\\\\n        return waiting / 14;\\\\n    }\\\", \\\"原行\\\": \\\"return waiting / 14;\\\"}]}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (waiting / [0-9]+|\\\\(waiting [+-] [0-9]+\\\\) / [0-9]+|Math\\\\.ceilDiv\\\\(waiting, [0-9]+\\\\));$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "57a181810c7b2c3e564d7f7aa53f6f229b8cb03d603ede3b2f6707371d07269d",
+          "prompt_sha256": "d0c429e28cf7699540fb9a81d1283ed5ef4997ed617af1a0106529a5bb4f4725",
+          "schema_sha256": "890a23cb5b7423b242f12e5bb4307c66f3de1148239fc580865658f8c036d921",
+          "target_sha256": "3338508346fc3058419d0edc92e4960a45aefd8f1bc9c2ad7b50f14269548c8e"
+        },
+        {
+          "wire": "{\"model\": \"qwen2:1.5b\", \"stream\": false, \"prompt\": \"你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\\n{\\\"业务约定\\\": \\\"已预约的旅客有固定座位。对余下的现场旅客，每艘船有 14 个可用座位，需增开的最少班次数按人数向上取整。已覆盖全部旅客时为 0。两种人数均为非负 int。\\\", \\\"公开失败\\\": \\\"Exception in thread \\\\\\\"main\\\\\\\" java.lang.AssertionError: Ferry example 0: expected 2, got 1\\\\n\\\\tat FerryTest.main(FerryTest.java:5)\\\\n仅编号候选可编辑；以下只读。\\\\n公开调用（静态，非运行值）:L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}\\\\n调用链:Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}\\\\n只读方法 Manifest.uncovered(int,int):\\\\n    static int uncovered(int total, int booked) {\\\\n        return Math.max(total - booked, 0);\\\\n    }\\\\n只读方法 Ferry.extras(int,int):\\\\n    static int extras(int total, int booked) {\\\\n        int waiting = total;\\\\n        waiting = Manifest.uncovered(total, booked);\\\\n        return Fleet.boats(waiting);\\\\n    }\\\", \\\"候选\\\": [{\\\"target\\\": 1, \\\"方法源码\\\": \\\"    static int boats(int waiting) {\\\\n        return waiting / 14;\\\\n    }\\\", \\\"原行\\\": \\\"return waiting / 14;\\\"}], \\\"上次提案\\\": \\\"return 1;\\\", \\\"反馈\\\": \\\"请返回一个不同于原行且合法的单行 return 语句。\\\"}\", \"options\": {\"temperature\": 0, \"seed\": 42, \"num_predict\": 256, \"num_ctx\": 2048}, \"format\": {\"type\": \"object\", \"properties\": {\"target\": {\"type\": \"integer\", \"enum\": [1]}, \"cause\": {\"type\": \"string\"}, \"plan\": {\"type\": \"string\"}, \"after\": {\"type\": \"string\", \"pattern\": \"^return (waiting / [0-9]+|\\\\(waiting [+-] [0-9]+\\\\) / [0-9]+|Math\\\\.ceilDiv\\\\(waiting, [0-9]+\\\\));$\"}}, \"required\": [\"target\", \"cause\", \"plan\", \"after\"], \"additionalProperties\": false}}",
+          "sha256": "20094decf9f612d4131c3a1d8317394f2538fd7358ee34ca145d962d5126f087",
+          "prompt_sha256": "8b8e536b005d007f322b347f314bbea5eb87ca7b1d10664f76adf2df38b2c39c",
+          "schema_sha256": "890a23cb5b7423b242f12e5bb4307c66f3de1148239fc580865658f8c036d921",
+          "target_sha256": "3338508346fc3058419d0edc92e4960a45aefd8f1bc9c2ad7b50f14269548c8e"
+        }
+      ],
+      "task": {
+        "accepted": false,
+        "arm": "packed",
+        "attempts": [
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (waiting / [0-9]+|\\(waiting [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(waiting, [0-9]+\\));$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"已预约的旅客有固定座位。对余下的现场旅客，每艘船有 14 个可用座位，需增开的最少班次数按人数向上取整。已覆盖全部旅客时为 0。两种人数均为非负 int。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Ferry example 0: expected 2, got 1\\n\\tat FerryTest.main(FerryTest.java:5)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}\\n调用链:Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}\\n只读方法 Manifest.uncovered(int,int):\\n    static int uncovered(int total, int booked) {\\n        return Math.max(total - booked, 0);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int boats(int waiting) {\\n        return waiting / 14;\\n    }\", \"原行\": \"return waiting / 14;\"}]}",
+              "prompt_sha256": "d0c429e28cf7699540fb9a81d1283ed5ef4997ed617af1a0106529a5bb4f4725",
+              "proposal": {
+                "after": "return 1;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 1;\"}",
+              "total_ns": null,
+              "wire_sha256": "57a181810c7b2c3e564d7f7aa53f6f229b8cb03d603ede3b2f6707371d07269d"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 1,
+            "proposal_sha256": "b3974894583ddcaf018dc6c0e6c3203c11067bc2de1a1e47c25382dc2f282fe9",
+            "raw": "{\"file\": \"Fleet.java\", \"line\": 3, \"base\": \"d7e869607889fade8e92e6c96ccb103138250d65986dac555e9104b07b51fa31\", \"before\": \"return waiting / 14;\", \"after\": \"return 1;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}"
+              ],
+              "bytes": 1436,
+              "chain": [
+                "Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}"
+              ],
+              "headroom": 356,
+              "mandatory_bytes": 1041,
+              "omitted": [
+                [
+                  {
+                    "method": "Ferry.extras(int,int)",
+                    "reason": "ranked dependency, not a numbered edit"
+                  },
+                  "serialized budget"
+                ]
+              ],
+              "prompt_sha256": "d0c429e28cf7699540fb9a81d1283ed5ef4997ed617af1a0106529a5bb4f4725",
+              "read_only": [
+                {
+                  "method": "Manifest.uncovered(int,int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                }
+              ],
+              "reserve": 240,
+              "targets": [
+                {
+                  "method": "Fleet.boats(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1650
+            }
+          },
+          {
+            "call": {
+              "done_reason": null,
+              "elapsed_ms": 0,
+              "format": {
+                "additionalProperties": false,
+                "properties": {
+                  "after": {
+                    "pattern": "^return (waiting / [0-9]+|\\(waiting [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(waiting, [0-9]+\\));$",
+                    "type": "string"
+                  },
+                  "cause": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "enum": [
+                      1
+                    ],
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "target",
+                  "cause",
+                  "plan",
+                  "after"
+                ],
+                "type": "object"
+              },
+              "input_tokens": 10,
+              "load_ns": null,
+              "output_tokens": 5,
+              "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"已预约的旅客有固定座位。对余下的现场旅客，每艘船有 14 个可用座位，需增开的最少班次数按人数向上取整。已覆盖全部旅客时为 0。两种人数均为非负 int。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Ferry example 0: expected 2, got 1\\n\\tat FerryTest.main(FerryTest.java:5)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}\\n调用链:Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}\\n只读方法 Manifest.uncovered(int,int):\\n    static int uncovered(int total, int booked) {\\n        return Math.max(total - booked, 0);\\n    }\\n只读方法 Ferry.extras(int,int):\\n    static int extras(int total, int booked) {\\n        int waiting = total;\\n        waiting = Manifest.uncovered(total, booked);\\n        return Fleet.boats(waiting);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int boats(int waiting) {\\n        return waiting / 14;\\n    }\", \"原行\": \"return waiting / 14;\"}], \"上次提案\": \"return 1;\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+              "prompt_sha256": "8b8e536b005d007f322b347f314bbea5eb87ca7b1d10664f76adf2df38b2c39c",
+              "proposal": {
+                "after": "return 2;",
+                "cause": "capture",
+                "plan": "capture",
+                "target": 1
+              },
+              "received": true,
+              "response": "{\"target\": 1, \"cause\": \"capture\", \"plan\": \"capture\", \"after\": \"return 2;\"}",
+              "total_ns": null,
+              "wire_sha256": "20094decf9f612d4131c3a1d8317394f2538fd7358ee34ca145d962d5126f087"
+            },
+            "error": "outside pure expression grammar",
+            "failure": "invalid_patch",
+            "number": 2,
+            "proposal_sha256": "9b27bbeaf9df9e92e8369755618c4e46f521de2e715cfd4c331f6c7291f2ba73",
+            "raw": "{\"file\": \"Fleet.java\", \"line\": 3, \"base\": \"d7e869607889fade8e92e6c96ccb103138250d65986dac555e9104b07b51fa31\", \"before\": \"return waiting / 14;\", \"after\": \"return 2;\", \"plan\": \"capture\"}",
+            "selection": {
+              "arm": "packed",
+              "bindings": [
+                "L3 Ferry.extras(19, 4) {'booked': '4', 'total': '19'}"
+              ],
+              "bytes": 1758,
+              "chain": [
+                "Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}"
+              ],
+              "headroom": 34,
+              "mandatory_bytes": 1149,
+              "omitted": [],
+              "prompt_sha256": "8b8e536b005d007f322b347f314bbea5eb87ca7b1d10664f76adf2df38b2c39c",
+              "read_only": [
+                {
+                  "method": "Manifest.uncovered(int,int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                },
+                {
+                  "method": "Ferry.extras(int,int)",
+                  "reason": "ranked dependency, not a numbered edit"
+                }
+              ],
+              "reserve": 0,
+              "targets": [
+                {
+                  "method": "Fleet.boats(int)",
+                  "reason": "eligible return in ranked dependency slice"
+                }
+              ],
+              "unpacked_bytes": 1758
+            }
+          }
+        ],
+        "budget": "attempts",
+        "created_ms": 1797688051534,
+        "elapsed_ms": 2952,
+        "failure": "Exception in thread \"main\" java.lang.AssertionError: Ferry example 0: expected 2, got 1\n\tat FerryTest.main(FerryTest.java:5)",
+        "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+        "fixture": "ferry",
+        "limits": {
+          "attempts": 2,
+          "calls": 2,
+          "operation": 45,
+          "seconds": 180,
+          "tokens": 5000
+        },
+        "location": {
+          "candidates": [
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/ferry/Fleet.java",
+              "method": "Fleet.boats(int)",
+              "operations": [
+                [
+                  3,
+                  "DIVIDE"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "waiting": "Manifest.uncovered(19, 4)"
+                      },
+                      "callee": "Fleet.boats(int)",
+                      "caller": "Ferry.extras(int,int)",
+                      "expression": "Fleet.boats(waiting)",
+                      "line": 5,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "waiting": "Manifest.uncovered(19, 4)"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 16.5,
+              "shared_numbers": [
+                "14"
+              ],
+              "source": "return waiting / 14;",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+                "Ferry.extras(int,int):5 → Fleet.boats(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/ferry/Manifest.java",
+              "method": "Manifest.uncovered(int,int)",
+              "operations": [
+                [
+                  3,
+                  "MINUS"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Manifest.uncovered(int,int)",
+                      "caller": "Ferry.extras(int,int)",
+                      "expression": "Manifest.uncovered(total, booked)",
+                      "line": 4,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "booked": "4",
+                    "total": "19"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "returned_operation +5",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "local_return_dependency +2",
+                "library_transform +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 14.5,
+              "shared_numbers": [
+                "0"
+              ],
+              "source": "return Math.max(total - booked, 0);",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+                "Ferry.extras(int,int):4 → Manifest.uncovered(int,int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": 0,
+                "library_transform": 2,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [
+                [
+                  "5",
+                  "waiting",
+                  "4",
+                  "return"
+                ]
+              ],
+              "end_line": 6,
+              "evidence_line": 5,
+              "file": "fixtures/ferry/Ferry.java",
+              "method": "Ferry.extras(int,int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "booked": "4",
+                    "total": "19"
+                  }
+                }
+              ],
+              "rank": 3,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "forwarder -6",
+                "distance -0.25"
+              ],
+              "returns": [
+                5
+              ],
+              "role": "forwarder",
+              "score": -2.25,
+              "shared_numbers": [],
+              "source": "return Fleet.boats(waiting);",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)"
+              ],
+              "weights": {
+                "contract_literal": 0,
+                "decision": 0,
+                "distance": -0.25,
+                "division_or_comparison": 0,
+                "forwarder": -6,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "edges": [
+            {
+              "arguments": {
+                "booked": "4",
+                "total": "19"
+              },
+              "callee": "Ferry.extras(int,int)",
+              "caller": "FerryTest.main(java.lang.String[])",
+              "expression": "Ferry.extras(19, 4)",
+              "line": 3,
+              "public": true,
+              "role": "guard",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "waiting": "Manifest.uncovered(19, 4)"
+              },
+              "callee": "Fleet.boats(int)",
+              "caller": "Ferry.extras(int,int)",
+              "expression": "Fleet.boats(waiting)",
+              "line": 5,
+              "public": false,
+              "role": "return",
+              "static_only": true
+            },
+            {
+              "arguments": {
+                "booked": "4",
+                "total": "19"
+              },
+              "callee": "Manifest.uncovered(int,int)",
+              "caller": "Ferry.extras(int,int)",
+              "expression": "Manifest.uncovered(total, booked)",
+              "line": 4,
+              "public": false,
+              "role": "return",
+              "static_only": true
+            }
+          ],
+          "elapsed_ms": 1375,
+          "fixture": "ferry",
+          "frames": {
+            "FerryTest.main(java.lang.String[])": 5
+          },
+          "mode": "flow-v2",
+          "pool": [
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/ferry/Fleet.java",
+              "method": "Fleet.boats(int)",
+              "operations": [
+                [
+                  3,
+                  "DIVIDE"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "waiting": "Manifest.uncovered(19, 4)"
+                      },
+                      "callee": "Fleet.boats(int)",
+                      "caller": "Ferry.extras(int,int)",
+                      "expression": "Fleet.boats(waiting)",
+                      "line": 5,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "waiting": "Manifest.uncovered(19, 4)"
+                  }
+                }
+              ],
+              "rank": 1,
+              "reasons": [
+                "returned_operation +5",
+                "division_or_comparison +4",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "local_return_dependency +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 16.5,
+              "shared_numbers": [
+                "14"
+              ],
+              "source": "return waiting / 14;",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+                "Ferry.extras(int,int):5 → Fleet.boats(int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 4,
+                "forwarder": 0,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [],
+              "end_line": 4,
+              "evidence_line": 3,
+              "file": "fixtures/ferry/Manifest.java",
+              "method": "Manifest.uncovered(int,int)",
+              "operations": [
+                [
+                  3,
+                  "MINUS"
+                ]
+              ],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    },
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Manifest.uncovered(int,int)",
+                      "caller": "Ferry.extras(int,int)",
+                      "expression": "Manifest.uncovered(total, booked)",
+                      "line": 4,
+                      "public": false,
+                      "role": "return",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "booked": "4",
+                    "total": "19"
+                  }
+                }
+              ],
+              "rank": 2,
+              "reasons": [
+                "returned_operation +5",
+                "parameter_dependency +3",
+                "static_binding +1",
+                "contract_literal +2",
+                "distance -0.5",
+                "local_return_dependency +2",
+                "library_transform +2"
+              ],
+              "returns": [
+                3
+              ],
+              "role": "calculation",
+              "score": 14.5,
+              "shared_numbers": [
+                "0"
+              ],
+              "source": "return Math.max(total - booked, 0);",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+                "Ferry.extras(int,int):4 → Manifest.uncovered(int,int)"
+              ],
+              "weights": {
+                "contract_literal": 2,
+                "decision": 0,
+                "distance": -0.5,
+                "division_or_comparison": 0,
+                "forwarder": 0,
+                "library_transform": 2,
+                "literal_leaf": 0,
+                "local_return_dependency": 2,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 5,
+                "stack": 0,
+                "static_binding": 1
+              }
+            },
+            {
+              "definitions": [
+                [
+                  "5",
+                  "waiting",
+                  "4",
+                  "return"
+                ]
+              ],
+              "end_line": 6,
+              "evidence_line": 5,
+              "file": "fixtures/ferry/Ferry.java",
+              "method": "Ferry.extras(int,int)",
+              "operations": [],
+              "paths": [
+                {
+                  "edges": [
+                    {
+                      "arguments": {
+                        "booked": "4",
+                        "total": "19"
+                      },
+                      "callee": "Ferry.extras(int,int)",
+                      "caller": "FerryTest.main(java.lang.String[])",
+                      "expression": "Ferry.extras(19, 4)",
+                      "line": 3,
+                      "public": true,
+                      "role": "guard",
+                      "static_only": true
+                    }
+                  ],
+                  "parameters": {
+                    "booked": "4",
+                    "total": "19"
+                  }
+                }
+              ],
+              "rank": 3,
+              "reasons": [
+                "parameter_dependency +3",
+                "static_binding +1",
+                "forwarder -6",
+                "distance -0.25"
+              ],
+              "returns": [
+                5
+              ],
+              "role": "forwarder",
+              "score": -2.25,
+              "shared_numbers": [],
+              "source": "return Fleet.boats(waiting);",
+              "start_line": 2,
+              "trace": [
+                "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)"
+              ],
+              "weights": {
+                "contract_literal": 0,
+                "decision": 0,
+                "distance": -0.25,
+                "division_or_comparison": 0,
+                "forwarder": -6,
+                "literal_leaf": 0,
+                "local_return_dependency": 0,
+                "loop_or_switch": 0,
+                "parameter_dependency": 3,
+                "returned_operation": 0,
+                "stack": 0,
+                "static_binding": 1
+              }
+            }
+          ],
+          "status": "candidates",
+          "uncertainties": [
+            "Static use-def and argument expressions, not runtime values."
+          ],
+          "visible_source_hashes": {
+            "Ferry.java": "d8480f603037a9a97c702b66c2540a0ba382ee0c1b0446627961b8e89b0e678d",
+            "FerryTest.java": "598cfcabf1a5fce39d464a3b9487a54587954dd0015a1873c9971d0723cea90c",
+            "Fleet.java": "d7e869607889fade8e92e6c96ccb103138250d65986dac555e9104b07b51fa31",
+            "Manifest.java": "0d56f28d8696e221526dd6f79ff9c28a53d9651555caeaf861f58a4efeb94276"
+          }
+        },
+        "problem": "已预约的旅客有固定座位。对余下的现场旅客，每艘船有 14 个可用座位，需增开的最少班次数按人数向上取整。已覆盖全部旅客时为 0。两种人数均为非负 int。",
+        "provider": "qwen2:1.5b",
+        "reason": "budget_exhausted",
+        "rev": 19,
+        "schema": "codepilot.m3.v1",
+        "server_version": "transport-double",
+        "started_ms": 1797688051961,
+        "state": "FAILED",
+        "strategy": "e0cd8318e8a881d1e4cc8cbcf17fb6823708763c1c1ba59b1262a84b6fe63886",
+        "task_id": "e20f1a0e67734c6dae452f1192e7761b",
+        "updated_ms": 1797688054909,
+        "usage": {
+          "attempts": 2,
+          "calls": 2,
+          "charged_tokens": 30,
+          "input_tokens": 20,
+          "known_input": 20,
+          "known_output": 10,
+          "output_tokens": 10,
+          "unknown_calls": 0,
+          "verifications": 0
+        },
+        "versions": {
+          "config": "55f1c1925500932cea3c1bd3f0f7802ba67c6ae0aead9f29f8e9b41c5ffd48be",
+          "dependencies": {
+            "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+            "examples/ferry.json": "4dcdf0e4fa8aa62c3875487e2116e42497957f03a0e6bd2f3b2d398a542a7c96",
+            "fixtures/ferry/README.md": "d2670908c521ec22a35d03b919f19379798860bc5b5a6abc4a7e42e457569b0b",
+            "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+            "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+            "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+            "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+            "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+            "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+            "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+            "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+            "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+            "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+            "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+            "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+          },
+          "files": {
+            "Ferry.java": "d8480f603037a9a97c702b66c2540a0ba382ee0c1b0446627961b8e89b0e678d",
+            "FerryRegression.java": "bfb316afdb76dcb888fb32b757a618a67b3edd8dd869cca5f41332d1bc9b138d",
+            "FerryTest.java": "598cfcabf1a5fce39d464a3b9487a54587954dd0015a1873c9971d0723cea90c",
+            "Fleet.java": "d7e869607889fade8e92e6c96ccb103138250d65986dac555e9104b07b51fa31",
+            "Manifest.java": "0d56f28d8696e221526dd6f79ff9c28a53d9651555caeaf861f58a4efeb94276"
+          },
+          "flags": [
+            "--pull=never",
+            "--rm",
+            "-i",
+            "--network=none",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--user=65534:65534",
+            "--cpus=1",
+            "--memory=384m",
+            "--memory-swap=384m",
+            "--pids-limit=64",
+            "--ulimit=nofile=256:256",
+            "--ulimit=core=0",
+            "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+            "--workdir=/tmp",
+            "--ipc=none",
+            "--log-driver=none",
+            "--entrypoint=/usr/bin/timeout"
+          ],
+          "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+          "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+          "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+          "options": {
+            "num_ctx": 2048,
+            "num_predict": 256,
+            "seed": 42,
+            "temperature": 0
+          },
+          "provider": "qwen2:1.5b",
+          "public": "55c69be4674f5f81d587de89626e64b511aa04ec753707d79a44ca20989f1f76",
+          "python": "3.12.0"
+        },
+        "events": [
+          {
+            "at_ms": 1797688051534,
+            "elapsed_ms": 0,
+            "event": "created",
+            "from": null,
+            "pid": 30744,
+            "seq": 1,
+            "to": "CREATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688051974,
+            "elapsed_ms": 16,
+            "event": "locate_start",
+            "from": "CREATED",
+            "pid": 46304,
+            "seq": 2,
+            "to": "LOCATING",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688053386,
+            "elapsed_ms": 1425,
+            "event": "location_saved",
+            "from": "LOCATING",
+            "pid": 46304,
+            "seq": 3,
+            "to": "LOCATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688053775,
+            "elapsed_ms": 1814,
+            "event": "owner_lost",
+            "from": "LOCATED",
+            "pid": 29976,
+            "seq": 4,
+            "to": "INTERRUPTED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688053786,
+            "elapsed_ms": 1830,
+            "event": "resume",
+            "from": "INTERRUPTED",
+            "pid": 29976,
+            "reused_attempts": 0,
+            "seq": 5,
+            "to": "LOCATED",
+            "usage": {
+              "attempts": 0,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688053822,
+            "elapsed_ms": 1861,
+            "event": "attempt_started",
+            "from": "LOCATED",
+            "pid": 29976,
+            "seq": 6,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 1,
+              "calls": 0,
+              "charged_tokens": 0,
+              "input_tokens": 0,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": 0,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688053858,
+            "elapsed_ms": 1897,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 29976,
+            "prompt_sha256": "d0c429e28cf7699540fb9a81d1283ed5ef4997ed617af1a0106529a5bb4f4725",
+            "seq": 7,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 2304,
+              "input_tokens": null,
+              "known_input": 0,
+              "known_output": 0,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688053872,
+            "elapsed_ms": 1911,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 29976,
+            "seq": 8,
+            "sha256": "b3974894583ddcaf018dc6c0e6c3203c11067bc2de1a1e47c25382dc2f282fe9",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688053884,
+            "elapsed_ms": 1924,
+            "event": "keyboard_interrupt",
+            "from": "PROPOSED",
+            "pid": 29976,
+            "seq": 9,
+            "to": "INTERRUPTED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688054264,
+            "elapsed_ms": 2303,
+            "event": "resume",
+            "from": "INTERRUPTED",
+            "pid": 26576,
+            "reused_attempts": 1,
+            "seq": 10,
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688054297,
+            "elapsed_ms": 2336,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 26576,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 11,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688054312,
+            "elapsed_ms": 2351,
+            "event": "keyboard_interrupt",
+            "from": "FEEDBACK",
+            "pid": 26576,
+            "seq": 12,
+            "to": "INTERRUPTED",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688054726,
+            "elapsed_ms": 2765,
+            "event": "resume",
+            "from": "INTERRUPTED",
+            "pid": 26160,
+            "reused_attempts": 1,
+            "seq": 13,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688054781,
+            "elapsed_ms": 2820,
+            "event": "retry_scheduled",
+            "from": "FEEDBACK",
+            "pid": 26160,
+            "seq": 14,
+            "to": "RETRY",
+            "usage": {
+              "attempts": 1,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688054805,
+            "elapsed_ms": 2844,
+            "event": "attempt_started",
+            "from": "RETRY",
+            "pid": 26160,
+            "seq": 15,
+            "to": "PROPOSING",
+            "usage": {
+              "attempts": 2,
+              "calls": 1,
+              "charged_tokens": 15,
+              "input_tokens": 10,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": 5,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688054841,
+            "elapsed_ms": 2880,
+            "event": "generation_reserved",
+            "from": "PROPOSING",
+            "pid": 26160,
+            "prompt_sha256": "8b8e536b005d007f322b347f314bbea5eb87ca7b1d10664f76adf2df38b2c39c",
+            "seq": 16,
+            "to": "CALLING",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 2319,
+              "input_tokens": null,
+              "known_input": 10,
+              "known_output": 5,
+              "output_tokens": null,
+              "unknown_calls": 1,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688054854,
+            "elapsed_ms": 2893,
+            "event": "proposal_saved",
+            "from": "CALLING",
+            "pid": 26160,
+            "seq": 17,
+            "sha256": "9b27bbeaf9df9e92e8369755618c4e46f521de2e715cfd4c331f6c7291f2ba73",
+            "to": "PROPOSED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688054886,
+            "elapsed_ms": 2925,
+            "event": "invalid_patch",
+            "from": "PROPOSED",
+            "pid": 26160,
+            "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+            "seq": 18,
+            "to": "FEEDBACK",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          },
+          {
+            "at_ms": 1797688054909,
+            "budget": "attempts",
+            "elapsed_ms": 2952,
+            "event": "budget_exhausted",
+            "from": "FEEDBACK",
+            "pid": 26160,
+            "seq": 19,
+            "to": "FAILED",
+            "usage": {
+              "attempts": 2,
+              "calls": 2,
+              "charged_tokens": 30,
+              "input_tokens": 20,
+              "known_input": 20,
+              "known_output": 10,
+              "output_tokens": 10,
+              "unknown_calls": 0,
+              "verifications": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "file": "Parser.java",
+  "method": "Parser.parts(java.lang.String)",
+  "before": "code.split(\":\")",
+  "reference": "code.split(\":\", -1)",
+  "mutant": "code.split(\":\", 3)",
+  "alternative": "手工查找分隔符并检查数量，保留空字段。"
+}

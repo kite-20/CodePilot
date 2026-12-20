@@ -1,0 +1,9 @@
+{
+  "fixture": "queue",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "多键排序",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

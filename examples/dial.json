@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "dial",
+  "model_called": false,
+  "source_hashes": {
+    "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261",
+    "Dial.java": "e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Dial case 0: expected 3, got 2\n\tat DialTest.main(DialTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

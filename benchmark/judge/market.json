@@ -1,0 +1,8 @@
+{
+  "file": "Routing.java",
+  "method": "Routing.choose(boolean,boolean)",
+  "before": "if (large)",
+  "reference": "if (large && !chilled)",
+  "mutant": "if (!chilled && !large)",
+  "alternative": "先判断冰鲜，再按体积判断普通商品。"
+}

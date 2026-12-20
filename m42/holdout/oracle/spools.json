@@ -1,0 +1,8 @@
+{
+  "file": "Packing.java",
+  "method": "Packing.complete(int)",
+  "before": "return cm / 300;",
+  "reference": "return cm / 350;",
+  "mutant": "return cm / 400;",
+  "alternative": "用非负 floorDiv 完成换算。"
+}

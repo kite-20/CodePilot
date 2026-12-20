@@ -1,0 +1,225 @@
+{
+  "fixture": "humidity",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "HumidityTest.java": "392d56953ef5d209c9468215cf2e6882def6711c51c06eb94e19bfe7f15cebef",
+    "Humidity.java": "851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a"
+  },
+  "frames": {
+    "HumidityTest.main(java.lang.String[])": 5
+  },
+  "edges": [
+    {
+      "caller": "HumidityTest.main(java.lang.String[])",
+      "line": 3,
+      "callee": "Humidity.alarm(int)",
+      "expression": "Humidity.alarm(85)",
+      "role": "guard",
+      "arguments": {
+        "percent": "85"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Humidity.alarm(int)",
+      "file": "fixtures/humidity/Humidity.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return percent < 80;",
+      "evidence_line": 3,
+      "score": 16.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "HumidityTest.main(java.lang.String[]):3 → Humidity.alarm(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "HumidityTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Humidity.alarm(int)",
+              "expression": "Humidity.alarm(85)",
+              "role": "guard",
+              "arguments": {
+                "percent": "85"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "percent": "85"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "LESS_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "80"
+      ],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Humidity.alarm(int)",
+      "file": "fixtures/humidity/Humidity.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return percent < 80;",
+      "evidence_line": 3,
+      "score": 16.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "HumidityTest.main(java.lang.String[]):3 → Humidity.alarm(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "HumidityTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Humidity.alarm(int)",
+              "expression": "Humidity.alarm(85)",
+              "role": "guard",
+              "arguments": {
+                "percent": "85"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "percent": "85"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "LESS_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "80"
+      ],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1671,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Humidity.alarm(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1015,
+      "prompt_sha256": "ab7bab90e48bdee351231479b0402d1cf4c0214cafad02010a0a4d2a65e52709"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Humidity.alarm(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1015,
+      "prompt_sha256": "ab7bab90e48bdee351231479b0402d1cf4c0214cafad02010a0a4d2a65e52709"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Humidity.alarm(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [
+        "L3 Humidity.alarm(85) {'percent': '85'}"
+      ],
+      "chain": [],
+      "bytes": 1096,
+      "prompt_sha256": "b3b3520e0977817a38c37b3b98ebf26bc65adec99bf42238f464a7db66554039"
+    }
+  }
+}

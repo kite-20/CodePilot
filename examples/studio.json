@@ -1,0 +1,21 @@
+{
+  "fixture": "studio",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5",
+    "Studio.java": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Studio example 0: expected true, got false\n\tat StudioTest.main(StudioTest.java:4)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

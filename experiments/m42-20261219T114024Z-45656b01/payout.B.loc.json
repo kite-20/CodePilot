@@ -1,0 +1,778 @@
+{
+  "fixture": "payout",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "ConcertTest.java": "c018162619c18d1ccb5430dee3d75e5c625f3197e704d72cc7d10447115df356",
+    "Allocation.java": "bc9c39ff96d95a979054a3a196d5dc109458fa6bf59b157380abdacd67b67697",
+    "Concert.java": "5f8d75a076995891cae2befdcebb11c157a536503d8829fdef8eaa375cb4e93a",
+    "Ledger.java": "676cc14563d83e2a0ee5dfd2230bc9651d0ce7f353cf62123b139e009358f3ee",
+    "Shares.java": "6a2bd8c270dde4c50b01384dd6f7d9e2f73a0ed2ee1f4dedfd4c954b115d3457"
+  },
+  "frames": {
+    "ConcertTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "ConcertTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Concert.remaining(int,int,int)",
+      "expression": "Concert.remaining(20, 3, 3)",
+      "role": "guard",
+      "arguments": {
+        "income": "20",
+        "rent": "3",
+        "people": "3"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Concert.remaining(int,int,int)",
+      "line": 3,
+      "callee": "Ledger.remainder(int,int)",
+      "expression": "Ledger.remainder(income - rent, people)",
+      "role": "return",
+      "arguments": {
+        "pool": "(20-3)",
+        "people": "3"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Ledger.remainder(int,int)",
+      "line": 3,
+      "callee": "Allocation.unspent(int,int)",
+      "expression": "Allocation.unspent(pool, people)",
+      "role": "return",
+      "arguments": {
+        "pool": "(20-3)",
+        "count": "3"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Allocation.unspent(int,int)",
+      "line": 3,
+      "callee": "Shares.balance(int,int)",
+      "expression": "Shares.balance(pool, count)",
+      "role": "return",
+      "arguments": {
+        "pool": "(20-3)",
+        "count": "3"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Shares.balance(int,int)",
+      "file": "fixtures/payout/Shares.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return pool / count;",
+      "evidence_line": 3,
+      "score": 14.0,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -1.0,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -1",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "ConcertTest.main(java.lang.String[]):5 → Concert.remaining(int,int,int)",
+        "Concert.remaining(int,int,int):3 → Ledger.remainder(int,int)",
+        "Ledger.remainder(int,int):3 → Allocation.unspent(int,int)",
+        "Allocation.unspent(int,int):3 → Shares.balance(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ConcertTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Concert.remaining(int,int,int)",
+              "expression": "Concert.remaining(20, 3, 3)",
+              "role": "guard",
+              "arguments": {
+                "income": "20",
+                "rent": "3",
+                "people": "3"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Concert.remaining(int,int,int)",
+              "line": 3,
+              "callee": "Ledger.remainder(int,int)",
+              "expression": "Ledger.remainder(income - rent, people)",
+              "role": "return",
+              "arguments": {
+                "pool": "(20-3)",
+                "people": "3"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Ledger.remainder(int,int)",
+              "line": 3,
+              "callee": "Allocation.unspent(int,int)",
+              "expression": "Allocation.unspent(pool, people)",
+              "role": "return",
+              "arguments": {
+                "pool": "(20-3)",
+                "count": "3"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Allocation.unspent(int,int)",
+              "line": 3,
+              "callee": "Shares.balance(int,int)",
+              "expression": "Shares.balance(pool, count)",
+              "role": "return",
+              "arguments": {
+                "pool": "(20-3)",
+                "count": "3"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "pool": "(20-3)",
+            "count": "3"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Concert.remaining(int,int,int)",
+      "file": "fixtures/payout/Concert.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Ledger.remainder(income - rent, people);",
+      "evidence_line": 3,
+      "score": 8.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25"
+      ],
+      "trace": [
+        "ConcertTest.main(java.lang.String[]):5 → Concert.remaining(int,int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ConcertTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Concert.remaining(int,int,int)",
+              "expression": "Concert.remaining(20, 3, 3)",
+              "role": "guard",
+              "arguments": {
+                "income": "20",
+                "rent": "3",
+                "people": "3"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "income": "20",
+            "rent": "3",
+            "people": "3"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Ledger.remainder(int,int)",
+      "file": "fixtures/payout/Ledger.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Allocation.unspent(pool, people);",
+      "evidence_line": 3,
+      "score": -2.5,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.5"
+      ],
+      "trace": [
+        "ConcertTest.main(java.lang.String[]):5 → Concert.remaining(int,int,int)",
+        "Concert.remaining(int,int,int):3 → Ledger.remainder(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ConcertTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Concert.remaining(int,int,int)",
+              "expression": "Concert.remaining(20, 3, 3)",
+              "role": "guard",
+              "arguments": {
+                "income": "20",
+                "rent": "3",
+                "people": "3"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Concert.remaining(int,int,int)",
+              "line": 3,
+              "callee": "Ledger.remainder(int,int)",
+              "expression": "Ledger.remainder(income - rent, people)",
+              "role": "return",
+              "arguments": {
+                "pool": "(20-3)",
+                "people": "3"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "pool": "(20-3)",
+            "people": "3"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    },
+    {
+      "method": "Allocation.unspent(int,int)",
+      "file": "fixtures/payout/Allocation.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Shares.balance(pool, count);",
+      "evidence_line": 3,
+      "score": -2.75,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.75"
+      ],
+      "trace": [
+        "ConcertTest.main(java.lang.String[]):5 → Concert.remaining(int,int,int)",
+        "Concert.remaining(int,int,int):3 → Ledger.remainder(int,int)",
+        "Ledger.remainder(int,int):3 → Allocation.unspent(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ConcertTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Concert.remaining(int,int,int)",
+              "expression": "Concert.remaining(20, 3, 3)",
+              "role": "guard",
+              "arguments": {
+                "income": "20",
+                "rent": "3",
+                "people": "3"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Concert.remaining(int,int,int)",
+              "line": 3,
+              "callee": "Ledger.remainder(int,int)",
+              "expression": "Ledger.remainder(income - rent, people)",
+              "role": "return",
+              "arguments": {
+                "pool": "(20-3)",
+                "people": "3"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Ledger.remainder(int,int)",
+              "line": 3,
+              "callee": "Allocation.unspent(int,int)",
+              "expression": "Allocation.unspent(pool, people)",
+              "role": "return",
+              "arguments": {
+                "pool": "(20-3)",
+                "count": "3"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "pool": "(20-3)",
+            "count": "3"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 4
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Shares.balance(int,int)",
+      "file": "fixtures/payout/Shares.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return pool / count;",
+      "evidence_line": 3,
+      "score": 14.0,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -1.0,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -1",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "ConcertTest.main(java.lang.String[]):5 → Concert.remaining(int,int,int)",
+        "Concert.remaining(int,int,int):3 → Ledger.remainder(int,int)",
+        "Ledger.remainder(int,int):3 → Allocation.unspent(int,int)",
+        "Allocation.unspent(int,int):3 → Shares.balance(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ConcertTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Concert.remaining(int,int,int)",
+              "expression": "Concert.remaining(20, 3, 3)",
+              "role": "guard",
+              "arguments": {
+                "income": "20",
+                "rent": "3",
+                "people": "3"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Concert.remaining(int,int,int)",
+              "line": 3,
+              "callee": "Ledger.remainder(int,int)",
+              "expression": "Ledger.remainder(income - rent, people)",
+              "role": "return",
+              "arguments": {
+                "pool": "(20-3)",
+                "people": "3"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Ledger.remainder(int,int)",
+              "line": 3,
+              "callee": "Allocation.unspent(int,int)",
+              "expression": "Allocation.unspent(pool, people)",
+              "role": "return",
+              "arguments": {
+                "pool": "(20-3)",
+                "count": "3"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Allocation.unspent(int,int)",
+              "line": 3,
+              "callee": "Shares.balance(int,int)",
+              "expression": "Shares.balance(pool, count)",
+              "role": "return",
+              "arguments": {
+                "pool": "(20-3)",
+                "count": "3"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "pool": "(20-3)",
+            "count": "3"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Concert.remaining(int,int,int)",
+      "file": "fixtures/payout/Concert.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Ledger.remainder(income - rent, people);",
+      "evidence_line": 3,
+      "score": 8.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25"
+      ],
+      "trace": [
+        "ConcertTest.main(java.lang.String[]):5 → Concert.remaining(int,int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ConcertTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Concert.remaining(int,int,int)",
+              "expression": "Concert.remaining(20, 3, 3)",
+              "role": "guard",
+              "arguments": {
+                "income": "20",
+                "rent": "3",
+                "people": "3"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "income": "20",
+            "rent": "3",
+            "people": "3"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Ledger.remainder(int,int)",
+      "file": "fixtures/payout/Ledger.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Allocation.unspent(pool, people);",
+      "evidence_line": 3,
+      "score": -2.5,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.5"
+      ],
+      "trace": [
+        "ConcertTest.main(java.lang.String[]):5 → Concert.remaining(int,int,int)",
+        "Concert.remaining(int,int,int):3 → Ledger.remainder(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ConcertTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Concert.remaining(int,int,int)",
+              "expression": "Concert.remaining(20, 3, 3)",
+              "role": "guard",
+              "arguments": {
+                "income": "20",
+                "rent": "3",
+                "people": "3"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Concert.remaining(int,int,int)",
+              "line": 3,
+              "callee": "Ledger.remainder(int,int)",
+              "expression": "Ledger.remainder(income - rent, people)",
+              "role": "return",
+              "arguments": {
+                "pool": "(20-3)",
+                "people": "3"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "pool": "(20-3)",
+            "people": "3"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1469,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Shares.balance(int,int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Concert.remaining(int,int,int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Ledger.remainder(int,int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [
+        [
+          "Allocation.unspent(int,int)",
+          "outside top-3"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1401,
+      "prompt_sha256": "3d4d27899df5b7ee28211db17fdf74238fdd8c44155ded43a114f87f666787c5"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Shares.balance(int,int)",
+          "no legal target"
+        ],
+        [
+          "Concert.remaining(int,int,int)",
+          "no legal target"
+        ],
+        [
+          "Ledger.remainder(int,int)",
+          "no legal target"
+        ],
+        [
+          "Allocation.unspent(int,int)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 838,
+      "prompt_sha256": "4cfbfe12eaa0423f0ce54dc264ea67d4b61999d2e600a195c3a9914da3b1d272",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Shares.balance(int,int)",
+          "no legal target"
+        ],
+        [
+          "Concert.remaining(int,int,int)",
+          "no legal target"
+        ],
+        [
+          "Ledger.remainder(int,int)",
+          "no legal target"
+        ],
+        [
+          "Allocation.unspent(int,int)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 838,
+      "prompt_sha256": "4cfbfe12eaa0423f0ce54dc264ea67d4b61999d2e600a195c3a9914da3b1d272",
+      "stop": "no_editable_target"
+    }
+  }
+}

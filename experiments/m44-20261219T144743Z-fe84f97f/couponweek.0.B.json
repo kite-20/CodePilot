@@ -1,0 +1,837 @@
+{
+  "accepted": false,
+  "arm": "B",
+  "attempts": [
+    {
+      "base": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 4453,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1,
+                2
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 264,
+        "output_tokens": 6,
+        "prompt": "修复 Java。位置按1起编号：[文件,行,偏移,原文]。候选：[choice,位置编号,替换文本]。只选一项，返回 JSON，0 放弃。\n{\"业务\":\"指定月内优惠券仅在第 2 至 5 日（两端都含）和第 12 日有效。day 为 1 至 30 的整数，返回能否领取。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Special example 0: expected false, got true\",\"静态调用\":[\"Special.available(8)\"],\"源码\":{\"Special.available(int)\":\"    static boolean available(int day) {\\n        return day >= 2 || day <= 5 || day == 12;\\n    }\"},\"位置\":[[\"Special.java\",3,77,\"day >= 2 || day <= 5\"],[\"Special.java\",3,77,\"day >= 2 || day <= 5 || day == 12\"]],\"候选\":[[1,1,\"day >= 2 && day <= 5\"],[2,2,\"(day >= 2 || day <= 5) && day == 12\"]]}",
+        "prompt_sha256": "3e9ba09125456821f7887a4f066cbc9b05da2de2cb7a7d0dfbe3ab855648ea92",
+        "received": true,
+        "response": "{\"choice\":2}",
+        "role": "proposal",
+        "total_ns": 4443111500,
+        "wire_sha256": "8cd4b33540cd8df35232ebb727d9694a5383195702e690832de789fc0522eadc"
+      },
+      "canonical_choice": 2,
+      "choice": 2,
+      "diff": "--- a/fixtures/couponweek/Special.java\n+++ b/fixtures/couponweek/Special.java\n@@ -1,5 +1,5 @@\n final class Special {\n     static boolean available(int day) {\n-        return day >= 2 || day <= 5 || day == 12;\n+        return (day >= 2 || day <= 5) && day == 12;\n     }\n }\n",
+      "edit": "(day >= 2 || day <= 5) && day == 12",
+      "file": "Special.java",
+      "ids": [
+        "dab2d7e5d44ac423576b8f788eb1c1613af94118e0256bc86ae4d9a2c31452fe",
+        "1ba4eabf7499a6c0522d03c565eb811816ba133028b81c16a8d65719c4062547"
+      ],
+      "node_id": "1ba4eabf7499a6c0522d03c565eb811816ba133028b81c16a8d65719c4062547",
+      "number": 1,
+      "proposal_sha256": "9538c075e47b680fae023c200689c37091bb1a11c03e06ee4ceb7c9d3e04d652",
+      "raw": "{\"choice\":2}",
+      "request_digest": "8cd4b33540cd8df35232ebb727d9694a5383195702e690832de789fc0522eadc",
+      "role": "proposal",
+      "selection": {
+        "bytes": 787,
+        "ids": [
+          "dab2d7e5d44ac423576b8f788eb1c1613af94118e0256bc86ae4d9a2c31452fe",
+          "1ba4eabf7499a6c0522d03c565eb811816ba133028b81c16a8d65719c4062547"
+        ],
+        "included": [
+          "Special.available(int)"
+        ]
+      },
+      "source": "model",
+      "updated": "8dd414259a7c2a5d4067bd3179f24a295624eab2c47d582262e8530a3443d96d",
+      "verification": {
+        "hashes": {
+          "Special.java": "8dd414259a7c2a5d4067bd3179f24a295624eab2c47d582262e8530a3443d96d",
+          "SpecialRegression.java": "b4a4c571a3a36b6060341a437e4e1ec8c2762793614dfcb45cf7d22aafa86991",
+          "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Special example 1: expected true, got false\n\tat SpecialRegression.main(SpecialRegression.java:6)",
+            "passed": false
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Special.java": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f",
+      "SpecialRegression.java": "b4a4c571a3a36b6060341a437e4e1ec8c2762793614dfcb45cf7d22aafa86991",
+      "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Special example 0: expected false, got true\n\tat SpecialTest.main(SpecialTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Special example 0: expected false, got true\n\tat SpecialRegression.main(SpecialRegression.java:4)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797692395672,
+  "display": [
+    {
+      "after": "day >= 2 && day <= 5",
+      "base": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f",
+      "before": "day >= 2 || day <= 5",
+      "end": 97,
+      "file": "Special.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Special.available(int)",
+      "node_id": "dab2d7e5d44ac423576b8f788eb1c1613af94118e0256bc86ae4d9a2c31452fe",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "day:int@51",
+      "start": 77,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(day >= 2 || day <= 5) && day == 12",
+      "base": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f",
+      "before": "day >= 2 || day <= 5 || day == 12",
+      "end": 110,
+      "file": "Special.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Special.available(int)",
+      "node_id": "1ba4eabf7499a6c0522d03c565eb811816ba133028b81c16a8d65719c4062547",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "day:int@51",
+      "start": 77,
+      "type": "BOOLEAN"
+    }
+  ],
+  "elapsed_ms": 15834,
+  "experiment_key": "734a43c985d4c6a8aea9831bd5bea0045ceab6c5a88b6a0cd37a4187dac56812",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Special example 0: expected false, got true\n\tat SpecialTest.main(SpecialTest.java:4)",
+  "fixture": "couponweek",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/couponweek/Special.java",
+        "method": "Special.available(int)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_OR"
+          ],
+          [
+            3,
+            "CONDITIONAL_OR"
+          ],
+          [
+            3,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            3,
+            "LESS_THAN_EQUAL"
+          ],
+          [
+            3,
+            "EQUAL_TO"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "day": "8"
+                },
+                "callee": "Special.available(int)",
+                "caller": "SpecialTest.main(java.lang.String[])",
+                "expression": "Special.available(8)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "day": "8"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.75,
+        "shared_numbers": [
+          "12",
+          "2",
+          "5"
+        ],
+        "source": "return day >= 2 || day <= 5 || day == 12;",
+        "start_line": 2,
+        "trace": [
+          "SpecialTest.main(java.lang.String[]):3 → Special.available(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "day": "8"
+        },
+        "callee": "Special.available(int)",
+        "caller": "SpecialTest.main(java.lang.String[])",
+        "expression": "Special.available(8)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1547,
+    "fixture": "couponweek",
+    "frames": {
+      "SpecialTest.main(java.lang.String[])": 4
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/couponweek/Special.java",
+        "method": "Special.available(int)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_OR"
+          ],
+          [
+            3,
+            "CONDITIONAL_OR"
+          ],
+          [
+            3,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            3,
+            "LESS_THAN_EQUAL"
+          ],
+          [
+            3,
+            "EQUAL_TO"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "day": "8"
+                },
+                "callee": "Special.available(int)",
+                "caller": "SpecialTest.main(java.lang.String[])",
+                "expression": "Special.available(8)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "day": "8"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.75,
+        "shared_numbers": [
+          "12",
+          "2",
+          "5"
+        ],
+        "source": "return day >= 2 || day <= 5 || day == 12;",
+        "start_line": 2,
+        "trace": [
+          "SpecialTest.main(java.lang.String[]):3 → Special.available(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Special.java": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f",
+      "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4"
+    }
+  },
+  "menu": [
+    {
+      "after": "day >= 2 && day <= 5",
+      "base": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f",
+      "before": "day >= 2 || day <= 5",
+      "end": 97,
+      "file": "Special.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Special.available(int)",
+      "node_id": "dab2d7e5d44ac423576b8f788eb1c1613af94118e0256bc86ae4d9a2c31452fe",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "day:int@51",
+      "start": 77,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(day >= 2 || day <= 5) && day == 12",
+      "base": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f",
+      "before": "day >= 2 || day <= 5 || day == 12",
+      "end": 110,
+      "file": "Special.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Special.available(int)",
+      "node_id": "1ba4eabf7499a6c0522d03c565eb811816ba133028b81c16a8d65719c4062547",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "day:int@51",
+      "start": 77,
+      "type": "BOOLEAN"
+    }
+  ],
+  "node_ids": [
+    "dab2d7e5d44ac423576b8f788eb1c1613af94118e0256bc86ae4d9a2c31452fe",
+    "1ba4eabf7499a6c0522d03c565eb811816ba133028b81c16a8d65719c4062547"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "指定月内优惠券仅在第 2 至 5 日（两端都含）和第 12 日有效。day 为 1 至 30 的整数，返回能否领取。",
+  "provider": "qwen2:1.5b",
+  "reason": "regression_failed",
+  "rev": 12,
+  "rotation": 0,
+  "samples": {
+    "rejected": [],
+    "verified": []
+  },
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797692395693,
+  "state": "FAILED",
+  "strategy": "c3727de1e4a4172ed91a230974aed625fdbd275866d2683296934ba252cd93cd",
+  "task_id": "db8c47672b2941a6ab63c238a9d4c2bc",
+  "updated_ms": 1797692411527,
+  "usage": {
+    "attempts": 1,
+    "calls": 1,
+    "charged_tokens": 270,
+    "input_tokens": 264,
+    "known_input": 264,
+    "known_output": 6,
+    "output_tokens": 6,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/couponweek.json": "7675a9539faa40e27e43af7fe430fbdd929bb7f17a347723824ba94af48b48c1",
+      "fixtures/couponweek/README.md": "fd6b373904ecb9f05628badd1a75fd4d1599ac9528c11889d0db34b984b3d47a",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Special.java": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f",
+      "SpecialRegression.java": "b4a4c571a3a36b6060341a437e4e1ec8c2762793614dfcb45cf7d22aafa86991",
+      "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "0880bb426bb3933d6e9e7e809791e41ce7f2326f810226d1c386d752e247fe50",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797692395672,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 14984,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692395741,
+      "elapsed_ms": 48,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 14984,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692397317,
+      "elapsed_ms": 1625,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 14984,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692397353,
+      "elapsed_ms": 1660,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 14984,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692398820,
+      "elapsed_ms": 3127,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "3e9ba09125456821f7887a4f066cbc9b05da2de2cb7a7d0dfbe3ab855648ea92",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692403284,
+      "elapsed_ms": 7594,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "node": "1ba4eabf7499a6c0522d03c565eb811816ba133028b81c16a8d65719c4062547",
+      "pid": 14984,
+      "position": 2,
+      "seq": 6,
+      "source": "model",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 270,
+        "input_tokens": 264,
+        "known_input": 264,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692404534,
+      "elapsed_ms": 8844,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 7,
+      "sha256": "8dd414259a7c2a5d4067bd3179f24a295624eab2c47d582262e8530a3443d96d",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 270,
+        "input_tokens": 264,
+        "known_input": 264,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692404579,
+      "elapsed_ms": 8886,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 270,
+        "input_tokens": 264,
+        "known_input": 264,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692409125,
+      "elapsed_ms": 13432,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 14984,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 270,
+        "input_tokens": 264,
+        "known_input": 264,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692409189,
+      "elapsed_ms": 13496,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 270,
+        "input_tokens": 264,
+        "known_input": 264,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692411453,
+      "elapsed_ms": 15760,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "test_failed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 270,
+        "input_tokens": 264,
+        "known_input": 264,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692411527,
+      "elapsed_ms": 15834,
+      "event": "regression_failed",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "seq": 12,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 270,
+        "input_tokens": 264,
+        "known_input": 264,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "ad3d2bbd9903e4cc03d88c558f649fd8ea5b3d2fbf8b874703392e3fc954d64f",
+      "at_ms": 1797692407120,
+      "receipt": {
+        "hashes": {
+          "Special.java": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f",
+          "SpecialRegression.java": "b4a4c571a3a36b6060341a437e4e1ec8c2762793614dfcb45cf7d22aafa86991",
+          "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Special example 0: expected false, got true\n\tat SpecialTest.main(SpecialTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Special example 0: expected false, got true\n\tat SpecialRegression.main(SpecialRegression.java:4)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "judge",
+      "binding": "ed49f732912a60f0cc6ddbbbff9c26ad8fca79f3858bb40e43a98f3b3ae38ec3",
+      "at_ms": 1797692409252,
+      "receipt": {
+        "hashes": {
+          "Special.java": "8dd414259a7c2a5d4067bd3179f24a295624eab2c47d582262e8530a3443d96d",
+          "SpecialRegression.java": "b4a4c571a3a36b6060341a437e4e1ec8c2762793614dfcb45cf7d22aafa86991",
+          "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Special example 1: expected true, got false\n\tat SpecialRegression.main(SpecialRegression.java:6)",
+            "passed": false
+          }
+        }
+      }
+    }
+  ]
+}

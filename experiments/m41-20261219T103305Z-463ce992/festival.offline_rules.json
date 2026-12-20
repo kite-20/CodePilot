@@ -1,0 +1,9 @@
+{
+  "fixture": "festival",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "数组长度与偏移",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

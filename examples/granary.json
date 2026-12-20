@@ -1,0 +1,23 @@
+{
+  "mode": "isolated_original",
+  "fixture": "granary",
+  "model_called": false,
+  "source_hashes": {
+    "GranaryTest.java": "db5e8489f7607c2239c0bb16551a217ed1c4a86886d7523b71873f40be37a94e",
+    "Granary.java": "2b656bfc7763fed7070f541a349ecfdb6778c49e4eef33c79c50eb831d5ed5db",
+    "Settlement.java": "ab07de0be2eece395217e09756b3a06463b8e3e823bca1ffc8287b482fbc7929",
+    "Weighing.java": "07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Granary case 0: expected 14, got 35\n\tat GranaryTest.main(GranaryTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

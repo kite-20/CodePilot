@@ -1,0 +1,6 @@
+{
+  "file": "Special.java",
+  "before": "day >= 2 || day <= 5 || day == 12",
+  "reference": "day >= 2 && day <= 5 || day == 12",
+  "mutant": "(day >= 2 || day <= 5) && day == 12"
+}

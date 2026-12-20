@@ -1,0 +1,7 @@
+{
+  "fixture": "locker",
+  "arm": "D",
+  "state": "unsupported",
+  "accepted": false,
+  "reason": "unsupported"
+}

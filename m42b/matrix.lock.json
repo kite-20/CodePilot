@@ -1,0 +1,22 @@
+{
+  "version": {
+    "files": {
+      "protocol.json": "181e7e4376b4d790cb634be9a9ffaaa4c1d2f984917d6b57e9f1ee3c40cae83b",
+      "batch.py": "0614c9da2247c9dff7e43aade0aa3ea2fe23b427430821d248216951e414b822",
+      "packing.py": "f02bd330f3387ac0007302c5c9ff9680ea34a6ff9c11868b8744a84db8bf6a3e",
+      "engine.py": "d73cc3f498acba5202618f3bd805311012c526151bcce65ac1ef4d4c5e07bebb",
+      "Nodes.java": "5fe245648847afacba2c081a5a769495883d481925a0b192ebe7d61f5e6e7771",
+      "editor.py": "1c29e38b31e9f172aba47770db77cc09003533896c139f77a88d4411466efc45",
+      "scope.json": "20b4fc5ff70ad1a0cfe26a4efb24025b632bd2b9f3567f2751f0d23411ab1ca8"
+    },
+    "v2": "b42bbf888809e5a834996b8e0952784601979d170878a70fdb92f852da7d9b5e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 256,
+      "num_ctx": 2048
+    }
+  },
+  "utc": "2026-12-19T12:32:57.120612+00:00"
+}

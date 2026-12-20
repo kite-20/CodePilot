@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Lift case 0: expected 2, got 1\n\tat LiftTest.main(LiftTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Lift case 1: expected 1, got 0\n\tat LiftRegression.main(LiftRegression.java:11)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "LiftTest.java": "db82c98f1a4b3b54eb45432f40cc1d8aeae41615869408599eef26911d9f8ff6",
+      "Lift.java": "d0091c783c5d8fed698d2cfd22142797e363cb16a5a8bffef8612bba77f0c960",
+      "LiftRegression.java": "3163a8343f1a4c2a795d9043107d142dd0e1a270629c59c6f862506fde0a3600"
+    },
+    "elapsed_ms": 1734
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "LiftTest.java": "db82c98f1a4b3b54eb45432f40cc1d8aeae41615869408599eef26911d9f8ff6",
+      "Lift.java": "222b31cc9ed926933c6031c59ed4b4dc70e1d7415bf961dca6fac4d0b9a220c7",
+      "LiftRegression.java": "3163a8343f1a4c2a795d9043107d142dd0e1a270629c59c6f862506fde0a3600"
+    },
+    "elapsed_ms": 1813
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Lift case 4: expected 268435456, got -268435455\n\tat LiftRegression.main(LiftRegression.java:23)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "LiftTest.java": "db82c98f1a4b3b54eb45432f40cc1d8aeae41615869408599eef26911d9f8ff6",
+      "Lift.java": "acdcb032c2484de74e41a81a4f6217b35428a779a8ee96c3ca3825bc7fa71376",
+      "LiftRegression.java": "3163a8343f1a4c2a795d9043107d142dd0e1a270629c59c6f862506fde0a3600"
+    },
+    "elapsed_ms": 1844
+  }
+}

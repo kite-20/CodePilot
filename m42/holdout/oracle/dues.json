@@ -1,0 +1,8 @@
+{
+  "file": "Accounts.java",
+  "method": "Accounts.net(int,int,boolean)",
+  "before": "Benefit.half(annual + event)",
+  "reference": "Benefit.half(annual) + event",
+  "mutant": "Benefit.half(annual) + 10",
+  "alternative": "先决定年费应收额，再统一加活动费。"
+}

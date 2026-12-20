@@ -1,0 +1,1364 @@
+{
+  "accepted": true,
+  "accepted_attempt": 3,
+  "arm": "D",
+  "attempts": [
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 5687,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "cases": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "args": {
+                    "items": {
+                      "type": "integer"
+                    },
+                    "maxItems": 1,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "expected": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "args",
+                  "expected"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "cases"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 150,
+        "output_tokens": 41,
+        "prompt": "独立测试设计。严格按公开业务规则，尽量给出 3 个不同的边界或反例，覆盖真和假以及条件冲突。只交 JSON 数据，不写代码。cases 每项包含 args 数组（按形参顺序）和 expected 预期结果。不确定可交空数组。\n{\"业务\":\"咖啡烘焙进度按整数百分比 0 到 100 上报。只在 60 至 85（包含两端）的观察段或恰好完工 100 时取样，未启动时不取样。\",\"输入\":\"percent: integer 0..100\",\"返回\":\"boolean\"}",
+        "prompt_sha256": "b8f7ea104927c684b8ffabfd32e338445b3c0311030599875e979fd73f7c6bae",
+        "received": true,
+        "response": "{\"cases\": [{\"args\": [20], \"expected\": false}, {\"args\": [65], \"expected\": true}, {\"args\": [89], \"expected\": true}]}",
+        "role": "counter",
+        "total_ns": 5681566000,
+        "wire_sha256": "6aef44aaecb93cb573fc6afe1a87cbc0a053e062dcdb58b077d82901efddbf2a"
+      },
+      "data": {
+        "rejected": [
+          "wrong expected"
+        ],
+        "verified": [
+          {
+            "args": [
+              20
+            ],
+            "expected": false
+          },
+          {
+            "args": [
+              65
+            ],
+            "expected": true
+          }
+        ]
+      },
+      "ids": [
+        "e3c53951df26272616b09b00eeec9a03a6f3dd9921131d94c38875e85705ab10",
+        "94dc5dd81a6e8c58cf140e2bd0e198044dc94a09a8e4112c635706e9dbfb67ab"
+      ],
+      "number": 1,
+      "request_digest": "6aef44aaecb93cb573fc6afe1a87cbc0a053e062dcdb58b077d82901efddbf2a",
+      "role": "counter",
+      "selection": {
+        "bytes": 900,
+        "ids": [
+          "e3c53951df26272616b09b00eeec9a03a6f3dd9921131d94c38875e85705ab10",
+          "94dc5dd81a6e8c58cf140e2bd0e198044dc94a09a8e4112c635706e9dbfb67ab"
+        ],
+        "included": [
+          "Roast.sample(int)"
+        ],
+        "preflight": "53059a70f18a62f6b73f61e37b9969064d94b5ddf38ee32181c6bb2a5ced8ba1"
+      },
+      "source": "isolated"
+    },
+    {
+      "base": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 5625,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1,
+                2
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 305,
+        "output_tokens": 6,
+        "prompt": "修复 Java。位置按1起编号：[文件,行,偏移,原文]。候选：[choice,位置编号,替换文本]。只选一项，返回 JSON，0 放弃。\n{\"业务\":\"咖啡烘焙进度按整数百分比 0 到 100 上报。只在 60 至 85（包含两端）的观察段或恰好完工 100 时取样，未启动时不取样。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Roast(50) expected false, got true\",\"静态调用\":[\"Roast.sample(50)\"],\"源码\":{\"Roast.sample(int)\":\"    static boolean sample(int percent) {\\n        if (percent == 0) return false;\\n        return percent >= 60 || percent <= 85 || percent == 100;\\n    }\"},\"位置\":[[\"Roast.java\",4,116,\"percent >= 60 || percent <= 85\"],[\"Roast.java\",4,116,\"percent >= 60 || percent <= 85 || percent == 100\"]],\"候选\":[[1,1,\"percent >= 60 && percent <= 85\"],[2,2,\"(percent >= 60 || percent <= 85) && percent == 100\"]]}",
+        "prompt_sha256": "b069a46603b2b0bd84c7f0f5c76e869a380e72e4c7286090c3b065d67b0eddd0",
+        "received": true,
+        "response": "{\"choice\":2}",
+        "role": "proposal",
+        "total_ns": 5619053400,
+        "wire_sha256": "53059a70f18a62f6b73f61e37b9969064d94b5ddf38ee32181c6bb2a5ced8ba1"
+      },
+      "canonical_choice": 2,
+      "choice": 2,
+      "diff": "--- a/fixtures/roast/Roast.java\n+++ b/fixtures/roast/Roast.java\n@@ -1,6 +1,6 @@\n final class Roast {\n     static boolean sample(int percent) {\n         if (percent == 0) return false;\n-        return percent >= 60 || percent <= 85 || percent == 100;\n+        return (percent >= 60 || percent <= 85) && percent == 100;\n     }\n }\n",
+      "edit": "(percent >= 60 || percent <= 85) && percent == 100",
+      "excluded": [
+        "94dc5dd81a6e8c58cf140e2bd0e198044dc94a09a8e4112c635706e9dbfb67ab"
+      ],
+      "failure": "verified_counterexample",
+      "file": "Roast.java",
+      "ids": [
+        "e3c53951df26272616b09b00eeec9a03a6f3dd9921131d94c38875e85705ab10",
+        "94dc5dd81a6e8c58cf140e2bd0e198044dc94a09a8e4112c635706e9dbfb67ab"
+      ],
+      "node_id": "94dc5dd81a6e8c58cf140e2bd0e198044dc94a09a8e4112c635706e9dbfb67ab",
+      "number": 2,
+      "probe": {
+        "mismatches": [
+          {
+            "actual": "false",
+            "args": [
+              65
+            ],
+            "expected": true
+          }
+        ],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\nfalse"
+          }
+        }
+      },
+      "proposal_sha256": "9538c075e47b680fae023c200689c37091bb1a11c03e06ee4ceb7c9d3e04d652",
+      "raw": "{\"choice\":2}",
+      "request_digest": "53059a70f18a62f6b73f61e37b9969064d94b5ddf38ee32181c6bb2a5ced8ba1",
+      "role": "proposal",
+      "selection": {
+        "bytes": 900,
+        "ids": [
+          "e3c53951df26272616b09b00eeec9a03a6f3dd9921131d94c38875e85705ab10",
+          "94dc5dd81a6e8c58cf140e2bd0e198044dc94a09a8e4112c635706e9dbfb67ab"
+        ],
+        "included": [
+          "Roast.sample(int)"
+        ]
+      },
+      "source": "model",
+      "updated": "5e3aeb100a35bdfa3b246c017ff9f5f7f7c240b6992e6a420741e3d5ec2bd398",
+      "verification": {
+        "hashes": {
+          "Roast.java": "5e3aeb100a35bdfa3b246c017ff9f5f7f7c240b6992e6a420741e3d5ec2bd398",
+          "RoastRegression.java": "c93b91278d02e91cc56fa31ad399dc45f62173dcad10711ab0173b7d706fdb0f",
+          "RoastTest.java": "486c82a4d6705accdacd84e67b746a43a927cdb9da1adb5020f83812f1de570f"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: progress 60\n\tat RoastRegression.main(RoastRegression.java:5)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "base": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+      "canonical_choice": 1,
+      "choice": 1,
+      "diff": "--- a/fixtures/roast/Roast.java\n+++ b/fixtures/roast/Roast.java\n@@ -1,6 +1,6 @@\n final class Roast {\n     static boolean sample(int percent) {\n         if (percent == 0) return false;\n-        return percent >= 60 || percent <= 85 || percent == 100;\n+        return percent >= 60 && percent <= 85 || percent == 100;\n     }\n }\n",
+      "edit": "percent >= 60 && percent <= 85",
+      "file": "Roast.java",
+      "ids": [
+        "e3c53951df26272616b09b00eeec9a03a6f3dd9921131d94c38875e85705ab10"
+      ],
+      "node_id": "e3c53951df26272616b09b00eeec9a03a6f3dd9921131d94c38875e85705ab10",
+      "number": 3,
+      "probe": {
+        "mismatches": [],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\ntrue"
+          }
+        }
+      },
+      "proposal_sha256": "2487ae5131375b3adb65bcf401058e7e37c3f684775772bd5e09f3676adbacf2",
+      "raw": "{\"choice\":1}",
+      "request_digest": null,
+      "role": "proposal",
+      "selection": {},
+      "source": "singleton_rule",
+      "updated": "b685665d85ccec4a1c981e199f6131d73d0e0259efd9ea0d08d80fd125fc0903",
+      "verification": {
+        "hashes": {
+          "Roast.java": "b685665d85ccec4a1c981e199f6131d73d0e0259efd9ea0d08d80fd125fc0903",
+          "RoastRegression.java": "c93b91278d02e91cc56fa31ad399dc45f62173dcad10711ab0173b7d706fdb0f",
+          "RoastTest.java": "486c82a4d6705accdacd84e67b746a43a927cdb9da1adb5020f83812f1de570f"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Roast.java": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+      "RoastRegression.java": "c93b91278d02e91cc56fa31ad399dc45f62173dcad10711ab0173b7d706fdb0f",
+      "RoastTest.java": "486c82a4d6705accdacd84e67b746a43a927cdb9da1adb5020f83812f1de570f"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Roast(50) expected false, got true\n\tat RoastTest.main(RoastTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: progress 1\n\tat RoastRegression.main(RoastRegression.java:5)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797692596341,
+  "display": [
+    {
+      "after": "percent >= 60 && percent <= 85",
+      "base": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+      "before": "percent >= 60 || percent <= 85",
+      "end": 146,
+      "file": "Roast.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 4,
+      "method": "Roast.sample(int)",
+      "node_id": "e3c53951df26272616b09b00eeec9a03a6f3dd9921131d94c38875e85705ab10",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "percent:int@46",
+      "start": 116,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(percent >= 60 || percent <= 85) && percent == 100",
+      "base": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+      "before": "percent >= 60 || percent <= 85 || percent == 100",
+      "end": 164,
+      "file": "Roast.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 4,
+      "method": "Roast.sample(int)",
+      "node_id": "94dc5dd81a6e8c58cf140e2bd0e198044dc94a09a8e4112c635706e9dbfb67ab",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "percent:int@46",
+      "start": 116,
+      "type": "BOOLEAN"
+    }
+  ],
+  "elapsed_ms": 30065,
+  "experiment_key": "6c2d3e584c7ae9d8ecc520149c3db14d77f149033088043c9a5adee09eda199f",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Roast(50) expected false, got true\n\tat RoastTest.main(RoastTest.java:4)",
+  "feedback": "公开规格反例：{\"actual\":\"false\",\"args\":[65],\"expected\":true}",
+  "fixture": "roast",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/roast/Roast.java",
+        "method": "Roast.sample(int)",
+        "operations": [
+          [
+            3,
+            "EQUAL_TO"
+          ],
+          [
+            4,
+            "CONDITIONAL_OR"
+          ],
+          [
+            4,
+            "CONDITIONAL_OR"
+          ],
+          [
+            4,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            4,
+            "LESS_THAN_EQUAL"
+          ],
+          [
+            4,
+            "EQUAL_TO"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "percent": "50"
+                },
+                "callee": "Roast.sample(int)",
+                "caller": "RoastTest.main(java.lang.String[])",
+                "expression": "Roast.sample(50)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "percent": "50"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 21.75,
+        "shared_numbers": [
+          "100",
+          "60",
+          "85"
+        ],
+        "source": "return percent >= 60 || percent <= 85 || percent == 100;",
+        "start_line": 2,
+        "trace": [
+          "RoastTest.main(java.lang.String[]):3 → Roast.sample(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "percent": "50"
+        },
+        "callee": "Roast.sample(int)",
+        "caller": "RoastTest.main(java.lang.String[])",
+        "expression": "Roast.sample(50)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1344,
+    "fixture": "roast",
+    "frames": {
+      "RoastTest.main(java.lang.String[])": 4
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/roast/Roast.java",
+        "method": "Roast.sample(int)",
+        "operations": [
+          [
+            3,
+            "EQUAL_TO"
+          ],
+          [
+            4,
+            "CONDITIONAL_OR"
+          ],
+          [
+            4,
+            "CONDITIONAL_OR"
+          ],
+          [
+            4,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            4,
+            "LESS_THAN_EQUAL"
+          ],
+          [
+            4,
+            "EQUAL_TO"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "percent": "50"
+                },
+                "callee": "Roast.sample(int)",
+                "caller": "RoastTest.main(java.lang.String[])",
+                "expression": "Roast.sample(50)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "percent": "50"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 21.75,
+        "shared_numbers": [
+          "100",
+          "60",
+          "85"
+        ],
+        "source": "return percent >= 60 || percent <= 85 || percent == 100;",
+        "start_line": 2,
+        "trace": [
+          "RoastTest.main(java.lang.String[]):3 → Roast.sample(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Roast.java": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+      "RoastTest.java": "486c82a4d6705accdacd84e67b746a43a927cdb9da1adb5020f83812f1de570f"
+    }
+  },
+  "menu": [
+    {
+      "after": "percent >= 60 && percent <= 85",
+      "base": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+      "before": "percent >= 60 || percent <= 85",
+      "end": 146,
+      "file": "Roast.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 4,
+      "method": "Roast.sample(int)",
+      "node_id": "e3c53951df26272616b09b00eeec9a03a6f3dd9921131d94c38875e85705ab10",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "percent:int@46",
+      "start": 116,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(percent >= 60 || percent <= 85) && percent == 100",
+      "base": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+      "before": "percent >= 60 || percent <= 85 || percent == 100",
+      "end": 164,
+      "file": "Roast.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 4,
+      "method": "Roast.sample(int)",
+      "node_id": "94dc5dd81a6e8c58cf140e2bd0e198044dc94a09a8e4112c635706e9dbfb67ab",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "percent:int@46",
+      "start": 116,
+      "type": "BOOLEAN"
+    }
+  ],
+  "node_ids": [
+    "e3c53951df26272616b09b00eeec9a03a6f3dd9921131d94c38875e85705ab10",
+    "94dc5dd81a6e8c58cf140e2bd0e198044dc94a09a8e4112c635706e9dbfb67ab"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "咖啡烘焙进度按整数百分比 0 到 100 上报。只在 60 至 85（包含两端）的观察段或恰好完工 100 时取样，未启动时不取样。",
+  "provider": "qwen2:1.5b",
+  "reason": "both_suites_passed",
+  "rev": 24,
+  "rotation": 0,
+  "samples": {
+    "rejected": [
+      "wrong expected"
+    ],
+    "verified": [
+      {
+        "args": [
+          20
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          65
+        ],
+        "expected": true
+      }
+    ]
+  },
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797692596364,
+  "state": "SUCCEEDED",
+  "strategy": "c3727de1e4a4172ed91a230974aed625fdbd275866d2683296934ba252cd93cd",
+  "task_id": "a44bed621e364a9792a4f5b0d0707493",
+  "updated_ms": 1797692626429,
+  "usage": {
+    "attempts": 3,
+    "calls": 2,
+    "charged_tokens": 502,
+    "input_tokens": 455,
+    "known_input": 455,
+    "known_output": 47,
+    "output_tokens": 47,
+    "unknown_calls": 0,
+    "verifications": 2
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/roast.json": "17ee4c5c5c84dd71afab371894889e3041bca51e3b2a8ad7fa5aca758d451077",
+      "fixtures/roast/README.md": "eea8ae716c6e349a991595d3d578d8f7c52e21714959a8cc47e59cb3650a0c00",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Roast.java": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+      "RoastRegression.java": "c93b91278d02e91cc56fa31ad399dc45f62173dcad10711ab0173b7d706fdb0f",
+      "RoastTest.java": "486c82a4d6705accdacd84e67b746a43a927cdb9da1adb5020f83812f1de570f"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "8b7fb32193b56a53bf960a49485e2b78468f3027e3699b3a54a508697b5cfbe4",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797692596341,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 14984,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692596412,
+      "elapsed_ms": 48,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 14984,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692597791,
+      "elapsed_ms": 1427,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 14984,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692597843,
+      "elapsed_ms": 1479,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 14984,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692599213,
+      "elapsed_ms": 2849,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "b8f7ea104927c684b8ffabfd32e338445b3c0311030599875e979fd73f7c6bae",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692604915,
+      "elapsed_ms": 8551,
+      "event": "counter_saved",
+      "from": "CALLING",
+      "pid": 14984,
+      "seq": 6,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 191,
+        "input_tokens": 150,
+        "known_input": 150,
+        "known_output": 41,
+        "output_tokens": 41,
+        "unknown_calls": 0,
+        "verifications": 0
+      },
+      "valid": 2
+    },
+    {
+      "at_ms": 1797692604962,
+      "elapsed_ms": 8598,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 14984,
+      "seq": 7,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 191,
+        "input_tokens": 150,
+        "known_input": 150,
+        "known_output": 41,
+        "output_tokens": 41,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692605006,
+      "elapsed_ms": 8642,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 14984,
+      "seq": 8,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 191,
+        "input_tokens": 150,
+        "known_input": 150,
+        "known_output": 41,
+        "output_tokens": 41,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692605097,
+      "elapsed_ms": 8735,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "b069a46603b2b0bd84c7f0f5c76e869a380e72e4c7286090c3b065d67b0eddd0",
+      "seq": 9,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2495,
+        "input_tokens": null,
+        "known_input": 150,
+        "known_output": 41,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692610734,
+      "elapsed_ms": 14370,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "node": "94dc5dd81a6e8c58cf140e2bd0e198044dc94a09a8e4112c635706e9dbfb67ab",
+      "pid": 14984,
+      "position": 2,
+      "seq": 10,
+      "source": "model",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692612039,
+      "elapsed_ms": 15675,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 11,
+      "sha256": "5e3aeb100a35bdfa3b246c017ff9f5f7f7c240b6992e6a420741e3d5ec2bd398",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692612074,
+      "elapsed_ms": 15710,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 12,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692616636,
+      "elapsed_ms": 20272,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 14984,
+      "seq": 13,
+      "to": "READY",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692616712,
+      "elapsed_ms": 20348,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 14,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692620813,
+      "elapsed_ms": 24449,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "test_failed",
+      "seq": 15,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692620883,
+      "elapsed_ms": 24519,
+      "event": "verified_counterexample",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "public_feedback": "公开规格反例：{\"actual\":\"false\",\"args\":[65],\"expected\":true}",
+      "seq": 16,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692620963,
+      "elapsed_ms": 24599,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 14984,
+      "seq": 17,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692621032,
+      "elapsed_ms": 24668,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 14984,
+      "seq": 18,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 3,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692621088,
+      "elapsed_ms": 24724,
+      "event": "proposal_saved",
+      "from": "PROPOSING",
+      "node": "e3c53951df26272616b09b00eeec9a03a6f3dd9921131d94c38875e85705ab10",
+      "pid": 14984,
+      "position": 1,
+      "seq": 19,
+      "source": "singleton_rule",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 3,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692622472,
+      "elapsed_ms": 26110,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 20,
+      "sha256": "b685665d85ccec4a1c981e199f6131d73d0e0259efd9ea0d08d80fd125fc0903",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 3,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692622513,
+      "elapsed_ms": 26149,
+      "event": "baseline_reused",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 21,
+      "to": "READY",
+      "usage": {
+        "attempts": 3,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692622548,
+      "elapsed_ms": 26184,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 22,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 3,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797692626296,
+      "elapsed_ms": 29932,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "passed",
+      "seq": 23,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 3,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797692626429,
+      "elapsed_ms": 30065,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "seq": 24,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 3,
+        "calls": 2,
+        "charged_tokens": 502,
+        "input_tokens": 455,
+        "known_input": 455,
+        "known_output": 47,
+        "output_tokens": 47,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "9a35a1318efa8cb1179af2d4d565e39fc9ca97d63d789ba427eb74ca9df8e260",
+      "at_ms": 1797692614572,
+      "receipt": {
+        "hashes": {
+          "Roast.java": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901",
+          "RoastRegression.java": "c93b91278d02e91cc56fa31ad399dc45f62173dcad10711ab0173b7d706fdb0f",
+          "RoastTest.java": "486c82a4d6705accdacd84e67b746a43a927cdb9da1adb5020f83812f1de570f"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Roast(50) expected false, got true\n\tat RoastTest.main(RoastTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: progress 1\n\tat RoastRegression.main(RoastRegression.java:5)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "probe",
+      "binding": "3cc42ad4d14e52e1f76fbbe9c28e77000ca77cfae684def9d392bbfcf675fc59",
+      "at_ms": 1797692616783,
+      "receipt": {
+        "mismatches": [
+          {
+            "actual": "false",
+            "args": [
+              65
+            ],
+            "expected": true
+          }
+        ],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\nfalse"
+          }
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "kind": "judge",
+      "binding": "0bad52ba3a7dbdaf8ed4c75aee9e52c69efeea90d8a4f84d23d0677294b1c60a",
+      "at_ms": 1797692618682,
+      "receipt": {
+        "hashes": {
+          "Roast.java": "5e3aeb100a35bdfa3b246c017ff9f5f7f7c240b6992e6a420741e3d5ec2bd398",
+          "RoastRegression.java": "c93b91278d02e91cc56fa31ad399dc45f62173dcad10711ab0173b7d706fdb0f",
+          "RoastTest.java": "486c82a4d6705accdacd84e67b746a43a927cdb9da1adb5020f83812f1de570f"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: progress 60\n\tat RoastRegression.main(RoastRegression.java:5)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "kind": "probe",
+      "binding": "2b93b29c75d48bf2b6b62e708f3e0bd666df8b9c13bd91ed638031bc2b87b204",
+      "at_ms": 1797692622591,
+      "receipt": {
+        "mismatches": [],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\ntrue"
+          }
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "kind": "judge",
+      "binding": "bdfd3aab835957a14ab8f2bdbed1e63b633948362df87644e0b793c3f7f141cf",
+      "at_ms": 1797692624364,
+      "receipt": {
+        "hashes": {
+          "Roast.java": "b685665d85ccec4a1c981e199f6131d73d0e0259efd9ea0d08d80fd125fc0903",
+          "RoastRegression.java": "c93b91278d02e91cc56fa31ad399dc45f62173dcad10711ab0173b7d706fdb0f",
+          "RoastTest.java": "486c82a4d6705accdacd84e67b746a43a927cdb9da1adb5020f83812f1de570f"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ]
+}

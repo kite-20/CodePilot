@@ -1,0 +1,997 @@
+{
+  "accepted": false,
+  "arm": "F",
+  "attempts": [
+    {
+      "base": "0385914b01e7bc8570481be1fe80a5c14e773b50e0472c86cf3874fbbfb1fb3f",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 8734,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (days (>|<|>=|<=) [0-9]+);$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 307,
+        "load_ns": 40835300,
+        "output_tokens": 84,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"借阅剩余天数为整数。过期后不可续期；到期前最多 3 天（含到期日）允许在线续期，过早申请不受理。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Renewal case 0: expected true, got false\\n\\tat RenewalTest.main(RenewalTest.java:7)\\n公开调用（静态，非运行值）:L5 Renewal.allowed(3) {'days': '3'}\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean allowed(int days) {\\n        if (days < 0) return false;\\n        return days < 3;\\n    }\", \"原行\": \"return days < 3;\"}]}",
+        "prompt_sha256": "536707db3fc4b6d83e7f8075abb8110c2437d651a804dd0930acf9fa906499c1",
+        "proposal": {
+          "after": "return days >= 3;",
+          "cause": "过期后不可续期；到期前最多 3 天（含到期日）允许在线续期，过早申请不受理。",
+          "plan": "修改 return 行为：if (days < 0) return false; else if (days >= 3) return true;",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"过期后不可续期；到期前最多 3 天（含到期日）允许在线续期，过早申请不受理。\", \"plan\": \"修改 return 行为：if (days < 0) return false; else if (days >= 3) return true;\", \"after\": \"return days >= 3;\"}",
+        "total_ns": 8722883800
+      },
+      "diff": "--- a/fixtures/archive/Renewal.java\n+++ b/fixtures/archive/Renewal.java\n@@ -1,6 +1,6 @@\n final class Renewal {\n     static boolean allowed(int days) {\n         if (days < 0) return false;\n-        return days < 3;\n+        return days >= 3;\n     }\n }\n",
+      "failure": "regression_failed",
+      "file": "Renewal.java",
+      "number": 1,
+      "proposal_sha256": "1b9a781925b06f7c4d284d27a5b1da0de06a81197842a1518d698d39b1313dbe",
+      "raw": "{\"file\": \"Renewal.java\", \"line\": 4, \"base\": \"0385914b01e7bc8570481be1fe80a5c14e773b50e0472c86cf3874fbbfb1fb3f\", \"before\": \"return days < 3;\", \"after\": \"return days >= 3;\", \"plan\": \"修改 return 行为：if (days < 0) return false; else if (days >= 3) return true;\"}",
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L5 Renewal.allowed(3) {'days': '3'}"
+        ],
+        "bytes": 1087,
+        "chain": [],
+        "headroom": 705,
+        "mandatory_bytes": 1010,
+        "omitted": [],
+        "prompt_sha256": "536707db3fc4b6d83e7f8075abb8110c2437d651a804dd0930acf9fa906499c1",
+        "read_only": [],
+        "reserve": 240,
+        "targets": [
+          {
+            "method": "Renewal.allowed(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1087
+      },
+      "updated": "fab45bf23b3d5bac35bdac65c8e9a6db7efcec9872ac4cb6378cd0d66b5ea153",
+      "verification": {
+        "hashes": {
+          "Renewal.java": "fab45bf23b3d5bac35bdac65c8e9a6db7efcec9872ac4cb6378cd0d66b5ea153",
+          "RenewalRegression.java": "75ce2266bb7af0f7446631af21902cb4cace8c195fbce7936382f83ab8217eeb",
+          "RenewalTest.java": "4d12eab63b30b3d851c2d249068ee49cfeac0492125236f3e21adc3e2e67d97c"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 1: expected true, got false\n\tat RenewalRegression.main(RenewalRegression.java:11)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "base": "0385914b01e7bc8570481be1fe80a5c14e773b50e0472c86cf3874fbbfb1fb3f",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 4328,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (days (>|<|>=|<=) [0-9]+);$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 319,
+        "load_ns": 39998500,
+        "output_tokens": 73,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"借阅剩余天数为整数。过期后不可续期；到期前最多 3 天（含到期日）允许在线续期，过早申请不受理。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Renewal case 0: expected true, got false\\n\\tat RenewalTest.main(RenewalTest.java:7)\\n公开调用（静态，非运行值）:L5 Renewal.allowed(3) {'days': '3'}\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean allowed(int days) {\\n        if (days < 0) return false;\\n        return days < 3;\\n    }\", \"原行\": \"return days < 3;\"}], \"上次提案\": \"return days >= 3;\"}",
+        "prompt_sha256": "9f849f841e1e09f08d30bbbcb158a6af46870673ce6b3ecc603b4d8533bda561",
+        "proposal": {
+          "after": "return days < 0;",
+          "cause": "过期后不可续期；到期前最多 3 天（含到期日）允许在线续期，过早申请不受理。",
+          "plan": "修改 return 行为：days < 0 或 days >= 3",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"过期后不可续期；到期前最多 3 天（含到期日）允许在线续期，过早申请不受理。\", \"plan\": \"修改 return 行为：days < 0 或 days >= 3\", \"after\": \"return days < 0;\"}",
+        "total_ns": 4298033100
+      },
+      "diff": "--- a/fixtures/archive/Renewal.java\n+++ b/fixtures/archive/Renewal.java\n@@ -1,6 +1,6 @@\n final class Renewal {\n     static boolean allowed(int days) {\n         if (days < 0) return false;\n-        return days < 3;\n+        return days < 0;\n     }\n }\n",
+      "failure": "public_failed",
+      "file": "Renewal.java",
+      "number": 2,
+      "proposal_sha256": "dd99d5b5879fb56385b1d0c24b08b751097f3b5bf9d10f882515f8e57bf35dac",
+      "raw": "{\"file\": \"Renewal.java\", \"line\": 4, \"base\": \"0385914b01e7bc8570481be1fe80a5c14e773b50e0472c86cf3874fbbfb1fb3f\", \"before\": \"return days < 3;\", \"after\": \"return days < 0;\", \"plan\": \"修改 return 行为：days < 0 或 days >= 3\"}",
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L5 Renewal.allowed(3) {'days': '3'}"
+        ],
+        "bytes": 1124,
+        "chain": [],
+        "headroom": 668,
+        "mandatory_bytes": 1047,
+        "omitted": [],
+        "prompt_sha256": "9f849f841e1e09f08d30bbbcb158a6af46870673ce6b3ecc603b4d8533bda561",
+        "read_only": [],
+        "reserve": 0,
+        "targets": [
+          {
+            "method": "Renewal.allowed(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1124
+      },
+      "updated": "30533408924f0e074d1c21fb155636756b129c98dddb184697d616657cff9e64",
+      "verification": {
+        "hashes": {
+          "Renewal.java": "30533408924f0e074d1c21fb155636756b129c98dddb184697d616657cff9e64",
+          "RenewalRegression.java": "75ce2266bb7af0f7446631af21902cb4cace8c195fbce7936382f83ab8217eeb",
+          "RenewalTest.java": "4d12eab63b30b3d851c2d249068ee49cfeac0492125236f3e21adc3e2e67d97c"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 0: expected true, got false\n\tat RenewalTest.main(RenewalTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 1: expected true, got false\n\tat RenewalRegression.main(RenewalRegression.java:11)",
+            "passed": false
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Renewal.java": "0385914b01e7bc8570481be1fe80a5c14e773b50e0472c86cf3874fbbfb1fb3f",
+      "RenewalRegression.java": "75ce2266bb7af0f7446631af21902cb4cace8c195fbce7936382f83ab8217eeb",
+      "RenewalTest.java": "4d12eab63b30b3d851c2d249068ee49cfeac0492125236f3e21adc3e2e67d97c"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 0: expected true, got false\n\tat RenewalTest.main(RenewalTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 3: expected true, got false\n\tat RenewalRegression.main(RenewalRegression.java:19)",
+        "passed": false
+      }
+    }
+  },
+  "budget": "attempts",
+  "created_ms": 1797683980176,
+  "elapsed_ms": 25019,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 0: expected true, got false\n\tat RenewalTest.main(RenewalTest.java:7)",
+  "feedback": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 0: expected true, got false",
+  "fixture": "archive",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/archive/Renewal.java",
+        "method": "Renewal.allowed(int)",
+        "operations": [
+          [
+            3,
+            "LESS_THAN"
+          ],
+          [
+            4,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "days": "3"
+                },
+                "callee": "Renewal.allowed(int)",
+                "caller": "RenewalTest.main(java.lang.String[])",
+                "expression": "Renewal.allowed(3)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "days": "3"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 21.75,
+        "shared_numbers": [
+          "3"
+        ],
+        "source": "return days < 3;",
+        "start_line": 2,
+        "trace": [
+          "RenewalTest.main(java.lang.String[]):5 → Renewal.allowed(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "days": "3"
+        },
+        "callee": "Renewal.allowed(int)",
+        "caller": "RenewalTest.main(java.lang.String[])",
+        "expression": "Renewal.allowed(3)",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1468,
+    "fixture": "archive",
+    "frames": {
+      "RenewalTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/archive/Renewal.java",
+        "method": "Renewal.allowed(int)",
+        "operations": [
+          [
+            3,
+            "LESS_THAN"
+          ],
+          [
+            4,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "days": "3"
+                },
+                "callee": "Renewal.allowed(int)",
+                "caller": "RenewalTest.main(java.lang.String[])",
+                "expression": "Renewal.allowed(3)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "days": "3"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 21.75,
+        "shared_numbers": [
+          "3"
+        ],
+        "source": "return days < 3;",
+        "start_line": 2,
+        "trace": [
+          "RenewalTest.main(java.lang.String[]):5 → Renewal.allowed(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Renewal.java": "0385914b01e7bc8570481be1fe80a5c14e773b50e0472c86cf3874fbbfb1fb3f",
+      "RenewalTest.java": "4d12eab63b30b3d851c2d249068ee49cfeac0492125236f3e21adc3e2e67d97c"
+    }
+  },
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "借阅剩余天数为整数。过期后不可续期；到期前最多 3 天（含到期日）允许在线续期，过早申请不受理。",
+  "provider": "qwen2:1.5b",
+  "reason": "budget_exhausted",
+  "rev": 22,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797683980195,
+  "state": "FAILED",
+  "strategy": "13259678af726bad1877be0fa3f6ede9f27fc13acbc745c5439922829b57ac92",
+  "task_id": "61515e3ec2904b3d9c8ea2b9aa7a83ae",
+  "updated_ms": 1797684005214,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 783,
+    "input_tokens": 626,
+    "known_input": 626,
+    "known_output": 157,
+    "output_tokens": 157,
+    "unknown_calls": 0,
+    "verifications": 2
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/archive.json": "1a6751f3fc8026e6030b87a12b81eb37cba149ef22bac57bcd08c75c616222be",
+      "fixtures/archive/README.md": "864955d2c1ff80e609ed953295a98cf1636f5fc6b95f324157a348ab09b7df92",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Renewal.java": "0385914b01e7bc8570481be1fe80a5c14e773b50e0472c86cf3874fbbfb1fb3f",
+      "RenewalRegression.java": "75ce2266bb7af0f7446631af21902cb4cace8c195fbce7936382f83ab8217eeb",
+      "RenewalTest.java": "4d12eab63b30b3d851c2d249068ee49cfeac0492125236f3e21adc3e2e67d97c"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "6692b867b000d81bae60faeb71937447b5af1761597c19ecfad9bc76e5b75d8f",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797683980176,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 26156,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683980211,
+      "elapsed_ms": 16,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 26156,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683981703,
+      "elapsed_ms": 1508,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 26156,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683981729,
+      "elapsed_ms": 1534,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 26156,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683981777,
+      "elapsed_ms": 1582,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 26156,
+      "prompt_sha256": "536707db3fc4b6d83e7f8075abb8110c2437d651a804dd0930acf9fa906499c1",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683990519,
+      "elapsed_ms": 10328,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 26156,
+      "seq": 6,
+      "sha256": "1b9a781925b06f7c4d284d27a5b1da0de06a81197842a1518d698d39b1313dbe",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 391,
+        "input_tokens": 307,
+        "known_input": 307,
+        "known_output": 84,
+        "output_tokens": 84,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683990544,
+      "elapsed_ms": 10349,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 26156,
+      "seq": 7,
+      "sha256": "fab45bf23b3d5bac35bdac65c8e9a6db7efcec9872ac4cb6378cd0d66b5ea153",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 391,
+        "input_tokens": 307,
+        "known_input": 307,
+        "known_output": 84,
+        "output_tokens": 84,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683990569,
+      "elapsed_ms": 10375,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 26156,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 391,
+        "input_tokens": 307,
+        "known_input": 307,
+        "known_output": 84,
+        "output_tokens": 84,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683995700,
+      "elapsed_ms": 15505,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 26156,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 391,
+        "input_tokens": 307,
+        "known_input": 307,
+        "known_output": 84,
+        "output_tokens": 84,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683995743,
+      "elapsed_ms": 15548,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 26156,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 391,
+        "input_tokens": 307,
+        "known_input": 307,
+        "known_output": 84,
+        "output_tokens": 84,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683997879,
+      "elapsed_ms": 17688,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 26156,
+      "result": "test_failed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 391,
+        "input_tokens": 307,
+        "known_input": 307,
+        "known_output": 84,
+        "output_tokens": 84,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683997927,
+      "elapsed_ms": 17735,
+      "event": "regression_failed",
+      "from": "VERIFIED",
+      "pid": 26156,
+      "public_feedback": "",
+      "seq": 12,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 391,
+        "input_tokens": 307,
+        "known_input": 307,
+        "known_output": 84,
+        "output_tokens": 84,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683997963,
+      "elapsed_ms": 17768,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 26156,
+      "seq": 13,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 391,
+        "input_tokens": 307,
+        "known_input": 307,
+        "known_output": 84,
+        "output_tokens": 84,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683998001,
+      "elapsed_ms": 17806,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 26156,
+      "seq": 14,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 391,
+        "input_tokens": 307,
+        "known_input": 307,
+        "known_output": 84,
+        "output_tokens": 84,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683998089,
+      "elapsed_ms": 17894,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 26156,
+      "prompt_sha256": "9f849f841e1e09f08d30bbbcb158a6af46870673ce6b3ecc603b4d8533bda561",
+      "seq": 15,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2695,
+        "input_tokens": null,
+        "known_input": 307,
+        "known_output": 84,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797684002434,
+      "elapsed_ms": 22239,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 26156,
+      "seq": 16,
+      "sha256": "dd99d5b5879fb56385b1d0c24b08b751097f3b5bf9d10f882515f8e57bf35dac",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 783,
+        "input_tokens": 626,
+        "known_input": 626,
+        "known_output": 157,
+        "output_tokens": 157,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797684002460,
+      "elapsed_ms": 22266,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 26156,
+      "seq": 17,
+      "sha256": "30533408924f0e074d1c21fb155636756b129c98dddb184697d616657cff9e64",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 783,
+        "input_tokens": 626,
+        "known_input": 626,
+        "known_output": 157,
+        "output_tokens": 157,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797684002490,
+      "elapsed_ms": 22297,
+      "event": "baseline_reused",
+      "from": "VALIDATED",
+      "pid": 26156,
+      "seq": 18,
+      "to": "READY",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 783,
+        "input_tokens": 626,
+        "known_input": 626,
+        "known_output": 157,
+        "output_tokens": 157,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797684002514,
+      "elapsed_ms": 22319,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 26156,
+      "seq": 19,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 783,
+        "input_tokens": 626,
+        "known_input": 626,
+        "known_output": 157,
+        "output_tokens": 157,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797684005121,
+      "elapsed_ms": 24926,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 26156,
+      "result": "test_failed",
+      "seq": 20,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 783,
+        "input_tokens": 626,
+        "known_input": 626,
+        "known_output": 157,
+        "output_tokens": 157,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797684005168,
+      "elapsed_ms": 24973,
+      "event": "public_failed",
+      "from": "VERIFIED",
+      "pid": 26156,
+      "public_feedback": "Exception in thread \"main\" java.lang.AssertionError: Renewal case 0: expected true, got false",
+      "seq": 21,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 783,
+        "input_tokens": 626,
+        "known_input": 626,
+        "known_output": 157,
+        "output_tokens": 157,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797684005214,
+      "budget": "attempts",
+      "elapsed_ms": 25019,
+      "event": "budget_exhausted",
+      "from": "FEEDBACK",
+      "pid": 26156,
+      "seq": 22,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 783,
+        "input_tokens": 626,
+        "known_input": 626,
+        "known_output": 157,
+        "output_tokens": 157,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    }
+  ]
+}

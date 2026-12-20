@@ -1,0 +1,55 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "admission",
+  "model_called": false,
+  "problem": "活动向年满 18 岁（含当天）的用户开放，未满 18 岁不能参加。用户刚满 18 岁却被拒绝入场。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: age 18: expected true, got false\n\tat AdmissionTest.verify(AdmissionTest.java:5)\n\tat AdmissionTest.main(AdmissionTest.java:12)",
+  "visible_source_hashes": {
+    "AdmissionTest.java": "a75ced07d60753d804c3008ffe22471415b4d45ccf853e993e471b2237e8d53f",
+    "Gate.java": "a4c01fcf3737f73ac851ecaf6a1dfbc1a394c92bf9a8476050248e802ce02c0f",
+    "AgeRule.java": "f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/admission/AgeRule.java",
+      "method": "AgeRule.allows(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return years > 18;",
+      "trace": [
+        "AdmissionTest.verify(int,boolean):5",
+        "L3 → Gate.canEnter(int)",
+        "L3 → AgeRule.allows(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达",
+        "与业务说明共有常量：18",
+        "失败日志和业务说明都含边界值 18，严格比较不含等号"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/admission/Gate.java",
+      "method": "Gate.canEnter(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return AgeRule.allows(age);",
+      "trace": [
+        "AdmissionTest.verify(int,boolean):5",
+        "L3 → Gate.canEnter(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1594
+}

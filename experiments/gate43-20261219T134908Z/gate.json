@@ -1,0 +1,41 @@
+{
+  "version": "2c5b133afc9292b560f130b61b2edc7b22785a5897df542361c43615867aa644",
+  "mode": "test_transport_not_model",
+  "passed": {
+    "admission": {
+      "equal": true,
+      "first": "28557a74e2071a285c149dd0876642e215f8c873146411ad5e33aeed85899757",
+      "retry": "706b6f1ccf6749737cb1cfaec3bdf42e85916ba8c6124b713cd37086d8a90498",
+      "records": "ef6baebf71a934713d6c8be1acf96e048f5a6f9602b32a4351e63bd18fd14241",
+      "calls_per_trial": 2
+    },
+    "postage": {
+      "equal": true,
+      "first": "7fdc780a852b674f3c89b11ea368dd51e0254d38f5866c6c5099715f74d17095",
+      "retry": "188fe09652af8a1e5483e3ffad3ff573128de27c95cb941a2e6e3ef87d49048f",
+      "records": "863218dec825fef68db8c6f295fd52ad7398620cd66759716e2d937013221a67",
+      "calls_per_trial": 2
+    },
+    "ferry": {
+      "equal": true,
+      "first": "57a181810c7b2c3e564d7f7aa53f6f229b8cb03d603ede3b2f6707371d07269d",
+      "retry": "20094decf9f612d4131c3a1d8317394f2538fd7358ee34ca145d962d5126f087",
+      "records": "15ecfbba592b0ace8955a0ee0092e15b47b3e41c053ef197677e18472e04ccd3",
+      "calls_per_trial": 2
+    },
+    "meter": {
+      "equal": true,
+      "first": "7bdc4a45518b5f6dee4856bfcbcc8bf8e6d9b9c709b90d7ed33f2700ac91b570",
+      "retry": "80af65db5ba0d4536fcef1ea1085a22ee81c838f464032f765058deac5d41680",
+      "records": "6f65dac05cf9623484d2c560667f9567c1a22695d3bf92470ad07f2aa242b234",
+      "calls_per_trial": 2
+    },
+    "dispatch": {
+      "equal": true,
+      "first": "8a5cb577e3f98794ab9829565708d5c2c0fe6f3eb05d37750a79c3b4cd2fdf8b",
+      "retry": "050d8dee9e07dae18975be1aa76670e0b1439c0606f6f872f51d2b7fea561c20",
+      "records": "eb732452cffdf56d6749c5a51185ad83ddc491bcc0900eb3901a14ded4926bef",
+      "calls_per_trial": 2
+    }
+  }
+}

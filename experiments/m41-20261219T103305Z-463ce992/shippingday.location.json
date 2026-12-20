@@ -1,0 +1,73 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "shippingday",
+  "model_called": false,
+  "problem": "周一到周日编号 1 至 7。生鲜仅在工作日配送，周六周日暂停。节假日无论星期几均暂停。财务结算日历与配送无关。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Delivery case 0: expected Hold, got Ship\n\tat DeliveryTest.main(DeliveryTest.java:7)",
+  "visible_source_hashes": {
+    "DeliveryTest.java": "50849a71299cbc260d5ae88422a9535af8e669854fb70598df8b8511a53559b6",
+    "CalendarRule.java": "b05a8d0fdf3dd2f80729c49d677b46c7ea50ffedefb6ad06e57f07311b4c63a1",
+    "Delivery.java": "aaf610bfa2bac5a9144767510b1438678b0a5bd0cfed71d633a41976422b1717",
+    "Schedule.java": "15c2ebe19394dca18ef261eec44a24925198cecfb81960847b44ddb12a9b3759"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/shippingday/CalendarRule.java",
+      "method": "CalendarRule.weekday(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return day < 7;",
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):7",
+        "L5 → Delivery.label(int,boolean)",
+        "L3 → Schedule.active(int,boolean)",
+        "L3 → CalendarRule.weekday(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 3 跳可达",
+        "与业务说明共有常量：7"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/shippingday/Delivery.java",
+      "method": "Delivery.label(int,boolean)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Schedule.active(day, holiday) ? \"Ship\" : \"Hold\";",
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):7",
+        "L5 → Delivery.label(int,boolean)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    },
+    {
+      "rank": 3,
+      "file": "fixtures/shippingday/Schedule.java",
+      "method": "Schedule.active(int,boolean)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return !holiday && CalendarRule.weekday(day);",
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):7",
+        "L5 → Delivery.label(int,boolean)",
+        "L3 → Schedule.active(int,boolean)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1500
+}

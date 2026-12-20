@@ -1,0 +1,9 @@
+{
+  "source":"operator notes from local stderr and checkpoints; not model input",
+  "run":"m44-20261219T144743Z-fe84f97f",
+  "incidents":[
+    {"key":"orchard.0.B","error":"timeout during CALLING","state":"UNCERTAIN","reserved":2304,"action":"inspected model and engine availability; resumed same batch, no resend"},
+    {"key":"studio.1.D","error":"sqlite3.OperationalError: database or disk is full","site":"m43/probe.py:38 UPDATE checks SET receipt","free_bytes_observed":0,"checkpoint":"VERIFYING","action":"workspace-only cache cleanup and NTFS compression; after free space returned, resumed same id; no judge receipt inferred","state":"FAILED","reason":"budget_exhausted","elapsed_ms":155061},
+    {"key":"studio.2.first","error":"timeout during BASELINING","state":"FAILED","elapsed_ms":33428,"action":"halted before new generations; independent sandbox probe timed out (23s plus cleanup timeout); local Docker version/status did not return"}
+  ]
+}

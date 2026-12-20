@@ -1,0 +1,827 @@
+{
+  "accepted": false,
+  "arm": "first",
+  "attempts": [
+    {
+      "base": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+      "canonical_choice": 1,
+      "choice": 1,
+      "diff": "--- a/fixtures/studio/Studio.java\n+++ b/fixtures/studio/Studio.java\n@@ -1,5 +1,5 @@\n final class Studio {\n     static boolean open(int hour) {\n-        return hour >= 9 && hour < 12 && hour >= 14 && hour < 17;\n+        return hour >= 9 || hour < 12 && hour >= 14 && hour < 17;\n     }\n }\n",
+      "file": "Studio.java",
+      "node_id": "b38fe1e356f7b770d6e388dc070c1161e61566c26fdbb75547b9bd07dd7b1738",
+      "number": 1,
+      "proposal_sha256": "2487ae5131375b3adb65bcf401058e7e37c3f684775772bd5e09f3676adbacf2",
+      "raw": "{\"choice\":1}",
+      "request_digest": "56c700aef6bd9e038b479eb9f61c5fd5d38a2ace0992f87c4707e185bdabd0a2",
+      "role": "proposal",
+      "selection": {
+        "bytes": 1195,
+        "included": [
+          "Studio.open(int)"
+        ],
+        "mandatory_bytes": 1057,
+        "menu_sha256": "6e085caf04781df788ce81d256d20809b93d45a839647ccd2fea5af53607324c",
+        "omitted": [],
+        "prompt_sha256": "45c42bf35e2b7058926022e3393b3b60474dcf7362e9aac8703c82d8adb16eb2",
+        "reserve": 240
+      },
+      "source": "fixed_first",
+      "updated": "378a8a9db625cb069383e68b8dcea3c74e46be146dc5e1ebadd84fce03f1300a",
+      "verification": {
+        "hashes": {
+          "Studio.java": "378a8a9db625cb069383e68b8dcea3c74e46be146dc5e1ebadd84fce03f1300a",
+          "StudioRegression.java": "6f39d2702b9ec8b2ae19de01b22f7241336a6b56492f66f9c8cfb8a3a56f13fb",
+          "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Studio example 2: expected false, got true\n\tat StudioRegression.main(StudioRegression.java:8)",
+            "passed": false
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Studio.java": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+      "StudioRegression.java": "6f39d2702b9ec8b2ae19de01b22f7241336a6b56492f66f9c8cfb8a3a56f13fb",
+      "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Studio example 0: expected true, got false\n\tat StudioTest.main(StudioTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Studio example 0: expected true, got false\n\tat StudioRegression.main(StudioRegression.java:4)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797689531578,
+  "display": [
+    {
+      "after": "hour >= 9 || hour < 12",
+      "base": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+      "before": "hour >= 9 && hour < 12",
+      "end": 94,
+      "file": "Studio.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Studio.open(int)",
+      "node_id": "b38fe1e356f7b770d6e388dc070c1161e61566c26fdbb75547b9bd07dd7b1738",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "hour:int@45",
+      "start": 72,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(hour >= 9 && hour < 12) || hour >= 14",
+      "base": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+      "before": "hour >= 9 && hour < 12 && hour >= 14",
+      "end": 108,
+      "file": "Studio.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Studio.open(int)",
+      "node_id": "2e042360971b0a1ece641539777adf03ec450fcf5910473e2ac927baab059131",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "hour:int@45",
+      "start": 72,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(hour >= 9 && hour < 12 && hour >= 14) || hour < 17",
+      "base": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+      "before": "hour >= 9 && hour < 12 && hour >= 14 && hour < 17",
+      "end": 121,
+      "file": "Studio.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Studio.open(int)",
+      "node_id": "bac142dc0e6a92c3e86029f89955f4b7bd1c82a928dd8147511d71ecba7e47c7",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "hour:int@45",
+      "start": 72,
+      "type": "BOOLEAN"
+    }
+  ],
+  "elapsed_ms": 11658,
+  "experiment_key": "54847c16ff1d1f9cfbb69063da65cc0d413980f8fc6e3970a6b6b0cc99d53c56",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Studio example 0: expected true, got false\n\tat StudioTest.main(StudioTest.java:4)",
+  "fixture": "studio",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/studio/Studio.java",
+        "method": "Studio.open(int)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_AND"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ],
+          [
+            3,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            3,
+            "LESS_THAN"
+          ],
+          [
+            3,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            3,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "hour": "15"
+                },
+                "callee": "Studio.open(int)",
+                "caller": "StudioTest.main(java.lang.String[])",
+                "expression": "Studio.open(15)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "hour": "15"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.75,
+        "shared_numbers": [
+          "12",
+          "14",
+          "17",
+          "9"
+        ],
+        "source": "return hour >= 9 && hour < 12 && hour >= 14 && hour < 17;",
+        "start_line": 2,
+        "trace": [
+          "StudioTest.main(java.lang.String[]):3 → Studio.open(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "hour": "15"
+        },
+        "callee": "Studio.open(int)",
+        "caller": "StudioTest.main(java.lang.String[])",
+        "expression": "Studio.open(15)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1266,
+    "fixture": "studio",
+    "frames": {
+      "StudioTest.main(java.lang.String[])": 4
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/studio/Studio.java",
+        "method": "Studio.open(int)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_AND"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ],
+          [
+            3,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            3,
+            "LESS_THAN"
+          ],
+          [
+            3,
+            "GREATER_THAN_EQUAL"
+          ],
+          [
+            3,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "hour": "15"
+                },
+                "callee": "Studio.open(int)",
+                "caller": "StudioTest.main(java.lang.String[])",
+                "expression": "Studio.open(15)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "hour": "15"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.75,
+        "shared_numbers": [
+          "12",
+          "14",
+          "17",
+          "9"
+        ],
+        "source": "return hour >= 9 && hour < 12 && hour >= 14 && hour < 17;",
+        "start_line": 2,
+        "trace": [
+          "StudioTest.main(java.lang.String[]):3 → Studio.open(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Studio.java": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+      "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5"
+    }
+  },
+  "menu": [
+    {
+      "after": "hour >= 9 || hour < 12",
+      "base": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+      "before": "hour >= 9 && hour < 12",
+      "end": 94,
+      "file": "Studio.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Studio.open(int)",
+      "node_id": "b38fe1e356f7b770d6e388dc070c1161e61566c26fdbb75547b9bd07dd7b1738",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "hour:int@45",
+      "start": 72,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(hour >= 9 && hour < 12) || hour >= 14",
+      "base": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+      "before": "hour >= 9 && hour < 12 && hour >= 14",
+      "end": 108,
+      "file": "Studio.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Studio.open(int)",
+      "node_id": "2e042360971b0a1ece641539777adf03ec450fcf5910473e2ac927baab059131",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "hour:int@45",
+      "start": 72,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(hour >= 9 && hour < 12 && hour >= 14) || hour < 17",
+      "base": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+      "before": "hour >= 9 && hour < 12 && hour >= 14 && hour < 17",
+      "end": 121,
+      "file": "Studio.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Studio.open(int)",
+      "node_id": "bac142dc0e6a92c3e86029f89955f4b7bd1c82a928dd8147511d71ecba7e47c7",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "hour:int@45",
+      "start": 72,
+      "type": "BOOLEAN"
+    }
+  ],
+  "node_ids": [
+    "b38fe1e356f7b770d6e388dc070c1161e61566c26fdbb75547b9bd07dd7b1738",
+    "2e042360971b0a1ece641539777adf03ec450fcf5910473e2ac927baab059131",
+    "bac142dc0e6a92c3e86029f89955f4b7bd1c82a928dd8147511d71ecba7e47c7"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "摄影棚按整点营业。上午 9 点开到 12 点之前，下午 14 点开到 17 点之前，其他整点关闭。hour 为 0 到 23 的整数，返回是否营业。",
+  "provider": "offline_rules",
+  "reason": "regression_failed",
+  "rev": 11,
+  "rotation": 0,
+  "schema": "codepilot.m3.v1",
+  "started_ms": 1797689531602,
+  "state": "FAILED",
+  "strategy": "0f61a3e03fb314d4af64b5cbdaf0549924baa609b54169fc1698b3eedb256b76",
+  "task_id": "d305c5745b5b405186f7393d354e41a4",
+  "updated_ms": 1797689543260,
+  "usage": {
+    "attempts": 1,
+    "calls": 0,
+    "charged_tokens": 0,
+    "input_tokens": 0,
+    "known_input": 0,
+    "known_output": 0,
+    "output_tokens": 0,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/studio.json": "7a89cdefd4dc23203c6bab49f9ece98cf8e5a14c3509fa2c75c675f962c702d1",
+      "fixtures/studio/README.md": "cc16a111b796d860784d06b687fce327a68cb04dd5c378bdc34f08c79c2196cf",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Studio.java": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+      "StudioRegression.java": "6f39d2702b9ec8b2ae19de01b22f7241336a6b56492f66f9c8cfb8a3a56f13fb",
+      "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": null,
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "offline_rules",
+    "public": "6a33956649368b0a404781fb9985ee022e369df8ee3aba4fd4fdee4a3b622a7f",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797689531578,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 30468,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689531652,
+      "elapsed_ms": 50,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 30468,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689532980,
+      "elapsed_ms": 1378,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 30468,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689533017,
+      "elapsed_ms": 1415,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 30468,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689534725,
+      "elapsed_ms": 3125,
+      "event": "proposal_saved",
+      "from": "PROPOSING",
+      "node": "b38fe1e356f7b770d6e388dc070c1161e61566c26fdbb75547b9bd07dd7b1738",
+      "pid": 30468,
+      "position": 1,
+      "seq": 5,
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689536123,
+      "elapsed_ms": 4521,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 30468,
+      "seq": 6,
+      "sha256": "378a8a9db625cb069383e68b8dcea3c74e46be146dc5e1ebadd84fce03f1300a",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689536166,
+      "elapsed_ms": 4564,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 30468,
+      "seq": 7,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689540923,
+      "elapsed_ms": 9321,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 30468,
+      "seq": 8,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797689540983,
+      "elapsed_ms": 9381,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 30468,
+      "seq": 9,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797689543197,
+      "elapsed_ms": 11595,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 30468,
+      "result": "test_failed",
+      "seq": 10,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797689543260,
+      "elapsed_ms": 11658,
+      "event": "regression_failed",
+      "from": "VERIFIED",
+      "pid": 30468,
+      "seq": 11,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "3dd3c70fcf3c10688991e642dfeece01c10ae319ff6d2dc8ae752347b1763abf",
+      "at_ms": 1797689538821,
+      "receipt": {
+        "hashes": {
+          "Studio.java": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c",
+          "StudioRegression.java": "6f39d2702b9ec8b2ae19de01b22f7241336a6b56492f66f9c8cfb8a3a56f13fb",
+          "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Studio example 0: expected true, got false\n\tat StudioTest.main(StudioTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Studio example 0: expected true, got false\n\tat StudioRegression.main(StudioRegression.java:4)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "judge",
+      "binding": "3db9cd6417ec9be3a2f406561f4bbde7ce6fc1721e3237ea697601499ae45396",
+      "at_ms": 1797689541047,
+      "receipt": {
+        "hashes": {
+          "Studio.java": "378a8a9db625cb069383e68b8dcea3c74e46be146dc5e1ebadd84fce03f1300a",
+          "StudioRegression.java": "6f39d2702b9ec8b2ae19de01b22f7241336a6b56492f66f9c8cfb8a3a56f13fb",
+          "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Studio example 2: expected false, got true\n\tat StudioRegression.main(StudioRegression.java:8)",
+            "passed": false
+          }
+        }
+      }
+    }
+  ]
+}

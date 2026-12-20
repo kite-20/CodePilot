@@ -1,0 +1,60 @@
+{
+  "posthoc_only": true,
+  "old_hashes_match": {
+    "admission": true,
+    "postage": true,
+    "ferry": true,
+    "meter": true
+  },
+  "old_first_comparison": {
+    "gallery": {
+      "node_equal": true,
+      "checks_equal": true,
+      "mentor_first": true,
+      "mentor_historical_model": false,
+      "current_first": true
+    },
+    "dispatch": {
+      "node_equal": true,
+      "checks_equal": true,
+      "mentor_first": false,
+      "mentor_historical_model": false,
+      "current_first": false
+    },
+    "rain": {
+      "node_equal": true,
+      "checks_equal": true,
+      "mentor_first": true,
+      "mentor_historical_model": true,
+      "current_first": true
+    },
+    "streak": {
+      "node_equal": true,
+      "checks_equal": true,
+      "mentor_first": true,
+      "mentor_historical_model": true,
+      "current_first": true
+    },
+    "market": {
+      "node_equal": true,
+      "checks_equal": true,
+      "mentor_first": true,
+      "mentor_historical_model": true,
+      "current_first": true
+    },
+    "festival": {
+      "node_equal": true,
+      "checks_equal": true,
+      "mentor_first": false,
+      "mentor_historical_model": false,
+      "current_first": false
+    },
+    "payout": {
+      "node_equal": true,
+      "checks_equal": true,
+      "mentor_first": true,
+      "mentor_historical_model": true,
+      "current_first": true
+    }
+  }
+}

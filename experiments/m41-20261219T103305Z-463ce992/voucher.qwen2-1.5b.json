@@ -1,0 +1,8 @@
+{
+  "fixture": "voucher",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "跨参数折扣基数",
+  "accepted": false,
+  "provider": "qwen2:1.5b"
+}

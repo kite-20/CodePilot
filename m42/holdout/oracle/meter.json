@@ -1,0 +1,8 @@
+{
+  "file": "Credits.java",
+  "method": "Credits.convert(int)",
+  "before": "return amount / 100;",
+  "reference": "return (amount + 50) / 100;",
+  "mutant": "return Math.ceilDiv(amount, 100);",
+  "alternative": "比较 amount 对 100 的余数，达到半百加一。"
+}

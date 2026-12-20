@@ -1,0 +1,663 @@
+{
+  "accepted": true,
+  "accepted_attempt": 1,
+  "arm": "C",
+  "attempts": [
+    {
+      "base": "211e5c252cc4580500b26d5a5a92054697b82359ee0a1f37bd44c53f3d0d5329",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 1907,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (pages (>|<|>=|<=) [0-9]+);$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 269,
+        "load_ns": 37964800,
+        "output_tokens": 36,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"彩印不足 10 页免收装订费，不能再享受批量折扣；大单从 50 页起享受批量折扣。仅返回折扣资格，页数为正。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Press case 0: expected true, got false\\n\\tat PressTest.main(PressTest.java:7)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean discount(int pages) {\\n        return pages > 90;\\n    }\", \"原行\": \"return pages > 90;\"}]}",
+        "prompt_sha256": "543824e5a645ebf2804738dc2865b73b5901caaaf199ad01761addfbb8612ae2",
+        "proposal": {
+          "after": "return pages >= 50;",
+          "cause": "PressTest.java:7",
+          "plan": "return true;",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"PressTest.java:7\", \"plan\": \"return true;\", \"after\": \"return pages >= 50;\"}",
+        "total_ns": 1890602900
+      },
+      "diff": "--- a/fixtures/printing/Press.java\n+++ b/fixtures/printing/Press.java\n@@ -1,5 +1,5 @@\n final class Press {\n     static boolean discount(int pages) {\n-        return pages > 90;\n+        return pages >= 50;\n     }\n }\n",
+      "file": "Press.java",
+      "number": 1,
+      "proposal_sha256": "05bffb497d64516fbfc44d89fafef437be12e63b51150232943262b2cb623f46",
+      "raw": "{\"file\": \"Press.java\", \"line\": 3, \"base\": \"211e5c252cc4580500b26d5a5a92054697b82359ee0a1f37bd44c53f3d0d5329\", \"before\": \"return pages > 90;\", \"after\": \"return pages >= 50;\", \"plan\": \"return true;\"}",
+      "selection": {
+        "arm": "C",
+        "bindings": [],
+        "bytes": 981,
+        "chain": [],
+        "omitted": [],
+        "prompt_sha256": "543824e5a645ebf2804738dc2865b73b5901caaaf199ad01761addfbb8612ae2",
+        "read_only": [],
+        "targets": [
+          {
+            "method": "Press.discount(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ]
+      },
+      "updated": "5e84198a57bcda565cda681c7836fb93dc2344ab932067633176c2aa315c6872",
+      "verification": {
+        "hashes": {
+          "Press.java": "5e84198a57bcda565cda681c7836fb93dc2344ab932067633176c2aa315c6872",
+          "PressRegression.java": "6652ad41def39af7ed4b98e70581e4f8fbf3d67ac8cb6a75f6b931c4e4403c75",
+          "PressTest.java": "73a6142a92ef233f76ead5a1047d972ff327681c171951634e696b42466d1220"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Press.java": "211e5c252cc4580500b26d5a5a92054697b82359ee0a1f37bd44c53f3d0d5329",
+      "PressRegression.java": "6652ad41def39af7ed4b98e70581e4f8fbf3d67ac8cb6a75f6b931c4e4403c75",
+      "PressTest.java": "73a6142a92ef233f76ead5a1047d972ff327681c171951634e696b42466d1220"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Press case 0: expected true, got false\n\tat PressTest.main(PressTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Press case 2: expected true, got false\n\tat PressRegression.main(PressRegression.java:15)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797680892003,
+  "elapsed_ms": 10469,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Press case 0: expected true, got false\n\tat PressTest.main(PressTest.java:7)",
+  "fixture": "printing",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/printing/Press.java",
+        "method": "Press.discount(int)",
+        "operations": [
+          [
+            3,
+            "GREATER_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "pages": "60"
+                },
+                "callee": "Press.discount(int)",
+                "caller": "PressTest.main(java.lang.String[])",
+                "expression": "Press.discount(60)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "pages": "60"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 14.75,
+        "shared_numbers": [],
+        "source": "return pages > 90;",
+        "start_line": 2,
+        "trace": [
+          "PressTest.main(java.lang.String[]):5 → Press.discount(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "pages": "60"
+        },
+        "callee": "Press.discount(int)",
+        "caller": "PressTest.main(java.lang.String[])",
+        "expression": "Press.discount(60)",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1485,
+    "fixture": "printing",
+    "frames": {
+      "PressTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/printing/Press.java",
+        "method": "Press.discount(int)",
+        "operations": [
+          [
+            3,
+            "GREATER_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "pages": "60"
+                },
+                "callee": "Press.discount(int)",
+                "caller": "PressTest.main(java.lang.String[])",
+                "expression": "Press.discount(60)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "pages": "60"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 14.75,
+        "shared_numbers": [],
+        "source": "return pages > 90;",
+        "start_line": 2,
+        "trace": [
+          "PressTest.main(java.lang.String[]):5 → Press.discount(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Press.java": "211e5c252cc4580500b26d5a5a92054697b82359ee0a1f37bd44c53f3d0d5329",
+      "PressTest.java": "73a6142a92ef233f76ead5a1047d972ff327681c171951634e696b42466d1220"
+    }
+  },
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "彩印不足 10 页免收装订费，不能再享受批量折扣；大单从 50 页起享受批量折扣。仅返回折扣资格，页数为正。",
+  "provider": "qwen2:1.5b",
+  "reason": "both_suites_passed",
+  "rev": 12,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797680892022,
+  "state": "SUCCEEDED",
+  "strategy": "b42bbf888809e5a834996b8e0952784601979d170878a70fdb92f852da7d9b5e",
+  "task_id": "5f9723eed1ba494587bb60744a59e432",
+  "updated_ms": 1797680902488,
+  "usage": {
+    "attempts": 1,
+    "calls": 1,
+    "charged_tokens": 305,
+    "input_tokens": 269,
+    "known_input": 269,
+    "known_output": 36,
+    "output_tokens": 36,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/printing.json": "b2413ce09ad44aa926b5f3f02a30ed8bdf6a4ea3ffea796759881a1b63adcf82",
+      "fixtures/printing/README.md": "434b36e7e8a11822d6b536d4bd2603b527a2b204a1675265a0e45468bc901f2f",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Press.java": "211e5c252cc4580500b26d5a5a92054697b82359ee0a1f37bd44c53f3d0d5329",
+      "PressRegression.java": "6652ad41def39af7ed4b98e70581e4f8fbf3d67ac8cb6a75f6b931c4e4403c75",
+      "PressTest.java": "73a6142a92ef233f76ead5a1047d972ff327681c171951634e696b42466d1220"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "45ca8d8d61af1876350bce8bf9664ff2e8f99084a2e3957ac3c9f47ddb1b341d",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797680892003,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 6732,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680892044,
+      "elapsed_ms": 22,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 6732,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680893552,
+      "elapsed_ms": 1532,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 6732,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680893578,
+      "elapsed_ms": 1556,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 6732,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680893640,
+      "elapsed_ms": 1618,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "543824e5a645ebf2804738dc2865b73b5901caaaf199ad01761addfbb8612ae2",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680895549,
+      "elapsed_ms": 3532,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 6,
+      "sha256": "05bffb497d64516fbfc44d89fafef437be12e63b51150232943262b2cb623f46",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 305,
+        "input_tokens": 269,
+        "known_input": 269,
+        "known_output": 36,
+        "output_tokens": 36,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680895572,
+      "elapsed_ms": 3550,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "seq": 7,
+      "sha256": "5e84198a57bcda565cda681c7836fb93dc2344ab932067633176c2aa315c6872",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 305,
+        "input_tokens": 269,
+        "known_input": 269,
+        "known_output": 36,
+        "output_tokens": 36,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680895598,
+      "elapsed_ms": 3579,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 6732,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 305,
+        "input_tokens": 269,
+        "known_input": 269,
+        "known_output": 36,
+        "output_tokens": 36,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680900161,
+      "elapsed_ms": 8141,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 6732,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 305,
+        "input_tokens": 269,
+        "known_input": 269,
+        "known_output": 36,
+        "output_tokens": 36,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680900194,
+      "elapsed_ms": 8172,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 6732,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 305,
+        "input_tokens": 269,
+        "known_input": 269,
+        "known_output": 36,
+        "output_tokens": 36,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797680902420,
+      "elapsed_ms": 10398,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 6732,
+      "result": "passed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 305,
+        "input_tokens": 269,
+        "known_input": 269,
+        "known_output": 36,
+        "output_tokens": 36,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797680902488,
+      "elapsed_ms": 10469,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 6732,
+      "seq": 12,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 305,
+        "input_tokens": 269,
+        "known_input": 269,
+        "known_output": 36,
+        "output_tokens": 36,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ]
+}

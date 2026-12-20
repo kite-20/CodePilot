@@ -1,0 +1,354 @@
+{
+  "canonical": {
+    "first->solo": {
+      "better": [],
+      "worse": [
+        "gallery:0",
+        "couponweek:0"
+      ],
+      "both_pass": [
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "festival:0",
+        "workshop:0",
+        "studio:0",
+        "deposit:0"
+      ]
+    },
+    "first->pair": {
+      "better": [],
+      "worse": [
+        "gallery:0",
+        "couponweek:0"
+      ],
+      "both_pass": [
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "festival:0",
+        "workshop:0",
+        "studio:0",
+        "deposit:0"
+      ]
+    },
+    "solo->pair": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0"
+      ],
+      "both_fail": [
+        "gallery:0",
+        "dispatch:0",
+        "festival:0",
+        "workshop:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0"
+      ]
+    }
+  },
+  "all_cells": {
+    "first->solo": {
+      "better": [],
+      "worse": [
+        "gallery:0",
+        "couponweek:0"
+      ],
+      "both_pass": [
+        "dispatch:2",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:1",
+        "payout:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "dispatch:1",
+        "market:1",
+        "market:2",
+        "market:3",
+        "festival:0",
+        "workshop:0",
+        "studio:0",
+        "deposit:0"
+      ]
+    },
+    "first->pair": {
+      "better": [],
+      "worse": [
+        "gallery:0",
+        "couponweek:0"
+      ],
+      "both_pass": [
+        "dispatch:2",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:1",
+        "payout:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "dispatch:1",
+        "market:1",
+        "market:2",
+        "market:3",
+        "festival:0",
+        "workshop:0",
+        "studio:0",
+        "deposit:0"
+      ]
+    },
+    "solo->pair": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "dispatch:2",
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "festival:1",
+        "payout:0"
+      ],
+      "both_fail": [
+        "gallery:0",
+        "dispatch:0",
+        "dispatch:1",
+        "market:1",
+        "market:2",
+        "market:3",
+        "festival:0",
+        "workshop:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0"
+      ]
+    }
+  },
+  "old": {
+    "first->solo": {
+      "better": [],
+      "worse": [
+        "gallery:0"
+      ],
+      "both_pass": [
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "festival:0"
+      ]
+    },
+    "first->pair": {
+      "better": [],
+      "worse": [
+        "gallery:0"
+      ],
+      "both_pass": [
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "festival:0"
+      ]
+    },
+    "solo->pair": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "rain:0",
+        "streak:0",
+        "market:0",
+        "payout:0"
+      ],
+      "both_fail": [
+        "gallery:0",
+        "dispatch:0",
+        "festival:0"
+      ]
+    }
+  },
+  "old_single": {
+    "first->solo": {
+      "better": [],
+      "worse": [
+        "gallery:0"
+      ],
+      "both_pass": [
+        "rain:0",
+        "streak:0",
+        "payout:0"
+      ],
+      "both_fail": []
+    },
+    "first->pair": {
+      "better": [],
+      "worse": [
+        "gallery:0"
+      ],
+      "both_pass": [
+        "rain:0",
+        "streak:0",
+        "payout:0"
+      ],
+      "both_fail": []
+    },
+    "solo->pair": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "rain:0",
+        "streak:0",
+        "payout:0"
+      ],
+      "both_fail": [
+        "gallery:0"
+      ]
+    }
+  },
+  "old_multi": {
+    "first->solo": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "market:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "festival:0"
+      ]
+    },
+    "first->pair": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "market:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "festival:0"
+      ]
+    },
+    "solo->pair": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "market:0"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "festival:0"
+      ]
+    }
+  },
+  "rotations": {
+    "first->solo": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "dispatch:2",
+        "market:0",
+        "festival:1"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "dispatch:1",
+        "market:1",
+        "market:2",
+        "market:3",
+        "festival:0"
+      ]
+    },
+    "first->pair": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "dispatch:2",
+        "market:0",
+        "festival:1"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "dispatch:1",
+        "market:1",
+        "market:2",
+        "market:3",
+        "festival:0"
+      ]
+    },
+    "solo->pair": {
+      "better": [],
+      "worse": [],
+      "both_pass": [
+        "dispatch:2",
+        "market:0",
+        "festival:1"
+      ],
+      "both_fail": [
+        "dispatch:0",
+        "dispatch:1",
+        "market:1",
+        "market:2",
+        "market:3",
+        "festival:0"
+      ]
+    }
+  },
+  "new_multi": {
+    "first->solo": {
+      "better": [],
+      "worse": [
+        "couponweek:0"
+      ],
+      "both_pass": [],
+      "both_fail": [
+        "workshop:0",
+        "studio:0",
+        "deposit:0"
+      ]
+    },
+    "first->pair": {
+      "better": [],
+      "worse": [
+        "couponweek:0"
+      ],
+      "both_pass": [],
+      "both_fail": [
+        "workshop:0",
+        "studio:0",
+        "deposit:0"
+      ]
+    },
+    "solo->pair": {
+      "better": [],
+      "worse": [],
+      "both_pass": [],
+      "both_fail": [
+        "workshop:0",
+        "studio:0",
+        "deposit:0",
+        "couponweek:0"
+      ]
+    }
+  }
+}

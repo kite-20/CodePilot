@@ -1,0 +1,836 @@
+{
+  "accepted": true,
+  "accepted_attempt": 1,
+  "arm": "solo",
+  "attempts": [
+    {
+      "base": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 2797,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 316,
+        "output_tokens": 6,
+        "prompt": "从有限操作中选择一项修复 Java 业务错误。只返回 JSON 对象，choice 为整数编号，0 表示放弃。logic 替换逻辑运算符；regroup 改变结合方向；guard 增加条件；divisor 换除数；arithmetic 换算术运算符；offset 调整长度；reset 换重置值。不要输出代码。\n{\"业务约束\":\"订单没有冻结且已付款或获得授信时可以出库。冻结对两种付款方式都有否决权。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Dispatch case 0: expected false, got true\\n\\tat DispatchTest.main(DispatchTest.java:7)\",\"操作\":[{\"choice\":1,\"方法\":\"Dispatch.release(boolean,boolean,boolean)\",\"行\":3,\"节点\":\"!frozen && paid || credit\",\"操作\":\"regroup\",\"参数\":\"right\"},{\"choice\":2,\"方法\":\"Dispatch.release(boolean,boolean,boolean)\",\"行\":3,\"节点\":\"!frozen && paid\",\"操作\":\"logic\",\"参数\":\"||\"},{\"choice\":3,\"方法\":\"Dispatch.release(boolean,boolean,boolean)\",\"行\":3,\"节点\":\"!frozen && paid || credit\",\"操作\":\"logic\",\"参数\":\"&&\"}],\"源码 Dispatch.release(boolean,boolean,boolean)\":\"    static boolean release(boolean frozen, boolean paid, boolean credit) {\\n        return !frozen && paid || credit;\\n    }\"}",
+        "prompt_sha256": "70086389a8285764fa0f9bc901c2c4737bf105250a5330b3fb7024bc3a934990",
+        "received": true,
+        "response": "{\"choice\":1}",
+        "role": "proposal",
+        "total_ns": 2797459700,
+        "wire_sha256": "98089badc37e8b35b2170c765e7a3ca4f572a80fd7fb9d17e1cadf90c989dc02"
+      },
+      "canonical_choice": 3,
+      "choice": 1,
+      "diff": "--- a/fixtures/dispatch/Dispatch.java\n+++ b/fixtures/dispatch/Dispatch.java\n@@ -1,5 +1,5 @@\n final class Dispatch {\n     static boolean release(boolean frozen, boolean paid, boolean credit) {\n-        return !frozen && paid || credit;\n+        return !frozen && (paid || credit);\n     }\n }\n",
+      "file": "Dispatch.java",
+      "node_id": "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+      "number": 1,
+      "proposal_sha256": "2487ae5131375b3adb65bcf401058e7e37c3f684775772bd5e09f3676adbacf2",
+      "raw": "{\"choice\":1}",
+      "request_digest": "98089badc37e8b35b2170c765e7a3ca4f572a80fd7fb9d17e1cadf90c989dc02",
+      "role": "proposal",
+      "selection": {
+        "bytes": 1216,
+        "included": [
+          "Dispatch.release(boolean,boolean,boolean)"
+        ],
+        "mandatory_bytes": 1038,
+        "menu_sha256": "6378acd3d06b4e03205d7b1fc21a303fdcb3135e6b064fa617a12dd4f196f0e1",
+        "omitted": [],
+        "prompt_sha256": "70086389a8285764fa0f9bc901c2c4737bf105250a5330b3fb7024bc3a934990",
+        "reserve": 240
+      },
+      "updated": "1d4ed47f5bca9fba7d1caa7b14e002302431b40f64ad81962c4f540611edec8a",
+      "verification": {
+        "hashes": {
+          "Dispatch.java": "1d4ed47f5bca9fba7d1caa7b14e002302431b40f64ad81962c4f540611edec8a",
+          "DispatchRegression.java": "fa0191e75f2e34c82a211f5536d3c2fdb20eb1a10b7271fd8303330d5b658368",
+          "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Dispatch.java": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+      "DispatchRegression.java": "fa0191e75f2e34c82a211f5536d3c2fdb20eb1a10b7271fd8303330d5b658368",
+      "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dispatch case 0: expected false, got true\n\tat DispatchTest.main(DispatchTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dispatch case 2: expected false, got true\n\tat DispatchRegression.main(DispatchRegression.java:15)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797688886748,
+  "display": [
+    {
+      "after": "!frozen && (paid || credit)",
+      "base": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+      "before": "!frozen && paid || credit",
+      "end": 138,
+      "file": "Dispatch.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Dispatch.release(boolean,boolean,boolean)",
+      "node_id": "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+      "operation": "regroup",
+      "parameter": "right",
+      "scope": "frozen:boolean@50,paid:boolean@66,credit:boolean@80",
+      "start": 113,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "!frozen || paid",
+      "base": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+      "before": "!frozen && paid",
+      "end": 128,
+      "file": "Dispatch.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Dispatch.release(boolean,boolean,boolean)",
+      "node_id": "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "frozen:boolean@50,paid:boolean@66,credit:boolean@80",
+      "start": 113,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(!frozen && paid) && credit",
+      "base": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+      "before": "!frozen && paid || credit",
+      "end": 138,
+      "file": "Dispatch.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Dispatch.release(boolean,boolean,boolean)",
+      "node_id": "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "frozen:boolean@50,paid:boolean@66,credit:boolean@80",
+      "start": 113,
+      "type": "BOOLEAN"
+    }
+  ],
+  "elapsed_ms": 15047,
+  "experiment_key": "4df8ec1250d15d601c566f4f3b34973f9dcddb242b1b28598bf4f8897e6c4160",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Dispatch case 0: expected false, got true\n\tat DispatchTest.main(DispatchTest.java:7)",
+  "fixture": "dispatch",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/dispatch/Dispatch.java",
+        "method": "Dispatch.release(boolean,boolean,boolean)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_OR"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "credit": "true",
+                  "frozen": "true",
+                  "paid": "false"
+                },
+                "callee": "Dispatch.release(boolean,boolean,boolean)",
+                "caller": "DispatchTest.main(java.lang.String[])",
+                "expression": "Dispatch.release(true, false, true)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "credit": "true",
+              "frozen": "true",
+              "paid": "false"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 10.75,
+        "shared_numbers": [],
+        "source": "return !frozen && paid || credit;",
+        "start_line": 2,
+        "trace": [
+          "DispatchTest.main(java.lang.String[]):5 → Dispatch.release(boolean,boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "credit": "true",
+          "frozen": "true",
+          "paid": "false"
+        },
+        "callee": "Dispatch.release(boolean,boolean,boolean)",
+        "caller": "DispatchTest.main(java.lang.String[])",
+        "expression": "Dispatch.release(true, false, true)",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1328,
+    "fixture": "dispatch",
+    "frames": {
+      "DispatchTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/dispatch/Dispatch.java",
+        "method": "Dispatch.release(boolean,boolean,boolean)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_OR"
+          ],
+          [
+            3,
+            "CONDITIONAL_AND"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "credit": "true",
+                  "frozen": "true",
+                  "paid": "false"
+                },
+                "callee": "Dispatch.release(boolean,boolean,boolean)",
+                "caller": "DispatchTest.main(java.lang.String[])",
+                "expression": "Dispatch.release(true, false, true)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "credit": "true",
+              "frozen": "true",
+              "paid": "false"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 10.75,
+        "shared_numbers": [],
+        "source": "return !frozen && paid || credit;",
+        "start_line": 2,
+        "trace": [
+          "DispatchTest.main(java.lang.String[]):5 → Dispatch.release(boolean,boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Dispatch.java": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+      "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3"
+    }
+  },
+  "menu": [
+    {
+      "after": "!frozen || paid",
+      "base": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+      "before": "!frozen && paid",
+      "end": 128,
+      "file": "Dispatch.java",
+      "kind": "CONDITIONAL_AND",
+      "line": 3,
+      "method": "Dispatch.release(boolean,boolean,boolean)",
+      "node_id": "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+      "operation": "logic",
+      "parameter": "||",
+      "scope": "frozen:boolean@50,paid:boolean@66,credit:boolean@80",
+      "start": 113,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "(!frozen && paid) && credit",
+      "base": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+      "before": "!frozen && paid || credit",
+      "end": 138,
+      "file": "Dispatch.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Dispatch.release(boolean,boolean,boolean)",
+      "node_id": "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+      "operation": "logic",
+      "parameter": "&&",
+      "scope": "frozen:boolean@50,paid:boolean@66,credit:boolean@80",
+      "start": 113,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "!frozen && (paid || credit)",
+      "base": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+      "before": "!frozen && paid || credit",
+      "end": 138,
+      "file": "Dispatch.java",
+      "kind": "CONDITIONAL_OR",
+      "line": 3,
+      "method": "Dispatch.release(boolean,boolean,boolean)",
+      "node_id": "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+      "operation": "regroup",
+      "parameter": "right",
+      "scope": "frozen:boolean@50,paid:boolean@66,credit:boolean@80",
+      "start": 113,
+      "type": "BOOLEAN"
+    }
+  ],
+  "node_ids": [
+    "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+    "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+    "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "订单没有冻结且已付款或获得授信时可以出库。冻结对两种付款方式都有否决权。",
+  "provider": "qwen2:1.5b",
+  "reason": "both_suites_passed",
+  "rev": 12,
+  "rotation": 2,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797688886770,
+  "state": "SUCCEEDED",
+  "strategy": "0f61a3e03fb314d4af64b5cbdaf0549924baa609b54169fc1698b3eedb256b76",
+  "task_id": "e6d5b0bbd9344ec7bfa16b890c77b851",
+  "updated_ms": 1797688901816,
+  "usage": {
+    "attempts": 1,
+    "calls": 1,
+    "charged_tokens": 322,
+    "input_tokens": 316,
+    "known_input": 316,
+    "known_output": 6,
+    "output_tokens": 6,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/dispatch.json": "cae0a224ba56317438e54fed5acff75b20e1a6db76e0a02d82a729ed61636649",
+      "fixtures/dispatch/README.md": "a6e969208662b56b17e31bb6d84fd4f2c6cc084950a74da67bd1131afdf06110",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Dispatch.java": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+      "DispatchRegression.java": "fa0191e75f2e34c82a211f5536d3c2fdb20eb1a10b7271fd8303330d5b658368",
+      "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "d4254dded2656bef7ae22fd1345a6f4d87520846a1f30a54b9b512c4e98fd0ea",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797688886748,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 30468,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688886811,
+      "elapsed_ms": 41,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 30468,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688888175,
+      "elapsed_ms": 1407,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 30468,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688888230,
+      "elapsed_ms": 1460,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 30468,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688889921,
+      "elapsed_ms": 3151,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 30468,
+      "prompt_sha256": "70086389a8285764fa0f9bc901c2c4737bf105250a5330b3fb7024bc3a934990",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688892745,
+      "elapsed_ms": 5975,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "node": "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+      "pid": 30468,
+      "position": 1,
+      "seq": 6,
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 322,
+        "input_tokens": 316,
+        "known_input": 316,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688894063,
+      "elapsed_ms": 7293,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 30468,
+      "seq": 7,
+      "sha256": "1d4ed47f5bca9fba7d1caa7b14e002302431b40f64ad81962c4f540611edec8a",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 322,
+        "input_tokens": 316,
+        "known_input": 316,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688894102,
+      "elapsed_ms": 7332,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 30468,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 322,
+        "input_tokens": 316,
+        "known_input": 316,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688899037,
+      "elapsed_ms": 12267,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 30468,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 322,
+        "input_tokens": 316,
+        "known_input": 316,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797688899103,
+      "elapsed_ms": 12333,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 30468,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 322,
+        "input_tokens": 316,
+        "known_input": 316,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797688901681,
+      "elapsed_ms": 14911,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 30468,
+      "result": "passed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 322,
+        "input_tokens": 316,
+        "known_input": 316,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797688901816,
+      "elapsed_ms": 15047,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 30468,
+      "seq": 12,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 322,
+        "input_tokens": 316,
+        "known_input": 316,
+        "known_output": 6,
+        "output_tokens": 6,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "06115ea7913ce2f464c9c2d0836208439f5cf0a8f8b978b3042a4734cf01a755",
+      "at_ms": 1797688896651,
+      "receipt": {
+        "hashes": {
+          "Dispatch.java": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+          "DispatchRegression.java": "fa0191e75f2e34c82a211f5536d3c2fdb20eb1a10b7271fd8303330d5b658368",
+          "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Dispatch case 0: expected false, got true\n\tat DispatchTest.main(DispatchTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Dispatch case 2: expected false, got true\n\tat DispatchRegression.main(DispatchRegression.java:15)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "judge",
+      "binding": "2a165f9fdf7a2f754235df27f092986727d25da0bffd6615df7779aa5a131a97",
+      "at_ms": 1797688899160,
+      "receipt": {
+        "hashes": {
+          "Dispatch.java": "1d4ed47f5bca9fba7d1caa7b14e002302431b40f64ad81962c4f540611edec8a",
+          "DispatchRegression.java": "fa0191e75f2e34c82a211f5536d3c2fdb20eb1a10b7271fd8303330d5b658368",
+          "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ]
+}

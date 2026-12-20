@@ -1,0 +1,8 @@
+{
+  "fixture": "queue",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "多键排序",
+  "accepted": false,
+  "provider": "qwen2:1.5b"
+}

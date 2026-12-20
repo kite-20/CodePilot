@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Equipment case 0: expected BROKEN, got READY\n\tat EquipmentTest.main(EquipmentTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Equipment case 0: expected BROKEN, got READY\n\tat EquipmentRegression.main(EquipmentRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "EquipmentTest.java": "391b6de13d87f99310ecce9cccda720d9ac66244aa42edcd3f4afcbf43036818",
+      "Equipment.java": "53fe3ac9ec8333e71eb6fbea96c178f60fb27ae6f4ee48ff05a0ef30f649d7e9",
+      "EquipmentRegression.java": "ea0edfc3870c07316a42ac6e178676996dc68a4486b88130711b572d5a9edb17"
+    },
+    "elapsed_ms": 1813
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "EquipmentTest.java": "391b6de13d87f99310ecce9cccda720d9ac66244aa42edcd3f4afcbf43036818",
+      "Equipment.java": "2af4a480a9a9d7792a3a4ae88d018fde2df9533f1e3c9c0f2a03fad6308a65a8",
+      "EquipmentRegression.java": "ea0edfc3870c07316a42ac6e178676996dc68a4486b88130711b572d5a9edb17"
+    },
+    "elapsed_ms": 1828
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Equipment case 1: expected OUT, got READY\n\tat EquipmentRegression.main(EquipmentRegression.java:11)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "EquipmentTest.java": "391b6de13d87f99310ecce9cccda720d9ac66244aa42edcd3f4afcbf43036818",
+      "Equipment.java": "7a44b499911911a9e1056d94b717242fc171f7164a3a5b8aa873996d5cc3fe67",
+      "EquipmentRegression.java": "ea0edfc3870c07316a42ac6e178676996dc68a4486b88130711b572d5a9edb17"
+    },
+    "elapsed_ms": 1812
+  }
+}

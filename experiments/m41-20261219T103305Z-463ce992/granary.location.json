@@ -1,0 +1,72 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "granary",
+  "model_called": false,
+  "problem": "入库记录以克为单位，先扣除秤盘皮重，净重非负。每完整 2500 克记一袋，每袋支付 7 元。尾料留仓暂不付款，重量不超过 100000 克。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Granary case 0: expected 14, got 35\n\tat GranaryTest.main(GranaryTest.java:7)",
+  "visible_source_hashes": {
+    "GranaryTest.java": "db5e8489f7607c2239c0bb16551a217ed1c4a86886d7523b71873f40be37a94e",
+    "Granary.java": "2b656bfc7763fed7070f541a349ecfdb6778c49e4eef33c79c50eb831d5ed5db",
+    "Settlement.java": "ab07de0be2eece395217e09756b3a06463b8e3e823bca1ffc8287b482fbc7929",
+    "Weighing.java": "07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/granary/Granary.java",
+      "method": "Granary.pay(int,int)",
+      "start_line": 2,
+      "end_line": 5,
+      "evidence_line": 4,
+      "source": "return Settlement.bags(net) * 7;",
+      "trace": [
+        "GranaryTest.main(java.lang.String[]):7",
+        "L5 → Granary.pay(int,int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达",
+        "与业务说明共有常量：7"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/granary/Settlement.java",
+      "method": "Settlement.bags(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return grams / 1000;",
+      "trace": [
+        "GranaryTest.main(java.lang.String[]):7",
+        "L5 → Granary.pay(int,int)",
+        "L4 → Settlement.bags(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    },
+    {
+      "rank": 3,
+      "file": "fixtures/granary/Weighing.java",
+      "method": "Weighing.net(int,int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 2,
+      "source": "static int net(int gross, int tray) {",
+      "trace": [
+        "GranaryTest.main(java.lang.String[]):7",
+        "L5 → Granary.pay(int,int)",
+        "L3 → Weighing.net(int,int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1562
+}

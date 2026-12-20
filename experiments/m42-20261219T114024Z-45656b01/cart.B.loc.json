@@ -1,0 +1,239 @@
+{
+  "fixture": "cart",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "BasketTest.java": "bc5836442a7d80b384055af49fcee6f88dfe639456d9461a80a25c107292f0a8",
+    "Basket.java": "5ace95e89c748c410def76b746328041fd8989049a1b618e4a208ccaa997a611"
+  },
+  "frames": {
+    "BasketTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "BasketTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Basket.net(java.lang.String[],int[])",
+      "expression": "Basket.net(new String[]{\"a\", \"a\"}, new int[]{2, 3})",
+      "role": "guard",
+      "arguments": {
+        "items": "new String[]{\"a\", \"a\"}",
+        "changes": "new int[]{2, 3}"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Basket.net(java.lang.String[],int[])",
+      "file": "fixtures/cart/Basket.java",
+      "start_line": 4,
+      "end_line": 10,
+      "source": "return result;",
+      "evidence_line": 9,
+      "score": 14.75,
+      "role": "aggregation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 9,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "loop_or_switch +9",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "BasketTest.main(java.lang.String[]):5 → Basket.net(java.lang.String[],int[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "BasketTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Basket.net(java.lang.String[],int[])",
+              "expression": "Basket.net(new String[]{\"a\", \"a\"}, new int[]{2, 3})",
+              "role": "guard",
+              "arguments": {
+                "items": "new String[]{\"a\", \"a\"}",
+                "changes": "new int[]{2, 3}"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "items": "new String[]{\"a\", \"a\"}",
+            "changes": "new int[]{2, 3}"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "7",
+          "result",
+          "5",
+          "statement"
+        ],
+        [
+          "9",
+          "result",
+          "5",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        9
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Basket.net(java.lang.String[],int[])",
+      "file": "fixtures/cart/Basket.java",
+      "start_line": 4,
+      "end_line": 10,
+      "source": "return result;",
+      "evidence_line": 9,
+      "score": 14.75,
+      "role": "aggregation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 9,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "loop_or_switch +9",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "BasketTest.main(java.lang.String[]):5 → Basket.net(java.lang.String[],int[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "BasketTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Basket.net(java.lang.String[],int[])",
+              "expression": "Basket.net(new String[]{\"a\", \"a\"}, new int[]{2, 3})",
+              "role": "guard",
+              "arguments": {
+                "items": "new String[]{\"a\", \"a\"}",
+                "changes": "new int[]{2, 3}"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "items": "new String[]{\"a\", \"a\"}",
+            "changes": "new int[]{2, 3}"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "7",
+          "result",
+          "5",
+          "statement"
+        ],
+        [
+          "9",
+          "result",
+          "5",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        9
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "conditional/compound definition unknown: Basket.net(java.lang.String[],int[]):6 i",
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1390,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Basket.net(java.lang.String[],int[])",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1179,
+      "prompt_sha256": "9b0b685d6c90dba58ad537137f87d790aed0edcb6a95f4d441439032af42e778"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Basket.net(java.lang.String[],int[])",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 857,
+      "prompt_sha256": "bfff50cdbb488da80a55249dd752a0ed5b4f03ff057c6d146a4be09dafdf0357",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Basket.net(java.lang.String[],int[])",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 857,
+      "prompt_sha256": "bfff50cdbb488da80a55249dd752a0ed5b4f03ff057c6d146a4be09dafdf0357",
+      "stop": "no_editable_target"
+    }
+  }
+}

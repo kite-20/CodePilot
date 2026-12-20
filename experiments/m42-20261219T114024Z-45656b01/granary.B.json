@@ -1,0 +1,1076 @@
+{
+  "accepted": false,
+  "arm": "B",
+  "attempts": [
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 6016,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (grams / [0-9]+|\\(grams [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(grams, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 412,
+        "load_ns": 44795600,
+        "output_tokens": 66,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"入库记录以克为单位，先扣除秤盘皮重，净重非负。每完整 2500 克记一袋，每袋支付 7 元。尾料留仓暂不付款，重量不超过 100000 克。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Granary case 0: expected 14, got 35\\n\\tat GranaryTest.main(GranaryTest.java:7)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int bags(int grams) {\\n        return grams / 1000;\\n    }\", \"原行\": \"return grams / 1000;\"}, {\"target\": 2, \"方法源码\": \"    static int pay(int gross, int tray) {\\n        int net = Weighing.net(gross, tray);\\n        return Settlement.bags(net) * 7;\\n    }\", \"原行\": \"return Settlement.bags(net) * 7;\"}, {\"target\": 3, \"方法源码\": \"    static int net(int gross, int tray) {\\n        return gross - tray;\\n    }\", \"原行\": \"return gross - tray;\"}]}",
+        "prompt_sha256": "7eba452b2a850b496cb493ad8ad6051f713a09b78229154c60b4fbdf7c3a306b",
+        "proposal": {
+          "after": "return grams / 1000;",
+          "cause": "未考虑秤盘皮重，直接返回净重。",
+          "plan": "修改方法源码为：\nreturn grams / 1000 + Weighing.pieWeight;",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"未考虑秤盘皮重，直接返回净重。\", \"plan\": \"修改方法源码为：\\nreturn grams / 1000 + Weighing.pieWeight;\", \"after\": \"return grams / 1000;\"}",
+        "total_ns": 6004894900
+      },
+      "error": "unsupported or unchanged return",
+      "failure": "invalid_patch",
+      "number": 1,
+      "proposal_sha256": "133f382b9b7b2e5473eb9f452b640543b20d0485f3ce0cf0cd1542d133769ee6",
+      "raw": "{\"file\": \"Settlement.java\", \"line\": 3, \"base\": \"ab07de0be2eece395217e09756b3a06463b8e3e823bca1ffc8287b482fbc7929\", \"before\": \"return grams / 1000;\", \"after\": \"return grams / 1000;\", \"plan\": \"修改方法源码为：\\nreturn grams / 1000 + Weighing.pieWeight;\"}",
+      "selection": {
+        "arm": "B",
+        "bindings": [],
+        "bytes": 1372,
+        "chain": [],
+        "omitted": [],
+        "prompt_sha256": "7eba452b2a850b496cb493ad8ad6051f713a09b78229154c60b4fbdf7c3a306b",
+        "read_only": [],
+        "targets": [
+          {
+            "method": "Settlement.bags(int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "Granary.pay(int,int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "Weighing.net(int,int)",
+            "reason": "unfiltered control"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 5062,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (grams / [0-9]+|\\(grams [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(grams, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 447,
+        "load_ns": 46376700,
+        "output_tokens": 74,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"入库记录以克为单位，先扣除秤盘皮重，净重非负。每完整 2500 克记一袋，每袋支付 7 元。尾料留仓暂不付款，重量不超过 100000 克。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Granary case 0: expected 14, got 35\\n\\tat GranaryTest.main(GranaryTest.java:7)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int bags(int grams) {\\n        return grams / 1000;\\n    }\", \"原行\": \"return grams / 1000;\"}, {\"target\": 2, \"方法源码\": \"    static int pay(int gross, int tray) {\\n        int net = Weighing.net(gross, tray);\\n        return Settlement.bags(net) * 7;\\n    }\", \"原行\": \"return Settlement.bags(net) * 7;\"}, {\"target\": 3, \"方法源码\": \"    static int net(int gross, int tray) {\\n        return gross - tray;\\n    }\", \"原行\": \"return gross - tray;\"}], \"上次提案\": \"return grams / 1000;\", \"反馈\": \"请返回一个不同于原行且合法的单行 return 语句。\"}",
+        "prompt_sha256": "a93669afa2ae0c02d492a83fc93d8e6917978b33703e9575028a7b0125548d8b",
+        "proposal": {
+          "after": "return (grams - 1000) / 2500;",
+          "cause": "将 pay 方法中的结算重量改为 Settlement.bags 函数，以获取净重并乘以 7 元。",
+          "plan": "return Settlement.bags(net) * 7;",
+          "target": 3
+        },
+        "received": true,
+        "response": "{\"target\": 3, \"cause\": \"将 pay 方法中的结算重量改为 Settlement.bags 函数，以获取净重并乘以 7 元。\", \"plan\": \"return Settlement.bags(net) * 7;\", \"after\": \"return (grams - 1000) / 2500;\"}",
+        "total_ns": 5055794200
+      },
+      "error": "unsupported or unchanged return",
+      "failure": "invalid_patch",
+      "number": 2,
+      "proposal_sha256": "81e0bace4304f6ca1a48f548ee67131a3917ec2f2bfde212f6ce29602d5825d7",
+      "raw": "{\"file\": \"Weighing.java\", \"line\": 3, \"base\": \"07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d\", \"before\": \"return gross - tray;\", \"after\": \"return (grams - 1000) / 2500;\", \"plan\": \"return Settlement.bags(net) * 7;\"}",
+      "selection": {
+        "arm": "B",
+        "bindings": [],
+        "bytes": 1491,
+        "chain": [],
+        "omitted": [],
+        "prompt_sha256": "a93669afa2ae0c02d492a83fc93d8e6917978b33703e9575028a7b0125548d8b",
+        "read_only": [],
+        "targets": [
+          {
+            "method": "Settlement.bags(int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "Granary.pay(int,int)",
+            "reason": "unfiltered control"
+          },
+          {
+            "method": "Weighing.net(int,int)",
+            "reason": "unfiltered control"
+          }
+        ]
+      }
+    }
+  ],
+  "budget": "attempts",
+  "created_ms": 1797680671693,
+  "elapsed_ms": 12712,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Granary case 0: expected 14, got 35\n\tat GranaryTest.main(GranaryTest.java:7)",
+  "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+  "fixture": "granary",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/granary/Settlement.java",
+        "method": "Settlement.bags(int)",
+        "operations": [
+          [
+            3,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "gross": "5300",
+                  "tray": "300"
+                },
+                "callee": "Granary.pay(int,int)",
+                "caller": "GranaryTest.main(java.lang.String[])",
+                "expression": "Granary.pay(5300, 300)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "grams": "Weighing.net(5300, 300)"
+                },
+                "callee": "Settlement.bags(int)",
+                "caller": "Granary.pay(int,int)",
+                "expression": "Settlement.bags(net)",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "grams": "Weighing.net(5300, 300)"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 14.5,
+        "shared_numbers": [],
+        "source": "return grams / 1000;",
+        "start_line": 2,
+        "trace": [
+          "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)",
+          "Granary.pay(int,int):4 → Settlement.bags(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [
+          [
+            "4",
+            "net",
+            "3",
+            "return"
+          ]
+        ],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/granary/Granary.java",
+        "method": "Granary.pay(int,int)",
+        "operations": [
+          [
+            4,
+            "MULTIPLY"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "gross": "5300",
+                  "tray": "300"
+                },
+                "callee": "Granary.pay(int,int)",
+                "caller": "GranaryTest.main(java.lang.String[])",
+                "expression": "Granary.pay(5300, 300)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "gross": "5300",
+              "tray": "300"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25"
+        ],
+        "returns": [
+          4
+        ],
+        "role": "calculation",
+        "score": 10.75,
+        "shared_numbers": [
+          "7"
+        ],
+        "source": "return Settlement.bags(net) * 7;",
+        "start_line": 2,
+        "trace": [
+          "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/granary/Weighing.java",
+        "method": "Weighing.net(int,int)",
+        "operations": [
+          [
+            3,
+            "MINUS"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "gross": "5300",
+                  "tray": "300"
+                },
+                "callee": "Granary.pay(int,int)",
+                "caller": "GranaryTest.main(java.lang.String[])",
+                "expression": "Granary.pay(5300, 300)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "gross": "5300",
+                  "tray": "300"
+                },
+                "callee": "Weighing.net(int,int)",
+                "caller": "Granary.pay(int,int)",
+                "expression": "Weighing.net(gross, tray)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "gross": "5300",
+              "tray": "300"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 10.5,
+        "shared_numbers": [],
+        "source": "return gross - tray;",
+        "start_line": 2,
+        "trace": [
+          "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)",
+          "Granary.pay(int,int):3 → Weighing.net(int,int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "gross": "5300",
+          "tray": "300"
+        },
+        "callee": "Granary.pay(int,int)",
+        "caller": "GranaryTest.main(java.lang.String[])",
+        "expression": "Granary.pay(5300, 300)",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "grams": "Weighing.net(5300, 300)"
+        },
+        "callee": "Settlement.bags(int)",
+        "caller": "Granary.pay(int,int)",
+        "expression": "Settlement.bags(net)",
+        "line": 4,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "gross": "5300",
+          "tray": "300"
+        },
+        "callee": "Weighing.net(int,int)",
+        "caller": "Granary.pay(int,int)",
+        "expression": "Weighing.net(gross, tray)",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1328,
+    "fixture": "granary",
+    "frames": {
+      "GranaryTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/granary/Settlement.java",
+        "method": "Settlement.bags(int)",
+        "operations": [
+          [
+            3,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "gross": "5300",
+                  "tray": "300"
+                },
+                "callee": "Granary.pay(int,int)",
+                "caller": "GranaryTest.main(java.lang.String[])",
+                "expression": "Granary.pay(5300, 300)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "grams": "Weighing.net(5300, 300)"
+                },
+                "callee": "Settlement.bags(int)",
+                "caller": "Granary.pay(int,int)",
+                "expression": "Settlement.bags(net)",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "grams": "Weighing.net(5300, 300)"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 14.5,
+        "shared_numbers": [],
+        "source": "return grams / 1000;",
+        "start_line": 2,
+        "trace": [
+          "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)",
+          "Granary.pay(int,int):4 → Settlement.bags(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [
+          [
+            "4",
+            "net",
+            "3",
+            "return"
+          ]
+        ],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/granary/Granary.java",
+        "method": "Granary.pay(int,int)",
+        "operations": [
+          [
+            4,
+            "MULTIPLY"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "gross": "5300",
+                  "tray": "300"
+                },
+                "callee": "Granary.pay(int,int)",
+                "caller": "GranaryTest.main(java.lang.String[])",
+                "expression": "Granary.pay(5300, 300)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "gross": "5300",
+              "tray": "300"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.25"
+        ],
+        "returns": [
+          4
+        ],
+        "role": "calculation",
+        "score": 10.75,
+        "shared_numbers": [
+          "7"
+        ],
+        "source": "return Settlement.bags(net) * 7;",
+        "start_line": 2,
+        "trace": [
+          "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/granary/Weighing.java",
+        "method": "Weighing.net(int,int)",
+        "operations": [
+          [
+            3,
+            "MINUS"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "gross": "5300",
+                  "tray": "300"
+                },
+                "callee": "Granary.pay(int,int)",
+                "caller": "GranaryTest.main(java.lang.String[])",
+                "expression": "Granary.pay(5300, 300)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "gross": "5300",
+                  "tray": "300"
+                },
+                "callee": "Weighing.net(int,int)",
+                "caller": "Granary.pay(int,int)",
+                "expression": "Weighing.net(gross, tray)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "gross": "5300",
+              "tray": "300"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 10.5,
+        "shared_numbers": [],
+        "source": "return gross - tray;",
+        "start_line": 2,
+        "trace": [
+          "GranaryTest.main(java.lang.String[]):5 → Granary.pay(int,int)",
+          "Granary.pay(int,int):3 → Weighing.net(int,int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Granary.java": "2b656bfc7763fed7070f541a349ecfdb6778c49e4eef33c79c50eb831d5ed5db",
+      "GranaryTest.java": "db5e8489f7607c2239c0bb16551a217ed1c4a86886d7523b71873f40be37a94e",
+      "Settlement.java": "ab07de0be2eece395217e09756b3a06463b8e3e823bca1ffc8287b482fbc7929",
+      "Weighing.java": "07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d"
+    }
+  },
+  "problem": "入库记录以克为单位，先扣除秤盘皮重，净重非负。每完整 2500 克记一袋，每袋支付 7 元。尾料留仓暂不付款，重量不超过 100000 克。",
+  "provider": "qwen2:1.5b",
+  "reason": "budget_exhausted",
+  "rev": 13,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797680671707,
+  "state": "FAILED",
+  "strategy": "b42bbf888809e5a834996b8e0952784601979d170878a70fdb92f852da7d9b5e",
+  "task_id": "00649bd4857342619fabd02f3a3f2330",
+  "updated_ms": 1797680684419,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 999,
+    "input_tokens": 859,
+    "known_input": 859,
+    "known_output": 140,
+    "output_tokens": 140,
+    "unknown_calls": 0,
+    "verifications": 0
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/granary.json": "6cd944438fdb8d16da5758933cb666031385ed09fc815739a8ec5d4c54f8cdb9",
+      "fixtures/granary/README.md": "2df575f754dd587d4603d8188a823d648ae955279cba20784201c991b969ffa9",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Granary.java": "2b656bfc7763fed7070f541a349ecfdb6778c49e4eef33c79c50eb831d5ed5db",
+      "GranaryRegression.java": "3eacbc00ff5eaf53d798089dfa64c276cbddbaf9c61a9a1475378ec5a9aefcf7",
+      "GranaryTest.java": "db5e8489f7607c2239c0bb16551a217ed1c4a86886d7523b71873f40be37a94e",
+      "Settlement.java": "ab07de0be2eece395217e09756b3a06463b8e3e823bca1ffc8287b482fbc7929",
+      "Weighing.java": "07c9bc7979f29fb85076ddccdc97a0595e5825619034573cf5e6b190a98fa46d"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "3bacfc57cfe0cb48169adc52c9430e431055573835500f7337941c5c63df2f49",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797680671693,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 6732,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680671717,
+      "elapsed_ms": 10,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 6732,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680673065,
+      "elapsed_ms": 1359,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 6732,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680673091,
+      "elapsed_ms": 1384,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 6732,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680673136,
+      "elapsed_ms": 1429,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "7eba452b2a850b496cb493ad8ad6051f713a09b78229154c60b4fbdf7c3a306b",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680679164,
+      "elapsed_ms": 7457,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 6,
+      "sha256": "133f382b9b7b2e5473eb9f452b640543b20d0485f3ce0cf0cd1542d133769ee6",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 478,
+        "input_tokens": 412,
+        "known_input": 412,
+        "known_output": 66,
+        "output_tokens": 66,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680679188,
+      "elapsed_ms": 7481,
+      "event": "invalid_patch",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+      "seq": 7,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 478,
+        "input_tokens": 412,
+        "known_input": 412,
+        "known_output": 66,
+        "output_tokens": 66,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680679208,
+      "elapsed_ms": 7501,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 6732,
+      "seq": 8,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 478,
+        "input_tokens": 412,
+        "known_input": 412,
+        "known_output": 66,
+        "output_tokens": 66,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680679229,
+      "elapsed_ms": 7522,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 6732,
+      "seq": 9,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 478,
+        "input_tokens": 412,
+        "known_input": 412,
+        "known_output": 66,
+        "output_tokens": 66,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680679297,
+      "elapsed_ms": 7590,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "a93669afa2ae0c02d492a83fc93d8e6917978b33703e9575028a7b0125548d8b",
+      "seq": 10,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2782,
+        "input_tokens": null,
+        "known_input": 412,
+        "known_output": 66,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680684374,
+      "elapsed_ms": 12667,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 11,
+      "sha256": "81e0bace4304f6ca1a48f548ee67131a3917ec2f2bfde212f6ce29602d5825d7",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 999,
+        "input_tokens": 859,
+        "known_input": 859,
+        "known_output": 140,
+        "output_tokens": 140,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680684396,
+      "elapsed_ms": 12689,
+      "event": "invalid_patch",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+      "seq": 12,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 999,
+        "input_tokens": 859,
+        "known_input": 859,
+        "known_output": 140,
+        "output_tokens": 140,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680684419,
+      "budget": "attempts",
+      "elapsed_ms": 12712,
+      "event": "budget_exhausted",
+      "from": "FEEDBACK",
+      "pid": 6732,
+      "seq": 13,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 999,
+        "input_tokens": 859,
+        "known_input": 859,
+        "known_output": 140,
+        "output_tokens": 140,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    }
+  ]
+}

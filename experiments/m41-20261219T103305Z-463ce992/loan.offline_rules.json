@@ -1,0 +1,9 @@
+{
+  "fixture": "loan",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "状态机守卫",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

@@ -1,0 +1,21 @@
+{
+  "fixture": "orchard",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "OrchardTest.java": "75bcdb7b1539d6603786a65337faec002ca2f124cd0eda3373e88873344cfe10",
+    "Orchard.java": "7fbc3782a402179399667e1a4f91f52465d6cc898ffe6e248f1d2eb76431b0ed"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Orchard(20) expected true, got false\n\tat OrchardTest.main(OrchardTest.java:4)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

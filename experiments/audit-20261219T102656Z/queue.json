@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Desk case 0: expected 9, got 1\n\tat DeskTest.main(DeskTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Desk case 0: expected 3, got 7\n\tat DeskRegression.main(DeskRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "DeskTest.java": "ad4cf7ad1cf5bba0d1d8ac1726847699533e1b4486dc1fdd11b32051b469434d",
+      "Desk.java": "b0d3e95cbdab4b59576b610b82866443b339c2143fc9537b22e2f35c9977ef63",
+      "DeskRegression.java": "14743ed80d3adf5e700e7a3063aebf3d425665c522ed6701348205b76a21770c"
+    },
+    "elapsed_ms": 2203
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "DeskTest.java": "ad4cf7ad1cf5bba0d1d8ac1726847699533e1b4486dc1fdd11b32051b469434d",
+      "Desk.java": "81e1196b57e5eb33c022c6ed5d8f41c36a36a6044a9054eec22d443fa8fc3777",
+      "DeskRegression.java": "14743ed80d3adf5e700e7a3063aebf3d425665c522ed6701348205b76a21770c"
+    },
+    "elapsed_ms": 2125
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Desk case 1: expected 2, got 8\n\tat DeskRegression.main(DeskRegression.java:11)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "DeskTest.java": "ad4cf7ad1cf5bba0d1d8ac1726847699533e1b4486dc1fdd11b32051b469434d",
+      "Desk.java": "70f9e6dff19eee9e6ae538bf930a9367c4e8a993b6899035384cba6652161dff",
+      "DeskRegression.java": "14743ed80d3adf5e700e7a3063aebf3d425665c522ed6701348205b76a21770c"
+    },
+    "elapsed_ms": 2235
+  }
+}

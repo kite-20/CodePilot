@@ -1,0 +1,235 @@
+{
+  "fixture": "dispatch",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3",
+    "Dispatch.java": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f"
+  },
+  "frames": {
+    "DispatchTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "DispatchTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Dispatch.release(boolean,boolean,boolean)",
+      "expression": "Dispatch.release(true, false, true)",
+      "role": "guard",
+      "arguments": {
+        "frozen": "true",
+        "paid": "false",
+        "credit": "true"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Dispatch.release(boolean,boolean,boolean)",
+      "file": "fixtures/dispatch/Dispatch.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return !frozen && paid || credit;",
+      "evidence_line": 3,
+      "score": 10.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "DispatchTest.main(java.lang.String[]):5 → Dispatch.release(boolean,boolean,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DispatchTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Dispatch.release(boolean,boolean,boolean)",
+              "expression": "Dispatch.release(true, false, true)",
+              "role": "guard",
+              "arguments": {
+                "frozen": "true",
+                "paid": "false",
+                "credit": "true"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "frozen": "true",
+            "paid": "false",
+            "credit": "true"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "CONDITIONAL_OR"
+        ],
+        [
+          3,
+          "CONDITIONAL_AND"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Dispatch.release(boolean,boolean,boolean)",
+      "file": "fixtures/dispatch/Dispatch.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return !frozen && paid || credit;",
+      "evidence_line": 3,
+      "score": 10.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "DispatchTest.main(java.lang.String[]):5 → Dispatch.release(boolean,boolean,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "DispatchTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Dispatch.release(boolean,boolean,boolean)",
+              "expression": "Dispatch.release(true, false, true)",
+              "role": "guard",
+              "arguments": {
+                "frozen": "true",
+                "paid": "false",
+                "credit": "true"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "frozen": "true",
+            "paid": "false",
+            "credit": "true"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "CONDITIONAL_OR"
+        ],
+        [
+          3,
+          "CONDITIONAL_AND"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1171,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Dispatch.release(boolean,boolean,boolean)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1016,
+      "prompt_sha256": "cf487200ddb1df3c88a908316cf8b684f7993ec0bfa17e58e6c625059998b0bc"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Dispatch.release(boolean,boolean,boolean)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 812,
+      "prompt_sha256": "814e9e3a6559db01cbb8a7281035c6a9f8985f64660e8cfaa95b51d35970cd8a",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Dispatch.release(boolean,boolean,boolean)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 812,
+      "prompt_sha256": "814e9e3a6559db01cbb8a7281035c6a9f8985f64660e8cfaa95b51d35970cd8a",
+      "stop": "no_editable_target"
+    }
+  }
+}

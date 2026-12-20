@@ -1,0 +1,581 @@
+{
+  "fixture": "bindery",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "BinderyTest.java": "392f620862072324e922ee00a5f04adb4a25dcb41a96d413b735c5807e6dc2ef",
+    "Bindery.java": "c2c2d5b0b99b1f8bfabb8fe38c8dfa10f86891082bf89080a6e0d7c7dd96d5f1",
+    "Leaves.java": "e877649dac65ec356892c2a17489dabe96d30751ba9572640fa96204916c1a14",
+    "Spine.java": "e8cc830dac6ddb5f1240d71eb17242b8211831fda17214d49c994933fd168402"
+  },
+  "frames": {
+    "BinderyTest.main(java.lang.String[])": 5
+  },
+  "edges": [
+    {
+      "caller": "BinderyTest.main(java.lang.String[])",
+      "line": 3,
+      "callee": "Bindery.style(int)",
+      "expression": "Bindery.style(81)",
+      "role": "guard",
+      "arguments": {
+        "pages": "81"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Bindery.style(int)",
+      "line": 3,
+      "callee": "Spine.reinforce(int)",
+      "expression": "Spine.reinforce(Leaves.count(pages))",
+      "role": "return",
+      "arguments": {
+        "sheets": "Leaves.count(81)"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Bindery.style(int)",
+      "line": 3,
+      "callee": "Leaves.count(int)",
+      "expression": "Leaves.count(pages)",
+      "role": "return",
+      "arguments": {
+        "pages": "81"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Spine.reinforce(int)",
+      "file": "fixtures/bindery/Spine.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return sheets < 40;",
+      "evidence_line": 3,
+      "score": 16.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)",
+        "Bindery.style(int):3 → Spine.reinforce(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "BinderyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Bindery.style(int)",
+              "expression": "Bindery.style(81)",
+              "role": "guard",
+              "arguments": {
+                "pages": "81"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Bindery.style(int)",
+              "line": 3,
+              "callee": "Spine.reinforce(int)",
+              "expression": "Spine.reinforce(Leaves.count(pages))",
+              "role": "return",
+              "arguments": {
+                "sheets": "Leaves.count(81)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "sheets": "Leaves.count(81)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "LESS_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "40"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Leaves.count(int)",
+      "file": "fixtures/bindery/Leaves.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Math.ceilDiv(pages, 2);",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)",
+        "Bindery.style(int):3 → Leaves.count(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "BinderyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Bindery.style(int)",
+              "expression": "Bindery.style(81)",
+              "role": "guard",
+              "arguments": {
+                "pages": "81"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Bindery.style(int)",
+              "line": 3,
+              "callee": "Leaves.count(int)",
+              "expression": "Leaves.count(pages)",
+              "role": "return",
+              "arguments": {
+                "pages": "81"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "pages": "81"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Bindery.style(int)",
+      "file": "fixtures/bindery/Bindery.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Spine.reinforce(Leaves.count(pages)) ? \"HEAVY\" : \"LIGHT\";",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "BinderyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Bindery.style(int)",
+              "expression": "Bindery.style(81)",
+              "role": "guard",
+              "arguments": {
+                "pages": "81"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "pages": "81"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Spine.reinforce(int)",
+      "file": "fixtures/bindery/Spine.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return sheets < 40;",
+      "evidence_line": 3,
+      "score": 16.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)",
+        "Bindery.style(int):3 → Spine.reinforce(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "BinderyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Bindery.style(int)",
+              "expression": "Bindery.style(81)",
+              "role": "guard",
+              "arguments": {
+                "pages": "81"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Bindery.style(int)",
+              "line": 3,
+              "callee": "Spine.reinforce(int)",
+              "expression": "Spine.reinforce(Leaves.count(pages))",
+              "role": "return",
+              "arguments": {
+                "sheets": "Leaves.count(81)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "sheets": "Leaves.count(81)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "LESS_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "40"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Leaves.count(int)",
+      "file": "fixtures/bindery/Leaves.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Math.ceilDiv(pages, 2);",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)",
+        "Bindery.style(int):3 → Leaves.count(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "BinderyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Bindery.style(int)",
+              "expression": "Bindery.style(81)",
+              "role": "guard",
+              "arguments": {
+                "pages": "81"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Bindery.style(int)",
+              "line": 3,
+              "callee": "Leaves.count(int)",
+              "expression": "Leaves.count(pages)",
+              "role": "return",
+              "arguments": {
+                "pages": "81"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "pages": "81"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Bindery.style(int)",
+      "file": "fixtures/bindery/Bindery.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Spine.reinforce(Leaves.count(pages)) ? \"HEAVY\" : \"LIGHT\";",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "BinderyTest.main(java.lang.String[]):3 → Bindery.style(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "BinderyTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Bindery.style(int)",
+              "expression": "Bindery.style(81)",
+              "role": "guard",
+              "arguments": {
+                "pages": "81"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "pages": "81"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1421,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Spine.reinforce(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Leaves.count(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Bindery.style(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1413,
+      "prompt_sha256": "0222b7b81e294ec8595e0e6b34348b37c96ea76ca547c83e3dfc0bd8c7044c6a"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Spine.reinforce(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Leaves.count(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Bindery.style(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [],
+      "chain": [
+        "Bindery.style(int):3 → Spine.reinforce(int)"
+      ],
+      "bytes": 1389,
+      "prompt_sha256": "6c8188c4f6c0fe3f0eccc3d2097869ff1c079a435b9831418877345a7dce02a3"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Spine.reinforce(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Leaves.count(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Bindery.style(int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [
+        "L3 Bindery.style(81) {'pages': '81'}"
+      ],
+      "chain": [
+        "Bindery.style(int):3 → Spine.reinforce(int) 静态绑定:{'sheets': 'Leaves.count(81)'}"
+      ],
+      "bytes": 1511,
+      "prompt_sha256": "1c6316907332e2821641ec2b5041fa09ad23c88fc20f1d3c1c3b25956ec93a43"
+    }
+  }
+}

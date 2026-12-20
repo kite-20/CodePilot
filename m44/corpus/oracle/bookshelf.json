@@ -1,0 +1,6 @@
+{
+  "file": "Bookshelf.java",
+  "before": "digital || preview && released",
+  "reference": "(digital || preview) && released",
+  "mutant": "digital && preview && released"
+}

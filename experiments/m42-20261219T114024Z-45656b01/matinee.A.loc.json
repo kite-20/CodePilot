@@ -1,0 +1,122 @@
+{
+  "fixture": "matinee",
+  "mode": "original",
+  "visible_source_hashes": {
+    "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0",
+    "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+    "Groups.java": "5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4",
+    "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+    "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8"
+  },
+  "frames": {
+    "StandbyTest.main(java.lang.String[])": 5
+  },
+  "pool": [
+    {
+      "method": "Standby.group(int)",
+      "file": "fixtures/matinee/Standby.java"
+    },
+    {
+      "method": "Checkin.assign(int)",
+      "file": "fixtures/matinee/Checkin.java"
+    },
+    {
+      "method": "Groups.index(int)",
+      "file": "fixtures/matinee/Groups.java"
+    },
+    {
+      "method": "Numbering.offset(int)",
+      "file": "fixtures/matinee/Numbering.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/matinee/Groups.java",
+      "method": "Groups.index(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return local / 6;",
+      "trace": [
+        "StandbyTest.main(java.lang.String[]):5",
+        "L3 → Standby.group(int)",
+        "L3 → Checkin.assign(int)",
+        "L4 → Groups.index(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 3 跳可达",
+        "与业务说明共有常量：6",
+        "整数除法以业务常量 6 为除数，需核对余数如何计入结果"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/matinee/Numbering.java",
+      "method": "Numbering.offset(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return ticket - 20;",
+      "trace": [
+        "StandbyTest.main(java.lang.String[]):5",
+        "L3 → Standby.group(int)",
+        "L3 → Checkin.assign(int)",
+        "L3 → Numbering.offset(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 3 跳可达",
+        "与业务说明共有常量：20"
+      ]
+    },
+    {
+      "rank": 3,
+      "file": "fixtures/matinee/Standby.java",
+      "method": "Standby.group(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Checkin.assign(ticket);",
+      "trace": [
+        "StandbyTest.main(java.lang.String[]):5",
+        "L3 → Standby.group(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1422,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Groups.index(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Numbering.offset(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Standby.group(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [
+        [
+          "Checkin.assign(int)",
+          "outside top-3"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1288,
+      "prompt_sha256": "5b48e9b3fe1f0383e9d9b1b26010539bc912ed76e3d4fd2b85cf49ffd0416051"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "fixture": "queue",
+  "mode": "original",
+  "visible_source_hashes": {
+    "DeskTest.java": "ad4cf7ad1cf5bba0d1d8ac1726847699533e1b4486dc1fdd11b32051b469434d",
+    "Desk.java": "b0d3e95cbdab4b59576b610b82866443b339c2143fc9537b22e2f35c9977ef63"
+  },
+  "frames": {
+    "DeskTest.main(java.lang.String[])": 7
+  },
+  "pool": [
+    {
+      "method": "Desk.next(java.util.List<Desk.Ticket>)",
+      "file": "fixtures/queue/Desk.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/queue/Desk.java",
+      "method": "Desk.next(java.util.List<Desk.Ticket>)",
+      "start_line": 5,
+      "end_line": 9,
+      "evidence_line": 8,
+      "source": "return tickets.stream().min(order).orElseThrow().id();",
+      "trace": [
+        "DeskTest.main(java.lang.String[]):7",
+        "L5 → Desk.next(java.util.List<Desk.Ticket>)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1500,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Desk.next(java.util.List<Desk.Ticket>)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1146,
+      "prompt_sha256": "6a59cbcd976707c32d505956a95759d691dadc14039414e1e803f63eadca053e"
+    }
+  }
+}

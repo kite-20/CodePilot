@@ -1,0 +1,8 @@
+{
+  "file": "Training.java",
+  "method": "Training.longest(boolean[])",
+  "before": "else run = 1;",
+  "reference": "else run = 0;",
+  "mutant": "else { best = 0; run = 0; }",
+  "alternative": "跟踪上次休息日下标并比较各段长度。"
+}

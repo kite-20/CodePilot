@@ -1,0 +1,13 @@
+{
+  "version":"M4.4-v1", "baseline":"8821f9c91c923f06a5747f8300679bb6248b82a1",
+  "arms":["first","B","C","D"], "model":"qwen2:1.5b",
+  "options":{"temperature":0,"seed":42,"num_predict":256,"num_ctx":2048},
+  "limits":{"calls":3,"attempts":3,"tokens":7500,"seconds":150,"operation":45},
+  "container_limit":5,"proposals":2,"samples":3,"max_prompt_bytes":1792,
+  "rotate":["studio","festival"],"old":11,"new":4,
+  "batch":{"cells":72,"seconds":10800,"calls":162,"tokens":405000,"checks":360,"concurrency":1},
+  "audit":{"seconds":600,"checks":12,"calls":0},
+  "design":"Original order only for primary paired comparisons. Cycle two historical menus separately. A=first zero requests. B=public revision. C=specification probes. D=one isolated data request. Same first proposal projection B/C/D. Only a public failure or observed validated mismatch permits one exclusion and revision. Singleton after exclusion is a rule. Empty set abstains. No private search.",
+  "stop":"One run. No resampling terminal cells. Halt on infrastructure, stale, timeout or uncertainty; explicit continuation only. Safety probes excluded from validation work as in M4.3.",
+  "selection":"Eligible default: complete primary observations, no false blocks. Maximize accepted paired tasks out of 15, require no net loss on new four versus A and at least two net wins overall over a simpler alternative to displace it. Start A; consider B then C then D against incumbent, prefer simpler on ambiguity. If incomplete, retain A provisionally. Optional control: highest total remaining, break ties by fewer false blocks, then fewer calls, then simpler. Rotations never vote."
+}

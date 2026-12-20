@@ -1,0 +1,971 @@
+{
+  "accepted": false,
+  "arm": "D",
+  "attempts": [
+    {
+      "base": "e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 5750,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (ticks / [0-9]+|\\(ticks [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(ticks, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 295,
+        "load_ns": 45987700,
+        "output_tokens": 83,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"输入为 0 到 10000 之间的十分之一度刻度。以整数度显示，四舍五入，恰好半度时向上。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Dial case 0: expected 3, got 2\\n\\tat DialTest.main(DialTest.java:7)\\n公开调用（静态，非运行值）:L5 Dial.degrees(25) {'ticks': '25'}\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int degrees(int ticks) {\\n        return ticks / 10;\\n    }\", \"原行\": \"return ticks / 10;\"}]}",
+        "prompt_sha256": "8e7a89854872cae031519196e0399cb4f5cfb996120f003650f0d07b4212bbbf",
+        "proposal": {
+          "after": "return (ticks + 0) / 10;",
+          "cause": "输入为 0 到 10000 之间的十分之一度刻度。以整数度显示，四舍五入，恰好半度时向上。",
+          "plan": "修改方法返回类型为 double，保留 ticks 参数不变。",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"输入为 0 到 10000 之间的十分之一度刻度。以整数度显示，四舍五入，恰好半度时向上。\", \"plan\": \"修改方法返回类型为 double，保留 ticks 参数不变。\", \"after\": \"return (ticks + 0) / 10;\"}",
+        "total_ns": 5735883100
+      },
+      "diff": "--- a/fixtures/dial/Dial.java\n+++ b/fixtures/dial/Dial.java\n@@ -1,5 +1,5 @@\n final class Dial {\n     static int degrees(int ticks) {\n-        return ticks / 10;\n+        return (ticks + 0) / 10;\n     }\n }\n",
+      "failure": "public_failed",
+      "file": "Dial.java",
+      "number": 1,
+      "proposal_sha256": "410e110abd24580e666374fe7fecf371b0eb542b66b9faf888e7361a5cb51009",
+      "raw": "{\"file\": \"Dial.java\", \"line\": 3, \"base\": \"e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c\", \"before\": \"return ticks / 10;\", \"after\": \"return (ticks + 0) / 10;\", \"plan\": \"修改方法返回类型为 double，保留 ticks 参数不变。\"}",
+      "selection": {
+        "arm": "D",
+        "bindings": [
+          "L5 Dial.degrees(25) {'ticks': '25'}"
+        ],
+        "bytes": 1012,
+        "chain": [],
+        "omitted": [],
+        "prompt_sha256": "8e7a89854872cae031519196e0399cb4f5cfb996120f003650f0d07b4212bbbf",
+        "read_only": [],
+        "targets": [
+          {
+            "method": "Dial.degrees(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ]
+      },
+      "updated": "6e54a2bd976eaf334d74899288967440fe6f2893b023572daa4c103dbe197f29",
+      "verification": {
+        "hashes": {
+          "Dial.java": "6e54a2bd976eaf334d74899288967440fe6f2893b023572daa4c103dbe197f29",
+          "DialRegression.java": "168ef4699bfc7b9fdbb99edafedffd0157fb142514ff0f7665ad87625df5928c",
+          "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Dial case 0: expected 3, got 2\n\tat DialTest.main(DialTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Dial case 3: expected 4, got 3\n\tat DialRegression.main(DialRegression.java:19)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "base": "e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 4609,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (ticks / [0-9]+|\\(ticks [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(ticks, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 341,
+        "load_ns": 33795100,
+        "output_tokens": 67,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"输入为 0 到 10000 之间的十分之一度刻度。以整数度显示，四舍五入，恰好半度时向上。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Dial case 0: expected 3, got 2\\n\\tat DialTest.main(DialTest.java:7)\\n公开调用（静态，非运行值）:L5 Dial.degrees(25) {'ticks': '25'}\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int degrees(int ticks) {\\n        return ticks / 10;\\n    }\", \"原行\": \"return ticks / 10;\"}], \"上次提案\": \"return (ticks + 0) / 10;\", \"反馈\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Dial case 0: expected 3, got 2\"}",
+        "prompt_sha256": "b2ae455635ed09888684546f6b93cd90f767387e318cc0c277ad2d4d71040100",
+        "proposal": {
+          "after": "return (ticks - 1) / 10;",
+          "cause": "Expected degrees to return ticks/10, but it returned (ticks + 0) / 10",
+          "plan": "return (ticks - 1) / 10;",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"Expected degrees to return ticks/10, but it returned (ticks + 0) / 10\", \"plan\": \"return (ticks - 1) / 10;\", \"after\": \"return (ticks - 1) / 10;\"}",
+        "total_ns": 4592942600
+      },
+      "diff": "--- a/fixtures/dial/Dial.java\n+++ b/fixtures/dial/Dial.java\n@@ -1,5 +1,5 @@\n final class Dial {\n     static int degrees(int ticks) {\n-        return ticks / 10;\n+        return (ticks - 1) / 10;\n     }\n }\n",
+      "failure": "public_failed",
+      "file": "Dial.java",
+      "number": 2,
+      "proposal_sha256": "e0a1f7c64442821df78d3c5da3387a6e1ad79940557ee807454b3b44316bfa03",
+      "raw": "{\"file\": \"Dial.java\", \"line\": 3, \"base\": \"e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c\", \"before\": \"return ticks / 10;\", \"after\": \"return (ticks - 1) / 10;\", \"plan\": \"return (ticks - 1) / 10;\"}",
+      "selection": {
+        "arm": "D",
+        "bindings": [
+          "L5 Dial.degrees(25) {'ticks': '25'}"
+        ],
+        "bytes": 1155,
+        "chain": [],
+        "omitted": [],
+        "prompt_sha256": "b2ae455635ed09888684546f6b93cd90f767387e318cc0c277ad2d4d71040100",
+        "read_only": [],
+        "targets": [
+          {
+            "method": "Dial.degrees(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ]
+      },
+      "updated": "c53a105bc57c71032dfefb282a8869e938a5011d55d74cd5d344a2bfdaa340c1",
+      "verification": {
+        "hashes": {
+          "Dial.java": "c53a105bc57c71032dfefb282a8869e938a5011d55d74cd5d344a2bfdaa340c1",
+          "DialRegression.java": "168ef4699bfc7b9fdbb99edafedffd0157fb142514ff0f7665ad87625df5928c",
+          "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Dial case 0: expected 3, got 2\n\tat DialTest.main(DialTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Dial case 3: expected 4, got 3\n\tat DialRegression.main(DialRegression.java:19)",
+            "passed": false
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Dial.java": "e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c",
+      "DialRegression.java": "168ef4699bfc7b9fdbb99edafedffd0157fb142514ff0f7665ad87625df5928c",
+      "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dial case 0: expected 3, got 2\n\tat DialTest.main(DialTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dial case 3: expected 4, got 3\n\tat DialRegression.main(DialRegression.java:19)",
+        "passed": false
+      }
+    }
+  },
+  "budget": "attempts",
+  "created_ms": 1797680565557,
+  "elapsed_ms": 20328,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Dial case 0: expected 3, got 2\n\tat DialTest.main(DialTest.java:7)",
+  "feedback": "Exception in thread \"main\" java.lang.AssertionError: Dial case 0: expected 3, got 2",
+  "fixture": "dial",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/dial/Dial.java",
+        "method": "Dial.degrees(int)",
+        "operations": [
+          [
+            3,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "ticks": "25"
+                },
+                "callee": "Dial.degrees(int)",
+                "caller": "DialTest.main(java.lang.String[])",
+                "expression": "Dial.degrees(25)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "ticks": "25"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 14.75,
+        "shared_numbers": [],
+        "source": "return ticks / 10;",
+        "start_line": 2,
+        "trace": [
+          "DialTest.main(java.lang.String[]):5 → Dial.degrees(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "ticks": "25"
+        },
+        "callee": "Dial.degrees(int)",
+        "caller": "DialTest.main(java.lang.String[])",
+        "expression": "Dial.degrees(25)",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1188,
+    "fixture": "dial",
+    "frames": {
+      "DialTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/dial/Dial.java",
+        "method": "Dial.degrees(int)",
+        "operations": [
+          [
+            3,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "ticks": "25"
+                },
+                "callee": "Dial.degrees(int)",
+                "caller": "DialTest.main(java.lang.String[])",
+                "expression": "Dial.degrees(25)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "ticks": "25"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 14.75,
+        "shared_numbers": [],
+        "source": "return ticks / 10;",
+        "start_line": 2,
+        "trace": [
+          "DialTest.main(java.lang.String[]):5 → Dial.degrees(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Dial.java": "e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c",
+      "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261"
+    }
+  },
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "输入为 0 到 10000 之间的十分之一度刻度。以整数度显示，四舍五入，恰好半度时向上。",
+  "provider": "qwen2:1.5b",
+  "reason": "budget_exhausted",
+  "rev": 22,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797680565576,
+  "state": "FAILED",
+  "strategy": "b42bbf888809e5a834996b8e0952784601979d170878a70fdb92f852da7d9b5e",
+  "task_id": "001a2ec725d4445499e28507ced86e1f",
+  "updated_ms": 1797680585894,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 786,
+    "input_tokens": 636,
+    "known_input": 636,
+    "known_output": 150,
+    "output_tokens": 150,
+    "unknown_calls": 0,
+    "verifications": 2
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/dial.json": "df8753323e1e4d0bcff09302538f884ff73f210256a201149a2fe50f93783ece",
+      "fixtures/dial/README.md": "31366176248eef81f1228c1ad2ed62ec9593a21ab222dc9d94a74bb4d4b89c52",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Dial.java": "e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c",
+      "DialRegression.java": "168ef4699bfc7b9fdbb99edafedffd0157fb142514ff0f7665ad87625df5928c",
+      "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "c1bb8451ff482a9a063c9e12c3dc16e5b7c5862761901c259fa913422587e6cd",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797680565557,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 6732,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680565590,
+      "elapsed_ms": 16,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 6732,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680566805,
+      "elapsed_ms": 1235,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 6732,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680566829,
+      "elapsed_ms": 1253,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 6732,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680566888,
+      "elapsed_ms": 1313,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "8e7a89854872cae031519196e0399cb4f5cfb996120f003650f0d07b4212bbbf",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680572652,
+      "elapsed_ms": 7078,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 6,
+      "sha256": "410e110abd24580e666374fe7fecf371b0eb542b66b9faf888e7361a5cb51009",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 378,
+        "input_tokens": 295,
+        "known_input": 295,
+        "known_output": 83,
+        "output_tokens": 83,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680572687,
+      "elapsed_ms": 7111,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "seq": 7,
+      "sha256": "6e54a2bd976eaf334d74899288967440fe6f2893b023572daa4c103dbe197f29",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 378,
+        "input_tokens": 295,
+        "known_input": 295,
+        "known_output": 83,
+        "output_tokens": 83,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680572708,
+      "elapsed_ms": 7141,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 6732,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 378,
+        "input_tokens": 295,
+        "known_input": 295,
+        "known_output": 83,
+        "output_tokens": 83,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680577149,
+      "elapsed_ms": 11578,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 6732,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 378,
+        "input_tokens": 295,
+        "known_input": 295,
+        "known_output": 83,
+        "output_tokens": 83,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797680577188,
+      "elapsed_ms": 11612,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 6732,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 378,
+        "input_tokens": 295,
+        "known_input": 295,
+        "known_output": 83,
+        "output_tokens": 83,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797680579131,
+      "elapsed_ms": 13563,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 6732,
+      "result": "test_failed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 378,
+        "input_tokens": 295,
+        "known_input": 295,
+        "known_output": 83,
+        "output_tokens": 83,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797680579168,
+      "elapsed_ms": 13594,
+      "event": "public_failed",
+      "from": "VERIFIED",
+      "pid": 6732,
+      "public_feedback": "Exception in thread \"main\" java.lang.AssertionError: Dial case 0: expected 3, got 2",
+      "seq": 12,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 378,
+        "input_tokens": 295,
+        "known_input": 295,
+        "known_output": 83,
+        "output_tokens": 83,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797680579202,
+      "elapsed_ms": 13626,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 6732,
+      "seq": 13,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 378,
+        "input_tokens": 295,
+        "known_input": 295,
+        "known_output": 83,
+        "output_tokens": 83,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797680579250,
+      "elapsed_ms": 13674,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 6732,
+      "seq": 14,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 378,
+        "input_tokens": 295,
+        "known_input": 295,
+        "known_output": 83,
+        "output_tokens": 83,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797680579329,
+      "elapsed_ms": 13753,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 6732,
+      "prompt_sha256": "b2ae455635ed09888684546f6b93cd90f767387e318cc0c277ad2d4d71040100",
+      "seq": 15,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2682,
+        "input_tokens": null,
+        "known_input": 295,
+        "known_output": 83,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797680583953,
+      "elapsed_ms": 18377,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 6732,
+      "seq": 16,
+      "sha256": "e0a1f7c64442821df78d3c5da3387a6e1ad79940557ee807454b3b44316bfa03",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 786,
+        "input_tokens": 636,
+        "known_input": 636,
+        "known_output": 150,
+        "output_tokens": 150,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797680583979,
+      "elapsed_ms": 18407,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 6732,
+      "seq": 17,
+      "sha256": "c53a105bc57c71032dfefb282a8869e938a5011d55d74cd5d344a2bfdaa340c1",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 786,
+        "input_tokens": 636,
+        "known_input": 636,
+        "known_output": 150,
+        "output_tokens": 150,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797680584006,
+      "elapsed_ms": 18438,
+      "event": "baseline_reused",
+      "from": "VALIDATED",
+      "pid": 6732,
+      "seq": 18,
+      "to": "READY",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 786,
+        "input_tokens": 636,
+        "known_input": 636,
+        "known_output": 150,
+        "output_tokens": 150,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797680584029,
+      "elapsed_ms": 18453,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 6732,
+      "seq": 19,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 786,
+        "input_tokens": 636,
+        "known_input": 636,
+        "known_output": 150,
+        "output_tokens": 150,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797680585813,
+      "elapsed_ms": 20237,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 6732,
+      "result": "test_failed",
+      "seq": 20,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 786,
+        "input_tokens": 636,
+        "known_input": 636,
+        "known_output": 150,
+        "output_tokens": 150,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797680585858,
+      "elapsed_ms": 20282,
+      "event": "public_failed",
+      "from": "VERIFIED",
+      "pid": 6732,
+      "public_feedback": "Exception in thread \"main\" java.lang.AssertionError: Dial case 0: expected 3, got 2",
+      "seq": 21,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 786,
+        "input_tokens": 636,
+        "known_input": 636,
+        "known_output": 150,
+        "output_tokens": 150,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797680585894,
+      "budget": "attempts",
+      "elapsed_ms": 20328,
+      "event": "budget_exhausted",
+      "from": "FEEDBACK",
+      "pid": 6732,
+      "seq": 22,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 786,
+        "input_tokens": 636,
+        "known_input": 636,
+        "known_output": 150,
+        "output_tokens": 150,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    }
+  ]
+}

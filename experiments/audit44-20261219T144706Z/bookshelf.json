@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Bookshelf(true, false, false) expected false, got true\n\tat BookshelfTest.main(BookshelfTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: edition 4\n\tat BookshelfRegression.main(BookshelfRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6",
+      "Bookshelf.java": "e272dbb364dd722f52ff7e1bbd302601b47194cd509bfa7ae8715d7b84a21c87",
+      "BookshelfRegression.java": "52091167f7e7b8469fb5792d658dc58066f2dd3091994809887866a5263ad041"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6",
+      "Bookshelf.java": "d8ef6583372e14f594a666913027c6108d12e07744592e67e652933ad56a486a",
+      "BookshelfRegression.java": "52091167f7e7b8469fb5792d658dc58066f2dd3091994809887866a5263ad041"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: edition 3\n\tat BookshelfRegression.main(BookshelfRegression.java:5)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "BookshelfTest.java": "7b7f21d49f8cb65d4789c94cc07f6d62ba5e368ea43adb65d3ed68b7cf5772d6",
+      "Bookshelf.java": "c542094dec5f8d01cc819e1601ef01617d1652e28502e4df3c40de8153f77781",
+      "BookshelfRegression.java": "52091167f7e7b8469fb5792d658dc58066f2dd3091994809887866a5263ad041"
+    }
+  }
+}

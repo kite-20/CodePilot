@@ -1,0 +1,70 @@
+{
+  "shippingday": [
+    {
+      "old_bytes": 1686,
+      "new_bytes": 1514,
+      "old_digest": "3bc09f82342ddc5136deec6a54df9e5cdc9c1b399ceb6f97c143947b2f375d5a",
+      "new_digest": "4601e6db7b9cb10dde908193aa1591ab04dcf9340f0ae5ca561ab159d4607f8e",
+      "omitted": [
+        [
+          {
+            "method": "Delivery.label(int,boolean)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          "serialized budget"
+        ]
+      ],
+      "sendable": true
+    },
+    {
+      "old_bytes": 1831,
+      "new_bytes": 1659,
+      "old_digest": "5988fb61f6dce5eaf4c16cf032d88b31023d061154b23c9a8ce24dd26da23116",
+      "new_digest": "dc56f2713e800b9821b2f1e85b1566297a02538c8546819c7370e3def4e924b1",
+      "omitted": [
+        [
+          {
+            "method": "Delivery.label(int,boolean)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          "serialized budget"
+        ]
+      ],
+      "sendable": true
+    }
+  ],
+  "spools": [
+    {
+      "old_bytes": 1685,
+      "new_bytes": 1544,
+      "old_digest": "1039121e386f2d2764942eb8caf868c942d78a578f094ca1e54b7797a6122064",
+      "new_digest": "ed0f6013bcccaec4c1c66e10d97e18545086963753f806e86f8d97390036c564",
+      "omitted": [
+        [
+          {
+            "method": "Workshop.finished(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          "serialized budget"
+        ]
+      ],
+      "sendable": true
+    },
+    {
+      "old_bytes": 1835,
+      "new_bytes": 1694,
+      "old_digest": "9d9fd522c897af1f58cbb2df61fa933ea2d4ff559ea16611780f5fcd171bcc63",
+      "new_digest": "b9abc06ec0b46d3ccd37c321872e0a780737aae1e42af7eb54586f290aef3560",
+      "omitted": [
+        [
+          {
+            "method": "Workshop.finished(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          "serialized budget"
+        ]
+      ],
+      "sendable": true
+    }
+  ]
+}

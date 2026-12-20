@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "dispatch",
+  "model_called": false,
+  "source_hashes": {
+    "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3",
+    "Dispatch.java": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Dispatch case 0: expected false, got true\n\tat DispatchTest.main(DispatchTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

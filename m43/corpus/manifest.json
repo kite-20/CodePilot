@@ -1,0 +1,134 @@
+{
+  "utc": "2026-12-19T13:57:45.436378+00:00",
+  "rows": [
+    {
+      "id": "workshop",
+      "spec": [
+        "member, invited, seats: boolean",
+        "boolean",
+        3,
+        "boolean",
+        {
+          "positive": [
+            "101",
+            "011",
+            "111"
+          ]
+        }
+      ],
+      "expr": "Enrol.allow(b[0],b[1],b[2])",
+      "test": "EnrolTest.java",
+      "regression": "EnrolRegression.java",
+      "sources": [
+        "Enrol.java"
+      ],
+      "pins": {
+        "EnrolTest.java": "041aa3f238025c65bd945d1395c5c61ab61dd6aa3511bf091ddb4548708f8f71",
+        "EnrolRegression.java": "6d85bee9102659fd4d606767ee46dbb9cf4e298f03ced3b746b8c6cc5a422872",
+        "Enrol.java": "d7516e71501348805de6098895f29f31b39fb46328022d80229b139af35de567"
+      },
+      "problem": "09946bbb7a0f15ae97b214e436850bd3f2256a841a4d49cf240dd00a9a9262f6",
+      "oracle": "53aebd84594704af7add8142e8af8430be0e4d3d0a911845ea0082f60ec4e2ec"
+    },
+    {
+      "id": "studio",
+      "spec": [
+        "hour: integer 0..23",
+        "int",
+        1,
+        "boolean",
+        {
+          "min": 0,
+          "max": 23,
+          "intervals": [
+            [
+              9,
+              11
+            ],
+            [
+              14,
+              16
+            ]
+          ]
+        }
+      ],
+      "expr": "Studio.open(i[0])",
+      "test": "StudioTest.java",
+      "regression": "StudioRegression.java",
+      "sources": [
+        "Studio.java"
+      ],
+      "pins": {
+        "StudioTest.java": "f1998211e8c447ec0d237496da9bf3766306cfad8f37e64cf367fff9c250b7f5",
+        "StudioRegression.java": "6f39d2702b9ec8b2ae19de01b22f7241336a6b56492f66f9c8cfb8a3a56f13fb",
+        "Studio.java": "eaf3047fe02f818c47fbfccfd4da66faf41bf178ae2ce723f74841e92a90a81c"
+      },
+      "problem": "2b49f6977e5ddf48d13d23e254813f43361d2129e9e5f89c5bf1eb2834b34b5e",
+      "oracle": "a1bfbebadf9170d61deb1a8931e07d26a938abcade46da91edd8daf94ad7f821"
+    },
+    {
+      "id": "deposit",
+      "spec": [
+        "returned, broken, premium: boolean",
+        "boolean",
+        3,
+        "boolean",
+        {
+          "positive": [
+            "100",
+            "101"
+          ]
+        }
+      ],
+      "expr": "Refund.eligible(b[0],b[1],b[2])",
+      "test": "RefundTest.java",
+      "regression": "RefundRegression.java",
+      "sources": [
+        "Refund.java"
+      ],
+      "pins": {
+        "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c",
+        "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897",
+        "Refund.java": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36"
+      },
+      "problem": "9432d1fc30c78cb14a90d187df8d4963a20d06a34edb33d0b8af37d8c90f140c",
+      "oracle": "4e0cb1db8ed131c96fddb0a382e4b246d5df19c8af06f6bbe1cbfca1c3e14245"
+    },
+    {
+      "id": "couponweek",
+      "spec": [
+        "day: integer 1..30",
+        "int",
+        1,
+        "boolean",
+        {
+          "min": 1,
+          "max": 30,
+          "intervals": [
+            [
+              2,
+              5
+            ],
+            [
+              12,
+              12
+            ]
+          ]
+        }
+      ],
+      "expr": "Special.available(i[0])",
+      "test": "SpecialTest.java",
+      "regression": "SpecialRegression.java",
+      "sources": [
+        "Special.java"
+      ],
+      "pins": {
+        "SpecialTest.java": "20f6b213daead8f144095b3de9cc35776e21290f648def0319c5194f26e949c4",
+        "SpecialRegression.java": "b4a4c571a3a36b6060341a437e4e1ec8c2762793614dfcb45cf7d22aafa86991",
+        "Special.java": "436e19b7ebdcfaa761371ba662e8cb0c57b4471f139b462ad05e40f244dcb21f"
+      },
+      "problem": "0d7752b17f08915a612d4722824823496859531a83e9717a83e42ca343f5462b",
+      "oracle": "6ddc17fd0b5864d9fa426a18a5d0993329165c98ad9a30f2fd6a626ed59c1fed"
+    }
+  ]
+}

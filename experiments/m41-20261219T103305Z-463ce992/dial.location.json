@@ -1,0 +1,35 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "dial",
+  "model_called": false,
+  "problem": "输入为 0 到 10000 之间的十分之一度刻度。以整数度显示，四舍五入，恰好半度时向上。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Dial case 0: expected 3, got 2\n\tat DialTest.main(DialTest.java:7)",
+  "visible_source_hashes": {
+    "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261",
+    "Dial.java": "e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/dial/Dial.java",
+      "method": "Dial.degrees(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return ticks / 10;",
+      "trace": [
+        "DialTest.main(java.lang.String[]):7",
+        "L5 → Dial.degrees(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 2046
+}

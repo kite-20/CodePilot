@@ -1,0 +1,21 @@
+{
+  "fixture": "roast",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "RoastTest.java": "486c82a4d6705accdacd84e67b746a43a927cdb9da1adb5020f83812f1de570f",
+    "Roast.java": "a84bbab193e027102ce1d0058aad39fd6e1bce4d8c56766dcf2948dfe3e92901"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Roast(50) expected false, got true\n\tat RoastTest.main(RoastTest.java:4)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": "audience",
+  "arm": "B",
+  "state": "unsupported",
+  "accepted": false,
+  "reason": "unsupported"
+}

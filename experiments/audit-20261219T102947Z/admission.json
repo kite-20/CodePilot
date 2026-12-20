@@ -1,0 +1,83 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: age 18: expected true, got false\n\tat AdmissionTest.verify(AdmissionTest.java:5)\n\tat AdmissionTest.main(AdmissionTest.java:12)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: admission contract mismatch at age 18\n\tat AdmissionRegression.main(AdmissionRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "AdmissionTest.java": "a75ced07d60753d804c3008ffe22471415b4d45ccf853e993e471b2237e8d53f",
+      "Gate.java": "a4c01fcf3737f73ac851ecaf6a1dfbc1a394c92bf9a8476050248e802ce02c0f",
+      "AgeRule.java": "f5ade478be7e6af9f0a7a8642b5e9603b573f504b5a2252b5a4c19139d16f7ee",
+      "AdmissionRegression.java": "f1a2c48252b13396b900f7482e28b37e9166020f64eb81735ce9fc82044c9eae"
+    },
+    "elapsed_ms": 2109
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "AdmissionTest.java": "a75ced07d60753d804c3008ffe22471415b4d45ccf853e993e471b2237e8d53f",
+      "Gate.java": "a4c01fcf3737f73ac851ecaf6a1dfbc1a394c92bf9a8476050248e802ce02c0f",
+      "AgeRule.java": "2929435e933383e1fc7b0901c007db64ad914ee733fdae606ed57a1c5c0a1ca8",
+      "AdmissionRegression.java": "f1a2c48252b13396b900f7482e28b37e9166020f64eb81735ce9fc82044c9eae"
+    },
+    "elapsed_ms": 1938
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: admission contract mismatch at age 20\n\tat AdmissionRegression.main(AdmissionRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "AdmissionTest.java": "a75ced07d60753d804c3008ffe22471415b4d45ccf853e993e471b2237e8d53f",
+      "Gate.java": "a4c01fcf3737f73ac851ecaf6a1dfbc1a394c92bf9a8476050248e802ce02c0f",
+      "AgeRule.java": "8f936ea014831f2ddc122e18ea870f82b8f6cce00196bdb7e991f8b774245659",
+      "AdmissionRegression.java": "f1a2c48252b13396b900f7482e28b37e9166020f64eb81735ce9fc82044c9eae"
+    },
+    "elapsed_ms": 1812
+  }
+}

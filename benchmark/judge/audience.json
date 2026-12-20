@@ -1,0 +1,8 @@
+{
+  "file": "Attendance.java",
+  "method": "Attendance.visitors(java.util.List<java.lang.String>)",
+  "before": "ids.add(scan);",
+  "reference": "ids.add(scan.strip());",
+  "mutant": "ids.add(scan.strip().toLowerCase(Locale.ROOT));",
+  "alternative": "流式处理：先 strip、去空、distinct 再计数。"
+}

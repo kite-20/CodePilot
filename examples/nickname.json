@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "nickname",
+  "model_called": false,
+  "source_hashes": {
+    "NameplateTest.java": "60b1343eb9cc4b2a449b54dd98c57fa71396e94f9fa85e424e39535292677274",
+    "Nameplate.java": "a9c60ac8148d65abb143276a67fc6989f22d574bf1beb9ab46ad2ecce0a069f2"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Nameplate case 0: expected Lin, got \n\tat NameplateTest.main(NameplateTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "fixture": "crate",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "CrateTest.java": "c6bbd5a50db5bef65e3812ccdf554747208defb7f171a1a537c4e5d843bf23ab",
+    "Crate.java": "4c63bd0bb68b2035fbfad7e9f43027cae9b5e964fc83c40e52a1c2a20bd900d9",
+    "Selection.java": "f113b7980b2791173bd4050086a8ac273bbfa0b4632bf837cb4df79bc0793c4c",
+    "Sticker.java": "f0db2942cfa147b09038d735a0a4a3b75cb08b6a2e789192386ca710e9a4a9d4"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Crate example 0: expected Z|A, got A|Z\n\tat CrateTest.main(CrateTest.java:5)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "locker",
+  "model_called": false,
+  "problem": "前 2 小时免费，超出后每整小时 3 元，每天最多收 15 元。输入是一天内整小时数。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Locker case 0: expected 6, got 15\n\tat LockerTest.main(LockerTest.java:7)",
+  "visible_source_hashes": {
+    "LockerTest.java": "722028685b99d0c3b4696208909cf410ba6657eb7b7d67312c1247952b04aa62",
+    "Locker.java": "6a4fa0bc2d965b9f27fd310b80c286998e8da6c7fdfdc65a5ce1b3faafe3627f"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/locker/Locker.java",
+      "method": "Locker.cost(int)",
+      "start_line": 2,
+      "end_line": 5,
+      "evidence_line": 4,
+      "source": "return Math.max(15, extra * 3);",
+      "trace": [
+        "LockerTest.main(java.lang.String[]):7",
+        "L5 → Locker.cost(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达",
+        "与业务说明共有常量：15、2、3"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1734
+}

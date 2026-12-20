@@ -1,0 +1,109 @@
+{
+  "fixture": "shippingday",
+  "mode": "original",
+  "visible_source_hashes": {
+    "DeliveryTest.java": "50849a71299cbc260d5ae88422a9535af8e669854fb70598df8b8511a53559b6",
+    "CalendarRule.java": "b05a8d0fdf3dd2f80729c49d677b46c7ea50ffedefb6ad06e57f07311b4c63a1",
+    "Delivery.java": "aaf610bfa2bac5a9144767510b1438678b0a5bd0cfed71d633a41976422b1717",
+    "Schedule.java": "15c2ebe19394dca18ef261eec44a24925198cecfb81960847b44ddb12a9b3759"
+  },
+  "frames": {
+    "DeliveryTest.main(java.lang.String[])": 7
+  },
+  "pool": [
+    {
+      "method": "Delivery.label(int,boolean)",
+      "file": "fixtures/shippingday/Delivery.java"
+    },
+    {
+      "method": "Schedule.active(int,boolean)",
+      "file": "fixtures/shippingday/Schedule.java"
+    },
+    {
+      "method": "CalendarRule.weekday(int)",
+      "file": "fixtures/shippingday/CalendarRule.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/shippingday/CalendarRule.java",
+      "method": "CalendarRule.weekday(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return day < 7;",
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):7",
+        "L5 → Delivery.label(int,boolean)",
+        "L3 → Schedule.active(int,boolean)",
+        "L3 → CalendarRule.weekday(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 3 跳可达",
+        "与业务说明共有常量：7"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/shippingday/Delivery.java",
+      "method": "Delivery.label(int,boolean)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Schedule.active(day, holiday) ? \"Ship\" : \"Hold\";",
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):7",
+        "L5 → Delivery.label(int,boolean)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    },
+    {
+      "rank": 3,
+      "file": "fixtures/shippingday/Schedule.java",
+      "method": "Schedule.active(int,boolean)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return !holiday && CalendarRule.weekday(day);",
+      "trace": [
+        "DeliveryTest.main(java.lang.String[]):7",
+        "L5 → Delivery.label(int,boolean)",
+        "L3 → Schedule.active(int,boolean)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1516,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "CalendarRule.weekday(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Delivery.label(int,boolean)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Schedule.active(int,boolean)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1433,
+      "prompt_sha256": "485ccfff0400423d14856b124bf6bc4924e12d4c0fa5bd99e770e98f9e53a01d"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": "payout",
+  "arm": "A",
+  "state": "unsupported",
+  "accepted": false,
+  "reason": "unsupported"
+}

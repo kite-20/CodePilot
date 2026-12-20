@@ -1,0 +1,23 @@
+{
+  "mode": "isolated_original",
+  "fixture": "itinerary",
+  "model_called": false,
+  "source_hashes": {
+    "ItineraryTest.java": "b4301ec7ecd6ffdd9a40679bacb0ee0e83f0e91a3df0611e6663ae459756cac3",
+    "Itinerary.java": "a7d01163b704edf888262d1fcaccbac9408f522e9fb73e1ca301808e84157df4",
+    "Planner.java": "f87206cb62ca34b269d3eeaf83474c4d483572aa576729766dbcf0b8d3f38596",
+    "RouteText.java": "49338bed81b756bdf5f8800b328b78b14f50748588f6f957283e708d38ca73e4"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Itinerary case 0: expected B/A, got A/B\n\tat ItineraryTest.main(ItineraryTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

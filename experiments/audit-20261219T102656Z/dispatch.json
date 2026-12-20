@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dispatch case 0: expected false, got true\n\tat DispatchTest.main(DispatchTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dispatch case 2: expected false, got true\n\tat DispatchRegression.main(DispatchRegression.java:15)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3",
+      "Dispatch.java": "2edf704dc5d866c873efeb26ee48f26f8a855c5749b319815f28a7699a1d275f",
+      "DispatchRegression.java": "fa0191e75f2e34c82a211f5536d3c2fdb20eb1a10b7271fd8303330d5b658368"
+    },
+    "elapsed_ms": 2219
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3",
+      "Dispatch.java": "1d4ed47f5bca9fba7d1caa7b14e002302431b40f64ad81962c4f540611edec8a",
+      "DispatchRegression.java": "fa0191e75f2e34c82a211f5536d3c2fdb20eb1a10b7271fd8303330d5b658368"
+    },
+    "elapsed_ms": 1922
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dispatch case 0: expected true, got false\n\tat DispatchRegression.main(DispatchRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "DispatchTest.java": "4508c67b41492d3a02e44fcdaa0957fa53962c4e56419948914bd9bc7adffcc3",
+      "Dispatch.java": "00376da0214813a3645106595d430528964da251537f0d618d2fd9e0c42331b0",
+      "DispatchRegression.java": "fa0191e75f2e34c82a211f5536d3c2fdb20eb1a10b7271fd8303330d5b658368"
+    },
+    "elapsed_ms": 2218
+  }
+}

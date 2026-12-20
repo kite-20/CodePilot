@@ -1,0 +1,237 @@
+{
+  "fixture": "archive",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "RenewalTest.java": "4d12eab63b30b3d851c2d249068ee49cfeac0492125236f3e21adc3e2e67d97c",
+    "Renewal.java": "0385914b01e7bc8570481be1fe80a5c14e773b50e0472c86cf3874fbbfb1fb3f"
+  },
+  "frames": {
+    "RenewalTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "RenewalTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Renewal.allowed(int)",
+      "expression": "Renewal.allowed(3)",
+      "role": "guard",
+      "arguments": {
+        "days": "3"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Renewal.allowed(int)",
+      "file": "fixtures/archive/Renewal.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return days < 3;",
+      "evidence_line": 4,
+      "score": 21.75,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "RenewalTest.main(java.lang.String[]):5 → Renewal.allowed(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "RenewalTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Renewal.allowed(int)",
+              "expression": "Renewal.allowed(3)",
+              "role": "guard",
+              "arguments": {
+                "days": "3"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "days": "3"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "LESS_THAN"
+        ],
+        [
+          4,
+          "LESS_THAN"
+        ]
+      ],
+      "returns": [
+        3,
+        4
+      ],
+      "shared_numbers": [
+        "3"
+      ],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Renewal.allowed(int)",
+      "file": "fixtures/archive/Renewal.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return days < 3;",
+      "evidence_line": 4,
+      "score": 21.75,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "RenewalTest.main(java.lang.String[]):5 → Renewal.allowed(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "RenewalTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Renewal.allowed(int)",
+              "expression": "Renewal.allowed(3)",
+              "role": "guard",
+              "arguments": {
+                "days": "3"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "days": "3"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "LESS_THAN"
+        ],
+        [
+          4,
+          "LESS_THAN"
+        ]
+      ],
+      "returns": [
+        3,
+        4
+      ],
+      "shared_numbers": [
+        "3"
+      ],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1328,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Renewal.allowed(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1010,
+      "prompt_sha256": "0ff4eb8bf5fe29651dbba5db27c2b9fea6121a9ca9245530128e8f9081a070a2"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Renewal.allowed(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1010,
+      "prompt_sha256": "0ff4eb8bf5fe29651dbba5db27c2b9fea6121a9ca9245530128e8f9081a070a2"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Renewal.allowed(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [
+        "L5 Renewal.allowed(3) {'days': '3'}"
+      ],
+      "chain": [],
+      "bytes": 1087,
+      "prompt_sha256": "536707db3fc4b6d83e7f8075abb8110c2437d651a804dd0930acf9fa906499c1"
+    }
+  }
+}

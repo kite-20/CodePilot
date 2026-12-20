@@ -1,0 +1,627 @@
+{
+  "fixture": "ferry",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "FerryTest.java": "598cfcabf1a5fce39d464a3b9487a54587954dd0015a1873c9971d0723cea90c",
+    "Ferry.java": "d8480f603037a9a97c702b66c2540a0ba382ee0c1b0446627961b8e89b0e678d",
+    "Fleet.java": "d7e869607889fade8e92e6c96ccb103138250d65986dac555e9104b07b51fa31",
+    "Manifest.java": "0d56f28d8696e221526dd6f79ff9c28a53d9651555caeaf861f58a4efeb94276"
+  },
+  "frames": {
+    "FerryTest.main(java.lang.String[])": 5
+  },
+  "edges": [
+    {
+      "caller": "FerryTest.main(java.lang.String[])",
+      "line": 3,
+      "callee": "Ferry.extras(int,int)",
+      "expression": "Ferry.extras(19, 4)",
+      "role": "guard",
+      "arguments": {
+        "total": "19",
+        "booked": "4"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Ferry.extras(int,int)",
+      "line": 5,
+      "callee": "Fleet.boats(int)",
+      "expression": "Fleet.boats(waiting)",
+      "role": "return",
+      "arguments": {
+        "waiting": "Manifest.uncovered(19, 4)"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Ferry.extras(int,int)",
+      "line": 4,
+      "callee": "Manifest.uncovered(int,int)",
+      "expression": "Manifest.uncovered(total, booked)",
+      "role": "return",
+      "arguments": {
+        "total": "19",
+        "booked": "4"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Fleet.boats(int)",
+      "file": "fixtures/ferry/Fleet.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return waiting / 14;",
+      "evidence_line": 3,
+      "score": 16.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+        "Ferry.extras(int,int):5 → Fleet.boats(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FerryTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Ferry.extras(int,int)",
+              "expression": "Ferry.extras(19, 4)",
+              "role": "guard",
+              "arguments": {
+                "total": "19",
+                "booked": "4"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Ferry.extras(int,int)",
+              "line": 5,
+              "callee": "Fleet.boats(int)",
+              "expression": "Fleet.boats(waiting)",
+              "role": "return",
+              "arguments": {
+                "waiting": "Manifest.uncovered(19, 4)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "waiting": "Manifest.uncovered(19, 4)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "14"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Manifest.uncovered(int,int)",
+      "file": "fixtures/ferry/Manifest.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Math.max(total - booked, 0);",
+      "evidence_line": 3,
+      "score": 14.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+        "Ferry.extras(int,int):4 → Manifest.uncovered(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FerryTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Ferry.extras(int,int)",
+              "expression": "Ferry.extras(19, 4)",
+              "role": "guard",
+              "arguments": {
+                "total": "19",
+                "booked": "4"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Ferry.extras(int,int)",
+              "line": 4,
+              "callee": "Manifest.uncovered(int,int)",
+              "expression": "Manifest.uncovered(total, booked)",
+              "role": "return",
+              "arguments": {
+                "total": "19",
+                "booked": "4"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "total": "19",
+            "booked": "4"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "0"
+      ],
+      "rank": 2
+    },
+    {
+      "method": "Ferry.extras(int,int)",
+      "file": "fixtures/ferry/Ferry.java",
+      "start_line": 2,
+      "end_line": 6,
+      "source": "return Fleet.boats(waiting);",
+      "evidence_line": 5,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FerryTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Ferry.extras(int,int)",
+              "expression": "Ferry.extras(19, 4)",
+              "role": "guard",
+              "arguments": {
+                "total": "19",
+                "booked": "4"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "total": "19",
+            "booked": "4"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "5",
+          "waiting",
+          "4",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        5
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Fleet.boats(int)",
+      "file": "fixtures/ferry/Fleet.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return waiting / 14;",
+      "evidence_line": 3,
+      "score": 16.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+        "Ferry.extras(int,int):5 → Fleet.boats(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FerryTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Ferry.extras(int,int)",
+              "expression": "Ferry.extras(19, 4)",
+              "role": "guard",
+              "arguments": {
+                "total": "19",
+                "booked": "4"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Ferry.extras(int,int)",
+              "line": 5,
+              "callee": "Fleet.boats(int)",
+              "expression": "Fleet.boats(waiting)",
+              "role": "return",
+              "arguments": {
+                "waiting": "Manifest.uncovered(19, 4)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "waiting": "Manifest.uncovered(19, 4)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "14"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Manifest.uncovered(int,int)",
+      "file": "fixtures/ferry/Manifest.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Math.max(total - booked, 0);",
+      "evidence_line": 3,
+      "score": 14.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)",
+        "Ferry.extras(int,int):4 → Manifest.uncovered(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FerryTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Ferry.extras(int,int)",
+              "expression": "Ferry.extras(19, 4)",
+              "role": "guard",
+              "arguments": {
+                "total": "19",
+                "booked": "4"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Ferry.extras(int,int)",
+              "line": 4,
+              "callee": "Manifest.uncovered(int,int)",
+              "expression": "Manifest.uncovered(total, booked)",
+              "role": "return",
+              "arguments": {
+                "total": "19",
+                "booked": "4"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "total": "19",
+            "booked": "4"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "0"
+      ],
+      "rank": 2
+    },
+    {
+      "method": "Ferry.extras(int,int)",
+      "file": "fixtures/ferry/Ferry.java",
+      "start_line": 2,
+      "end_line": 6,
+      "source": "return Fleet.boats(waiting);",
+      "evidence_line": 5,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "FerryTest.main(java.lang.String[]):3 → Ferry.extras(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "FerryTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Ferry.extras(int,int)",
+              "expression": "Ferry.extras(19, 4)",
+              "role": "guard",
+              "arguments": {
+                "total": "19",
+                "booked": "4"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "total": "19",
+            "booked": "4"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "5",
+          "waiting",
+          "4",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        5
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1313,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Fleet.boats(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Manifest.uncovered(int,int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Ferry.extras(int,int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1478,
+      "prompt_sha256": "19c0177647a02cf903fa79f2640e4a55e1f8722fad9dfa3533772d11ad6dd244"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Fleet.boats(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Manifest.uncovered(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Ferry.extras(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [],
+      "chain": [
+        "Ferry.extras(int,int):5 → Fleet.boats(int)"
+      ],
+      "bytes": 1501,
+      "prompt_sha256": "d5ef3750ca654cac41fd3afa952dcb1bb5f6fa2792d5a604ac8c55a24843d5a8"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Fleet.boats(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Manifest.uncovered(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Ferry.extras(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [
+        "L3 Ferry.extras(19, 4) {'total': '19', 'booked': '4'}"
+      ],
+      "chain": [
+        "Ferry.extras(int,int):5 → Fleet.boats(int) 静态绑定:{'waiting': 'Manifest.uncovered(19, 4)'}"
+      ],
+      "bytes": 1650,
+      "prompt_sha256": "b683f284a64e0c8395fc79ef59a4d8af4e318eac3942813e2a81a260bee99efb"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "fixture": "locker",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "局部依赖与封顶函数",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

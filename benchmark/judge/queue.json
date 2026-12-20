@@ -1,0 +1,8 @@
+{
+  "file": "Desk.java",
+  "method": "Desk.next(java.util.List<Desk.Ticket>)",
+  "before": "Comparator.comparing(Ticket::booked)",
+  "reference": "Comparator.comparing(Ticket::booked).reversed()",
+  "mutant": "Comparator.comparing(Ticket::booked).reversed().thenComparing(Comparator.comparingInt(Ticket::id).reversed())",
+  "alternative": "分别找最小预约号和现场号，优先返回预约号。"
+}

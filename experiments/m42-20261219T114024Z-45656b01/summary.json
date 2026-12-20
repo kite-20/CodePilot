@@ -1,0 +1,7814 @@
+{
+  "all": {
+    "all": {
+      "A": {
+        "n": 36,
+        "supported": 18,
+        "recalled": {
+          "numerator": 35,
+          "denominator": 36,
+          "value": 0.9722222222222222
+        },
+        "top1": {
+          "numerator": 26,
+          "denominator": 36,
+          "value": 0.7222222222222222
+        },
+        "top3": {
+          "numerator": 33,
+          "denominator": 36,
+          "value": 0.9166666666666666
+        },
+        "target_hit": {
+          "numerator": 17,
+          "denominator": 36,
+          "value": 0.4722222222222222
+        },
+        "valid": {
+          "numerator": 13,
+          "denominator": 36,
+          "value": 0.3611111111111111
+        },
+        "compiled": {
+          "numerator": 13,
+          "denominator": 36,
+          "value": 0.3611111111111111
+        },
+        "public": {
+          "numerator": 10,
+          "denominator": 36,
+          "value": 0.2777777777777778
+        },
+        "full": {
+          "numerator": 6,
+          "denominator": 36,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 29.333333333333332,
+          "denominator": 36,
+          "value": 0.8148148148148148
+        },
+        "invalid_targets": {
+          "numerator": 49,
+          "denominator": 67,
+          "value": 0.7313432835820896
+        },
+        "regression_blocked": {
+          "numerator": 4,
+          "denominator": 10,
+          "value": 0.4
+        },
+        "repeated": {
+          "numerator": 7,
+          "denominator": 31,
+          "value": 0.22580645161290322
+        },
+        "mean_pool": {
+          "numerator": 72,
+          "denominator": 36,
+          "value": 2.0
+        },
+        "mean_location_ms": {
+          "numerator": 45878,
+          "denominator": 36,
+          "value": 1274.388888888889
+        },
+        "mean_task_ms": {
+          "numerator": 332363,
+          "denominator": 18,
+          "value": 18464.61111111111
+        },
+        "mean_input": {
+          "numerator": 11225,
+          "denominator": 32,
+          "value": 350.78125
+        },
+        "calls": 32,
+        "input_tokens": 11225,
+        "output_tokens": 2293,
+        "elapsed_ms": 332363,
+        "location_ms": 45878,
+        "unknown_calls": 0,
+        "executed": 15,
+        "tokens_per_success": {
+          "numerator": 13518,
+          "denominator": 6,
+          "value": 2253.0
+        },
+        "calls_per_success": {
+          "numerator": 32,
+          "denominator": 6,
+          "value": 5.333333333333333
+        },
+        "ms_per_success": {
+          "numerator": 332363,
+          "denominator": 6,
+          "value": 55393.833333333336
+        },
+        "stop_counts": {
+          "budget_exhausted": 5,
+          "repeated_patch": 7,
+          "both_suites_passed": 6,
+          "unsupported": 18
+        }
+      },
+      "B": {
+        "n": 36,
+        "supported": 18,
+        "recalled": {
+          "numerator": 36,
+          "denominator": 36,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 33,
+          "denominator": 36,
+          "value": 0.9166666666666666
+        },
+        "top3": {
+          "numerator": 36,
+          "denominator": 36,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 18,
+          "denominator": 36,
+          "value": 0.5
+        },
+        "valid": {
+          "numerator": 14,
+          "denominator": 36,
+          "value": 0.3888888888888889
+        },
+        "compiled": {
+          "numerator": 14,
+          "denominator": 36,
+          "value": 0.3888888888888889
+        },
+        "public": {
+          "numerator": 12,
+          "denominator": 36,
+          "value": 0.3333333333333333
+        },
+        "full": {
+          "numerator": 6,
+          "denominator": 36,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 34.5,
+          "denominator": 36,
+          "value": 0.9583333333333334
+        },
+        "invalid_targets": {
+          "numerator": 51,
+          "denominator": 70,
+          "value": 0.7285714285714285
+        },
+        "regression_blocked": {
+          "numerator": 6,
+          "denominator": 12,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 7,
+          "denominator": 31,
+          "value": 0.22580645161290322
+        },
+        "mean_pool": {
+          "numerator": 75,
+          "denominator": 36,
+          "value": 2.0833333333333335
+        },
+        "mean_location_ms": {
+          "numerator": 50450,
+          "denominator": 36,
+          "value": 1401.388888888889
+        },
+        "mean_task_ms": {
+          "numerator": 286005,
+          "denominator": 18,
+          "value": 15889.166666666666
+        },
+        "mean_input": {
+          "numerator": 11221,
+          "denominator": 32,
+          "value": 350.65625
+        },
+        "calls": 32,
+        "input_tokens": 11221,
+        "output_tokens": 2371,
+        "elapsed_ms": 286005,
+        "location_ms": 50450,
+        "unknown_calls": 0,
+        "executed": 17,
+        "tokens_per_success": {
+          "numerator": 13592,
+          "denominator": 6,
+          "value": 2265.3333333333335
+        },
+        "calls_per_success": {
+          "numerator": 32,
+          "denominator": 6,
+          "value": 5.333333333333333
+        },
+        "ms_per_success": {
+          "numerator": 286005,
+          "denominator": 6,
+          "value": 47667.5
+        },
+        "stop_counts": {
+          "budget_exhausted": 5,
+          "repeated_patch": 7,
+          "both_suites_passed": 6,
+          "unsupported": 18
+        }
+      },
+      "C": {
+        "n": 36,
+        "supported": 18,
+        "recalled": {
+          "numerator": 36,
+          "denominator": 36,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 33,
+          "denominator": 36,
+          "value": 0.9166666666666666
+        },
+        "top3": {
+          "numerator": 36,
+          "denominator": 36,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 18,
+          "denominator": 36,
+          "value": 0.5
+        },
+        "valid": {
+          "numerator": 15,
+          "denominator": 36,
+          "value": 0.4166666666666667
+        },
+        "compiled": {
+          "numerator": 15,
+          "denominator": 36,
+          "value": 0.4166666666666667
+        },
+        "public": {
+          "numerator": 11,
+          "denominator": 36,
+          "value": 0.3055555555555556
+        },
+        "full": {
+          "numerator": 6,
+          "denominator": 36,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 34.5,
+          "denominator": 36,
+          "value": 0.9583333333333334
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 19,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 5,
+          "denominator": 11,
+          "value": 0.45454545454545453
+        },
+        "repeated": {
+          "numerator": 8,
+          "denominator": 28,
+          "value": 0.2857142857142857
+        },
+        "mean_pool": {
+          "numerator": 75,
+          "denominator": 36,
+          "value": 2.0833333333333335
+        },
+        "mean_location_ms": {
+          "numerator": 50450,
+          "denominator": 36,
+          "value": 1401.388888888889
+        },
+        "mean_task_ms": {
+          "numerator": 323215,
+          "denominator": 18,
+          "value": 17956.38888888889
+        },
+        "mean_input": {
+          "numerator": 10997,
+          "denominator": 31,
+          "value": 354.741935483871
+        },
+        "calls": 31,
+        "input_tokens": 10997,
+        "output_tokens": 2583,
+        "elapsed_ms": 323215,
+        "location_ms": 50450,
+        "unknown_calls": 0,
+        "executed": 17,
+        "tokens_per_success": {
+          "numerator": 13580,
+          "denominator": 6,
+          "value": 2263.3333333333335
+        },
+        "calls_per_success": {
+          "numerator": 31,
+          "denominator": 6,
+          "value": 5.166666666666667
+        },
+        "ms_per_success": {
+          "numerator": 323215,
+          "denominator": 6,
+          "value": 53869.166666666664
+        },
+        "stop_counts": {
+          "budget_exhausted": 4,
+          "repeated_patch": 8,
+          "both_suites_passed": 6,
+          "unsupported": 18
+        }
+      },
+      "D": {
+        "n": 36,
+        "supported": 18,
+        "recalled": {
+          "numerator": 36,
+          "denominator": 36,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 33,
+          "denominator": 36,
+          "value": 0.9166666666666666
+        },
+        "top3": {
+          "numerator": 36,
+          "denominator": 36,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 18,
+          "denominator": 36,
+          "value": 0.5
+        },
+        "valid": {
+          "numerator": 16,
+          "denominator": 36,
+          "value": 0.4444444444444444
+        },
+        "compiled": {
+          "numerator": 16,
+          "denominator": 36,
+          "value": 0.4444444444444444
+        },
+        "public": {
+          "numerator": 10,
+          "denominator": 36,
+          "value": 0.2777777777777778
+        },
+        "full": {
+          "numerator": 7,
+          "denominator": 36,
+          "value": 0.19444444444444445
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 36,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 34.5,
+          "denominator": 36,
+          "value": 0.9583333333333334
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 19,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 3,
+          "denominator": 10,
+          "value": 0.3
+        },
+        "repeated": {
+          "numerator": 5,
+          "denominator": 25,
+          "value": 0.2
+        },
+        "mean_pool": {
+          "numerator": 75,
+          "denominator": 36,
+          "value": 2.0833333333333335
+        },
+        "mean_location_ms": {
+          "numerator": 50450,
+          "denominator": 36,
+          "value": 1401.388888888889
+        },
+        "mean_task_ms": {
+          "numerator": 342120,
+          "denominator": 18,
+          "value": 19006.666666666668
+        },
+        "mean_input": {
+          "numerator": 10567,
+          "denominator": 27,
+          "value": 391.3703703703704
+        },
+        "calls": 27,
+        "input_tokens": 10567,
+        "output_tokens": 2409,
+        "elapsed_ms": 342120,
+        "location_ms": 50450,
+        "unknown_calls": 0,
+        "executed": 19,
+        "tokens_per_success": {
+          "numerator": 12976,
+          "denominator": 7,
+          "value": 1853.7142857142858
+        },
+        "calls_per_success": {
+          "numerator": 27,
+          "denominator": 7,
+          "value": 3.857142857142857
+        },
+        "ms_per_success": {
+          "numerator": 342120,
+          "denominator": 7,
+          "value": 48874.28571428572
+        },
+        "stop_counts": {
+          "budget_exhausted": 4,
+          "repeated_patch": 5,
+          "unsupported": 18,
+          "both_suites_passed": 7,
+          "prompt_overflow": 2
+        }
+      }
+    },
+    "supported": {
+      "A": {
+        "n": 18,
+        "supported": 18,
+        "recalled": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 16,
+          "denominator": 18,
+          "value": 0.8888888888888888
+        },
+        "top3": {
+          "numerator": 17,
+          "denominator": 18,
+          "value": 0.9444444444444444
+        },
+        "target_hit": {
+          "numerator": 17,
+          "denominator": 18,
+          "value": 0.9444444444444444
+        },
+        "valid": {
+          "numerator": 13,
+          "denominator": 18,
+          "value": 0.7222222222222222
+        },
+        "compiled": {
+          "numerator": 13,
+          "denominator": 18,
+          "value": 0.7222222222222222
+        },
+        "public": {
+          "numerator": 10,
+          "denominator": 18,
+          "value": 0.5555555555555556
+        },
+        "full": {
+          "numerator": 6,
+          "denominator": 18,
+          "value": 0.3333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 16.5,
+          "denominator": 18,
+          "value": 0.9166666666666666
+        },
+        "invalid_targets": {
+          "numerator": 18,
+          "denominator": 35,
+          "value": 0.5142857142857142
+        },
+        "regression_blocked": {
+          "numerator": 4,
+          "denominator": 10,
+          "value": 0.4
+        },
+        "repeated": {
+          "numerator": 7,
+          "denominator": 31,
+          "value": 0.22580645161290322
+        },
+        "mean_pool": {
+          "numerator": 37,
+          "denominator": 18,
+          "value": 2.0555555555555554
+        },
+        "mean_location_ms": {
+          "numerator": 22656,
+          "denominator": 18,
+          "value": 1258.6666666666667
+        },
+        "mean_task_ms": {
+          "numerator": 332363,
+          "denominator": 18,
+          "value": 18464.61111111111
+        },
+        "mean_input": {
+          "numerator": 11225,
+          "denominator": 32,
+          "value": 350.78125
+        },
+        "calls": 32,
+        "input_tokens": 11225,
+        "output_tokens": 2293,
+        "elapsed_ms": 332363,
+        "location_ms": 22656,
+        "unknown_calls": 0,
+        "executed": 15,
+        "tokens_per_success": {
+          "numerator": 13518,
+          "denominator": 6,
+          "value": 2253.0
+        },
+        "calls_per_success": {
+          "numerator": 32,
+          "denominator": 6,
+          "value": 5.333333333333333
+        },
+        "ms_per_success": {
+          "numerator": 332363,
+          "denominator": 6,
+          "value": 55393.833333333336
+        },
+        "stop_counts": {
+          "budget_exhausted": 5,
+          "repeated_patch": 7,
+          "both_suites_passed": 6
+        }
+      },
+      "B": {
+        "n": 18,
+        "supported": 18,
+        "recalled": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 14,
+          "denominator": 18,
+          "value": 0.7777777777777778
+        },
+        "compiled": {
+          "numerator": 14,
+          "denominator": 18,
+          "value": 0.7777777777777778
+        },
+        "public": {
+          "numerator": 12,
+          "denominator": 18,
+          "value": 0.6666666666666666
+        },
+        "full": {
+          "numerator": 6,
+          "denominator": 18,
+          "value": 0.3333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 18.0,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 18,
+          "denominator": 36,
+          "value": 0.5
+        },
+        "regression_blocked": {
+          "numerator": 6,
+          "denominator": 12,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 7,
+          "denominator": 31,
+          "value": 0.22580645161290322
+        },
+        "mean_pool": {
+          "numerator": 38,
+          "denominator": 18,
+          "value": 2.111111111111111
+        },
+        "mean_location_ms": {
+          "numerator": 25280,
+          "denominator": 18,
+          "value": 1404.4444444444443
+        },
+        "mean_task_ms": {
+          "numerator": 286005,
+          "denominator": 18,
+          "value": 15889.166666666666
+        },
+        "mean_input": {
+          "numerator": 11221,
+          "denominator": 32,
+          "value": 350.65625
+        },
+        "calls": 32,
+        "input_tokens": 11221,
+        "output_tokens": 2371,
+        "elapsed_ms": 286005,
+        "location_ms": 25280,
+        "unknown_calls": 0,
+        "executed": 17,
+        "tokens_per_success": {
+          "numerator": 13592,
+          "denominator": 6,
+          "value": 2265.3333333333335
+        },
+        "calls_per_success": {
+          "numerator": 32,
+          "denominator": 6,
+          "value": 5.333333333333333
+        },
+        "ms_per_success": {
+          "numerator": 286005,
+          "denominator": 6,
+          "value": 47667.5
+        },
+        "stop_counts": {
+          "budget_exhausted": 5,
+          "repeated_patch": 7,
+          "both_suites_passed": 6
+        }
+      },
+      "C": {
+        "n": 18,
+        "supported": 18,
+        "recalled": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 15,
+          "denominator": 18,
+          "value": 0.8333333333333334
+        },
+        "compiled": {
+          "numerator": 15,
+          "denominator": 18,
+          "value": 0.8333333333333334
+        },
+        "public": {
+          "numerator": 11,
+          "denominator": 18,
+          "value": 0.6111111111111112
+        },
+        "full": {
+          "numerator": 6,
+          "denominator": 18,
+          "value": 0.3333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 18.0,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 5,
+          "denominator": 11,
+          "value": 0.45454545454545453
+        },
+        "repeated": {
+          "numerator": 8,
+          "denominator": 28,
+          "value": 0.2857142857142857
+        },
+        "mean_pool": {
+          "numerator": 38,
+          "denominator": 18,
+          "value": 2.111111111111111
+        },
+        "mean_location_ms": {
+          "numerator": 25280,
+          "denominator": 18,
+          "value": 1404.4444444444443
+        },
+        "mean_task_ms": {
+          "numerator": 323215,
+          "denominator": 18,
+          "value": 17956.38888888889
+        },
+        "mean_input": {
+          "numerator": 10997,
+          "denominator": 31,
+          "value": 354.741935483871
+        },
+        "calls": 31,
+        "input_tokens": 10997,
+        "output_tokens": 2583,
+        "elapsed_ms": 323215,
+        "location_ms": 25280,
+        "unknown_calls": 0,
+        "executed": 17,
+        "tokens_per_success": {
+          "numerator": 13580,
+          "denominator": 6,
+          "value": 2263.3333333333335
+        },
+        "calls_per_success": {
+          "numerator": 31,
+          "denominator": 6,
+          "value": 5.166666666666667
+        },
+        "ms_per_success": {
+          "numerator": 323215,
+          "denominator": 6,
+          "value": 53869.166666666664
+        },
+        "stop_counts": {
+          "budget_exhausted": 4,
+          "repeated_patch": 8,
+          "both_suites_passed": 6
+        }
+      },
+      "D": {
+        "n": 18,
+        "supported": 18,
+        "recalled": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 16,
+          "denominator": 18,
+          "value": 0.8888888888888888
+        },
+        "compiled": {
+          "numerator": 16,
+          "denominator": 18,
+          "value": 0.8888888888888888
+        },
+        "public": {
+          "numerator": 10,
+          "denominator": 18,
+          "value": 0.5555555555555556
+        },
+        "full": {
+          "numerator": 7,
+          "denominator": 18,
+          "value": 0.3888888888888889
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 18.0,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 3,
+          "denominator": 10,
+          "value": 0.3
+        },
+        "repeated": {
+          "numerator": 5,
+          "denominator": 25,
+          "value": 0.2
+        },
+        "mean_pool": {
+          "numerator": 38,
+          "denominator": 18,
+          "value": 2.111111111111111
+        },
+        "mean_location_ms": {
+          "numerator": 25280,
+          "denominator": 18,
+          "value": 1404.4444444444443
+        },
+        "mean_task_ms": {
+          "numerator": 342120,
+          "denominator": 18,
+          "value": 19006.666666666668
+        },
+        "mean_input": {
+          "numerator": 10567,
+          "denominator": 27,
+          "value": 391.3703703703704
+        },
+        "calls": 27,
+        "input_tokens": 10567,
+        "output_tokens": 2409,
+        "elapsed_ms": 342120,
+        "location_ms": 25280,
+        "unknown_calls": 0,
+        "executed": 19,
+        "tokens_per_success": {
+          "numerator": 12976,
+          "denominator": 7,
+          "value": 1853.7142857142858
+        },
+        "calls_per_success": {
+          "numerator": 27,
+          "denominator": 7,
+          "value": 3.857142857142857
+        },
+        "ms_per_success": {
+          "numerator": 342120,
+          "denominator": 7,
+          "value": 48874.28571428572
+        },
+        "stop_counts": {
+          "budget_exhausted": 4,
+          "repeated_patch": 5,
+          "both_suites_passed": 7,
+          "prompt_overflow": 2
+        }
+      }
+    }
+  },
+  "original": {
+    "all": {
+      "A": {
+        "n": 28,
+        "supported": 12,
+        "recalled": {
+          "numerator": 27,
+          "denominator": 28,
+          "value": 0.9642857142857143
+        },
+        "top1": {
+          "numerator": 21,
+          "denominator": 28,
+          "value": 0.75
+        },
+        "top3": {
+          "numerator": 26,
+          "denominator": 28,
+          "value": 0.9285714285714286
+        },
+        "target_hit": {
+          "numerator": 12,
+          "denominator": 28,
+          "value": 0.42857142857142855
+        },
+        "valid": {
+          "numerator": 10,
+          "denominator": 28,
+          "value": 0.35714285714285715
+        },
+        "compiled": {
+          "numerator": 10,
+          "denominator": 28,
+          "value": 0.35714285714285715
+        },
+        "public": {
+          "numerator": 9,
+          "denominator": 28,
+          "value": 0.32142857142857145
+        },
+        "full": {
+          "numerator": 5,
+          "denominator": 28,
+          "value": 0.17857142857142858
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 23.333333333333332,
+          "denominator": 28,
+          "value": 0.8333333333333333
+        },
+        "invalid_targets": {
+          "numerator": 32,
+          "denominator": 44,
+          "value": 0.7272727272727273
+        },
+        "regression_blocked": {
+          "numerator": 4,
+          "denominator": 9,
+          "value": 0.4444444444444444
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 20,
+          "value": 0.2
+        },
+        "mean_pool": {
+          "numerator": 47,
+          "denominator": 28,
+          "value": 1.6785714285714286
+        },
+        "mean_location_ms": {
+          "numerator": 35830,
+          "denominator": 28,
+          "value": 1279.642857142857
+        },
+        "mean_task_ms": {
+          "numerator": 218511,
+          "denominator": 12,
+          "value": 18209.25
+        },
+        "mean_input": {
+          "numerator": 6785,
+          "denominator": 21,
+          "value": 323.0952380952381
+        },
+        "calls": 21,
+        "input_tokens": 6785,
+        "output_tokens": 1488,
+        "elapsed_ms": 218511,
+        "location_ms": 35830,
+        "unknown_calls": 0,
+        "executed": 12,
+        "tokens_per_success": {
+          "numerator": 8273,
+          "denominator": 5,
+          "value": 1654.6
+        },
+        "calls_per_success": {
+          "numerator": 21,
+          "denominator": 5,
+          "value": 4.2
+        },
+        "ms_per_success": {
+          "numerator": 218511,
+          "denominator": 5,
+          "value": 43702.2
+        },
+        "stop_counts": {
+          "budget_exhausted": 3,
+          "repeated_patch": 4,
+          "both_suites_passed": 5,
+          "unsupported": 16
+        }
+      },
+      "B": {
+        "n": 28,
+        "supported": 12,
+        "recalled": {
+          "numerator": 28,
+          "denominator": 28,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 26,
+          "denominator": 28,
+          "value": 0.9285714285714286
+        },
+        "top3": {
+          "numerator": 28,
+          "denominator": 28,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 12,
+          "denominator": 28,
+          "value": 0.42857142857142855
+        },
+        "valid": {
+          "numerator": 10,
+          "denominator": 28,
+          "value": 0.35714285714285715
+        },
+        "compiled": {
+          "numerator": 10,
+          "denominator": 28,
+          "value": 0.35714285714285715
+        },
+        "public": {
+          "numerator": 9,
+          "denominator": 28,
+          "value": 0.32142857142857145
+        },
+        "full": {
+          "numerator": 5,
+          "denominator": 28,
+          "value": 0.17857142857142858
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 27.0,
+          "denominator": 28,
+          "value": 0.9642857142857143
+        },
+        "invalid_targets": {
+          "numerator": 34,
+          "denominator": 46,
+          "value": 0.7391304347826086
+        },
+        "regression_blocked": {
+          "numerator": 4,
+          "denominator": 9,
+          "value": 0.4444444444444444
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 20,
+          "value": 0.2
+        },
+        "mean_pool": {
+          "numerator": 49,
+          "denominator": 28,
+          "value": 1.75
+        },
+        "mean_location_ms": {
+          "numerator": 38763,
+          "denominator": 28,
+          "value": 1384.392857142857
+        },
+        "mean_task_ms": {
+          "numerator": 182935,
+          "denominator": 12,
+          "value": 15244.583333333334
+        },
+        "mean_input": {
+          "numerator": 6768,
+          "denominator": 21,
+          "value": 322.2857142857143
+        },
+        "calls": 21,
+        "input_tokens": 6768,
+        "output_tokens": 1499,
+        "elapsed_ms": 182935,
+        "location_ms": 38763,
+        "unknown_calls": 0,
+        "executed": 12,
+        "tokens_per_success": {
+          "numerator": 8267,
+          "denominator": 5,
+          "value": 1653.4
+        },
+        "calls_per_success": {
+          "numerator": 21,
+          "denominator": 5,
+          "value": 4.2
+        },
+        "ms_per_success": {
+          "numerator": 182935,
+          "denominator": 5,
+          "value": 36587.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 3,
+          "repeated_patch": 4,
+          "both_suites_passed": 5,
+          "unsupported": 16
+        }
+      },
+      "C": {
+        "n": 28,
+        "supported": 12,
+        "recalled": {
+          "numerator": 28,
+          "denominator": 28,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 26,
+          "denominator": 28,
+          "value": 0.9285714285714286
+        },
+        "top3": {
+          "numerator": 28,
+          "denominator": 28,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 12,
+          "denominator": 28,
+          "value": 0.42857142857142855
+        },
+        "valid": {
+          "numerator": 12,
+          "denominator": 28,
+          "value": 0.42857142857142855
+        },
+        "compiled": {
+          "numerator": 12,
+          "denominator": 28,
+          "value": 0.42857142857142855
+        },
+        "public": {
+          "numerator": 10,
+          "denominator": 28,
+          "value": 0.35714285714285715
+        },
+        "full": {
+          "numerator": 5,
+          "denominator": 28,
+          "value": 0.17857142857142858
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 27.0,
+          "denominator": 28,
+          "value": 0.9642857142857143
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 5,
+          "denominator": 10,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 19,
+          "value": 0.21052631578947367
+        },
+        "mean_pool": {
+          "numerator": 49,
+          "denominator": 28,
+          "value": 1.75
+        },
+        "mean_location_ms": {
+          "numerator": 38763,
+          "denominator": 28,
+          "value": 1384.392857142857
+        },
+        "mean_task_ms": {
+          "numerator": 199990,
+          "denominator": 12,
+          "value": 16665.833333333332
+        },
+        "mean_input": {
+          "numerator": 6377,
+          "denominator": 20,
+          "value": 318.85
+        },
+        "calls": 20,
+        "input_tokens": 6377,
+        "output_tokens": 1412,
+        "elapsed_ms": 199990,
+        "location_ms": 38763,
+        "unknown_calls": 0,
+        "executed": 14,
+        "tokens_per_success": {
+          "numerator": 7789,
+          "denominator": 5,
+          "value": 1557.8
+        },
+        "calls_per_success": {
+          "numerator": 20,
+          "denominator": 5,
+          "value": 4.0
+        },
+        "ms_per_success": {
+          "numerator": 199990,
+          "denominator": 5,
+          "value": 39998.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 3,
+          "repeated_patch": 4,
+          "both_suites_passed": 5,
+          "unsupported": 16
+        }
+      },
+      "D": {
+        "n": 28,
+        "supported": 12,
+        "recalled": {
+          "numerator": 28,
+          "denominator": 28,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 26,
+          "denominator": 28,
+          "value": 0.9285714285714286
+        },
+        "top3": {
+          "numerator": 28,
+          "denominator": 28,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 12,
+          "denominator": 28,
+          "value": 0.42857142857142855
+        },
+        "valid": {
+          "numerator": 12,
+          "denominator": 28,
+          "value": 0.42857142857142855
+        },
+        "compiled": {
+          "numerator": 12,
+          "denominator": 28,
+          "value": 0.42857142857142855
+        },
+        "public": {
+          "numerator": 7,
+          "denominator": 28,
+          "value": 0.25
+        },
+        "full": {
+          "numerator": 5,
+          "denominator": 28,
+          "value": 0.17857142857142858
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 27.0,
+          "denominator": 28,
+          "value": 0.9642857142857143
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 7,
+          "value": 0.2857142857142857
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 18,
+          "value": 0.2222222222222222
+        },
+        "mean_pool": {
+          "numerator": 49,
+          "denominator": 28,
+          "value": 1.75
+        },
+        "mean_location_ms": {
+          "numerator": 38763,
+          "denominator": 28,
+          "value": 1384.392857142857
+        },
+        "mean_task_ms": {
+          "numerator": 214749,
+          "denominator": 12,
+          "value": 17895.75
+        },
+        "mean_input": {
+          "numerator": 6262,
+          "denominator": 18,
+          "value": 347.8888888888889
+        },
+        "calls": 18,
+        "input_tokens": 6262,
+        "output_tokens": 1361,
+        "elapsed_ms": 214749,
+        "location_ms": 38763,
+        "unknown_calls": 0,
+        "executed": 14,
+        "tokens_per_success": {
+          "numerator": 7623,
+          "denominator": 5,
+          "value": 1524.6
+        },
+        "calls_per_success": {
+          "numerator": 18,
+          "denominator": 5,
+          "value": 3.6
+        },
+        "ms_per_success": {
+          "numerator": 214749,
+          "denominator": 5,
+          "value": 42949.8
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "repeated_patch": 4,
+          "unsupported": 16,
+          "both_suites_passed": 5,
+          "prompt_overflow": 1
+        }
+      }
+    },
+    "supported": {
+      "A": {
+        "n": 12,
+        "supported": 12,
+        "recalled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 11,
+          "denominator": 12,
+          "value": 0.9166666666666666
+        },
+        "top3": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "compiled": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "public": {
+          "numerator": 9,
+          "denominator": 12,
+          "value": 0.75
+        },
+        "full": {
+          "numerator": 5,
+          "denominator": 12,
+          "value": 0.4166666666666667
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 11.5,
+          "denominator": 12,
+          "value": 0.9583333333333334
+        },
+        "invalid_targets": {
+          "numerator": 6,
+          "denominator": 18,
+          "value": 0.3333333333333333
+        },
+        "regression_blocked": {
+          "numerator": 4,
+          "denominator": 9,
+          "value": 0.4444444444444444
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 20,
+          "value": 0.2
+        },
+        "mean_pool": {
+          "numerator": 18,
+          "denominator": 12,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 14968,
+          "denominator": 12,
+          "value": 1247.3333333333333
+        },
+        "mean_task_ms": {
+          "numerator": 218511,
+          "denominator": 12,
+          "value": 18209.25
+        },
+        "mean_input": {
+          "numerator": 6785,
+          "denominator": 21,
+          "value": 323.0952380952381
+        },
+        "calls": 21,
+        "input_tokens": 6785,
+        "output_tokens": 1488,
+        "elapsed_ms": 218511,
+        "location_ms": 14968,
+        "unknown_calls": 0,
+        "executed": 12,
+        "tokens_per_success": {
+          "numerator": 8273,
+          "denominator": 5,
+          "value": 1654.6
+        },
+        "calls_per_success": {
+          "numerator": 21,
+          "denominator": 5,
+          "value": 4.2
+        },
+        "ms_per_success": {
+          "numerator": 218511,
+          "denominator": 5,
+          "value": 43702.2
+        },
+        "stop_counts": {
+          "budget_exhausted": 3,
+          "repeated_patch": 4,
+          "both_suites_passed": 5
+        }
+      },
+      "B": {
+        "n": 12,
+        "supported": 12,
+        "recalled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "compiled": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "public": {
+          "numerator": 9,
+          "denominator": 12,
+          "value": 0.75
+        },
+        "full": {
+          "numerator": 5,
+          "denominator": 12,
+          "value": 0.4166666666666667
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 12.0,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 6,
+          "denominator": 18,
+          "value": 0.3333333333333333
+        },
+        "regression_blocked": {
+          "numerator": 4,
+          "denominator": 9,
+          "value": 0.4444444444444444
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 20,
+          "value": 0.2
+        },
+        "mean_pool": {
+          "numerator": 18,
+          "denominator": 12,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 16374,
+          "denominator": 12,
+          "value": 1364.5
+        },
+        "mean_task_ms": {
+          "numerator": 182935,
+          "denominator": 12,
+          "value": 15244.583333333334
+        },
+        "mean_input": {
+          "numerator": 6768,
+          "denominator": 21,
+          "value": 322.2857142857143
+        },
+        "calls": 21,
+        "input_tokens": 6768,
+        "output_tokens": 1499,
+        "elapsed_ms": 182935,
+        "location_ms": 16374,
+        "unknown_calls": 0,
+        "executed": 12,
+        "tokens_per_success": {
+          "numerator": 8267,
+          "denominator": 5,
+          "value": 1653.4
+        },
+        "calls_per_success": {
+          "numerator": 21,
+          "denominator": 5,
+          "value": 4.2
+        },
+        "ms_per_success": {
+          "numerator": 182935,
+          "denominator": 5,
+          "value": 36587.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 3,
+          "repeated_patch": 4,
+          "both_suites_passed": 5
+        }
+      },
+      "C": {
+        "n": 12,
+        "supported": 12,
+        "recalled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "full": {
+          "numerator": 5,
+          "denominator": 12,
+          "value": 0.4166666666666667
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 12.0,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 5,
+          "denominator": 10,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 19,
+          "value": 0.21052631578947367
+        },
+        "mean_pool": {
+          "numerator": 18,
+          "denominator": 12,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 16374,
+          "denominator": 12,
+          "value": 1364.5
+        },
+        "mean_task_ms": {
+          "numerator": 199990,
+          "denominator": 12,
+          "value": 16665.833333333332
+        },
+        "mean_input": {
+          "numerator": 6377,
+          "denominator": 20,
+          "value": 318.85
+        },
+        "calls": 20,
+        "input_tokens": 6377,
+        "output_tokens": 1412,
+        "elapsed_ms": 199990,
+        "location_ms": 16374,
+        "unknown_calls": 0,
+        "executed": 14,
+        "tokens_per_success": {
+          "numerator": 7789,
+          "denominator": 5,
+          "value": 1557.8
+        },
+        "calls_per_success": {
+          "numerator": 20,
+          "denominator": 5,
+          "value": 4.0
+        },
+        "ms_per_success": {
+          "numerator": 199990,
+          "denominator": 5,
+          "value": 39998.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 3,
+          "repeated_patch": 4,
+          "both_suites_passed": 5
+        }
+      },
+      "D": {
+        "n": 12,
+        "supported": 12,
+        "recalled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 7,
+          "denominator": 12,
+          "value": 0.5833333333333334
+        },
+        "full": {
+          "numerator": 5,
+          "denominator": 12,
+          "value": 0.4166666666666667
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 12.0,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 7,
+          "value": 0.2857142857142857
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 18,
+          "value": 0.2222222222222222
+        },
+        "mean_pool": {
+          "numerator": 18,
+          "denominator": 12,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 16374,
+          "denominator": 12,
+          "value": 1364.5
+        },
+        "mean_task_ms": {
+          "numerator": 214749,
+          "denominator": 12,
+          "value": 17895.75
+        },
+        "mean_input": {
+          "numerator": 6262,
+          "denominator": 18,
+          "value": 347.8888888888889
+        },
+        "calls": 18,
+        "input_tokens": 6262,
+        "output_tokens": 1361,
+        "elapsed_ms": 214749,
+        "location_ms": 16374,
+        "unknown_calls": 0,
+        "executed": 14,
+        "tokens_per_success": {
+          "numerator": 7623,
+          "denominator": 5,
+          "value": 1524.6
+        },
+        "calls_per_success": {
+          "numerator": 18,
+          "denominator": 5,
+          "value": 3.6
+        },
+        "ms_per_success": {
+          "numerator": 214749,
+          "denominator": 5,
+          "value": 42949.8
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "repeated_patch": 4,
+          "both_suites_passed": 5,
+          "prompt_overflow": 1
+        }
+      }
+    }
+  },
+  "old_L3": {
+    "all": {
+      "A": {
+        "n": 8,
+        "supported": 2,
+        "recalled": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "top1": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "top3": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "target_hit": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "valid": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 3.3333333333333335,
+          "denominator": 8,
+          "value": 0.4166666666666667
+        },
+        "invalid_targets": {
+          "numerator": 20,
+          "denominator": 22,
+          "value": 0.9090909090909091
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "mean_pool": {
+          "numerator": 25,
+          "denominator": 8,
+          "value": 3.125
+        },
+        "mean_location_ms": {
+          "numerator": 10673,
+          "denominator": 8,
+          "value": 1334.125
+        },
+        "mean_task_ms": {
+          "numerator": 28485,
+          "denominator": 2,
+          "value": 14242.5
+        },
+        "mean_input": {
+          "numerator": 1680,
+          "denominator": 4,
+          "value": 420.0
+        },
+        "calls": 4,
+        "input_tokens": 1680,
+        "output_tokens": 264,
+        "elapsed_ms": 28485,
+        "location_ms": 10673,
+        "unknown_calls": 0,
+        "executed": 0,
+        "tokens_per_success": {
+          "numerator": 1944,
+          "denominator": 0,
+          "value": null
+        },
+        "calls_per_success": {
+          "numerator": 4,
+          "denominator": 0,
+          "value": null
+        },
+        "ms_per_success": {
+          "numerator": 28485,
+          "denominator": 0,
+          "value": null
+        },
+        "stop_counts": {
+          "budget_exhausted": 1,
+          "unsupported": 6,
+          "repeated_patch": 1
+        }
+      },
+      "B": {
+        "n": 8,
+        "supported": 2,
+        "recalled": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "top3": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "valid": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 7.0,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "invalid_targets": {
+          "numerator": 22,
+          "denominator": 24,
+          "value": 0.9166666666666666
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "mean_pool": {
+          "numerator": 27,
+          "denominator": 8,
+          "value": 3.375
+        },
+        "mean_location_ms": {
+          "numerator": 11033,
+          "denominator": 8,
+          "value": 1379.125
+        },
+        "mean_task_ms": {
+          "numerator": 24399,
+          "denominator": 2,
+          "value": 12199.5
+        },
+        "mean_input": {
+          "numerator": 1663,
+          "denominator": 4,
+          "value": 415.75
+        },
+        "calls": 4,
+        "input_tokens": 1663,
+        "output_tokens": 275,
+        "elapsed_ms": 24399,
+        "location_ms": 11033,
+        "unknown_calls": 0,
+        "executed": 0,
+        "tokens_per_success": {
+          "numerator": 1938,
+          "denominator": 0,
+          "value": null
+        },
+        "calls_per_success": {
+          "numerator": 4,
+          "denominator": 0,
+          "value": null
+        },
+        "ms_per_success": {
+          "numerator": 24399,
+          "denominator": 0,
+          "value": null
+        },
+        "stop_counts": {
+          "budget_exhausted": 1,
+          "unsupported": 6,
+          "repeated_patch": 1
+        }
+      },
+      "C": {
+        "n": 8,
+        "supported": 2,
+        "recalled": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "top3": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "valid": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 7.0,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "mean_pool": {
+          "numerator": 27,
+          "denominator": 8,
+          "value": 3.375
+        },
+        "mean_location_ms": {
+          "numerator": 11033,
+          "denominator": 8,
+          "value": 1379.125
+        },
+        "mean_task_ms": {
+          "numerator": 40005,
+          "denominator": 2,
+          "value": 20002.5
+        },
+        "mean_input": {
+          "numerator": 1685,
+          "denominator": 4,
+          "value": 421.25
+        },
+        "calls": 4,
+        "input_tokens": 1685,
+        "output_tokens": 245,
+        "elapsed_ms": 40005,
+        "location_ms": 11033,
+        "unknown_calls": 0,
+        "executed": 2,
+        "tokens_per_success": {
+          "numerator": 1930,
+          "denominator": 0,
+          "value": null
+        },
+        "calls_per_success": {
+          "numerator": 4,
+          "denominator": 0,
+          "value": null
+        },
+        "ms_per_success": {
+          "numerator": 40005,
+          "denominator": 0,
+          "value": null
+        },
+        "stop_counts": {
+          "budget_exhausted": 1,
+          "unsupported": 6,
+          "repeated_patch": 1
+        }
+      },
+      "D": {
+        "n": 8,
+        "supported": 2,
+        "recalled": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "top3": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "valid": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 7.0,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "mean_pool": {
+          "numerator": 27,
+          "denominator": 8,
+          "value": 3.375
+        },
+        "mean_location_ms": {
+          "numerator": 11033,
+          "denominator": 8,
+          "value": 1379.125
+        },
+        "mean_task_ms": {
+          "numerator": 34942,
+          "denominator": 2,
+          "value": 17471.0
+        },
+        "mean_input": {
+          "numerator": 946,
+          "denominator": 2,
+          "value": 473.0
+        },
+        "calls": 2,
+        "input_tokens": 946,
+        "output_tokens": 148,
+        "elapsed_ms": 34942,
+        "location_ms": 11033,
+        "unknown_calls": 0,
+        "executed": 2,
+        "tokens_per_success": {
+          "numerator": 1094,
+          "denominator": 1,
+          "value": 1094.0
+        },
+        "calls_per_success": {
+          "numerator": 2,
+          "denominator": 1,
+          "value": 2.0
+        },
+        "ms_per_success": {
+          "numerator": 34942,
+          "denominator": 1,
+          "value": 34942.0
+        },
+        "stop_counts": {
+          "both_suites_passed": 1,
+          "unsupported": 6,
+          "prompt_overflow": 1
+        }
+      }
+    },
+    "supported": {
+      "A": {
+        "n": 2,
+        "supported": 2,
+        "recalled": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "top3": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 1.5,
+          "denominator": 2,
+          "value": 0.75
+        },
+        "invalid_targets": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 2,
+          "value": 3.0
+        },
+        "mean_location_ms": {
+          "numerator": 2688,
+          "denominator": 2,
+          "value": 1344.0
+        },
+        "mean_task_ms": {
+          "numerator": 28485,
+          "denominator": 2,
+          "value": 14242.5
+        },
+        "mean_input": {
+          "numerator": 1680,
+          "denominator": 4,
+          "value": 420.0
+        },
+        "calls": 4,
+        "input_tokens": 1680,
+        "output_tokens": 264,
+        "elapsed_ms": 28485,
+        "location_ms": 2688,
+        "unknown_calls": 0,
+        "executed": 0,
+        "tokens_per_success": {
+          "numerator": 1944,
+          "denominator": 0,
+          "value": null
+        },
+        "calls_per_success": {
+          "numerator": 4,
+          "denominator": 0,
+          "value": null
+        },
+        "ms_per_success": {
+          "numerator": 28485,
+          "denominator": 0,
+          "value": null
+        },
+        "stop_counts": {
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      },
+      "B": {
+        "n": 2,
+        "supported": 2,
+        "recalled": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 2.0,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 2,
+          "value": 3.0
+        },
+        "mean_location_ms": {
+          "numerator": 2641,
+          "denominator": 2,
+          "value": 1320.5
+        },
+        "mean_task_ms": {
+          "numerator": 24399,
+          "denominator": 2,
+          "value": 12199.5
+        },
+        "mean_input": {
+          "numerator": 1663,
+          "denominator": 4,
+          "value": 415.75
+        },
+        "calls": 4,
+        "input_tokens": 1663,
+        "output_tokens": 275,
+        "elapsed_ms": 24399,
+        "location_ms": 2641,
+        "unknown_calls": 0,
+        "executed": 0,
+        "tokens_per_success": {
+          "numerator": 1938,
+          "denominator": 0,
+          "value": null
+        },
+        "calls_per_success": {
+          "numerator": 4,
+          "denominator": 0,
+          "value": null
+        },
+        "ms_per_success": {
+          "numerator": 24399,
+          "denominator": 0,
+          "value": null
+        },
+        "stop_counts": {
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      },
+      "C": {
+        "n": 2,
+        "supported": 2,
+        "recalled": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 2.0,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 2,
+          "value": 3.0
+        },
+        "mean_location_ms": {
+          "numerator": 2641,
+          "denominator": 2,
+          "value": 1320.5
+        },
+        "mean_task_ms": {
+          "numerator": 40005,
+          "denominator": 2,
+          "value": 20002.5
+        },
+        "mean_input": {
+          "numerator": 1685,
+          "denominator": 4,
+          "value": 421.25
+        },
+        "calls": 4,
+        "input_tokens": 1685,
+        "output_tokens": 245,
+        "elapsed_ms": 40005,
+        "location_ms": 2641,
+        "unknown_calls": 0,
+        "executed": 2,
+        "tokens_per_success": {
+          "numerator": 1930,
+          "denominator": 0,
+          "value": null
+        },
+        "calls_per_success": {
+          "numerator": 4,
+          "denominator": 0,
+          "value": null
+        },
+        "ms_per_success": {
+          "numerator": 40005,
+          "denominator": 0,
+          "value": null
+        },
+        "stop_counts": {
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      },
+      "D": {
+        "n": 2,
+        "supported": 2,
+        "recalled": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 2.0,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 2,
+          "value": 3.0
+        },
+        "mean_location_ms": {
+          "numerator": 2641,
+          "denominator": 2,
+          "value": 1320.5
+        },
+        "mean_task_ms": {
+          "numerator": 34942,
+          "denominator": 2,
+          "value": 17471.0
+        },
+        "mean_input": {
+          "numerator": 946,
+          "denominator": 2,
+          "value": 473.0
+        },
+        "calls": 2,
+        "input_tokens": 946,
+        "output_tokens": 148,
+        "elapsed_ms": 34942,
+        "location_ms": 2641,
+        "unknown_calls": 0,
+        "executed": 2,
+        "tokens_per_success": {
+          "numerator": 1094,
+          "denominator": 1,
+          "value": 1094.0
+        },
+        "calls_per_success": {
+          "numerator": 2,
+          "denominator": 1,
+          "value": 2.0
+        },
+        "ms_per_success": {
+          "numerator": 34942,
+          "denominator": 1,
+          "value": 34942.0
+        },
+        "stop_counts": {
+          "both_suites_passed": 1,
+          "prompt_overflow": 1
+        }
+      }
+    }
+  },
+  "cross": {
+    "all": {
+      "A": {
+        "n": 16,
+        "supported": 8,
+        "recalled": {
+          "numerator": 15,
+          "denominator": 16,
+          "value": 0.9375
+        },
+        "top1": {
+          "numerator": 6,
+          "denominator": 16,
+          "value": 0.375
+        },
+        "top3": {
+          "numerator": 13,
+          "denominator": 16,
+          "value": 0.8125
+        },
+        "target_hit": {
+          "numerator": 7,
+          "denominator": 16,
+          "value": 0.4375
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 16,
+          "value": 0.1875
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 16,
+          "value": 0.1875
+        },
+        "public": {
+          "numerator": 1,
+          "denominator": 16,
+          "value": 0.0625
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 16,
+          "value": 0.0625
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 16,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 16,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 9.333333333333334,
+          "denominator": 16,
+          "value": 0.5833333333333334
+        },
+        "invalid_targets": {
+          "numerator": 37,
+          "denominator": 45,
+          "value": 0.8222222222222222
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 15,
+          "value": 0.26666666666666666
+        },
+        "mean_pool": {
+          "numerator": 50,
+          "denominator": 16,
+          "value": 3.125
+        },
+        "mean_location_ms": {
+          "numerator": 20721,
+          "denominator": 16,
+          "value": 1295.0625
+        },
+        "mean_task_ms": {
+          "numerator": 142337,
+          "denominator": 8,
+          "value": 17792.125
+        },
+        "mean_input": {
+          "numerator": 6120,
+          "denominator": 15,
+          "value": 408.0
+        },
+        "calls": 15,
+        "input_tokens": 6120,
+        "output_tokens": 1069,
+        "elapsed_ms": 142337,
+        "location_ms": 20721,
+        "unknown_calls": 0,
+        "executed": 3,
+        "tokens_per_success": {
+          "numerator": 7189,
+          "denominator": 1,
+          "value": 7189.0
+        },
+        "calls_per_success": {
+          "numerator": 15,
+          "denominator": 1,
+          "value": 15.0
+        },
+        "ms_per_success": {
+          "numerator": 142337,
+          "denominator": 1,
+          "value": 142337.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 3,
+          "unsupported": 8,
+          "repeated_patch": 4,
+          "both_suites_passed": 1
+        }
+      },
+      "B": {
+        "n": 16,
+        "supported": 8,
+        "recalled": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 13,
+          "denominator": 16,
+          "value": 0.8125
+        },
+        "top3": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 8,
+          "denominator": 16,
+          "value": 0.5
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 16,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 16,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 16,
+          "value": 0.1875
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 16,
+          "value": 0.0625
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 16,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 16,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 14.5,
+          "denominator": 16,
+          "value": 0.90625
+        },
+        "invalid_targets": {
+          "numerator": 39,
+          "denominator": 48,
+          "value": 0.8125
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 15,
+          "value": 0.26666666666666666
+        },
+        "mean_pool": {
+          "numerator": 53,
+          "denominator": 16,
+          "value": 3.3125
+        },
+        "mean_location_ms": {
+          "numerator": 22720,
+          "denominator": 16,
+          "value": 1420.0
+        },
+        "mean_task_ms": {
+          "numerator": 127469,
+          "denominator": 8,
+          "value": 15933.625
+        },
+        "mean_input": {
+          "numerator": 6116,
+          "denominator": 15,
+          "value": 407.73333333333335
+        },
+        "calls": 15,
+        "input_tokens": 6116,
+        "output_tokens": 1147,
+        "elapsed_ms": 127469,
+        "location_ms": 22720,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 7263,
+          "denominator": 1,
+          "value": 7263.0
+        },
+        "calls_per_success": {
+          "numerator": 15,
+          "denominator": 1,
+          "value": 15.0
+        },
+        "ms_per_success": {
+          "numerator": 127469,
+          "denominator": 1,
+          "value": 127469.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 3,
+          "unsupported": 8,
+          "repeated_patch": 4,
+          "both_suites_passed": 1
+        }
+      },
+      "C": {
+        "n": 16,
+        "supported": 8,
+        "recalled": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 13,
+          "denominator": 16,
+          "value": 0.8125
+        },
+        "top3": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 8,
+          "denominator": 16,
+          "value": 0.5
+        },
+        "valid": {
+          "numerator": 5,
+          "denominator": 16,
+          "value": 0.3125
+        },
+        "compiled": {
+          "numerator": 5,
+          "denominator": 16,
+          "value": 0.3125
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 16,
+          "value": 0.125
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 16,
+          "value": 0.0625
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 16,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 16,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 14.5,
+          "denominator": 16,
+          "value": 0.90625
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 5,
+          "denominator": 13,
+          "value": 0.38461538461538464
+        },
+        "mean_pool": {
+          "numerator": 53,
+          "denominator": 16,
+          "value": 3.3125
+        },
+        "mean_location_ms": {
+          "numerator": 22720,
+          "denominator": 16,
+          "value": 1420.0
+        },
+        "mean_task_ms": {
+          "numerator": 163230,
+          "denominator": 8,
+          "value": 20403.75
+        },
+        "mean_input": {
+          "numerator": 6305,
+          "denominator": 15,
+          "value": 420.3333333333333
+        },
+        "calls": 15,
+        "input_tokens": 6305,
+        "output_tokens": 1416,
+        "elapsed_ms": 163230,
+        "location_ms": 22720,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 7721,
+          "denominator": 1,
+          "value": 7721.0
+        },
+        "calls_per_success": {
+          "numerator": 15,
+          "denominator": 1,
+          "value": 15.0
+        },
+        "ms_per_success": {
+          "numerator": 163230,
+          "denominator": 1,
+          "value": 163230.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "unsupported": 8,
+          "repeated_patch": 5,
+          "both_suites_passed": 1
+        }
+      },
+      "D": {
+        "n": 16,
+        "supported": 8,
+        "recalled": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 13,
+          "denominator": 16,
+          "value": 0.8125
+        },
+        "top3": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 8,
+          "denominator": 16,
+          "value": 0.5
+        },
+        "valid": {
+          "numerator": 6,
+          "denominator": 16,
+          "value": 0.375
+        },
+        "compiled": {
+          "numerator": 6,
+          "denominator": 16,
+          "value": 0.375
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 16,
+          "value": 0.25
+        },
+        "full": {
+          "numerator": 3,
+          "denominator": 16,
+          "value": 0.1875
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 16,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 16,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 14.5,
+          "denominator": 16,
+          "value": 0.90625
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 9,
+          "value": 0.1111111111111111
+        },
+        "mean_pool": {
+          "numerator": 53,
+          "denominator": 16,
+          "value": 3.3125
+        },
+        "mean_location_ms": {
+          "numerator": 22720,
+          "denominator": 16,
+          "value": 1420.0
+        },
+        "mean_task_ms": {
+          "numerator": 162313,
+          "denominator": 8,
+          "value": 20289.125
+        },
+        "mean_input": {
+          "numerator": 5251,
+          "denominator": 11,
+          "value": 477.3636363636364
+        },
+        "calls": 11,
+        "input_tokens": 5251,
+        "output_tokens": 1196,
+        "elapsed_ms": 162313,
+        "location_ms": 22720,
+        "unknown_calls": 0,
+        "executed": 7,
+        "tokens_per_success": {
+          "numerator": 6447,
+          "denominator": 3,
+          "value": 2149.0
+        },
+        "calls_per_success": {
+          "numerator": 11,
+          "denominator": 3,
+          "value": 3.6666666666666665
+        },
+        "ms_per_success": {
+          "numerator": 162313,
+          "denominator": 3,
+          "value": 54104.333333333336
+        },
+        "stop_counts": {
+          "both_suites_passed": 3,
+          "unsupported": 8,
+          "prompt_overflow": 2,
+          "repeated_patch": 1,
+          "budget_exhausted": 2
+        }
+      }
+    },
+    "supported": {
+      "A": {
+        "n": 8,
+        "supported": 8,
+        "recalled": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "top3": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "target_hit": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "public": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 6.5,
+          "denominator": 8,
+          "value": 0.8125
+        },
+        "invalid_targets": {
+          "numerator": 16,
+          "denominator": 23,
+          "value": 0.6956521739130435
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 15,
+          "value": 0.26666666666666666
+        },
+        "mean_pool": {
+          "numerator": 25,
+          "denominator": 8,
+          "value": 3.125
+        },
+        "mean_location_ms": {
+          "numerator": 10376,
+          "denominator": 8,
+          "value": 1297.0
+        },
+        "mean_task_ms": {
+          "numerator": 142337,
+          "denominator": 8,
+          "value": 17792.125
+        },
+        "mean_input": {
+          "numerator": 6120,
+          "denominator": 15,
+          "value": 408.0
+        },
+        "calls": 15,
+        "input_tokens": 6120,
+        "output_tokens": 1069,
+        "elapsed_ms": 142337,
+        "location_ms": 10376,
+        "unknown_calls": 0,
+        "executed": 3,
+        "tokens_per_success": {
+          "numerator": 7189,
+          "denominator": 1,
+          "value": 7189.0
+        },
+        "calls_per_success": {
+          "numerator": 15,
+          "denominator": 1,
+          "value": 15.0
+        },
+        "ms_per_success": {
+          "numerator": 142337,
+          "denominator": 1,
+          "value": 142337.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 3,
+          "repeated_patch": 4,
+          "both_suites_passed": 1
+        }
+      },
+      "B": {
+        "n": 8,
+        "supported": 8,
+        "recalled": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 8,
+          "value": 0.5
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 8,
+          "value": 0.5
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 8.0,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 16,
+          "denominator": 24,
+          "value": 0.6666666666666666
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 15,
+          "value": 0.26666666666666666
+        },
+        "mean_pool": {
+          "numerator": 26,
+          "denominator": 8,
+          "value": 3.25
+        },
+        "mean_location_ms": {
+          "numerator": 11547,
+          "denominator": 8,
+          "value": 1443.375
+        },
+        "mean_task_ms": {
+          "numerator": 127469,
+          "denominator": 8,
+          "value": 15933.625
+        },
+        "mean_input": {
+          "numerator": 6116,
+          "denominator": 15,
+          "value": 407.73333333333335
+        },
+        "calls": 15,
+        "input_tokens": 6116,
+        "output_tokens": 1147,
+        "elapsed_ms": 127469,
+        "location_ms": 11547,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 7263,
+          "denominator": 1,
+          "value": 7263.0
+        },
+        "calls_per_success": {
+          "numerator": 15,
+          "denominator": 1,
+          "value": 15.0
+        },
+        "ms_per_success": {
+          "numerator": 127469,
+          "denominator": 1,
+          "value": 127469.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 3,
+          "repeated_patch": 4,
+          "both_suites_passed": 1
+        }
+      },
+      "C": {
+        "n": 8,
+        "supported": 8,
+        "recalled": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625
+        },
+        "compiled": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 8.0,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 5,
+          "denominator": 13,
+          "value": 0.38461538461538464
+        },
+        "mean_pool": {
+          "numerator": 26,
+          "denominator": 8,
+          "value": 3.25
+        },
+        "mean_location_ms": {
+          "numerator": 11547,
+          "denominator": 8,
+          "value": 1443.375
+        },
+        "mean_task_ms": {
+          "numerator": 163230,
+          "denominator": 8,
+          "value": 20403.75
+        },
+        "mean_input": {
+          "numerator": 6305,
+          "denominator": 15,
+          "value": 420.3333333333333
+        },
+        "calls": 15,
+        "input_tokens": 6305,
+        "output_tokens": 1416,
+        "elapsed_ms": 163230,
+        "location_ms": 11547,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 7721,
+          "denominator": 1,
+          "value": 7721.0
+        },
+        "calls_per_success": {
+          "numerator": 15,
+          "denominator": 1,
+          "value": 15.0
+        },
+        "ms_per_success": {
+          "numerator": 163230,
+          "denominator": 1,
+          "value": 163230.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "repeated_patch": 5,
+          "both_suites_passed": 1
+        }
+      },
+      "D": {
+        "n": 8,
+        "supported": 8,
+        "recalled": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "compiled": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 8,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 8.0,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 9,
+          "value": 0.1111111111111111
+        },
+        "mean_pool": {
+          "numerator": 26,
+          "denominator": 8,
+          "value": 3.25
+        },
+        "mean_location_ms": {
+          "numerator": 11547,
+          "denominator": 8,
+          "value": 1443.375
+        },
+        "mean_task_ms": {
+          "numerator": 162313,
+          "denominator": 8,
+          "value": 20289.125
+        },
+        "mean_input": {
+          "numerator": 5251,
+          "denominator": 11,
+          "value": 477.3636363636364
+        },
+        "calls": 11,
+        "input_tokens": 5251,
+        "output_tokens": 1196,
+        "elapsed_ms": 162313,
+        "location_ms": 11547,
+        "unknown_calls": 0,
+        "executed": 7,
+        "tokens_per_success": {
+          "numerator": 6447,
+          "denominator": 3,
+          "value": 2149.0
+        },
+        "calls_per_success": {
+          "numerator": 11,
+          "denominator": 3,
+          "value": 3.6666666666666665
+        },
+        "ms_per_success": {
+          "numerator": 162313,
+          "denominator": 3,
+          "value": 54104.333333333336
+        },
+        "stop_counts": {
+          "both_suites_passed": 3,
+          "prompt_overflow": 2,
+          "repeated_patch": 1,
+          "budget_exhausted": 2
+        }
+      }
+    }
+  },
+  "dev": {
+    "all": {
+      "A": {
+        "n": 12,
+        "supported": 4,
+        "recalled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 8,
+          "denominator": 12,
+          "value": 0.6666666666666666
+        },
+        "top3": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 12,
+          "value": 0.08333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 9.833333333333334,
+          "denominator": 12,
+          "value": 0.8194444444444445
+        },
+        "invalid_targets": {
+          "numerator": 16,
+          "denominator": 20,
+          "value": 0.8
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 20,
+          "denominator": 12,
+          "value": 1.6666666666666667
+        },
+        "mean_location_ms": {
+          "numerator": 14734,
+          "denominator": 12,
+          "value": 1227.8333333333333
+        },
+        "mean_task_ms": {
+          "numerator": 70589,
+          "denominator": 4,
+          "value": 17647.25
+        },
+        "mean_input": {
+          "numerator": 2256,
+          "denominator": 7,
+          "value": 322.2857142857143
+        },
+        "calls": 7,
+        "input_tokens": 2256,
+        "output_tokens": 474,
+        "elapsed_ms": 70589,
+        "location_ms": 14734,
+        "unknown_calls": 0,
+        "executed": 4,
+        "tokens_per_success": {
+          "numerator": 2730,
+          "denominator": 1,
+          "value": 2730.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 1,
+          "value": 7.0
+        },
+        "ms_per_success": {
+          "numerator": 70589,
+          "denominator": 1,
+          "value": 70589.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "repeated_patch": 1,
+          "both_suites_passed": 1,
+          "unsupported": 8
+        }
+      },
+      "B": {
+        "n": 12,
+        "supported": 4,
+        "recalled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "top3": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 12,
+          "value": 0.08333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 11.0,
+          "denominator": 12,
+          "value": 0.9166666666666666
+        },
+        "invalid_targets": {
+          "numerator": 16,
+          "denominator": 20,
+          "value": 0.8
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 20,
+          "denominator": 12,
+          "value": 1.6666666666666667
+        },
+        "mean_location_ms": {
+          "numerator": 15781,
+          "denominator": 12,
+          "value": 1315.0833333333333
+        },
+        "mean_task_ms": {
+          "numerator": 59228,
+          "denominator": 4,
+          "value": 14807.0
+        },
+        "mean_input": {
+          "numerator": 2239,
+          "denominator": 7,
+          "value": 319.85714285714283
+        },
+        "calls": 7,
+        "input_tokens": 2239,
+        "output_tokens": 494,
+        "elapsed_ms": 59228,
+        "location_ms": 15781,
+        "unknown_calls": 0,
+        "executed": 4,
+        "tokens_per_success": {
+          "numerator": 2733,
+          "denominator": 1,
+          "value": 2733.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 1,
+          "value": 7.0
+        },
+        "ms_per_success": {
+          "numerator": 59228,
+          "denominator": 1,
+          "value": 59228.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "repeated_patch": 1,
+          "both_suites_passed": 1,
+          "unsupported": 8
+        }
+      },
+      "C": {
+        "n": 12,
+        "supported": 4,
+        "recalled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "top3": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 12,
+          "value": 0.08333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 11.0,
+          "denominator": 12,
+          "value": 0.9166666666666666
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 20,
+          "denominator": 12,
+          "value": 1.6666666666666667
+        },
+        "mean_location_ms": {
+          "numerator": 15781,
+          "denominator": 12,
+          "value": 1315.0833333333333
+        },
+        "mean_task_ms": {
+          "numerator": 66899,
+          "denominator": 4,
+          "value": 16724.75
+        },
+        "mean_input": {
+          "numerator": 2239,
+          "denominator": 7,
+          "value": 319.85714285714283
+        },
+        "calls": 7,
+        "input_tokens": 2239,
+        "output_tokens": 470,
+        "elapsed_ms": 66899,
+        "location_ms": 15781,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 2709,
+          "denominator": 1,
+          "value": 2709.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 1,
+          "value": 7.0
+        },
+        "ms_per_success": {
+          "numerator": 66899,
+          "denominator": 1,
+          "value": 66899.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "repeated_patch": 1,
+          "both_suites_passed": 1,
+          "unsupported": 8
+        }
+      },
+      "D": {
+        "n": 12,
+        "supported": 4,
+        "recalled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "top3": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 12,
+          "value": 0.08333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 11.0,
+          "denominator": 12,
+          "value": 0.9166666666666666
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 20,
+          "denominator": 12,
+          "value": 1.6666666666666667
+        },
+        "mean_location_ms": {
+          "numerator": 15781,
+          "denominator": 12,
+          "value": 1315.0833333333333
+        },
+        "mean_task_ms": {
+          "numerator": 76759,
+          "denominator": 4,
+          "value": 19189.75
+        },
+        "mean_input": {
+          "numerator": 2365,
+          "denominator": 7,
+          "value": 337.85714285714283
+        },
+        "calls": 7,
+        "input_tokens": 2365,
+        "output_tokens": 476,
+        "elapsed_ms": 76759,
+        "location_ms": 15781,
+        "unknown_calls": 0,
+        "executed": 6,
+        "tokens_per_success": {
+          "numerator": 2841,
+          "denominator": 1,
+          "value": 2841.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 1,
+          "value": 7.0
+        },
+        "ms_per_success": {
+          "numerator": 76759,
+          "denominator": 1,
+          "value": 76759.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "repeated_patch": 1,
+          "unsupported": 8,
+          "both_suites_passed": 1
+        }
+      }
+    },
+    "supported": {
+      "A": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 3.5,
+          "denominator": 4,
+          "value": 0.875
+        },
+        "invalid_targets": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 4749,
+          "denominator": 4,
+          "value": 1187.25
+        },
+        "mean_task_ms": {
+          "numerator": 70589,
+          "denominator": 4,
+          "value": 17647.25
+        },
+        "mean_input": {
+          "numerator": 2256,
+          "denominator": 7,
+          "value": 322.2857142857143
+        },
+        "calls": 7,
+        "input_tokens": 2256,
+        "output_tokens": 474,
+        "elapsed_ms": 70589,
+        "location_ms": 4749,
+        "unknown_calls": 0,
+        "executed": 4,
+        "tokens_per_success": {
+          "numerator": 2730,
+          "denominator": 1,
+          "value": 2730.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 1,
+          "value": 7.0
+        },
+        "ms_per_success": {
+          "numerator": 70589,
+          "denominator": 1,
+          "value": 70589.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "repeated_patch": 1,
+          "both_suites_passed": 1
+        }
+      },
+      "B": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5110,
+          "denominator": 4,
+          "value": 1277.5
+        },
+        "mean_task_ms": {
+          "numerator": 59228,
+          "denominator": 4,
+          "value": 14807.0
+        },
+        "mean_input": {
+          "numerator": 2239,
+          "denominator": 7,
+          "value": 319.85714285714283
+        },
+        "calls": 7,
+        "input_tokens": 2239,
+        "output_tokens": 494,
+        "elapsed_ms": 59228,
+        "location_ms": 5110,
+        "unknown_calls": 0,
+        "executed": 4,
+        "tokens_per_success": {
+          "numerator": 2733,
+          "denominator": 1,
+          "value": 2733.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 1,
+          "value": 7.0
+        },
+        "ms_per_success": {
+          "numerator": 59228,
+          "denominator": 1,
+          "value": 59228.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "repeated_patch": 1,
+          "both_suites_passed": 1
+        }
+      },
+      "C": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5110,
+          "denominator": 4,
+          "value": 1277.5
+        },
+        "mean_task_ms": {
+          "numerator": 66899,
+          "denominator": 4,
+          "value": 16724.75
+        },
+        "mean_input": {
+          "numerator": 2239,
+          "denominator": 7,
+          "value": 319.85714285714283
+        },
+        "calls": 7,
+        "input_tokens": 2239,
+        "output_tokens": 470,
+        "elapsed_ms": 66899,
+        "location_ms": 5110,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 2709,
+          "denominator": 1,
+          "value": 2709.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 1,
+          "value": 7.0
+        },
+        "ms_per_success": {
+          "numerator": 66899,
+          "denominator": 1,
+          "value": 66899.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "repeated_patch": 1,
+          "both_suites_passed": 1
+        }
+      },
+      "D": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5110,
+          "denominator": 4,
+          "value": 1277.5
+        },
+        "mean_task_ms": {
+          "numerator": 76759,
+          "denominator": 4,
+          "value": 19189.75
+        },
+        "mean_input": {
+          "numerator": 2365,
+          "denominator": 7,
+          "value": 337.85714285714283
+        },
+        "calls": 7,
+        "input_tokens": 2365,
+        "output_tokens": 476,
+        "elapsed_ms": 76759,
+        "location_ms": 5110,
+        "unknown_calls": 0,
+        "executed": 6,
+        "tokens_per_success": {
+          "numerator": 2841,
+          "denominator": 1,
+          "value": 2841.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 1,
+          "value": 7.0
+        },
+        "ms_per_success": {
+          "numerator": 76759,
+          "denominator": 1,
+          "value": 76759.0
+        },
+        "stop_counts": {
+          "budget_exhausted": 2,
+          "repeated_patch": 1,
+          "both_suites_passed": 1
+        }
+      }
+    }
+  },
+  "frozen": {
+    "all": {
+      "A": {
+        "n": 12,
+        "supported": 4,
+        "recalled": {
+          "numerator": 11,
+          "denominator": 12,
+          "value": 0.9166666666666666
+        },
+        "top1": {
+          "numerator": 9,
+          "denominator": 12,
+          "value": 0.75
+        },
+        "top3": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 9.5,
+          "denominator": 12,
+          "value": 0.7916666666666666
+        },
+        "invalid_targets": {
+          "numerator": 14,
+          "denominator": 18,
+          "value": 0.7777777777777778
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "mean_pool": {
+          "numerator": 21,
+          "denominator": 12,
+          "value": 1.75
+        },
+        "mean_location_ms": {
+          "numerator": 16112,
+          "denominator": 12,
+          "value": 1342.6666666666667
+        },
+        "mean_task_ms": {
+          "numerator": 63395,
+          "denominator": 4,
+          "value": 15848.75
+        },
+        "mean_input": {
+          "numerator": 2204,
+          "denominator": 7,
+          "value": 314.85714285714283
+        },
+        "calls": 7,
+        "input_tokens": 2204,
+        "output_tokens": 419,
+        "elapsed_ms": 63395,
+        "location_ms": 16112,
+        "unknown_calls": 0,
+        "executed": 3,
+        "tokens_per_success": {
+          "numerator": 2623,
+          "denominator": 2,
+          "value": 1311.5
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "ms_per_success": {
+          "numerator": 63395,
+          "denominator": 2,
+          "value": 31697.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "repeated_patch": 2,
+          "unsupported": 8
+        }
+      },
+      "B": {
+        "n": 12,
+        "supported": 4,
+        "recalled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 12.0,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 16,
+          "denominator": 20,
+          "value": 0.8
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "mean_pool": {
+          "numerator": 23,
+          "denominator": 12,
+          "value": 1.9166666666666667
+        },
+        "mean_location_ms": {
+          "numerator": 17343,
+          "denominator": 12,
+          "value": 1445.25
+        },
+        "mean_task_ms": {
+          "numerator": 54000,
+          "denominator": 4,
+          "value": 13500.0
+        },
+        "mean_input": {
+          "numerator": 2204,
+          "denominator": 7,
+          "value": 314.85714285714283
+        },
+        "calls": 7,
+        "input_tokens": 2204,
+        "output_tokens": 410,
+        "elapsed_ms": 54000,
+        "location_ms": 17343,
+        "unknown_calls": 0,
+        "executed": 3,
+        "tokens_per_success": {
+          "numerator": 2614,
+          "denominator": 2,
+          "value": 1307.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "ms_per_success": {
+          "numerator": 54000,
+          "denominator": 2,
+          "value": 27000.0
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "repeated_patch": 2,
+          "unsupported": 8
+        }
+      },
+      "C": {
+        "n": 12,
+        "supported": 4,
+        "recalled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 12.0,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "mean_pool": {
+          "numerator": 23,
+          "denominator": 12,
+          "value": 1.9166666666666667
+        },
+        "mean_location_ms": {
+          "numerator": 17343,
+          "denominator": 12,
+          "value": 1445.25
+        },
+        "mean_task_ms": {
+          "numerator": 61836,
+          "denominator": 4,
+          "value": 15459.0
+        },
+        "mean_input": {
+          "numerator": 2226,
+          "denominator": 7,
+          "value": 318.0
+        },
+        "calls": 7,
+        "input_tokens": 2226,
+        "output_tokens": 404,
+        "elapsed_ms": 61836,
+        "location_ms": 17343,
+        "unknown_calls": 0,
+        "executed": 4,
+        "tokens_per_success": {
+          "numerator": 2630,
+          "denominator": 2,
+          "value": 1315.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "ms_per_success": {
+          "numerator": 61836,
+          "denominator": 2,
+          "value": 30918.0
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "repeated_patch": 2,
+          "unsupported": 8
+        }
+      },
+      "D": {
+        "n": 12,
+        "supported": 4,
+        "recalled": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 12.0,
+          "denominator": 12,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "mean_pool": {
+          "numerator": 23,
+          "denominator": 12,
+          "value": 1.9166666666666667
+        },
+        "mean_location_ms": {
+          "numerator": 17343,
+          "denominator": 12,
+          "value": 1445.25
+        },
+        "mean_task_ms": {
+          "numerator": 62339,
+          "denominator": 4,
+          "value": 15584.75
+        },
+        "mean_input": {
+          "numerator": 1685,
+          "denominator": 5,
+          "value": 337.0
+        },
+        "calls": 5,
+        "input_tokens": 1685,
+        "output_tokens": 330,
+        "elapsed_ms": 62339,
+        "location_ms": 17343,
+        "unknown_calls": 0,
+        "executed": 4,
+        "tokens_per_success": {
+          "numerator": 2015,
+          "denominator": 2,
+          "value": 1007.5
+        },
+        "calls_per_success": {
+          "numerator": 5,
+          "denominator": 2,
+          "value": 2.5
+        },
+        "ms_per_success": {
+          "numerator": 62339,
+          "denominator": 2,
+          "value": 31169.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "repeated_patch": 1,
+          "unsupported": 8,
+          "prompt_overflow": 1
+        }
+      }
+    },
+    "supported": {
+      "A": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5235,
+          "denominator": 4,
+          "value": 1308.75
+        },
+        "mean_task_ms": {
+          "numerator": 63395,
+          "denominator": 4,
+          "value": 15848.75
+        },
+        "mean_input": {
+          "numerator": 2204,
+          "denominator": 7,
+          "value": 314.85714285714283
+        },
+        "calls": 7,
+        "input_tokens": 2204,
+        "output_tokens": 419,
+        "elapsed_ms": 63395,
+        "location_ms": 5235,
+        "unknown_calls": 0,
+        "executed": 3,
+        "tokens_per_success": {
+          "numerator": 2623,
+          "denominator": 2,
+          "value": 1311.5
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "ms_per_success": {
+          "numerator": 63395,
+          "denominator": 2,
+          "value": 31697.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "repeated_patch": 2
+        }
+      },
+      "B": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5625,
+          "denominator": 4,
+          "value": 1406.25
+        },
+        "mean_task_ms": {
+          "numerator": 54000,
+          "denominator": 4,
+          "value": 13500.0
+        },
+        "mean_input": {
+          "numerator": 2204,
+          "denominator": 7,
+          "value": 314.85714285714283
+        },
+        "calls": 7,
+        "input_tokens": 2204,
+        "output_tokens": 410,
+        "elapsed_ms": 54000,
+        "location_ms": 5625,
+        "unknown_calls": 0,
+        "executed": 3,
+        "tokens_per_success": {
+          "numerator": 2614,
+          "denominator": 2,
+          "value": 1307.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "ms_per_success": {
+          "numerator": 54000,
+          "denominator": 2,
+          "value": 27000.0
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "repeated_patch": 2
+        }
+      },
+      "C": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5625,
+          "denominator": 4,
+          "value": 1406.25
+        },
+        "mean_task_ms": {
+          "numerator": 61836,
+          "denominator": 4,
+          "value": 15459.0
+        },
+        "mean_input": {
+          "numerator": 2226,
+          "denominator": 7,
+          "value": 318.0
+        },
+        "calls": 7,
+        "input_tokens": 2226,
+        "output_tokens": 404,
+        "elapsed_ms": 61836,
+        "location_ms": 5625,
+        "unknown_calls": 0,
+        "executed": 4,
+        "tokens_per_success": {
+          "numerator": 2630,
+          "denominator": 2,
+          "value": 1315.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "ms_per_success": {
+          "numerator": 61836,
+          "denominator": 2,
+          "value": 30918.0
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "repeated_patch": 2
+        }
+      },
+      "D": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5625,
+          "denominator": 4,
+          "value": 1406.25
+        },
+        "mean_task_ms": {
+          "numerator": 62339,
+          "denominator": 4,
+          "value": 15584.75
+        },
+        "mean_input": {
+          "numerator": 1685,
+          "denominator": 5,
+          "value": 337.0
+        },
+        "calls": 5,
+        "input_tokens": 1685,
+        "output_tokens": 330,
+        "elapsed_ms": 62339,
+        "location_ms": 5625,
+        "unknown_calls": 0,
+        "executed": 4,
+        "tokens_per_success": {
+          "numerator": 2015,
+          "denominator": 2,
+          "value": 1007.5
+        },
+        "calls_per_success": {
+          "numerator": 5,
+          "denominator": 2,
+          "value": 2.5
+        },
+        "ms_per_success": {
+          "numerator": 62339,
+          "denominator": 2,
+          "value": 31169.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "repeated_patch": 1,
+          "prompt_overflow": 1
+        }
+      }
+    }
+  },
+  "history": {
+    "all": {
+      "A": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 4984,
+          "denominator": 4,
+          "value": 1246.0
+        },
+        "mean_task_ms": {
+          "numerator": 84527,
+          "denominator": 4,
+          "value": 21131.75
+        },
+        "mean_input": {
+          "numerator": 2325,
+          "denominator": 7,
+          "value": 332.14285714285717
+        },
+        "calls": 7,
+        "input_tokens": 2325,
+        "output_tokens": 595,
+        "elapsed_ms": 84527,
+        "location_ms": 4984,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 2920,
+          "denominator": 2,
+          "value": 1460.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "ms_per_success": {
+          "numerator": 84527,
+          "denominator": 2,
+          "value": 42263.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      },
+      "B": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5639,
+          "denominator": 4,
+          "value": 1409.75
+        },
+        "mean_task_ms": {
+          "numerator": 69707,
+          "denominator": 4,
+          "value": 17426.75
+        },
+        "mean_input": {
+          "numerator": 2325,
+          "denominator": 7,
+          "value": 332.14285714285717
+        },
+        "calls": 7,
+        "input_tokens": 2325,
+        "output_tokens": 595,
+        "elapsed_ms": 69707,
+        "location_ms": 5639,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 2920,
+          "denominator": 2,
+          "value": 1460.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "ms_per_success": {
+          "numerator": 69707,
+          "denominator": 2,
+          "value": 34853.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      },
+      "C": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5639,
+          "denominator": 4,
+          "value": 1409.75
+        },
+        "mean_task_ms": {
+          "numerator": 71255,
+          "denominator": 4,
+          "value": 17813.75
+        },
+        "mean_input": {
+          "numerator": 1912,
+          "denominator": 6,
+          "value": 318.6666666666667
+        },
+        "calls": 6,
+        "input_tokens": 1912,
+        "output_tokens": 538,
+        "elapsed_ms": 71255,
+        "location_ms": 5639,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 2450,
+          "denominator": 2,
+          "value": 1225.0
+        },
+        "calls_per_success": {
+          "numerator": 6,
+          "denominator": 2,
+          "value": 3.0
+        },
+        "ms_per_success": {
+          "numerator": 71255,
+          "denominator": 2,
+          "value": 35627.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      },
+      "D": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5639,
+          "denominator": 4,
+          "value": 1409.75
+        },
+        "mean_task_ms": {
+          "numerator": 75651,
+          "denominator": 4,
+          "value": 18912.75
+        },
+        "mean_input": {
+          "numerator": 2212,
+          "denominator": 6,
+          "value": 368.6666666666667
+        },
+        "calls": 6,
+        "input_tokens": 2212,
+        "output_tokens": 555,
+        "elapsed_ms": 75651,
+        "location_ms": 5639,
+        "unknown_calls": 0,
+        "executed": 4,
+        "tokens_per_success": {
+          "numerator": 2767,
+          "denominator": 2,
+          "value": 1383.5
+        },
+        "calls_per_success": {
+          "numerator": 6,
+          "denominator": 2,
+          "value": 3.0
+        },
+        "ms_per_success": {
+          "numerator": 75651,
+          "denominator": 2,
+          "value": 37825.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "repeated_patch": 2
+        }
+      }
+    },
+    "supported": {
+      "A": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 4984,
+          "denominator": 4,
+          "value": 1246.0
+        },
+        "mean_task_ms": {
+          "numerator": 84527,
+          "denominator": 4,
+          "value": 21131.75
+        },
+        "mean_input": {
+          "numerator": 2325,
+          "denominator": 7,
+          "value": 332.14285714285717
+        },
+        "calls": 7,
+        "input_tokens": 2325,
+        "output_tokens": 595,
+        "elapsed_ms": 84527,
+        "location_ms": 4984,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 2920,
+          "denominator": 2,
+          "value": 1460.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "ms_per_success": {
+          "numerator": 84527,
+          "denominator": 2,
+          "value": 42263.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      },
+      "B": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5639,
+          "denominator": 4,
+          "value": 1409.75
+        },
+        "mean_task_ms": {
+          "numerator": 69707,
+          "denominator": 4,
+          "value": 17426.75
+        },
+        "mean_input": {
+          "numerator": 2325,
+          "denominator": 7,
+          "value": 332.14285714285717
+        },
+        "calls": 7,
+        "input_tokens": 2325,
+        "output_tokens": 595,
+        "elapsed_ms": 69707,
+        "location_ms": 5639,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 2920,
+          "denominator": 2,
+          "value": 1460.0
+        },
+        "calls_per_success": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "ms_per_success": {
+          "numerator": 69707,
+          "denominator": 2,
+          "value": 34853.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      },
+      "C": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5639,
+          "denominator": 4,
+          "value": 1409.75
+        },
+        "mean_task_ms": {
+          "numerator": 71255,
+          "denominator": 4,
+          "value": 17813.75
+        },
+        "mean_input": {
+          "numerator": 1912,
+          "denominator": 6,
+          "value": 318.6666666666667
+        },
+        "calls": 6,
+        "input_tokens": 1912,
+        "output_tokens": 538,
+        "elapsed_ms": 71255,
+        "location_ms": 5639,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 2450,
+          "denominator": 2,
+          "value": 1225.0
+        },
+        "calls_per_success": {
+          "numerator": 6,
+          "denominator": 2,
+          "value": 3.0
+        },
+        "ms_per_success": {
+          "numerator": 71255,
+          "denominator": 2,
+          "value": 35627.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      },
+      "D": {
+        "n": 4,
+        "supported": 4,
+        "recalled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 4.0,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "mean_pool": {
+          "numerator": 6,
+          "denominator": 4,
+          "value": 1.5
+        },
+        "mean_location_ms": {
+          "numerator": 5639,
+          "denominator": 4,
+          "value": 1409.75
+        },
+        "mean_task_ms": {
+          "numerator": 75651,
+          "denominator": 4,
+          "value": 18912.75
+        },
+        "mean_input": {
+          "numerator": 2212,
+          "denominator": 6,
+          "value": 368.6666666666667
+        },
+        "calls": 6,
+        "input_tokens": 2212,
+        "output_tokens": 555,
+        "elapsed_ms": 75651,
+        "location_ms": 5639,
+        "unknown_calls": 0,
+        "executed": 4,
+        "tokens_per_success": {
+          "numerator": 2767,
+          "denominator": 2,
+          "value": 1383.5
+        },
+        "calls_per_success": {
+          "numerator": 6,
+          "denominator": 2,
+          "value": 3.0
+        },
+        "ms_per_success": {
+          "numerator": 75651,
+          "denominator": 2,
+          "value": 37825.5
+        },
+        "stop_counts": {
+          "both_suites_passed": 2,
+          "repeated_patch": 2
+        }
+      }
+    }
+  },
+  "holdout": {
+    "all": {
+      "A": {
+        "n": 8,
+        "supported": 6,
+        "recalled": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625
+        },
+        "top3": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "target_hit": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "public": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 6.0,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "invalid_targets": {
+          "numerator": 17,
+          "denominator": 23,
+          "value": 0.7391304347826086
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 3,
+          "denominator": 11,
+          "value": 0.2727272727272727
+        },
+        "mean_pool": {
+          "numerator": 25,
+          "denominator": 8,
+          "value": 3.125
+        },
+        "mean_location_ms": {
+          "numerator": 10048,
+          "denominator": 8,
+          "value": 1256.0
+        },
+        "mean_task_ms": {
+          "numerator": 113852,
+          "denominator": 6,
+          "value": 18975.333333333332
+        },
+        "mean_input": {
+          "numerator": 4440,
+          "denominator": 11,
+          "value": 403.6363636363636
+        },
+        "calls": 11,
+        "input_tokens": 4440,
+        "output_tokens": 805,
+        "elapsed_ms": 113852,
+        "location_ms": 10048,
+        "unknown_calls": 0,
+        "executed": 3,
+        "tokens_per_success": {
+          "numerator": 5245,
+          "denominator": 1,
+          "value": 5245.0
+        },
+        "calls_per_success": {
+          "numerator": 11,
+          "denominator": 1,
+          "value": 11.0
+        },
+        "ms_per_success": {
+          "numerator": 113852,
+          "denominator": 1,
+          "value": 113852.0
+        },
+        "stop_counts": {
+          "repeated_patch": 3,
+          "both_suites_passed": 1,
+          "budget_exhausted": 2,
+          "unsupported": 2
+        }
+      },
+      "B": {
+        "n": 8,
+        "supported": 6,
+        "recalled": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "top3": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 8,
+          "value": 0.5
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 8,
+          "value": 0.5
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 7.5,
+          "denominator": 8,
+          "value": 0.9375
+        },
+        "invalid_targets": {
+          "numerator": 17,
+          "denominator": 24,
+          "value": 0.7083333333333334
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "repeated": {
+          "numerator": 3,
+          "denominator": 11,
+          "value": 0.2727272727272727
+        },
+        "mean_pool": {
+          "numerator": 26,
+          "denominator": 8,
+          "value": 3.25
+        },
+        "mean_location_ms": {
+          "numerator": 11687,
+          "denominator": 8,
+          "value": 1460.875
+        },
+        "mean_task_ms": {
+          "numerator": 103070,
+          "denominator": 6,
+          "value": 17178.333333333332
+        },
+        "mean_input": {
+          "numerator": 4453,
+          "denominator": 11,
+          "value": 404.8181818181818
+        },
+        "calls": 11,
+        "input_tokens": 4453,
+        "output_tokens": 872,
+        "elapsed_ms": 103070,
+        "location_ms": 11687,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 5325,
+          "denominator": 1,
+          "value": 5325.0
+        },
+        "calls_per_success": {
+          "numerator": 11,
+          "denominator": 1,
+          "value": 11.0
+        },
+        "ms_per_success": {
+          "numerator": 103070,
+          "denominator": 1,
+          "value": 103070.0
+        },
+        "stop_counts": {
+          "repeated_patch": 3,
+          "both_suites_passed": 1,
+          "budget_exhausted": 2,
+          "unsupported": 2
+        }
+      },
+      "C": {
+        "n": 8,
+        "supported": 6,
+        "recalled": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "top3": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "public": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 7.5,
+          "denominator": 8,
+          "value": 0.9375
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 7,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 9,
+          "value": 0.4444444444444444
+        },
+        "mean_pool": {
+          "numerator": 26,
+          "denominator": 8,
+          "value": 3.25
+        },
+        "mean_location_ms": {
+          "numerator": 11687,
+          "denominator": 8,
+          "value": 1460.875
+        },
+        "mean_task_ms": {
+          "numerator": 123225,
+          "denominator": 6,
+          "value": 20537.5
+        },
+        "mean_input": {
+          "numerator": 4620,
+          "denominator": 11,
+          "value": 420.0
+        },
+        "calls": 11,
+        "input_tokens": 4620,
+        "output_tokens": 1171,
+        "elapsed_ms": 123225,
+        "location_ms": 11687,
+        "unknown_calls": 0,
+        "executed": 3,
+        "tokens_per_success": {
+          "numerator": 5791,
+          "denominator": 1,
+          "value": 5791.0
+        },
+        "calls_per_success": {
+          "numerator": 11,
+          "denominator": 1,
+          "value": 11.0
+        },
+        "ms_per_success": {
+          "numerator": 123225,
+          "denominator": 1,
+          "value": 123225.0
+        },
+        "stop_counts": {
+          "repeated_patch": 4,
+          "both_suites_passed": 1,
+          "budget_exhausted": 1,
+          "unsupported": 2
+        }
+      },
+      "D": {
+        "n": 8,
+        "supported": 6,
+        "recalled": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "top3": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 8,
+          "value": 0.5
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 8,
+          "value": 0.5
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 7.5,
+          "denominator": 8,
+          "value": 0.9375
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 7,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 26,
+          "denominator": 8,
+          "value": 3.25
+        },
+        "mean_location_ms": {
+          "numerator": 11687,
+          "denominator": 8,
+          "value": 1460.875
+        },
+        "mean_task_ms": {
+          "numerator": 127371,
+          "denominator": 6,
+          "value": 21228.5
+        },
+        "mean_input": {
+          "numerator": 4305,
+          "denominator": 9,
+          "value": 478.3333333333333
+        },
+        "calls": 9,
+        "input_tokens": 4305,
+        "output_tokens": 1048,
+        "elapsed_ms": 127371,
+        "location_ms": 11687,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 5353,
+          "denominator": 2,
+          "value": 2676.5
+        },
+        "calls_per_success": {
+          "numerator": 9,
+          "denominator": 2,
+          "value": 4.5
+        },
+        "ms_per_success": {
+          "numerator": 127371,
+          "denominator": 2,
+          "value": 63685.5
+        },
+        "stop_counts": {
+          "repeated_patch": 1,
+          "both_suites_passed": 2,
+          "prompt_overflow": 1,
+          "budget_exhausted": 2,
+          "unsupported": 2
+        }
+      }
+    },
+    "supported": {
+      "A": {
+        "n": 6,
+        "supported": 6,
+        "recalled": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "top3": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "target_hit": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "public": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 5.0,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "invalid_targets": {
+          "numerator": 12,
+          "denominator": 17,
+          "value": 0.7058823529411765
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 3,
+          "denominator": 11,
+          "value": 0.2727272727272727
+        },
+        "mean_pool": {
+          "numerator": 19,
+          "denominator": 6,
+          "value": 3.1666666666666665
+        },
+        "mean_location_ms": {
+          "numerator": 7688,
+          "denominator": 6,
+          "value": 1281.3333333333333
+        },
+        "mean_task_ms": {
+          "numerator": 113852,
+          "denominator": 6,
+          "value": 18975.333333333332
+        },
+        "mean_input": {
+          "numerator": 4440,
+          "denominator": 11,
+          "value": 403.6363636363636
+        },
+        "calls": 11,
+        "input_tokens": 4440,
+        "output_tokens": 805,
+        "elapsed_ms": 113852,
+        "location_ms": 7688,
+        "unknown_calls": 0,
+        "executed": 3,
+        "tokens_per_success": {
+          "numerator": 5245,
+          "denominator": 1,
+          "value": 5245.0
+        },
+        "calls_per_success": {
+          "numerator": 11,
+          "denominator": 1,
+          "value": 11.0
+        },
+        "ms_per_success": {
+          "numerator": 113852,
+          "denominator": 1,
+          "value": 113852.0
+        },
+        "stop_counts": {
+          "repeated_patch": 3,
+          "both_suites_passed": 1,
+          "budget_exhausted": 2
+        }
+      },
+      "B": {
+        "n": 6,
+        "supported": 6,
+        "recalled": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 6.0,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 12,
+          "denominator": 18,
+          "value": 0.6666666666666666
+        },
+        "regression_blocked": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "repeated": {
+          "numerator": 3,
+          "denominator": 11,
+          "value": 0.2727272727272727
+        },
+        "mean_pool": {
+          "numerator": 20,
+          "denominator": 6,
+          "value": 3.3333333333333335
+        },
+        "mean_location_ms": {
+          "numerator": 8906,
+          "denominator": 6,
+          "value": 1484.3333333333333
+        },
+        "mean_task_ms": {
+          "numerator": 103070,
+          "denominator": 6,
+          "value": 17178.333333333332
+        },
+        "mean_input": {
+          "numerator": 4453,
+          "denominator": 11,
+          "value": 404.8181818181818
+        },
+        "calls": 11,
+        "input_tokens": 4453,
+        "output_tokens": 872,
+        "elapsed_ms": 103070,
+        "location_ms": 8906,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 5325,
+          "denominator": 1,
+          "value": 5325.0
+        },
+        "calls_per_success": {
+          "numerator": 11,
+          "denominator": 1,
+          "value": 11.0
+        },
+        "ms_per_success": {
+          "numerator": 103070,
+          "denominator": 1,
+          "value": 103070.0
+        },
+        "stop_counts": {
+          "repeated_patch": 3,
+          "both_suites_passed": 1,
+          "budget_exhausted": 2
+        }
+      },
+      "C": {
+        "n": 6,
+        "supported": 6,
+        "recalled": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "public": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 6.0,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "repeated": {
+          "numerator": 4,
+          "denominator": 9,
+          "value": 0.4444444444444444
+        },
+        "mean_pool": {
+          "numerator": 20,
+          "denominator": 6,
+          "value": 3.3333333333333335
+        },
+        "mean_location_ms": {
+          "numerator": 8906,
+          "denominator": 6,
+          "value": 1484.3333333333333
+        },
+        "mean_task_ms": {
+          "numerator": 123225,
+          "denominator": 6,
+          "value": 20537.5
+        },
+        "mean_input": {
+          "numerator": 4620,
+          "denominator": 11,
+          "value": 420.0
+        },
+        "calls": 11,
+        "input_tokens": 4620,
+        "output_tokens": 1171,
+        "elapsed_ms": 123225,
+        "location_ms": 8906,
+        "unknown_calls": 0,
+        "executed": 3,
+        "tokens_per_success": {
+          "numerator": 5791,
+          "denominator": 1,
+          "value": 5791.0
+        },
+        "calls_per_success": {
+          "numerator": 11,
+          "denominator": 1,
+          "value": 11.0
+        },
+        "ms_per_success": {
+          "numerator": 123225,
+          "denominator": 1,
+          "value": 123225.0
+        },
+        "stop_counts": {
+          "repeated_patch": 4,
+          "both_suites_passed": 1,
+          "budget_exhausted": 1
+        }
+      },
+      "D": {
+        "n": 6,
+        "supported": 6,
+        "recalled": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "top1": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "top3": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "target_hit": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "valid": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "mrr": {
+          "numerator": 6.0,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "invalid_targets": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "regression_blocked": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "mean_pool": {
+          "numerator": 20,
+          "denominator": 6,
+          "value": 3.3333333333333335
+        },
+        "mean_location_ms": {
+          "numerator": 8906,
+          "denominator": 6,
+          "value": 1484.3333333333333
+        },
+        "mean_task_ms": {
+          "numerator": 127371,
+          "denominator": 6,
+          "value": 21228.5
+        },
+        "mean_input": {
+          "numerator": 4305,
+          "denominator": 9,
+          "value": 478.3333333333333
+        },
+        "calls": 9,
+        "input_tokens": 4305,
+        "output_tokens": 1048,
+        "elapsed_ms": 127371,
+        "location_ms": 8906,
+        "unknown_calls": 0,
+        "executed": 5,
+        "tokens_per_success": {
+          "numerator": 5353,
+          "denominator": 2,
+          "value": 2676.5
+        },
+        "calls_per_success": {
+          "numerator": 9,
+          "denominator": 2,
+          "value": 4.5
+        },
+        "ms_per_success": {
+          "numerator": 127371,
+          "denominator": 2,
+          "value": 63685.5
+        },
+        "stop_counts": {
+          "repeated_patch": 1,
+          "both_suites_passed": 2,
+          "prompt_overflow": 1,
+          "budget_exhausted": 2
+        }
+      }
+    }
+  }
+}

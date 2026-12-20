@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "seating",
+  "model_called": false,
+  "source_hashes": {
+    "SeatingTest.java": "e33c429ccb41453a00c71b12b74b4f7f6127dd95d87ab09548337006cdda6261",
+    "Seating.java": "94c9df7aab1f4a3c9e8e9bd4a290e11f33c018b3e7283e1af9d076a69eb1b4c7"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Seating case 0: expected 0, got 1\n\tat SeatingTest.main(SeatingTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

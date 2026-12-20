@@ -1,0 +1,2706 @@
+[
+  {
+    "name": "gallery",
+    "rotation": 0,
+    "arm": "first",
+    "group": "old_single",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4",
+        "canonical": 1,
+        "edit": "hour >= 21 || hour < 5",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 10984,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "gallery",
+    "rotation": 0,
+    "arm": "solo",
+    "group": "old_single",
+    "status": "abstained",
+    "accepted": false,
+    "choices": [],
+    "menu": [
+      "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4"
+    ],
+    "calls": 1,
+    "tokens": 257,
+    "input_tokens": 251,
+    "output_tokens": 6,
+    "elapsed_ms": 8962,
+    "checks": 0,
+    "abstained": true,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 251,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "gallery",
+    "rotation": 0,
+    "arm": "pair",
+    "group": "old_single",
+    "status": "abstained",
+    "accepted": false,
+    "choices": [],
+    "menu": [
+      "5235183e7305d44403718073a27debdb59d0ba86de23b67944817b42ceb26ad4"
+    ],
+    "calls": 2,
+    "tokens": 424,
+    "input_tokens": 379,
+    "output_tokens": 45,
+    "elapsed_ms": 11984,
+    "checks": 0,
+    "abstained": true,
+    "verified": 0,
+    "invalid": [
+      "wrong expected",
+      "unverified domain",
+      "unverified domain"
+    ],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 128,
+        "output": 39
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 251,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "dispatch",
+    "rotation": 0,
+    "arm": "first",
+    "group": "old_multi",
+    "status": "public_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+        "canonical": 1,
+        "edit": "!frozen || paid",
+        "public": false,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+      "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+      "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 11407,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "dispatch",
+    "rotation": 0,
+    "arm": "solo",
+    "group": "old_multi",
+    "status": "repeated_patch",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+        "canonical": 1,
+        "edit": "!frozen || paid",
+        "public": false,
+        "regression": false
+      },
+      {
+        "position": 1,
+        "semantic": "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+        "canonical": 1,
+        "edit": "!frozen || paid",
+        "public": null,
+        "regression": null
+      }
+    ],
+    "menu": [
+      "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+      "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+      "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f"
+    ],
+    "calls": 2,
+    "tokens": 675,
+    "input_tokens": 663,
+    "output_tokens": 12,
+    "elapsed_ms": 17406,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 2,
+        "input": 663,
+        "output": 12
+      }
+    }
+  },
+  {
+    "name": "dispatch",
+    "rotation": 0,
+    "arm": "pair",
+    "group": "old_multi",
+    "status": "repeated_patch",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+        "canonical": 1,
+        "edit": "!frozen || paid",
+        "public": false,
+        "regression": false
+      },
+      {
+        "position": 1,
+        "semantic": "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+        "canonical": 1,
+        "edit": "!frozen || paid",
+        "public": null,
+        "regression": null
+      }
+    ],
+    "menu": [
+      "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+      "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+      "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f"
+    ],
+    "calls": 3,
+    "tokens": 844,
+    "input_tokens": 782,
+    "output_tokens": 62,
+    "elapsed_ms": 26609,
+    "checks": 3,
+    "abstained": false,
+    "verified": 1,
+    "invalid": [
+      "wrong expected",
+      "wrong expected"
+    ],
+    "has_counter": true,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 119,
+        "output": 50
+      },
+      "proposal": {
+        "calls": 2,
+        "input": 663,
+        "output": 12
+      }
+    }
+  },
+  {
+    "name": "dispatch",
+    "rotation": 1,
+    "arm": "first",
+    "group": "old_multi",
+    "status": "regression_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+        "canonical": 2,
+        "edit": "(!frozen && paid) && credit",
+        "public": true,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+      "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+      "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 11484,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": true,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "dispatch",
+    "rotation": 1,
+    "arm": "solo",
+    "group": "old_multi",
+    "status": "regression_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+        "canonical": 2,
+        "edit": "(!frozen && paid) && credit",
+        "public": true,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+      "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+      "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd"
+    ],
+    "calls": 1,
+    "tokens": 322,
+    "input_tokens": 316,
+    "output_tokens": 6,
+    "elapsed_ms": 14821,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": true,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 316,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "dispatch",
+    "rotation": 1,
+    "arm": "pair",
+    "group": "old_multi",
+    "status": "regression_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+        "canonical": 2,
+        "edit": "(!frozen && paid) && credit",
+        "public": true,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc",
+      "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+      "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd"
+    ],
+    "calls": 2,
+    "tokens": 491,
+    "input_tokens": 435,
+    "output_tokens": 56,
+    "elapsed_ms": 24609,
+    "checks": 3,
+    "abstained": false,
+    "verified": 1,
+    "invalid": [
+      "wrong expected",
+      "wrong expected"
+    ],
+    "has_counter": true,
+    "initial_public": true,
+    "initial_wrong": true,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 119,
+        "output": 50
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 316,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "dispatch",
+    "rotation": 2,
+    "arm": "first",
+    "group": "old_multi",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+        "canonical": 3,
+        "edit": "!frozen && (paid || credit)",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+      "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+      "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 11596,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "dispatch",
+    "rotation": 2,
+    "arm": "solo",
+    "group": "old_multi",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+        "canonical": 3,
+        "edit": "!frozen && (paid || credit)",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+      "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+      "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc"
+    ],
+    "calls": 1,
+    "tokens": 322,
+    "input_tokens": 316,
+    "output_tokens": 6,
+    "elapsed_ms": 15047,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 316,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "dispatch",
+    "rotation": 2,
+    "arm": "pair",
+    "group": "old_multi",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+        "canonical": 3,
+        "edit": "!frozen && (paid || credit)",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "5dea79733cbbc9289f7ec8595b7c576f5a8e46b6177890b5490f7270809fa03f",
+      "000083daba3e953a140fa4bbf531fcf8129deb8a4851d7741227f7a387c35efd",
+      "d751ab2ed249d1e183065e1e4498ddb6c88120efe49eaa6aee8e76829fcf6fbc"
+    ],
+    "calls": 2,
+    "tokens": 491,
+    "input_tokens": 435,
+    "output_tokens": 56,
+    "elapsed_ms": 24953,
+    "checks": 3,
+    "abstained": false,
+    "verified": 1,
+    "invalid": [
+      "wrong expected",
+      "wrong expected"
+    ],
+    "has_counter": true,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 119,
+        "output": 50
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 316,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "rain",
+    "rotation": 0,
+    "arm": "first",
+    "group": "old_single",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "c8cf87447d44b30fe68d2905c5fd9108c61207c728155b17662c58a1827ea3f7",
+        "canonical": 1,
+        "edit": "count",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "c8cf87447d44b30fe68d2905c5fd9108c61207c728155b17662c58a1827ea3f7"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 11844,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "rain",
+    "rotation": 0,
+    "arm": "solo",
+    "group": "old_single",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "c8cf87447d44b30fe68d2905c5fd9108c61207c728155b17662c58a1827ea3f7",
+        "canonical": 1,
+        "edit": "count",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "c8cf87447d44b30fe68d2905c5fd9108c61207c728155b17662c58a1827ea3f7"
+    ],
+    "calls": 1,
+    "tokens": 321,
+    "input_tokens": 315,
+    "output_tokens": 6,
+    "elapsed_ms": 16640,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 315,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "rain",
+    "rotation": 0,
+    "arm": "pair",
+    "group": "old_single",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "c8cf87447d44b30fe68d2905c5fd9108c61207c728155b17662c58a1827ea3f7",
+        "canonical": 1,
+        "edit": "count",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "c8cf87447d44b30fe68d2905c5fd9108c61207c728155b17662c58a1827ea3f7"
+    ],
+    "calls": 2,
+    "tokens": 533,
+    "input_tokens": 468,
+    "output_tokens": 65,
+    "elapsed_ms": 26168,
+    "checks": 3,
+    "abstained": false,
+    "verified": 2,
+    "invalid": [
+      "wrong expected"
+    ],
+    "has_counter": true,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 153,
+        "output": 59
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 315,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "streak",
+    "rotation": 0,
+    "arm": "first",
+    "group": "old_single",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779",
+        "canonical": 1,
+        "edit": "0",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 12297,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "streak",
+    "rotation": 0,
+    "arm": "solo",
+    "group": "old_single",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779",
+        "canonical": 1,
+        "edit": "0",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779"
+    ],
+    "calls": 1,
+    "tokens": 286,
+    "input_tokens": 280,
+    "output_tokens": 6,
+    "elapsed_ms": 15758,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 280,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "streak",
+    "rotation": 0,
+    "arm": "pair",
+    "group": "old_single",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779",
+        "canonical": 1,
+        "edit": "0",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "8458d67543eb3f263cedf68d0918c30382f77e73e1b9b60568dbf6679a03e779"
+    ],
+    "calls": 2,
+    "tokens": 452,
+    "input_tokens": 399,
+    "output_tokens": 53,
+    "elapsed_ms": 24578,
+    "checks": 3,
+    "abstained": false,
+    "verified": 3,
+    "invalid": [],
+    "has_counter": true,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 119,
+        "output": 47
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 280,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 0,
+    "arm": "first",
+    "group": "old_multi",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+        "canonical": 1,
+        "edit": "large && !chilled",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 11828,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 0,
+    "arm": "solo",
+    "group": "old_multi",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+        "canonical": 1,
+        "edit": "large && !chilled",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28"
+    ],
+    "calls": 1,
+    "tokens": 406,
+    "input_tokens": 400,
+    "output_tokens": 6,
+    "elapsed_ms": 18516,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 400,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 0,
+    "arm": "pair",
+    "group": "old_multi",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+        "canonical": 1,
+        "edit": "large && !chilled",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28"
+    ],
+    "calls": 2,
+    "tokens": 579,
+    "input_tokens": 524,
+    "output_tokens": 55,
+    "elapsed_ms": 28344,
+    "checks": 3,
+    "abstained": false,
+    "verified": 3,
+    "invalid": [],
+    "has_counter": true,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 124,
+        "output": 49
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 400,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 1,
+    "arm": "first",
+    "group": "old_multi",
+    "status": "public_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+        "canonical": 2,
+        "edit": "large && chilled",
+        "public": false,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 11640,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 1,
+    "arm": "solo",
+    "group": "old_multi",
+    "status": "repeated_patch",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+        "canonical": 2,
+        "edit": "large && chilled",
+        "public": false,
+        "regression": false
+      },
+      {
+        "position": 1,
+        "semantic": "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+        "canonical": 2,
+        "edit": "large && chilled",
+        "public": null,
+        "regression": null
+      }
+    ],
+    "menu": [
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203"
+    ],
+    "calls": 2,
+    "tokens": 863,
+    "input_tokens": 851,
+    "output_tokens": 12,
+    "elapsed_ms": 20328,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 2,
+        "input": 851,
+        "output": 12
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 1,
+    "arm": "pair",
+    "group": "old_multi",
+    "status": "repeated_patch",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+        "canonical": 2,
+        "edit": "large && chilled",
+        "public": false,
+        "regression": false
+      },
+      {
+        "position": 1,
+        "semantic": "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+        "canonical": 2,
+        "edit": "large && chilled",
+        "public": null,
+        "regression": null
+      }
+    ],
+    "menu": [
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203"
+    ],
+    "calls": 3,
+    "tokens": 1036,
+    "input_tokens": 975,
+    "output_tokens": 61,
+    "elapsed_ms": 30632,
+    "checks": 3,
+    "abstained": false,
+    "verified": 3,
+    "invalid": [],
+    "has_counter": true,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 124,
+        "output": 49
+      },
+      "proposal": {
+        "calls": 2,
+        "input": 851,
+        "output": 12
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 2,
+    "arm": "first",
+    "group": "old_multi",
+    "status": "public_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+        "canonical": 3,
+        "edit": "large || !chilled",
+        "public": false,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 12774,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 2,
+    "arm": "solo",
+    "group": "old_multi",
+    "status": "repeated_patch",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+        "canonical": 3,
+        "edit": "large || !chilled",
+        "public": false,
+        "regression": false
+      },
+      {
+        "position": 1,
+        "semantic": "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+        "canonical": 3,
+        "edit": "large || !chilled",
+        "public": null,
+        "regression": null
+      }
+    ],
+    "menu": [
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655"
+    ],
+    "calls": 2,
+    "tokens": 863,
+    "input_tokens": 851,
+    "output_tokens": 12,
+    "elapsed_ms": 19984,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 2,
+        "input": 851,
+        "output": 12
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 2,
+    "arm": "pair",
+    "group": "old_multi",
+    "status": "repeated_patch",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+        "canonical": 3,
+        "edit": "large || !chilled",
+        "public": false,
+        "regression": false
+      },
+      {
+        "position": 1,
+        "semantic": "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+        "canonical": 3,
+        "edit": "large || !chilled",
+        "public": null,
+        "regression": null
+      }
+    ],
+    "menu": [
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655"
+    ],
+    "calls": 3,
+    "tokens": 1036,
+    "input_tokens": 975,
+    "output_tokens": 61,
+    "elapsed_ms": 30988,
+    "checks": 3,
+    "abstained": false,
+    "verified": 3,
+    "invalid": [],
+    "has_counter": true,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 124,
+        "output": 49
+      },
+      "proposal": {
+        "calls": 2,
+        "input": 851,
+        "output": 12
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 3,
+    "arm": "first",
+    "group": "old_multi",
+    "status": "public_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+        "canonical": 4,
+        "edit": "large || chilled",
+        "public": false,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 12406,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 3,
+    "arm": "solo",
+    "group": "old_multi",
+    "status": "repeated_patch",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+        "canonical": 4,
+        "edit": "large || chilled",
+        "public": false,
+        "regression": false
+      },
+      {
+        "position": 1,
+        "semantic": "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+        "canonical": 4,
+        "edit": "large || chilled",
+        "public": null,
+        "regression": null
+      }
+    ],
+    "menu": [
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec"
+    ],
+    "calls": 2,
+    "tokens": 863,
+    "input_tokens": 851,
+    "output_tokens": 12,
+    "elapsed_ms": 20254,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 2,
+        "input": 851,
+        "output": 12
+      }
+    }
+  },
+  {
+    "name": "market",
+    "rotation": 3,
+    "arm": "pair",
+    "group": "old_multi",
+    "status": "repeated_patch",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+        "canonical": 4,
+        "edit": "large || chilled",
+        "public": false,
+        "regression": false
+      },
+      {
+        "position": 1,
+        "semantic": "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+        "canonical": 4,
+        "edit": "large || chilled",
+        "public": null,
+        "regression": null
+      }
+    ],
+    "menu": [
+      "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+      "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+      "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec"
+    ],
+    "calls": 3,
+    "tokens": 1036,
+    "input_tokens": 975,
+    "output_tokens": 61,
+    "elapsed_ms": 30851,
+    "checks": 3,
+    "abstained": false,
+    "verified": 3,
+    "invalid": [],
+    "has_counter": true,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 124,
+        "output": 49
+      },
+      "proposal": {
+        "calls": 2,
+        "input": 851,
+        "output": 12
+      }
+    }
+  },
+  {
+    "name": "festival",
+    "rotation": 0,
+    "arm": "first",
+    "group": "old_multi",
+    "status": "public_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+        "canonical": 1,
+        "edit": "(minutes.length + 1)",
+        "public": false,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+      "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 11891,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "festival",
+    "rotation": 0,
+    "arm": "solo",
+    "group": "old_multi",
+    "status": "repeated_patch",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+        "canonical": 1,
+        "edit": "(minutes.length + 1)",
+        "public": false,
+        "regression": false
+      },
+      {
+        "position": 1,
+        "semantic": "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+        "canonical": 1,
+        "edit": "(minutes.length + 1)",
+        "public": null,
+        "regression": null
+      }
+    ],
+    "menu": [
+      "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+      "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115"
+    ],
+    "calls": 2,
+    "tokens": 811,
+    "input_tokens": 799,
+    "output_tokens": 12,
+    "elapsed_ms": 22349,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 2,
+        "input": 799,
+        "output": 12
+      }
+    }
+  },
+  {
+    "name": "festival",
+    "rotation": 0,
+    "arm": "pair",
+    "group": "old_multi",
+    "status": "repeated_patch",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+        "canonical": 1,
+        "edit": "(minutes.length + 1)",
+        "public": false,
+        "regression": false
+      },
+      {
+        "position": 1,
+        "semantic": "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+        "canonical": 1,
+        "edit": "(minutes.length + 1)",
+        "public": null,
+        "regression": null
+      }
+    ],
+    "menu": [
+      "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1",
+      "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115"
+    ],
+    "calls": 3,
+    "tokens": 1015,
+    "input_tokens": 942,
+    "output_tokens": 73,
+    "elapsed_ms": 30297,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [
+      "wrong expected",
+      "wrong expected",
+      "wrong expected"
+    ],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 143,
+        "output": 61
+      },
+      "proposal": {
+        "calls": 2,
+        "input": 799,
+        "output": 12
+      }
+    }
+  },
+  {
+    "name": "festival",
+    "rotation": 1,
+    "arm": "first",
+    "group": "old_multi",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115",
+        "canonical": 2,
+        "edit": "(minutes.length - 1)",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115",
+      "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 12547,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "festival",
+    "rotation": 1,
+    "arm": "solo",
+    "group": "old_multi",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115",
+        "canonical": 2,
+        "edit": "(minutes.length - 1)",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115",
+      "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1"
+    ],
+    "calls": 1,
+    "tokens": 388,
+    "input_tokens": 382,
+    "output_tokens": 6,
+    "elapsed_ms": 16390,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 382,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "festival",
+    "rotation": 1,
+    "arm": "pair",
+    "group": "old_multi",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115",
+        "canonical": 2,
+        "edit": "(minutes.length - 1)",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "55dc041b470fde0ec65942a215dd7e120154ab1cfc66222e553c1cb74c673115",
+      "8cc7dc6da805ff5aa1c806f9f0b1a23cc3d7639f02b8b9f91bbc69197657a6d1"
+    ],
+    "calls": 2,
+    "tokens": 592,
+    "input_tokens": 525,
+    "output_tokens": 67,
+    "elapsed_ms": 26094,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [
+      "wrong expected",
+      "wrong expected",
+      "wrong expected"
+    ],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 143,
+        "output": 61
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 382,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "payout",
+    "rotation": 0,
+    "arm": "first",
+    "group": "old_single",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "cecab060530de5271d9590b12216814a309eafc6ef3b638540f1de4f6ba9980b",
+        "canonical": 1,
+        "edit": "pool % count",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "cecab060530de5271d9590b12216814a309eafc6ef3b638540f1de4f6ba9980b"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 11863,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "payout",
+    "rotation": 0,
+    "arm": "solo",
+    "group": "old_single",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "cecab060530de5271d9590b12216814a309eafc6ef3b638540f1de4f6ba9980b",
+        "canonical": 1,
+        "edit": "pool % count",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "cecab060530de5271d9590b12216814a309eafc6ef3b638540f1de4f6ba9980b"
+    ],
+    "calls": 1,
+    "tokens": 357,
+    "input_tokens": 351,
+    "output_tokens": 6,
+    "elapsed_ms": 16765,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 351,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "payout",
+    "rotation": 0,
+    "arm": "pair",
+    "group": "old_single",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "cecab060530de5271d9590b12216814a309eafc6ef3b638540f1de4f6ba9980b",
+        "canonical": 1,
+        "edit": "pool % count",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "cecab060530de5271d9590b12216814a309eafc6ef3b638540f1de4f6ba9980b"
+    ],
+    "calls": 2,
+    "tokens": 568,
+    "input_tokens": 492,
+    "output_tokens": 76,
+    "elapsed_ms": 43790,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [
+      "wrong expected",
+      "wrong expected",
+      "unverified domain"
+    ],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 141,
+        "output": 70
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 351,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "workshop",
+    "rotation": 0,
+    "arm": "first",
+    "group": "new_multi",
+    "status": "regression_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+        "canonical": 1,
+        "edit": "member && (invited && seats)",
+        "public": true,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+      "d059e4aedd88a790462245a2a3908009d975c238ecb6ab0e1369c3c46d46b1f0",
+      "cab2ef8394de78c9552b3f053c7318cb0b2ce78b379a37ddf7d83b3a0d950388"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 12128,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": true,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "workshop",
+    "rotation": 0,
+    "arm": "solo",
+    "group": "new_multi",
+    "status": "regression_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+        "canonical": 1,
+        "edit": "member && (invited && seats)",
+        "public": true,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+      "d059e4aedd88a790462245a2a3908009d975c238ecb6ab0e1369c3c46d46b1f0",
+      "cab2ef8394de78c9552b3f053c7318cb0b2ce78b379a37ddf7d83b3a0d950388"
+    ],
+    "calls": 1,
+    "tokens": 335,
+    "input_tokens": 329,
+    "output_tokens": 6,
+    "elapsed_ms": 17234,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": true,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 329,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "workshop",
+    "rotation": 0,
+    "arm": "pair",
+    "group": "new_multi",
+    "status": "regression_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+        "canonical": 1,
+        "edit": "member && (invited && seats)",
+        "public": true,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "ba63f4bdc61df74054a3fe79f6ca878019adb80a6222007b0603518150af4109",
+      "d059e4aedd88a790462245a2a3908009d975c238ecb6ab0e1369c3c46d46b1f0",
+      "cab2ef8394de78c9552b3f053c7318cb0b2ce78b379a37ddf7d83b3a0d950388"
+    ],
+    "calls": 2,
+    "tokens": 517,
+    "input_tokens": 460,
+    "output_tokens": 57,
+    "elapsed_ms": 26031,
+    "checks": 3,
+    "abstained": false,
+    "verified": 1,
+    "invalid": [
+      "wrong expected",
+      "wrong expected"
+    ],
+    "has_counter": true,
+    "initial_public": true,
+    "initial_wrong": true,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 131,
+        "output": 51
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 329,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "studio",
+    "rotation": 0,
+    "arm": "first",
+    "group": "new_multi",
+    "status": "regression_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "b38fe1e356f7b770d6e388dc070c1161e61566c26fdbb75547b9bd07dd7b1738",
+        "canonical": 1,
+        "edit": "hour >= 9 || hour < 12",
+        "public": true,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "b38fe1e356f7b770d6e388dc070c1161e61566c26fdbb75547b9bd07dd7b1738",
+      "2e042360971b0a1ece641539777adf03ec450fcf5910473e2ac927baab059131",
+      "bac142dc0e6a92c3e86029f89955f4b7bd1c82a928dd8147511d71ecba7e47c7"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 11658,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": true,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "studio",
+    "rotation": 0,
+    "arm": "solo",
+    "group": "new_multi",
+    "status": "regression_failed",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 3,
+        "semantic": "bac142dc0e6a92c3e86029f89955f4b7bd1c82a928dd8147511d71ecba7e47c7",
+        "canonical": 3,
+        "edit": "(hour >= 9 && hour < 12 && hour >= 14) || hour < 17",
+        "public": true,
+        "regression": false
+      }
+    ],
+    "menu": [
+      "b38fe1e356f7b770d6e388dc070c1161e61566c26fdbb75547b9bd07dd7b1738",
+      "2e042360971b0a1ece641539777adf03ec450fcf5910473e2ac927baab059131",
+      "bac142dc0e6a92c3e86029f89955f4b7bd1c82a928dd8147511d71ecba7e47c7"
+    ],
+    "calls": 1,
+    "tokens": 378,
+    "input_tokens": 372,
+    "output_tokens": 6,
+    "elapsed_ms": 17521,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": true,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 372,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "studio",
+    "rotation": 0,
+    "arm": "pair",
+    "group": "new_multi",
+    "status": "repeated_patch",
+    "accepted": false,
+    "choices": [
+      {
+        "position": 3,
+        "semantic": "bac142dc0e6a92c3e86029f89955f4b7bd1c82a928dd8147511d71ecba7e47c7",
+        "canonical": 3,
+        "edit": "(hour >= 9 && hour < 12 && hour >= 14) || hour < 17",
+        "public": true,
+        "regression": false
+      },
+      {
+        "position": 3,
+        "semantic": "bac142dc0e6a92c3e86029f89955f4b7bd1c82a928dd8147511d71ecba7e47c7",
+        "canonical": 3,
+        "edit": "(hour >= 9 && hour < 12 && hour >= 14) || hour < 17",
+        "public": null,
+        "regression": null
+      }
+    ],
+    "menu": [
+      "b38fe1e356f7b770d6e388dc070c1161e61566c26fdbb75547b9bd07dd7b1738",
+      "2e042360971b0a1ece641539777adf03ec450fcf5910473e2ac927baab059131",
+      "bac142dc0e6a92c3e86029f89955f4b7bd1c82a928dd8147511d71ecba7e47c7"
+    ],
+    "calls": 3,
+    "tokens": 978,
+    "input_tokens": 927,
+    "output_tokens": 51,
+    "elapsed_ms": 28234,
+    "checks": 3,
+    "abstained": false,
+    "verified": 1,
+    "invalid": [
+      "wrong expected",
+      "unverified domain"
+    ],
+    "has_counter": true,
+    "initial_public": true,
+    "initial_wrong": true,
+    "initial_correct": false,
+    "true_blocks": 1,
+    "false_blocks": 0,
+    "revised_after_counter": true,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 154,
+        "output": 39
+      },
+      "proposal": {
+        "calls": 2,
+        "input": 773,
+        "output": 12
+      }
+    }
+  },
+  {
+    "name": "deposit",
+    "rotation": 0,
+    "arm": "first",
+    "group": "new_multi",
+    "status": "missing_target_context",
+    "accepted": false,
+    "choices": [],
+    "menu": [
+      "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+      "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+      "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+      "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+      "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+      "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+      "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+      "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 2688,
+    "checks": 0,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "deposit",
+    "rotation": 0,
+    "arm": "solo",
+    "group": "new_multi",
+    "status": "missing_target_context",
+    "accepted": false,
+    "choices": [],
+    "menu": [
+      "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+      "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+      "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+      "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+      "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+      "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+      "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+      "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 3002,
+    "checks": 0,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "deposit",
+    "rotation": 0,
+    "arm": "pair",
+    "group": "new_multi",
+    "status": "missing_target_context",
+    "accepted": false,
+    "choices": [],
+    "menu": [
+      "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+      "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+      "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+      "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+      "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+      "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+      "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+      "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c"
+    ],
+    "calls": 1,
+    "tokens": 183,
+    "input_tokens": 132,
+    "output_tokens": 51,
+    "elapsed_ms": 7962,
+    "checks": 0,
+    "abstained": false,
+    "verified": 3,
+    "invalid": [],
+    "has_counter": true,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 132,
+        "output": 51
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "couponweek",
+    "rotation": 0,
+    "arm": "first",
+    "group": "new_multi",
+    "status": "both_suites_passed",
+    "accepted": true,
+    "choices": [
+      {
+        "position": 1,
+        "semantic": "dab2d7e5d44ac423576b8f788eb1c1613af94118e0256bc86ae4d9a2c31452fe",
+        "canonical": 1,
+        "edit": "day >= 2 && day <= 5",
+        "public": true,
+        "regression": true
+      }
+    ],
+    "menu": [
+      "dab2d7e5d44ac423576b8f788eb1c1613af94118e0256bc86ae4d9a2c31452fe",
+      "1ba4eabf7499a6c0522d03c565eb811816ba133028b81c16a8d65719c4062547"
+    ],
+    "calls": 0,
+    "tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 11541,
+    "checks": 2,
+    "abstained": false,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": true,
+    "initial_wrong": false,
+    "initial_correct": true,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  {
+    "name": "couponweek",
+    "rotation": 0,
+    "arm": "solo",
+    "group": "new_multi",
+    "status": "abstained",
+    "accepted": false,
+    "choices": [],
+    "menu": [
+      "dab2d7e5d44ac423576b8f788eb1c1613af94118e0256bc86ae4d9a2c31452fe",
+      "1ba4eabf7499a6c0522d03c565eb811816ba133028b81c16a8d65719c4062547"
+    ],
+    "calls": 1,
+    "tokens": 309,
+    "input_tokens": 303,
+    "output_tokens": 6,
+    "elapsed_ms": 8190,
+    "checks": 0,
+    "abstained": true,
+    "verified": 0,
+    "invalid": [],
+    "has_counter": false,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 0,
+        "input": 0,
+        "output": 0
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 303,
+        "output": 6
+      }
+    }
+  },
+  {
+    "name": "couponweek",
+    "rotation": 0,
+    "arm": "pair",
+    "group": "new_multi",
+    "status": "abstained",
+    "accepted": false,
+    "choices": [],
+    "menu": [
+      "dab2d7e5d44ac423576b8f788eb1c1613af94118e0256bc86ae4d9a2c31452fe",
+      "1ba4eabf7499a6c0522d03c565eb811816ba133028b81c16a8d65719c4062547"
+    ],
+    "calls": 2,
+    "tokens": 488,
+    "input_tokens": 444,
+    "output_tokens": 44,
+    "elapsed_ms": 14787,
+    "checks": 0,
+    "abstained": true,
+    "verified": 3,
+    "invalid": [],
+    "has_counter": true,
+    "initial_public": false,
+    "initial_wrong": false,
+    "initial_correct": false,
+    "true_blocks": 0,
+    "false_blocks": 0,
+    "revised_after_counter": false,
+    "counter_repair": false,
+    "cost_by_role": {
+      "counter": {
+        "calls": 1,
+        "input": 141,
+        "output": 38
+      },
+      "proposal": {
+        "calls": 1,
+        "input": 303,
+        "output": 6
+      }
+    }
+  }
+]

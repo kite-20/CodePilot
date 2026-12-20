@@ -1,0 +1,56 @@
+{
+  "fixture": "humidity",
+  "mode": "original",
+  "visible_source_hashes": {
+    "HumidityTest.java": "392d56953ef5d209c9468215cf2e6882def6711c51c06eb94e19bfe7f15cebef",
+    "Humidity.java": "851e1337e8ca10080e33e8b321ea1e942b0e72a6603866b247253088b89a153a"
+  },
+  "frames": {
+    "HumidityTest.main(java.lang.String[])": 5
+  },
+  "pool": [
+    {
+      "method": "Humidity.alarm(int)",
+      "file": "fixtures/humidity/Humidity.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/humidity/Humidity.java",
+      "method": "Humidity.alarm(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return percent < 80;",
+      "trace": [
+        "HumidityTest.main(java.lang.String[]):5",
+        "L3 → Humidity.alarm(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达",
+        "与业务说明共有常量：80"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1094,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Humidity.alarm(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1015,
+      "prompt_sha256": "ab7bab90e48bdee351231479b0402d1cf4c0214cafad02010a0a4d2a65e52709"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "lift",
+  "model_called": false,
+  "problem": "一趟可运送 8 人。等候人数是非负 int，全部运完最少需要多少趟？不足一趟也要运行，没人时不发车。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Lift case 0: expected 2, got 1\n\tat LiftTest.main(LiftTest.java:7)",
+  "visible_source_hashes": {
+    "LiftTest.java": "db82c98f1a4b3b54eb45432f40cc1d8aeae41615869408599eef26911d9f8ff6",
+    "Lift.java": "d0091c783c5d8fed698d2cfd22142797e363cb16a5a8bffef8612bba77f0c960"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/lift/Lift.java",
+      "method": "Lift.trips(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return people / 8;",
+      "trace": [
+        "LiftTest.main(java.lang.String[]):7",
+        "L5 → Lift.trips(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达",
+        "与业务说明共有常量：8",
+        "整数除法以业务常量 8 为除数，需核对余数如何计入结果"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1563
+}

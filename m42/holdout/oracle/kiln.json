@@ -1,0 +1,8 @@
+{
+  "file": "Cooling.java",
+  "method": "Cooling.safe(int)",
+  "before": "return peak > 65;",
+  "reference": "return peak <= 65;",
+  "mutant": "return peak >= 65;",
+  "alternative": "整数也可用 peak < 66。"
+}

@@ -1,0 +1,40 @@
+{
+  "manifest": "bfa9878711be1a2e8c53fa59bc471b13aff62ce50b4b64cd66fa55f2de7ca807",
+  "probe": {
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "compiler": "javac 21.0.12.1",
+    "boundary": "passed",
+    "watchdog_exit": 124,
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ]
+  },
+  "tasks": {
+    "kiln": true,
+    "ferry": true,
+    "spools": true,
+    "meter": true,
+    "bindery": true,
+    "matinee": true,
+    "crate": true,
+    "dues": true
+  }
+}

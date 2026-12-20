@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "audience",
+  "model_called": false,
+  "source_hashes": {
+    "AttendanceTest.java": "102fa2ffef657312384a0298b65387694edf8e983db7a385ed233a3dac05489e",
+    "Attendance.java": "da90ceddee43a88b1944d1cd44fb92c0c15fe4717655578e0919ea410209c725"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Attendance case 0: expected 2, got 3\n\tat AttendanceTest.main(AttendanceTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

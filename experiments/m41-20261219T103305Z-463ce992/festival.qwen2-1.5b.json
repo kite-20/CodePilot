@@ -1,0 +1,8 @@
+{
+  "fixture": "festival",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "数组长度与偏移",
+  "accepted": false,
+  "provider": "qwen2:1.5b"
+}

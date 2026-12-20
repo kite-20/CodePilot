@@ -1,0 +1,8 @@
+{
+  "fixture": "cart",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "键控归并",
+  "accepted": false,
+  "provider": "qwen2:1.5b"
+}

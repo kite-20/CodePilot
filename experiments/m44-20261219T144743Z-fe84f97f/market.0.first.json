@@ -1,0 +1,1337 @@
+{
+  "accepted": true,
+  "accepted_attempt": 1,
+  "arm": "first",
+  "attempts": [
+    {
+      "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "canonical_choice": 1,
+      "choice": 1,
+      "diff": "--- a/fixtures/market/Routing.java\n+++ b/fixtures/market/Routing.java\n@@ -1,6 +1,6 @@\n final class Routing {\n     static String choose(boolean chilled, boolean large) {\n-        if (large) return Sections.bulk();\n+        if (large && !chilled) return Sections.bulk();\n         return chilled ? Sections.cold() : Sections.shelf();\n     }\n }\n",
+      "edit": "large && !chilled",
+      "file": "Routing.java",
+      "ids": [
+        "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+        "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+        "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+        "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28"
+      ],
+      "node_id": "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "number": 1,
+      "proposal_sha256": "2487ae5131375b3adb65bcf401058e7e37c3f684775772bd5e09f3676adbacf2",
+      "raw": "{\"choice\":1}",
+      "request_digest": null,
+      "role": "proposal",
+      "selection": {},
+      "source": "fixed_first",
+      "updated": "75336a9cdc46935993ce2a94986cc128fca84e73393aadec36fb04daeee1cafd",
+      "verification": {
+        "hashes": {
+          "Market.java": "999667cfd2ff87ef3d3f0bc2c4f22a99aef9b5fb30a7a0bd4b164a5d1b2b5de3",
+          "MarketRegression.java": "eb831db2857f575349fc350dd7b01fea32d157123cc49a07490893062998a389",
+          "MarketTest.java": "8b5960e393b2e0913818d6accc20a44fb2019f8ac493c466d659d4f3a5ca8303",
+          "Routing.java": "75336a9cdc46935993ce2a94986cc128fca84e73393aadec36fb04daeee1cafd",
+          "Sections.java": "cc66165a8fb9019e40b1082cd6ddf0a8a700eea94e67b551dadb75d617912c1e"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Market.java": "999667cfd2ff87ef3d3f0bc2c4f22a99aef9b5fb30a7a0bd4b164a5d1b2b5de3",
+      "MarketRegression.java": "eb831db2857f575349fc350dd7b01fea32d157123cc49a07490893062998a389",
+      "MarketTest.java": "8b5960e393b2e0913818d6accc20a44fb2019f8ac493c466d659d4f3a5ca8303",
+      "Routing.java": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "Sections.java": "cc66165a8fb9019e40b1082cd6ddf0a8a700eea94e67b551dadb75d617912c1e"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Market case 0: expected Cold, got Bulk\n\tat MarketTest.main(MarketTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Market case 3: expected Cold, got Bulk\n\tat MarketRegression.main(MarketRegression.java:19)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797691929359,
+  "display": [
+    {
+      "after": "large && !chilled",
+      "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "before": "large",
+      "end": 98,
+      "file": "Routing.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Routing.choose(boolean,boolean)",
+      "node_id": "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "operation": "guard",
+      "parameter": "&&!chilled",
+      "scope": "chilled:boolean@47,large:boolean@64",
+      "start": 93,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "large && chilled",
+      "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "before": "large",
+      "end": 98,
+      "file": "Routing.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Routing.choose(boolean,boolean)",
+      "node_id": "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+      "operation": "guard",
+      "parameter": "&&chilled",
+      "scope": "chilled:boolean@47,large:boolean@64",
+      "start": 93,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "large || !chilled",
+      "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "before": "large",
+      "end": 98,
+      "file": "Routing.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Routing.choose(boolean,boolean)",
+      "node_id": "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+      "operation": "guard",
+      "parameter": "||!chilled",
+      "scope": "chilled:boolean@47,large:boolean@64",
+      "start": 93,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "large || chilled",
+      "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "before": "large",
+      "end": 98,
+      "file": "Routing.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Routing.choose(boolean,boolean)",
+      "node_id": "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+      "operation": "guard",
+      "parameter": "||chilled",
+      "scope": "chilled:boolean@47,large:boolean@64",
+      "start": 93,
+      "type": "BOOLEAN"
+    }
+  ],
+  "elapsed_ms": 11797,
+  "experiment_key": "c8a07347e8f3e0811ff2e30c89b842f5a0cc90d7089009e94ab6b41efd08147f",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Market case 0: expected Cold, got Bulk\n\tat MarketTest.main(MarketTest.java:7)",
+  "fixture": "market",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/market/Routing.java",
+        "method": "Routing.choose(boolean,boolean)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Market.zone(boolean,boolean)",
+                "caller": "MarketTest.main(java.lang.String[])",
+                "expression": "Market.zone(true, true)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Routing.choose(boolean,boolean)",
+                "caller": "Market.zone(boolean,boolean)",
+                "expression": "Routing.choose(chilled, large)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "chilled": "true",
+              "large": "true"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "distance -0.5"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 8.5,
+        "shared_numbers": [],
+        "source": "return chilled ? Sections.cold() : Sections.shelf();",
+        "start_line": 2,
+        "trace": [
+          "MarketTest.main(java.lang.String[]):5 → Market.zone(boolean,boolean)",
+          "Market.zone(boolean,boolean):3 → Routing.choose(boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 5,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/market/Market.java",
+        "method": "Market.zone(boolean,boolean)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Market.zone(boolean,boolean)",
+                "caller": "MarketTest.main(java.lang.String[])",
+                "expression": "Market.zone(true, true)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "chilled": "true",
+              "large": "true"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Routing.choose(chilled, large);",
+        "start_line": 2,
+        "trace": [
+          "MarketTest.main(java.lang.String[]):5 → Market.zone(boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 3,
+        "evidence_line": 3,
+        "file": "fixtures/market/Sections.java",
+        "method": "Sections.bulk()",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Market.zone(boolean,boolean)",
+                "caller": "MarketTest.main(java.lang.String[])",
+                "expression": "Market.zone(true, true)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Routing.choose(boolean,boolean)",
+                "caller": "Market.zone(boolean,boolean)",
+                "expression": "Routing.choose(chilled, large)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {},
+                "callee": "Sections.bulk()",
+                "caller": "Routing.choose(boolean,boolean)",
+                "expression": "Sections.bulk()",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {}
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "literal_leaf -4",
+          "distance -0.75"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "literal",
+        "score": -4.75,
+        "shared_numbers": [],
+        "source": "static String bulk() { return \"Bulk\"; }",
+        "start_line": 3,
+        "trace": [
+          "MarketTest.main(java.lang.String[]):5 → Market.zone(boolean,boolean)",
+          "Market.zone(boolean,boolean):3 → Routing.choose(boolean,boolean)",
+          "Routing.choose(boolean,boolean):3 → Sections.bulk()"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": -4,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 0,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "chilled": "true",
+          "large": "true"
+        },
+        "callee": "Market.zone(boolean,boolean)",
+        "caller": "MarketTest.main(java.lang.String[])",
+        "expression": "Market.zone(true, true)",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "chilled": "true",
+          "large": "true"
+        },
+        "callee": "Routing.choose(boolean,boolean)",
+        "caller": "Market.zone(boolean,boolean)",
+        "expression": "Routing.choose(chilled, large)",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {},
+        "callee": "Sections.bulk()",
+        "caller": "Routing.choose(boolean,boolean)",
+        "expression": "Sections.bulk()",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {},
+        "callee": "Sections.cold()",
+        "caller": "Routing.choose(boolean,boolean)",
+        "expression": "Sections.cold()",
+        "line": 4,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {},
+        "callee": "Sections.shelf()",
+        "caller": "Routing.choose(boolean,boolean)",
+        "expression": "Sections.shelf()",
+        "line": 4,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1891,
+    "fixture": "market",
+    "frames": {
+      "MarketTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/market/Routing.java",
+        "method": "Routing.choose(boolean,boolean)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Market.zone(boolean,boolean)",
+                "caller": "MarketTest.main(java.lang.String[])",
+                "expression": "Market.zone(true, true)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Routing.choose(boolean,boolean)",
+                "caller": "Market.zone(boolean,boolean)",
+                "expression": "Routing.choose(chilled, large)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "chilled": "true",
+              "large": "true"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "distance -0.5"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 8.5,
+        "shared_numbers": [],
+        "source": "return chilled ? Sections.cold() : Sections.shelf();",
+        "start_line": 2,
+        "trace": [
+          "MarketTest.main(java.lang.String[]):5 → Market.zone(boolean,boolean)",
+          "Market.zone(boolean,boolean):3 → Routing.choose(boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 5,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/market/Market.java",
+        "method": "Market.zone(boolean,boolean)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Market.zone(boolean,boolean)",
+                "caller": "MarketTest.main(java.lang.String[])",
+                "expression": "Market.zone(true, true)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "chilled": "true",
+              "large": "true"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Routing.choose(chilled, large);",
+        "start_line": 2,
+        "trace": [
+          "MarketTest.main(java.lang.String[]):5 → Market.zone(boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 3,
+        "evidence_line": 3,
+        "file": "fixtures/market/Sections.java",
+        "method": "Sections.bulk()",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Market.zone(boolean,boolean)",
+                "caller": "MarketTest.main(java.lang.String[])",
+                "expression": "Market.zone(true, true)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Routing.choose(boolean,boolean)",
+                "caller": "Market.zone(boolean,boolean)",
+                "expression": "Routing.choose(chilled, large)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {},
+                "callee": "Sections.bulk()",
+                "caller": "Routing.choose(boolean,boolean)",
+                "expression": "Sections.bulk()",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {}
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "literal_leaf -4",
+          "distance -0.75"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "literal",
+        "score": -4.75,
+        "shared_numbers": [],
+        "source": "static String bulk() { return \"Bulk\"; }",
+        "start_line": 3,
+        "trace": [
+          "MarketTest.main(java.lang.String[]):5 → Market.zone(boolean,boolean)",
+          "Market.zone(boolean,boolean):3 → Routing.choose(boolean,boolean)",
+          "Routing.choose(boolean,boolean):3 → Sections.bulk()"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": -4,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 0,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 0
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 2,
+        "evidence_line": 2,
+        "file": "fixtures/market/Sections.java",
+        "method": "Sections.cold()",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Market.zone(boolean,boolean)",
+                "caller": "MarketTest.main(java.lang.String[])",
+                "expression": "Market.zone(true, true)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Routing.choose(boolean,boolean)",
+                "caller": "Market.zone(boolean,boolean)",
+                "expression": "Routing.choose(chilled, large)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {},
+                "callee": "Sections.cold()",
+                "caller": "Routing.choose(boolean,boolean)",
+                "expression": "Sections.cold()",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {}
+          }
+        ],
+        "rank": 4,
+        "reasons": [
+          "literal_leaf -4",
+          "distance -0.75"
+        ],
+        "returns": [
+          2
+        ],
+        "role": "literal",
+        "score": -4.75,
+        "shared_numbers": [],
+        "source": "static String cold() { return \"Cold\"; }",
+        "start_line": 2,
+        "trace": [
+          "MarketTest.main(java.lang.String[]):5 → Market.zone(boolean,boolean)",
+          "Market.zone(boolean,boolean):3 → Routing.choose(boolean,boolean)",
+          "Routing.choose(boolean,boolean):4 → Sections.cold()"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": -4,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 0,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 0
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 4,
+        "file": "fixtures/market/Sections.java",
+        "method": "Sections.shelf()",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Market.zone(boolean,boolean)",
+                "caller": "MarketTest.main(java.lang.String[])",
+                "expression": "Market.zone(true, true)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "chilled": "true",
+                  "large": "true"
+                },
+                "callee": "Routing.choose(boolean,boolean)",
+                "caller": "Market.zone(boolean,boolean)",
+                "expression": "Routing.choose(chilled, large)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {},
+                "callee": "Sections.shelf()",
+                "caller": "Routing.choose(boolean,boolean)",
+                "expression": "Sections.shelf()",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {}
+          }
+        ],
+        "rank": 5,
+        "reasons": [
+          "literal_leaf -4",
+          "distance -0.75"
+        ],
+        "returns": [
+          4
+        ],
+        "role": "literal",
+        "score": -4.75,
+        "shared_numbers": [],
+        "source": "static String shelf() { return \"Shelf\"; }",
+        "start_line": 4,
+        "trace": [
+          "MarketTest.main(java.lang.String[]):5 → Market.zone(boolean,boolean)",
+          "Market.zone(boolean,boolean):3 → Routing.choose(boolean,boolean)",
+          "Routing.choose(boolean,boolean):4 → Sections.shelf()"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": -4,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 0,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 0
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Market.java": "999667cfd2ff87ef3d3f0bc2c4f22a99aef9b5fb30a7a0bd4b164a5d1b2b5de3",
+      "MarketTest.java": "8b5960e393b2e0913818d6accc20a44fb2019f8ac493c466d659d4f3a5ca8303",
+      "Routing.java": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "Sections.java": "cc66165a8fb9019e40b1082cd6ddf0a8a700eea94e67b551dadb75d617912c1e"
+    }
+  },
+  "menu": [
+    {
+      "after": "large && !chilled",
+      "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "before": "large",
+      "end": 98,
+      "file": "Routing.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Routing.choose(boolean,boolean)",
+      "node_id": "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "operation": "guard",
+      "parameter": "&&!chilled",
+      "scope": "chilled:boolean@47,large:boolean@64",
+      "start": 93,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "large && chilled",
+      "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "before": "large",
+      "end": 98,
+      "file": "Routing.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Routing.choose(boolean,boolean)",
+      "node_id": "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+      "operation": "guard",
+      "parameter": "&&chilled",
+      "scope": "chilled:boolean@47,large:boolean@64",
+      "start": 93,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "large || !chilled",
+      "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "before": "large",
+      "end": 98,
+      "file": "Routing.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Routing.choose(boolean,boolean)",
+      "node_id": "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+      "operation": "guard",
+      "parameter": "||!chilled",
+      "scope": "chilled:boolean@47,large:boolean@64",
+      "start": 93,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "large || chilled",
+      "base": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "before": "large",
+      "end": 98,
+      "file": "Routing.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Routing.choose(boolean,boolean)",
+      "node_id": "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28",
+      "operation": "guard",
+      "parameter": "||chilled",
+      "scope": "chilled:boolean@47,large:boolean@64",
+      "start": 93,
+      "type": "BOOLEAN"
+    }
+  ],
+  "node_ids": [
+    "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+    "b4b93d081dd7b5c64719b57e93a7e4a88724b35afed8b1511d58bbda03010655",
+    "7c751dab51901fd6a037831bef5dba89bbf5364dbe3ec5e94b12dc345d441dec",
+    "090548ec603e8e4007fd1e6b4bcd5c69000846364e23d3bba14bc32fd93ecf28"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "冰鲜品必须进 Cold 区，其他商品按是否大件分为 Bulk 或 Shelf。冰鲜且大件时以冰鲜优先。",
+  "provider": "offline_rules",
+  "reason": "both_suites_passed",
+  "rev": 11,
+  "rotation": 0,
+  "samples": {
+    "rejected": [],
+    "verified": []
+  },
+  "schema": "codepilot.m3.v1",
+  "started_ms": 1797691929380,
+  "state": "SUCCEEDED",
+  "strategy": "c3727de1e4a4172ed91a230974aed625fdbd275866d2683296934ba252cd93cd",
+  "task_id": "ae7b25a0781e4184bd5832f6b7a9f601",
+  "updated_ms": 1797691941174,
+  "usage": {
+    "attempts": 1,
+    "calls": 0,
+    "charged_tokens": 0,
+    "input_tokens": 0,
+    "known_input": 0,
+    "known_output": 0,
+    "output_tokens": 0,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/market.json": "fdefc3d1117fb03c1f0f59834a176b06dfb6afd65439ccbd50db92a114beca59",
+      "fixtures/market/README.md": "36025225a32b9e58e1272199d2f23a4cbb96faaa115b4512fd9c0147a6e701fa",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Market.java": "999667cfd2ff87ef3d3f0bc2c4f22a99aef9b5fb30a7a0bd4b164a5d1b2b5de3",
+      "MarketRegression.java": "eb831db2857f575349fc350dd7b01fea32d157123cc49a07490893062998a389",
+      "MarketTest.java": "8b5960e393b2e0913818d6accc20a44fb2019f8ac493c466d659d4f3a5ca8303",
+      "Routing.java": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+      "Sections.java": "cc66165a8fb9019e40b1082cd6ddf0a8a700eea94e67b551dadb75d617912c1e"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": null,
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "offline_rules",
+    "public": "f771382b5fa1f3974dc816d8e14ef5173fe557d2380fe4ac25f027f69ad3a427",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797691929359,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 14984,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691929426,
+      "elapsed_ms": 47,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 14984,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691931348,
+      "elapsed_ms": 1969,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 14984,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691931391,
+      "elapsed_ms": 2011,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 14984,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691932749,
+      "elapsed_ms": 3369,
+      "event": "proposal_saved",
+      "from": "PROPOSING",
+      "node": "950c2c88945bb46d5532ac1b94a6b1bfb8f8ff3ee9d468068d58dce9ef48d203",
+      "pid": 14984,
+      "position": 1,
+      "seq": 5,
+      "source": "fixed_first",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691934010,
+      "elapsed_ms": 4630,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 6,
+      "sha256": "75336a9cdc46935993ce2a94986cc128fca84e73393aadec36fb04daeee1cafd",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691934047,
+      "elapsed_ms": 4667,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 7,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691938581,
+      "elapsed_ms": 9203,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 14984,
+      "seq": 8,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797691938641,
+      "elapsed_ms": 9261,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 9,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797691941033,
+      "elapsed_ms": 11653,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "passed",
+      "seq": 10,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797691941174,
+      "elapsed_ms": 11797,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "seq": 11,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "a2e83ce75c7fc9fd4b3a5c86e0c9a7895b0b848d72d63ecfcf47a0fce63c3767",
+      "at_ms": 1797691936542,
+      "receipt": {
+        "hashes": {
+          "Market.java": "999667cfd2ff87ef3d3f0bc2c4f22a99aef9b5fb30a7a0bd4b164a5d1b2b5de3",
+          "MarketRegression.java": "eb831db2857f575349fc350dd7b01fea32d157123cc49a07490893062998a389",
+          "MarketTest.java": "8b5960e393b2e0913818d6accc20a44fb2019f8ac493c466d659d4f3a5ca8303",
+          "Routing.java": "31894516ad8c63007b48febeb8e03dfdaae437ca9fd5476bca1a9bd57f296c3d",
+          "Sections.java": "cc66165a8fb9019e40b1082cd6ddf0a8a700eea94e67b551dadb75d617912c1e"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Market case 0: expected Cold, got Bulk\n\tat MarketTest.main(MarketTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Market case 3: expected Cold, got Bulk\n\tat MarketRegression.main(MarketRegression.java:19)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "judge",
+      "binding": "5c80d0d2ae07b77741d1441370fcdde29192c3e5c131e0227ec610cac20251b2",
+      "at_ms": 1797691938713,
+      "receipt": {
+        "hashes": {
+          "Market.java": "999667cfd2ff87ef3d3f0bc2c4f22a99aef9b5fb30a7a0bd4b164a5d1b2b5de3",
+          "MarketRegression.java": "eb831db2857f575349fc350dd7b01fea32d157123cc49a07490893062998a389",
+          "MarketTest.java": "8b5960e393b2e0913818d6accc20a44fb2019f8ac493c466d659d4f3a5ca8303",
+          "Routing.java": "75336a9cdc46935993ce2a94986cc128fca84e73393aadec36fb04daeee1cafd",
+          "Sections.java": "cc66165a8fb9019e40b1082cd6ddf0a8a700eea94e67b551dadb75d617912c1e"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ]
+}

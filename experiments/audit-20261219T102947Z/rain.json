@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Rainfall case 0: expected 6, got 4\n\tat RainfallTest.main(RainfallTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: rain independent asymmetric case\n\tat RainfallRegression.main(RainfallRegression.java:22)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "RainfallTest.java": "e14baafb9b115d6159db9356f3a94d5d5a44ba6f2be65471e71f38cff5d1f927",
+      "Rainfall.java": "fdaab124e924a9ffc609ae69df40ea4effc636a6dafbb555bf47eb33b4ad2d31",
+      "RainfallRegression.java": "4da38f79b374ec8b894c93bf6ea4550cc088f762890f51d529a71c54560b791f"
+    },
+    "elapsed_ms": 1906
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "RainfallTest.java": "e14baafb9b115d6159db9356f3a94d5d5a44ba6f2be65471e71f38cff5d1f927",
+      "Rainfall.java": "adc9e975702eec877e976f7c6cbabfb3298f85ae23f7598416ca4904f26dd02d",
+      "RainfallRegression.java": "4da38f79b374ec8b894c93bf6ea4550cc088f762890f51d529a71c54560b791f"
+    },
+    "elapsed_ms": 1734
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Rainfall case 2: expected 1, got 2\n\tat RainfallRegression.main(RainfallRegression.java:15)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "RainfallTest.java": "e14baafb9b115d6159db9356f3a94d5d5a44ba6f2be65471e71f38cff5d1f927",
+      "Rainfall.java": "160740ad8cd1226b35d09b136fb1b159dcaa2b81519ae46e04b4aa98f9ec8395",
+      "RainfallRegression.java": "4da38f79b374ec8b894c93bf6ea4550cc088f762890f51d529a71c54560b791f"
+    },
+    "elapsed_ms": 1938
+  }
+}

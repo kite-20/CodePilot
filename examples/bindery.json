@@ -1,0 +1,23 @@
+{
+  "fixture": "bindery",
+  "mode": "isolated_original",
+  "model_called": false,
+  "source_hashes": {
+    "BinderyTest.java": "392f620862072324e922ee00a5f04adb4a25dcb41a96d413b735c5807e6dc2ef",
+    "Bindery.java": "c2c2d5b0b99b1f8bfabb8fe38c8dfa10f86891082bf89080a6e0d7c7dd96d5f1",
+    "Leaves.java": "e877649dac65ec356892c2a17489dabe96d30751ba9572640fa96204916c1a14",
+    "Spine.java": "e8cc830dac6ddb5f1240d71eb17242b8211831fda17214d49c994933fd168402"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Bindery example 0: expected HEAVY, got LIGHT\n\tat BinderyTest.main(BinderyTest.java:5)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "fixture": "voucher",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "跨参数折扣基数",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

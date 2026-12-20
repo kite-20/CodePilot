@@ -1,0 +1,89 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Concert case 0: expected 2, got 5\n\tat ConcertTest.main(ConcertTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Concert case 1: expected 0, got 4\n\tat ConcertRegression.main(ConcertRegression.java:11)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "ConcertTest.java": "c018162619c18d1ccb5430dee3d75e5c625f3197e704d72cc7d10447115df356",
+      "Allocation.java": "bc9c39ff96d95a979054a3a196d5dc109458fa6bf59b157380abdacd67b67697",
+      "Concert.java": "5f8d75a076995891cae2befdcebb11c157a536503d8829fdef8eaa375cb4e93a",
+      "Ledger.java": "676cc14563d83e2a0ee5dfd2230bc9651d0ce7f353cf62123b139e009358f3ee",
+      "Shares.java": "6a2bd8c270dde4c50b01384dd6f7d9e2f73a0ed2ee1f4dedfd4c954b115d3457",
+      "ConcertRegression.java": "6cfd7dce022a5653331795162eb2109edc0b437e7129d3e26faf0e461ef82342"
+    },
+    "elapsed_ms": 1750
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "ConcertTest.java": "c018162619c18d1ccb5430dee3d75e5c625f3197e704d72cc7d10447115df356",
+      "Allocation.java": "bc9c39ff96d95a979054a3a196d5dc109458fa6bf59b157380abdacd67b67697",
+      "Concert.java": "5f8d75a076995891cae2befdcebb11c157a536503d8829fdef8eaa375cb4e93a",
+      "Ledger.java": "676cc14563d83e2a0ee5dfd2230bc9651d0ce7f353cf62123b139e009358f3ee",
+      "Shares.java": "83c345001f0c78adec9a0a14d015068442f0a91d78bca8d471c90181d0fb4d95",
+      "ConcertRegression.java": "6cfd7dce022a5653331795162eb2109edc0b437e7129d3e26faf0e461ef82342"
+    },
+    "elapsed_ms": 1750
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Concert case 0: expected 2, got 1\n\tat ConcertRegression.main(ConcertRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "ConcertTest.java": "c018162619c18d1ccb5430dee3d75e5c625f3197e704d72cc7d10447115df356",
+      "Allocation.java": "bc9c39ff96d95a979054a3a196d5dc109458fa6bf59b157380abdacd67b67697",
+      "Concert.java": "5f8d75a076995891cae2befdcebb11c157a536503d8829fdef8eaa375cb4e93a",
+      "Ledger.java": "676cc14563d83e2a0ee5dfd2230bc9651d0ce7f353cf62123b139e009358f3ee",
+      "Shares.java": "80fe6fce3b468a86ec9e5dc89e0b65f008695b7f0f9b217bce9316abe97625fb",
+      "ConcertRegression.java": "6cfd7dce022a5653331795162eb2109edc0b437e7129d3e26faf0e461ef82342"
+    },
+    "elapsed_ms": 1766
+  }
+}

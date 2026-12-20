@@ -1,0 +1,55 @@
+{
+  "fixture": "nickname",
+  "mode": "original",
+  "visible_source_hashes": {
+    "NameplateTest.java": "60b1343eb9cc4b2a449b54dd98c57fa71396e94f9fa85e424e39535292677274",
+    "Nameplate.java": "a9c60ac8148d65abb143276a67fc6989f22d574bf1beb9ab46ad2ecce0a069f2"
+  },
+  "frames": {
+    "NameplateTest.main(java.lang.String[])": 7
+  },
+  "pool": [
+    {
+      "method": "Nameplate.label(java.lang.String,java.lang.String)",
+      "file": "fixtures/nickname/Nameplate.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/nickname/Nameplate.java",
+      "method": "Nameplate.label(java.lang.String,java.lang.String)",
+      "start_line": 2,
+      "end_line": 5,
+      "evidence_line": 3,
+      "source": "if (nick != null && !nick.isEmpty()) return nick.strip();",
+      "trace": [
+        "NameplateTest.main(java.lang.String[]):7",
+        "L5 → Nameplate.label(java.lang.String,java.lang.String)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1266,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Nameplate.label(java.lang.String,java.lang.String)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1196,
+      "prompt_sha256": "9eab155fc626a993b7d856824c4f8a0ec05198e7572311a0dbb039a1ca693a94"
+    }
+  }
+}

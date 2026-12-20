@@ -1,0 +1,606 @@
+{
+  "fixture": "kiln",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "UnloadTest.java": "2cfb749ab9f6532df5dc23c20af97cedd9751ef1f9fe709bf4da4bed607e7ca1",
+    "Cooling.java": "8f5b78e940505a51655d22af2c3a749382403eecc5250519663078f00013fc4a",
+    "Sensors.java": "d44b6b5bc3d3b2716390495f381d4b9267d17c290bdf5cb9ff1a393313ab2bb0",
+    "Unload.java": "2eb1462b8905987777d2a6eb95dbbd19363dac71f005ecf99b3576a007b7f2b9"
+  },
+  "frames": {
+    "UnloadTest.main(java.lang.String[])": 5
+  },
+  "edges": [
+    {
+      "caller": "UnloadTest.main(java.lang.String[])",
+      "line": 3,
+      "callee": "Unload.ready(int,int,boolean)",
+      "expression": "Unload.ready(62, 65, false)",
+      "role": "guard",
+      "arguments": {
+        "left": "62",
+        "right": "65",
+        "stopped": "false"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Unload.ready(int,int,boolean)",
+      "line": 4,
+      "callee": "Cooling.safe(int)",
+      "expression": "Cooling.safe(Sensors.hottest(left, right))",
+      "role": "return",
+      "arguments": {
+        "peak": "Sensors.hottest(62, 65)"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Unload.ready(int,int,boolean)",
+      "line": 4,
+      "callee": "Sensors.hottest(int,int)",
+      "expression": "Sensors.hottest(left, right)",
+      "role": "return",
+      "arguments": {
+        "a": "62",
+        "b": "65"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Cooling.safe(int)",
+      "file": "fixtures/kiln/Cooling.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return peak > 65;",
+      "evidence_line": 3,
+      "score": 16.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "UnloadTest.main(java.lang.String[]):3 → Unload.ready(int,int,boolean)",
+        "Unload.ready(int,int,boolean):4 → Cooling.safe(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "UnloadTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Unload.ready(int,int,boolean)",
+              "expression": "Unload.ready(62, 65, false)",
+              "role": "guard",
+              "arguments": {
+                "left": "62",
+                "right": "65",
+                "stopped": "false"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Unload.ready(int,int,boolean)",
+              "line": 4,
+              "callee": "Cooling.safe(int)",
+              "expression": "Cooling.safe(Sensors.hottest(left, right))",
+              "role": "return",
+              "arguments": {
+                "peak": "Sensors.hottest(62, 65)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "peak": "Sensors.hottest(62, 65)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "GREATER_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "65"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Unload.ready(int,int,boolean)",
+      "file": "fixtures/kiln/Unload.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return Cooling.safe(Sensors.hottest(left, right));",
+      "evidence_line": 4,
+      "score": 8.75,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "distance -0.25"
+      ],
+      "trace": [
+        "UnloadTest.main(java.lang.String[]):3 → Unload.ready(int,int,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "UnloadTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Unload.ready(int,int,boolean)",
+              "expression": "Unload.ready(62, 65, false)",
+              "role": "guard",
+              "arguments": {
+                "left": "62",
+                "right": "65",
+                "stopped": "false"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "left": "62",
+            "right": "65",
+            "stopped": "false"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3,
+        4
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Sensors.hottest(int,int)",
+      "file": "fixtures/kiln/Sensors.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Math.max(a, b);",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "UnloadTest.main(java.lang.String[]):3 → Unload.ready(int,int,boolean)",
+        "Unload.ready(int,int,boolean):4 → Sensors.hottest(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "UnloadTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Unload.ready(int,int,boolean)",
+              "expression": "Unload.ready(62, 65, false)",
+              "role": "guard",
+              "arguments": {
+                "left": "62",
+                "right": "65",
+                "stopped": "false"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Unload.ready(int,int,boolean)",
+              "line": 4,
+              "callee": "Sensors.hottest(int,int)",
+              "expression": "Sensors.hottest(left, right)",
+              "role": "return",
+              "arguments": {
+                "a": "62",
+                "b": "65"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "a": "62",
+            "b": "65"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Cooling.safe(int)",
+      "file": "fixtures/kiln/Cooling.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return peak > 65;",
+      "evidence_line": 3,
+      "score": 16.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.5",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "UnloadTest.main(java.lang.String[]):3 → Unload.ready(int,int,boolean)",
+        "Unload.ready(int,int,boolean):4 → Cooling.safe(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "UnloadTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Unload.ready(int,int,boolean)",
+              "expression": "Unload.ready(62, 65, false)",
+              "role": "guard",
+              "arguments": {
+                "left": "62",
+                "right": "65",
+                "stopped": "false"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Unload.ready(int,int,boolean)",
+              "line": 4,
+              "callee": "Cooling.safe(int)",
+              "expression": "Cooling.safe(Sensors.hottest(left, right))",
+              "role": "return",
+              "arguments": {
+                "peak": "Sensors.hottest(62, 65)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "peak": "Sensors.hottest(62, 65)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "GREATER_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "65"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "Unload.ready(int,int,boolean)",
+      "file": "fixtures/kiln/Unload.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return Cooling.safe(Sensors.hottest(left, right));",
+      "evidence_line": 4,
+      "score": 8.75,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "distance -0.25"
+      ],
+      "trace": [
+        "UnloadTest.main(java.lang.String[]):3 → Unload.ready(int,int,boolean)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "UnloadTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Unload.ready(int,int,boolean)",
+              "expression": "Unload.ready(62, 65, false)",
+              "role": "guard",
+              "arguments": {
+                "left": "62",
+                "right": "65",
+                "stopped": "false"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "left": "62",
+            "right": "65",
+            "stopped": "false"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3,
+        4
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Sensors.hottest(int,int)",
+      "file": "fixtures/kiln/Sensors.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Math.max(a, b);",
+      "evidence_line": 3,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "UnloadTest.main(java.lang.String[]):3 → Unload.ready(int,int,boolean)",
+        "Unload.ready(int,int,boolean):4 → Sensors.hottest(int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "UnloadTest.main(java.lang.String[])",
+              "line": 3,
+              "callee": "Unload.ready(int,int,boolean)",
+              "expression": "Unload.ready(62, 65, false)",
+              "role": "guard",
+              "arguments": {
+                "left": "62",
+                "right": "65",
+                "stopped": "false"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Unload.ready(int,int,boolean)",
+              "line": 4,
+              "callee": "Sensors.hottest(int,int)",
+              "expression": "Sensors.hottest(left, right)",
+              "role": "return",
+              "arguments": {
+                "a": "62",
+                "b": "65"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "a": "62",
+            "b": "65"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1688,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Cooling.safe(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Unload.ready(int,int,boolean)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Sensors.hottest(int,int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1384,
+      "prompt_sha256": "025b5ba1c53897c47acb96c8e0d9d592be410b42f2199bea2bfa9f332b05dbf0"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Cooling.safe(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Unload.ready(int,int,boolean)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Sensors.hottest(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [],
+      "chain": [
+        "Unload.ready(int,int,boolean):4 → Cooling.safe(int)"
+      ],
+      "bytes": 1412,
+      "prompt_sha256": "ae8d53ed830b74530910ec282a5f9e355592539ed68d0b196f6c1b0aa241a9a6"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Cooling.safe(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [
+        {
+          "method": "Unload.ready(int,int,boolean)",
+          "reason": "ranked dependency, not a numbered edit"
+        },
+        {
+          "method": "Sensors.hottest(int,int)",
+          "reason": "ranked dependency, not a numbered edit"
+        }
+      ],
+      "omitted": [],
+      "bindings": [
+        "L3 Unload.ready(62, 65, false) {'left': '62', 'right': '65', 'stopped': 'false'}"
+      ],
+      "chain": [
+        "Unload.ready(int,int,boolean):4 → Cooling.safe(int) 静态绑定:{'peak': 'Sensors.hottest(62, 65)'}"
+      ],
+      "bytes": 1583,
+      "prompt_sha256": "00779ba7a59588fc931f5a8d1eb329daf7a1345c58804d4820286f0c9b412b0b"
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "fixture": "seating",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "SeatingTest.java": "e33c429ccb41453a00c71b12b74b4f7f6127dd95d87ab09548337006cdda6261",
+    "Seating.java": "94c9df7aab1f4a3c9e8e9bd4a290e11f33c018b3e7283e1af9d076a69eb1b4c7"
+  },
+  "frames": {
+    "SeatingTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "SeatingTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Seating.row(int)",
+      "expression": "Seating.row(12)",
+      "role": "guard",
+      "arguments": {
+        "seat": "12"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Seating.row(int)",
+      "file": "fixtures/seating/Seating.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return seat / 12;",
+      "evidence_line": 3,
+      "score": 16.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "SeatingTest.main(java.lang.String[]):5 → Seating.row(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "SeatingTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Seating.row(int)",
+              "expression": "Seating.row(12)",
+              "role": "guard",
+              "arguments": {
+                "seat": "12"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "seat": "12"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "12"
+      ],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Seating.row(int)",
+      "file": "fixtures/seating/Seating.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return seat / 12;",
+      "evidence_line": 3,
+      "score": 16.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "SeatingTest.main(java.lang.String[]):5 → Seating.row(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "SeatingTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Seating.row(int)",
+              "expression": "Seating.row(12)",
+              "role": "guard",
+              "arguments": {
+                "seat": "12"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "seat": "12"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "12"
+      ],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1484,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Seating.row(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 919,
+      "prompt_sha256": "096c0792c59963c8149f2634078574d775e5c8cc200c7fd4a974ba301039d8fd"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [
+        {
+          "method": "Seating.row(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 919,
+      "prompt_sha256": "096c0792c59963c8149f2634078574d775e5c8cc200c7fd4a974ba301039d8fd"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [
+        {
+          "method": "Seating.row(int)",
+          "reason": "eligible return in ranked dependency slice"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [
+        "L5 Seating.row(12) {'seat': '12'}"
+      ],
+      "chain": [],
+      "bytes": 994,
+      "prompt_sha256": "5acfd98548a56a933720d1864e5d632b07c72a429faad4239527fbdc8431d99f"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "file": "Press.java",
+  "method": "Press.discount(int)",
+  "before": "return pages > 90;",
+  "reference": "return pages >= 50;",
+  "mutant": "return pages > 50;",
+  "alternative": "可等价地判断 pages > 49。"
+}

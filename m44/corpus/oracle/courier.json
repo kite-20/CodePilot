@@ -1,0 +1,6 @@
+{
+  "file": "Courier.java",
+  "before": "if (express)",
+  "reference": "if (express && weekend)",
+  "mutant": "if (express && remote)"
+}

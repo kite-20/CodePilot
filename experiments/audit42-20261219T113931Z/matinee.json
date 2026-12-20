@@ -1,0 +1,89 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Standby example 0: expected 0, got 1\n\tat StandbyTest.main(StandbyTest.java:5)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Standby example 2: expected 1, got 2\n\tat StandbyRegression.main(StandbyRegression.java:13)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2140,
+    "hashes": {
+      "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0",
+      "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+      "Groups.java": "5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4",
+      "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+      "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8",
+      "StandbyRegression.java": "7b18c6f24ef038e36e205b48d81156ee4a181952a49451e3bca68bb75b6ae354"
+    }
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 1875,
+    "hashes": {
+      "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0",
+      "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+      "Groups.java": "2312b8c9849af2e75edb7c68cb3c453d3fc8c4789fbe053679b3d29fd0e80e5c",
+      "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+      "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8",
+      "StandbyRegression.java": "7b18c6f24ef038e36e205b48d81156ee4a181952a49451e3bca68bb75b6ae354"
+    }
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Standby example 3: expected 2, got 1\n\tat StandbyRegression.main(StandbyRegression.java:17)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "elapsed_ms": 2343,
+    "hashes": {
+      "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0",
+      "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+      "Groups.java": "89873b7707e1293b7c3596418339b17d142073faee7ecd32b4abadae4056d8f2",
+      "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+      "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8",
+      "StandbyRegression.java": "7b18c6f24ef038e36e205b48d81156ee4a181952a49451e3bca68bb75b6ae354"
+    }
+  }
+}

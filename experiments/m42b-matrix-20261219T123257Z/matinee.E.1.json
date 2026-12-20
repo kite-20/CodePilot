@@ -1,0 +1,1163 @@
+{
+  "accepted": false,
+  "arm": "E",
+  "attempts": [
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 17454,
+        "failure": "ParseError",
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (local / [0-9]+|\\(local [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(local, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 446,
+        "load_ns": 40929000,
+        "output_tokens": 213,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"预售票用去前 20 个编号，现场候补票从 21 起连续编号。每 6 名分为一组，返回候补人的零基组索引。仅接收现场候补票。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Standby example 0: expected 0, got 1\\n\\tat StandbyTest.main(StandbyTest.java:5)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 Standby.group(26) {'ticket': '26'}\\n调用链:Standby.group(int):3 → Checkin.assign(int) 静态绑定:{'ticket': '26'}\\n调用链:Checkin.assign(int):4 → Groups.index(int) 静态绑定:{'local': 'Numbering.offset(26)'}\\n只读方法 Numbering.offset(int):\\n    static int offset(int ticket) {\\n        return ticket - 20;\\n    }\\n只读方法 Standby.group(int):\\n    static int group(int ticket) {\\n        return Checkin.assign(ticket);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int index(int local) {\\n        return local / 6;\\n    }\", \"原行\": \"return local / 6;\"}]}",
+        "prompt_sha256": "d4458de47d5c5e51654337865ae1435532d997c073d05e6523bddfb4d3052810",
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 Standby.group(26) {'ticket': '26'}\\n调用链:Standby.group(int):3 → Checkin.assign(int) 静态绑定:{'ticket': '26'}\\n调用链:Checkin.assign(int):4 → Groups.index(int) 静态绑定:{'local': 'Numbering.offset(26)'}\\n只读方法 Numbering.offset(int):\\n    static int offset(int ticket) {\\n        return ticket - 20;\\n    }\\n只读方法 Standby.group(int):\\n    static int group(int ticket) {\\n        return Checkin.assign(ticket);\\n    }\", \"plan\": \"修改返回值为零基组索引，即返回 0；\", \"after\": \"return (local - 20) / 6;\"}",
+        "total_ns": 17441084300
+      },
+      "error": "missing or oversized cause",
+      "failure": "format_error",
+      "number": 1,
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L3 Standby.group(26) {'ticket': '26'}"
+        ],
+        "bytes": 1527,
+        "chain": [
+          "Standby.group(int):3 → Checkin.assign(int) 静态绑定:{'ticket': '26'}",
+          "Checkin.assign(int):4 → Groups.index(int) 静态绑定:{'local': 'Numbering.offset(26)'}"
+        ],
+        "headroom": 265,
+        "mandatory_bytes": 989,
+        "omitted": [
+          [
+            {
+              "method": "Checkin.assign(int)",
+              "reason": "ranked dependency, not a numbered edit"
+            },
+            "serialized budget"
+          ]
+        ],
+        "prompt_sha256": "d4458de47d5c5e51654337865ae1435532d997c073d05e6523bddfb4d3052810",
+        "read_only": [
+          {
+            "method": "Numbering.offset(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          {
+            "method": "Standby.group(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          }
+        ],
+        "reserve": 240,
+        "targets": [
+          {
+            "method": "Groups.index(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1690
+      }
+    },
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 16969,
+        "failure": "ParseError",
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (local / [0-9]+|\\(local [+-] [0-9]+\\) / [0-9]+|Math\\.ceilDiv\\(local, [0-9]+\\));$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 502,
+        "load_ns": 45983000,
+        "output_tokens": 254,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"预售票用去前 20 个编号，现场候补票从 21 起连续编号。每 6 名分为一组，返回候补人的零基组索引。仅接收现场候补票。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Standby example 0: expected 0, got 1\\n\\tat StandbyTest.main(StandbyTest.java:5)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 Standby.group(26) {'ticket': '26'}\\n调用链:Standby.group(int):3 → Checkin.assign(int) 静态绑定:{'ticket': '26'}\\n调用链:Checkin.assign(int):4 → Groups.index(int) 静态绑定:{'local': 'Numbering.offset(26)'}\\n只读方法 Numbering.offset(int):\\n    static int offset(int ticket) {\\n        return ticket - 20;\\n    }\\n只读方法 Standby.group(int):\\n    static int group(int ticket) {\\n        return Checkin.assign(ticket);\\n    }\\n只读方法 Checkin.assign(int):\\n    static int assign(int ticket) {\\n        int local = Numbering.offset(ticket);\\n        return Groups.index(local);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int index(int local) {\\n        return local / 6;\\n    }\", \"原行\": \"return local / 6;\"}], \"反馈\": \"上次输出格式无效，请按指定 JSON 格式生成。\"}",
+        "prompt_sha256": "0d34a4f76dfc1af5680d7d87b215a0eb9f020e03115d0716821227721dbd823a",
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L3 Standby.group(26) {'ticket': '26'}\\n调用链:Standby.group(int):3 → Checkin.assign(int) 静态绑定:{'ticket': '26'}\\n调用链:Checkin.assign(int):4 → Groups.index(int) 静态绑定:{'local': 'Numbering.offset(26)'}\\n只读方法 Numbering.offset(int):\\n    static int offset(int ticket) {\\n        return ticket - 20;\\n    }\\n只读方法 Standby.group(int):\\n    static int group(int ticket) {\\n        return Checkin.assign(ticket);\\n    }\\n只读方法 Checkin.assign(int):\\n    static int assign(int ticket) {\\n        int local = Numbering.offset(ticket);\\n        return Groups.index(local);\\n    }\", \"plan\": \"修改返回值为候补人的零基组索引，即返回 0。\", \"after\": \"return (local - 20) / 6;\"}",
+        "total_ns": 16954017700
+      },
+      "error": "missing or oversized cause",
+      "failure": "format_error",
+      "number": 2,
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L3 Standby.group(26) {'ticket': '26'}"
+        ],
+        "bytes": 1764,
+        "chain": [
+          "Standby.group(int):3 → Checkin.assign(int) 静态绑定:{'ticket': '26'}",
+          "Checkin.assign(int):4 → Groups.index(int) 静态绑定:{'local': 'Numbering.offset(26)'}"
+        ],
+        "headroom": 28,
+        "mandatory_bytes": 1063,
+        "omitted": [],
+        "prompt_sha256": "0d34a4f76dfc1af5680d7d87b215a0eb9f020e03115d0716821227721dbd823a",
+        "read_only": [
+          {
+            "method": "Numbering.offset(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          {
+            "method": "Standby.group(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          },
+          {
+            "method": "Checkin.assign(int)",
+            "reason": "ranked dependency, not a numbered edit"
+          }
+        ],
+        "reserve": 0,
+        "targets": [
+          {
+            "method": "Groups.index(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1764
+      }
+    }
+  ],
+  "budget": "attempts",
+  "created_ms": 1797683943705,
+  "elapsed_ms": 36421,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Standby example 0: expected 0, got 1\n\tat StandbyTest.main(StandbyTest.java:5)",
+  "feedback": "上次输出格式无效，请按指定 JSON 格式生成。",
+  "fixture": "matinee",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/matinee/Groups.java",
+        "method": "Groups.index(int)",
+        "operations": [
+          [
+            3,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Standby.group(int)",
+                "caller": "StandbyTest.main(java.lang.String[])",
+                "expression": "Standby.group(26)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Checkin.assign(int)",
+                "caller": "Standby.group(int)",
+                "expression": "Checkin.assign(ticket)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "local": "Numbering.offset(26)"
+                },
+                "callee": "Groups.index(int)",
+                "caller": "Checkin.assign(int)",
+                "expression": "Groups.index(local)",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "local": "Numbering.offset(26)"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.75",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.25,
+        "shared_numbers": [
+          "6"
+        ],
+        "source": "return local / 6;",
+        "start_line": 2,
+        "trace": [
+          "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)",
+          "Standby.group(int):3 → Checkin.assign(int)",
+          "Checkin.assign(int):4 → Groups.index(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/matinee/Numbering.java",
+        "method": "Numbering.offset(int)",
+        "operations": [
+          [
+            3,
+            "MINUS"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Standby.group(int)",
+                "caller": "StandbyTest.main(java.lang.String[])",
+                "expression": "Standby.group(26)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Checkin.assign(int)",
+                "caller": "Standby.group(int)",
+                "expression": "Checkin.assign(ticket)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Numbering.offset(int)",
+                "caller": "Checkin.assign(int)",
+                "expression": "Numbering.offset(ticket)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "ticket": "26"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.75",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 12.25,
+        "shared_numbers": [
+          "20"
+        ],
+        "source": "return ticket - 20;",
+        "start_line": 2,
+        "trace": [
+          "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)",
+          "Standby.group(int):3 → Checkin.assign(int)",
+          "Checkin.assign(int):3 → Numbering.offset(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/matinee/Standby.java",
+        "method": "Standby.group(int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Standby.group(int)",
+                "caller": "StandbyTest.main(java.lang.String[])",
+                "expression": "Standby.group(26)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "ticket": "26"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Checkin.assign(ticket);",
+        "start_line": 2,
+        "trace": [
+          "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "ticket": "26"
+        },
+        "callee": "Standby.group(int)",
+        "caller": "StandbyTest.main(java.lang.String[])",
+        "expression": "Standby.group(26)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "ticket": "26"
+        },
+        "callee": "Checkin.assign(int)",
+        "caller": "Standby.group(int)",
+        "expression": "Checkin.assign(ticket)",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "local": "Numbering.offset(26)"
+        },
+        "callee": "Groups.index(int)",
+        "caller": "Checkin.assign(int)",
+        "expression": "Groups.index(local)",
+        "line": 4,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "ticket": "26"
+        },
+        "callee": "Numbering.offset(int)",
+        "caller": "Checkin.assign(int)",
+        "expression": "Numbering.offset(ticket)",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1609,
+    "fixture": "matinee",
+    "frames": {
+      "StandbyTest.main(java.lang.String[])": 5
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/matinee/Groups.java",
+        "method": "Groups.index(int)",
+        "operations": [
+          [
+            3,
+            "DIVIDE"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Standby.group(int)",
+                "caller": "StandbyTest.main(java.lang.String[])",
+                "expression": "Standby.group(26)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Checkin.assign(int)",
+                "caller": "Standby.group(int)",
+                "expression": "Checkin.assign(ticket)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "local": "Numbering.offset(26)"
+                },
+                "callee": "Groups.index(int)",
+                "caller": "Checkin.assign(int)",
+                "expression": "Groups.index(local)",
+                "line": 4,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "local": "Numbering.offset(26)"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.75",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.25,
+        "shared_numbers": [
+          "6"
+        ],
+        "source": "return local / 6;",
+        "start_line": 2,
+        "trace": [
+          "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)",
+          "Standby.group(int):3 → Checkin.assign(int)",
+          "Checkin.assign(int):4 → Groups.index(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/matinee/Numbering.java",
+        "method": "Numbering.offset(int)",
+        "operations": [
+          [
+            3,
+            "MINUS"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Standby.group(int)",
+                "caller": "StandbyTest.main(java.lang.String[])",
+                "expression": "Standby.group(26)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Checkin.assign(int)",
+                "caller": "Standby.group(int)",
+                "expression": "Checkin.assign(ticket)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Numbering.offset(int)",
+                "caller": "Checkin.assign(int)",
+                "expression": "Numbering.offset(ticket)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "ticket": "26"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.75",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 12.25,
+        "shared_numbers": [
+          "20"
+        ],
+        "source": "return ticket - 20;",
+        "start_line": 2,
+        "trace": [
+          "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)",
+          "Standby.group(int):3 → Checkin.assign(int)",
+          "Checkin.assign(int):3 → Numbering.offset(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/matinee/Standby.java",
+        "method": "Standby.group(int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Standby.group(int)",
+                "caller": "StandbyTest.main(java.lang.String[])",
+                "expression": "Standby.group(26)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "ticket": "26"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Checkin.assign(ticket);",
+        "start_line": 2,
+        "trace": [
+          "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [
+          [
+            "4",
+            "local",
+            "3",
+            "return"
+          ]
+        ],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/matinee/Checkin.java",
+        "method": "Checkin.assign(int)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Standby.group(int)",
+                "caller": "StandbyTest.main(java.lang.String[])",
+                "expression": "Standby.group(26)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "ticket": "26"
+                },
+                "callee": "Checkin.assign(int)",
+                "caller": "Standby.group(int)",
+                "expression": "Checkin.assign(ticket)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "ticket": "26"
+            }
+          }
+        ],
+        "rank": 4,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.5"
+        ],
+        "returns": [
+          4
+        ],
+        "role": "forwarder",
+        "score": -2.5,
+        "shared_numbers": [],
+        "source": "return Groups.index(local);",
+        "start_line": 2,
+        "trace": [
+          "StandbyTest.main(java.lang.String[]):3 → Standby.group(int)",
+          "Standby.group(int):3 → Checkin.assign(int)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+      "Groups.java": "5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4",
+      "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+      "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8",
+      "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0"
+    }
+  },
+  "problem": "预售票用去前 20 个编号，现场候补票从 21 起连续编号。每 6 名分为一组，返回候补人的零基组索引。仅接收现场候补票。",
+  "provider": "qwen2:1.5b",
+  "reason": "budget_exhausted",
+  "rev": 11,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797683943727,
+  "state": "FAILED",
+  "strategy": "13259678af726bad1877be0fa3f6ede9f27fc13acbc745c5439922829b57ac92",
+  "task_id": "99a66b6de886471d97792aba09416cae",
+  "updated_ms": 1797683980148,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 1415,
+    "input_tokens": 948,
+    "known_input": 948,
+    "known_output": 467,
+    "output_tokens": 467,
+    "unknown_calls": 0,
+    "verifications": 0
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/matinee.json": "aa895218875768f1ef17f35099b2243133cefc13473427a43db5e9e327d613ef",
+      "fixtures/matinee/README.md": "505c290857de631ea174fbc61813f6405e48707419193e69baf24984d1009a9f",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+      "Groups.java": "5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4",
+      "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+      "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8",
+      "StandbyRegression.java": "7b18c6f24ef038e36e205b48d81156ee4a181952a49451e3bca68bb75b6ae354",
+      "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "8546ef08defa1f580b384358723bd851507dddc1fae8bcb758d4a8c28338bd11",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797683943705,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 26156,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683943748,
+      "elapsed_ms": 21,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 26156,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683945398,
+      "elapsed_ms": 1671,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 26156,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683945441,
+      "elapsed_ms": 1718,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 26156,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683945513,
+      "elapsed_ms": 1786,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 26156,
+      "prompt_sha256": "d4458de47d5c5e51654337865ae1435532d997c073d05e6523bddfb4d3052810",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683962975,
+      "elapsed_ms": 19250,
+      "event": "format_error",
+      "from": "CALLING",
+      "pid": 26156,
+      "public_feedback": "上次输出格式无效，请按指定 JSON 格式生成。",
+      "seq": 6,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 659,
+        "input_tokens": 446,
+        "known_input": 446,
+        "known_output": 213,
+        "output_tokens": 213,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683963017,
+      "elapsed_ms": 19290,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 26156,
+      "seq": 7,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 659,
+        "input_tokens": 446,
+        "known_input": 446,
+        "known_output": 213,
+        "output_tokens": 213,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683963060,
+      "elapsed_ms": 19333,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 26156,
+      "seq": 8,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 659,
+        "input_tokens": 446,
+        "known_input": 446,
+        "known_output": 213,
+        "output_tokens": 213,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683963139,
+      "elapsed_ms": 19412,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 26156,
+      "prompt_sha256": "0d34a4f76dfc1af5680d7d87b215a0eb9f020e03115d0716821227721dbd823a",
+      "seq": 9,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2963,
+        "input_tokens": null,
+        "known_input": 446,
+        "known_output": 213,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683980120,
+      "elapsed_ms": 36393,
+      "event": "format_error",
+      "from": "CALLING",
+      "pid": 26156,
+      "public_feedback": "上次输出格式无效，请按指定 JSON 格式生成。",
+      "seq": 10,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 1415,
+        "input_tokens": 948,
+        "known_input": 948,
+        "known_output": 467,
+        "output_tokens": 467,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683980148,
+      "budget": "attempts",
+      "elapsed_ms": 36421,
+      "event": "budget_exhausted",
+      "from": "FEEDBACK",
+      "pid": 26156,
+      "seq": 11,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 1415,
+        "input_tokens": 948,
+        "known_input": 948,
+        "known_output": 467,
+        "output_tokens": 467,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    }
+  ]
+}

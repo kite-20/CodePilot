@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Itinerary case 0: expected B/A, got A/B\n\tat ItineraryTest.main(ItineraryTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: itinerary independent asymmetric case\n\tat ItineraryRegression.main(ItineraryRegression.java:18)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "ItineraryTest.java": "b4301ec7ecd6ffdd9a40679bacb0ee0e83f0e91a3df0611e6663ae459756cac3",
+      "Itinerary.java": "a7d01163b704edf888262d1fcaccbac9408f522e9fb73e1ca301808e84157df4",
+      "Planner.java": "f87206cb62ca34b269d3eeaf83474c4d483572aa576729766dbcf0b8d3f38596",
+      "RouteText.java": "49338bed81b756bdf5f8800b328b78b14f50748588f6f957283e708d38ca73e4",
+      "ItineraryRegression.java": "8511c10d8102dec236a1da562b93883e0244ab1bcca0ec0508deecd81bef6b6f"
+    },
+    "elapsed_ms": 2000
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "ItineraryTest.java": "b4301ec7ecd6ffdd9a40679bacb0ee0e83f0e91a3df0611e6663ae459756cac3",
+      "Itinerary.java": "a7d01163b704edf888262d1fcaccbac9408f522e9fb73e1ca301808e84157df4",
+      "Planner.java": "36c3e379fecd5dc750ad888a1c9e20df7d627e89d7c214382918f47b6e04f1a6",
+      "RouteText.java": "49338bed81b756bdf5f8800b328b78b14f50748588f6f957283e708d38ca73e4",
+      "ItineraryRegression.java": "8511c10d8102dec236a1da562b93883e0244ab1bcca0ec0508deecd81bef6b6f"
+    },
+    "elapsed_ms": 1954
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Itinerary case 0: expected A/B/A, got B/A\n\tat ItineraryRegression.main(ItineraryRegression.java:7)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "ItineraryTest.java": "b4301ec7ecd6ffdd9a40679bacb0ee0e83f0e91a3df0611e6663ae459756cac3",
+      "Itinerary.java": "a7d01163b704edf888262d1fcaccbac9408f522e9fb73e1ca301808e84157df4",
+      "Planner.java": "b24487210c393cedadfd4e1d620c0731c42e462f3d4cef3dd44b32b2970af35d",
+      "RouteText.java": "49338bed81b756bdf5f8800b328b78b14f50748588f6f957283e708d38ca73e4",
+      "ItineraryRegression.java": "8511c10d8102dec236a1da562b93883e0244ab1bcca0ec0508deecd81bef6b6f"
+    },
+    "elapsed_ms": 1781
+  }
+}

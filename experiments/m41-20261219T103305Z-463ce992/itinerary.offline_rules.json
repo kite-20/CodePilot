@@ -1,0 +1,9 @@
+{
+  "fixture": "itinerary",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "列表操作与顺序",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

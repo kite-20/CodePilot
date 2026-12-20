@@ -1,0 +1,3019 @@
+{
+  "all": {
+    "all": {
+      "tasks": 28,
+      "coverage": {
+        "numerator": 12,
+        "denominator": 28,
+        "value": 0.42857142857142855
+      },
+      "top1": {
+        "numerator": 21,
+        "denominator": 28,
+        "value": 0.75
+      },
+      "top3": {
+        "numerator": 26,
+        "denominator": 28,
+        "value": 0.9285714285714286
+      },
+      "mrr": {
+        "numerator": 23.333333333333332,
+        "denominator": 28,
+        "value": 0.8333333333333333
+      },
+      "rank_histogram": {
+        "1": 21,
+        "2": 4,
+        "3": 1,
+        "miss": 2
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 4,
+          "denominator": 28,
+          "value": 0.14285714285714285
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 28,
+          "value": 0.14285714285714285
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 28,
+          "value": 0.14285714285714285
+        },
+        "full": {
+          "numerator": 4,
+          "denominator": 28,
+          "value": 0.14285714285714285
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 50258,
+        "executed_tasks": 12,
+        "mean_elapsed_ms": {
+          "numerator": 50258,
+          "denominator": 12,
+          "value": 4188.166666666667
+        },
+        "false_accept_risk": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0
+          },
+          "elapsed_ms": {
+            "numerator": 50258,
+            "denominator": 4,
+            "value": 12564.5
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 4,
+          "no_proposal": 8,
+          "unsupported": 16
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 10,
+          "denominator": 28,
+          "value": 0.35714285714285715
+        },
+        "compiled": {
+          "numerator": 10,
+          "denominator": 28,
+          "value": 0.35714285714285715
+        },
+        "public": {
+          "numerator": 9,
+          "denominator": 28,
+          "value": 0.32142857142857145
+        },
+        "full": {
+          "numerator": 5,
+          "denominator": 28,
+          "value": 0.17857142857142858
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 28,
+          "value": 0.0
+        },
+        "calls": 21,
+        "input_tokens": 6785,
+        "output_tokens": 1488,
+        "unknown_calls": 0,
+        "charged_tokens": 8273,
+        "elapsed_ms": 212532,
+        "executed_tasks": 12,
+        "mean_elapsed_ms": {
+          "numerator": 212532,
+          "denominator": 12,
+          "value": 17711.0
+        },
+        "false_accept_risk": {
+          "numerator": 4,
+          "denominator": 9,
+          "value": 0.4444444444444444
+        },
+        "repeated_patch": {
+          "numerator": 4,
+          "denominator": 20,
+          "value": 0.2
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 21,
+            "denominator": 5,
+            "value": 4.2
+          },
+          "input_tokens": {
+            "numerator": 6785,
+            "denominator": 5,
+            "value": 1357.0
+          },
+          "output_tokens": {
+            "numerator": 1488,
+            "denominator": 5,
+            "value": 297.6
+          },
+          "elapsed_ms": {
+            "numerator": 212532,
+            "denominator": 5,
+            "value": 42506.4
+          }
+        },
+        "reasons": {
+          "budget_exhausted": 3,
+          "repeated_patch": 4,
+          "both_suites_passed": 5,
+          "unsupported": 16
+        }
+      }
+    },
+    "supported": {
+      "tasks": 12,
+      "coverage": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1.0
+      },
+      "top1": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666
+      },
+      "top3": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1.0
+      },
+      "mrr": {
+        "numerator": 11.5,
+        "denominator": 12,
+        "value": 0.9583333333333334
+      },
+      "rank_histogram": {
+        "1": 11,
+        "2": 1
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "full": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.3333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 50258,
+        "executed_tasks": 12,
+        "mean_elapsed_ms": {
+          "numerator": 50258,
+          "denominator": 12,
+          "value": 4188.166666666667
+        },
+        "false_accept_risk": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0
+          },
+          "elapsed_ms": {
+            "numerator": 50258,
+            "denominator": 4,
+            "value": 12564.5
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 4,
+          "no_proposal": 8
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "compiled": {
+          "numerator": 10,
+          "denominator": 12,
+          "value": 0.8333333333333334
+        },
+        "public": {
+          "numerator": 9,
+          "denominator": 12,
+          "value": 0.75
+        },
+        "full": {
+          "numerator": 5,
+          "denominator": 12,
+          "value": 0.4166666666666667
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "calls": 21,
+        "input_tokens": 6785,
+        "output_tokens": 1488,
+        "unknown_calls": 0,
+        "charged_tokens": 8273,
+        "elapsed_ms": 212532,
+        "executed_tasks": 12,
+        "mean_elapsed_ms": {
+          "numerator": 212532,
+          "denominator": 12,
+          "value": 17711.0
+        },
+        "false_accept_risk": {
+          "numerator": 4,
+          "denominator": 9,
+          "value": 0.4444444444444444
+        },
+        "repeated_patch": {
+          "numerator": 4,
+          "denominator": 20,
+          "value": 0.2
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 21,
+            "denominator": 5,
+            "value": 4.2
+          },
+          "input_tokens": {
+            "numerator": 6785,
+            "denominator": 5,
+            "value": 1357.0
+          },
+          "output_tokens": {
+            "numerator": 1488,
+            "denominator": 5,
+            "value": 297.6
+          },
+          "elapsed_ms": {
+            "numerator": 212532,
+            "denominator": 5,
+            "value": 42506.4
+          }
+        },
+        "reasons": {
+          "budget_exhausted": 3,
+          "repeated_patch": 4,
+          "both_suites_passed": 5
+        }
+      }
+    }
+  },
+  "new": {
+    "all": {
+      "tasks": 24,
+      "coverage": {
+        "numerator": 8,
+        "denominator": 24,
+        "value": 0.3333333333333333
+      },
+      "top1": {
+        "numerator": 17,
+        "denominator": 24,
+        "value": 0.7083333333333334
+      },
+      "top3": {
+        "numerator": 22,
+        "denominator": 24,
+        "value": 0.9166666666666666
+      },
+      "mrr": {
+        "numerator": 19.333333333333332,
+        "denominator": 24,
+        "value": 0.8055555555555555
+      },
+      "rank_histogram": {
+        "1": 17,
+        "2": 4,
+        "3": 1,
+        "miss": 2
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 2,
+          "denominator": 24,
+          "value": 0.08333333333333333
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 24,
+          "value": 0.08333333333333333
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 24,
+          "value": 0.08333333333333333
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 24,
+          "value": 0.08333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 24,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 24,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 28852,
+        "executed_tasks": 8,
+        "mean_elapsed_ms": {
+          "numerator": 28852,
+          "denominator": 8,
+          "value": 3606.5
+        },
+        "false_accept_risk": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "elapsed_ms": {
+            "numerator": 28852,
+            "denominator": 2,
+            "value": 14426.0
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "no_proposal": 6,
+          "unsupported": 16
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 6,
+          "denominator": 24,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 6,
+          "denominator": 24,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 5,
+          "denominator": 24,
+          "value": 0.20833333333333334
+        },
+        "full": {
+          "numerator": 3,
+          "denominator": 24,
+          "value": 0.125
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 24,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 24,
+          "value": 0.0
+        },
+        "calls": 14,
+        "input_tokens": 4460,
+        "output_tokens": 893,
+        "unknown_calls": 0,
+        "charged_tokens": 5353,
+        "elapsed_ms": 133201,
+        "executed_tasks": 8,
+        "mean_elapsed_ms": {
+          "numerator": 133201,
+          "denominator": 8,
+          "value": 16650.125
+        },
+        "false_accept_risk": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "repeated_patch": {
+          "numerator": 3,
+          "denominator": 13,
+          "value": 0.23076923076923078
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 14,
+            "denominator": 3,
+            "value": 4.666666666666667
+          },
+          "input_tokens": {
+            "numerator": 4460,
+            "denominator": 3,
+            "value": 1486.6666666666667
+          },
+          "output_tokens": {
+            "numerator": 893,
+            "denominator": 3,
+            "value": 297.6666666666667
+          },
+          "elapsed_ms": {
+            "numerator": 133201,
+            "denominator": 3,
+            "value": 44400.333333333336
+          }
+        },
+        "reasons": {
+          "budget_exhausted": 2,
+          "repeated_patch": 3,
+          "both_suites_passed": 3,
+          "unsupported": 16
+        }
+      }
+    },
+    "supported": {
+      "tasks": 8,
+      "coverage": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "top1": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875
+      },
+      "top3": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "mrr": {
+        "numerator": 7.5,
+        "denominator": 8,
+        "value": 0.9375
+      },
+      "rank_histogram": {
+        "1": 7,
+        "2": 1
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 28852,
+        "executed_tasks": 8,
+        "mean_elapsed_ms": {
+          "numerator": 28852,
+          "denominator": 8,
+          "value": 3606.5
+        },
+        "false_accept_risk": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "elapsed_ms": {
+            "numerator": 28852,
+            "denominator": 2,
+            "value": 14426.0
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "no_proposal": 6
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "compiled": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "public": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625
+        },
+        "full": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "calls": 14,
+        "input_tokens": 4460,
+        "output_tokens": 893,
+        "unknown_calls": 0,
+        "charged_tokens": 5353,
+        "elapsed_ms": 133201,
+        "executed_tasks": 8,
+        "mean_elapsed_ms": {
+          "numerator": 133201,
+          "denominator": 8,
+          "value": 16650.125
+        },
+        "false_accept_risk": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "repeated_patch": {
+          "numerator": 3,
+          "denominator": 13,
+          "value": 0.23076923076923078
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 14,
+            "denominator": 3,
+            "value": 4.666666666666667
+          },
+          "input_tokens": {
+            "numerator": 4460,
+            "denominator": 3,
+            "value": 1486.6666666666667
+          },
+          "output_tokens": {
+            "numerator": 893,
+            "denominator": 3,
+            "value": 297.6666666666667
+          },
+          "elapsed_ms": {
+            "numerator": 133201,
+            "denominator": 3,
+            "value": 44400.333333333336
+          }
+        },
+        "reasons": {
+          "budget_exhausted": 2,
+          "repeated_patch": 3,
+          "both_suites_passed": 3
+        }
+      }
+    }
+  },
+  "dev": {
+    "all": {
+      "tasks": 12,
+      "coverage": {
+        "numerator": 4,
+        "denominator": 12,
+        "value": 0.3333333333333333
+      },
+      "top1": {
+        "numerator": 8,
+        "denominator": 12,
+        "value": 0.6666666666666666
+      },
+      "top3": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1.0
+      },
+      "mrr": {
+        "numerator": 9.833333333333334,
+        "denominator": 12,
+        "value": 0.8194444444444445
+      },
+      "rank_histogram": {
+        "1": 8,
+        "2": 3,
+        "3": 1
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 22186,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 22186,
+          "denominator": 4,
+          "value": 5546.5
+        },
+        "false_accept_risk": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "elapsed_ms": {
+            "numerator": 22186,
+            "denominator": 2,
+            "value": 11093.0
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "no_proposal": 2,
+          "unsupported": 8
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 12,
+          "value": 0.08333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "calls": 7,
+        "input_tokens": 2256,
+        "output_tokens": 474,
+        "unknown_calls": 0,
+        "charged_tokens": 2730,
+        "elapsed_ms": 71575,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 71575,
+          "denominator": 4,
+          "value": 17893.75
+        },
+        "false_accept_risk": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "repeated_patch": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 7,
+            "denominator": 1,
+            "value": 7.0
+          },
+          "input_tokens": {
+            "numerator": 2256,
+            "denominator": 1,
+            "value": 2256.0
+          },
+          "output_tokens": {
+            "numerator": 474,
+            "denominator": 1,
+            "value": 474.0
+          },
+          "elapsed_ms": {
+            "numerator": 71575,
+            "denominator": 1,
+            "value": 71575.0
+          }
+        },
+        "reasons": {
+          "budget_exhausted": 2,
+          "repeated_patch": 1,
+          "both_suites_passed": 1,
+          "unsupported": 8
+        }
+      }
+    },
+    "supported": {
+      "tasks": 4,
+      "coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "top1": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "top3": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "mrr": {
+        "numerator": 3.5,
+        "denominator": 4,
+        "value": 0.875
+      },
+      "rank_histogram": {
+        "1": 3,
+        "2": 1
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 22186,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 22186,
+          "denominator": 4,
+          "value": 5546.5
+        },
+        "false_accept_risk": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "elapsed_ms": {
+            "numerator": 22186,
+            "denominator": 2,
+            "value": 11093.0
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "no_proposal": 2
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "public": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "full": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "calls": 7,
+        "input_tokens": 2256,
+        "output_tokens": 474,
+        "unknown_calls": 0,
+        "charged_tokens": 2730,
+        "elapsed_ms": 71575,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 71575,
+          "denominator": 4,
+          "value": 17893.75
+        },
+        "false_accept_risk": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "repeated_patch": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 7,
+            "denominator": 1,
+            "value": 7.0
+          },
+          "input_tokens": {
+            "numerator": 2256,
+            "denominator": 1,
+            "value": 2256.0
+          },
+          "output_tokens": {
+            "numerator": 474,
+            "denominator": 1,
+            "value": 474.0
+          },
+          "elapsed_ms": {
+            "numerator": 71575,
+            "denominator": 1,
+            "value": 71575.0
+          }
+        },
+        "reasons": {
+          "budget_exhausted": 2,
+          "repeated_patch": 1,
+          "both_suites_passed": 1
+        }
+      }
+    }
+  },
+  "frozen": {
+    "all": {
+      "tasks": 12,
+      "coverage": {
+        "numerator": 4,
+        "denominator": 12,
+        "value": 0.3333333333333333
+      },
+      "top1": {
+        "numerator": 9,
+        "denominator": 12,
+        "value": 0.75
+      },
+      "top3": {
+        "numerator": 10,
+        "denominator": 12,
+        "value": 0.8333333333333334
+      },
+      "mrr": {
+        "numerator": 9.5,
+        "denominator": 12,
+        "value": 0.7916666666666666
+      },
+      "rank_histogram": {
+        "1": 9,
+        "2": 1,
+        "miss": 2
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 6666,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 6666,
+          "denominator": 4,
+          "value": 1666.5
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "elapsed_ms": {
+            "numerator": 6666,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "reasons": {
+          "no_proposal": 4,
+          "unsupported": 8
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 12,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 12,
+          "value": 0.16666666666666666
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        },
+        "calls": 7,
+        "input_tokens": 2204,
+        "output_tokens": 419,
+        "unknown_calls": 0,
+        "charged_tokens": 2623,
+        "elapsed_ms": 61626,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 61626,
+          "denominator": 4,
+          "value": 15406.5
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "repeated_patch": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 7,
+            "denominator": 2,
+            "value": 3.5
+          },
+          "input_tokens": {
+            "numerator": 2204,
+            "denominator": 2,
+            "value": 1102.0
+          },
+          "output_tokens": {
+            "numerator": 419,
+            "denominator": 2,
+            "value": 209.5
+          },
+          "elapsed_ms": {
+            "numerator": 61626,
+            "denominator": 2,
+            "value": 30813.0
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "repeated_patch": 2,
+          "unsupported": 8
+        }
+      }
+    },
+    "supported": {
+      "tasks": 4,
+      "coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "top1": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "top3": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "mrr": {
+        "numerator": 4.0,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "rank_histogram": {
+        "1": 4
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 6666,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 6666,
+          "denominator": 4,
+          "value": 1666.5
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "elapsed_ms": {
+            "numerator": 6666,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "reasons": {
+          "no_proposal": 4
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "compiled": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "calls": 7,
+        "input_tokens": 2204,
+        "output_tokens": 419,
+        "unknown_calls": 0,
+        "charged_tokens": 2623,
+        "elapsed_ms": 61626,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 61626,
+          "denominator": 4,
+          "value": 15406.5
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "repeated_patch": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 7,
+            "denominator": 2,
+            "value": 3.5
+          },
+          "input_tokens": {
+            "numerator": 2204,
+            "denominator": 2,
+            "value": 1102.0
+          },
+          "output_tokens": {
+            "numerator": 419,
+            "denominator": 2,
+            "value": 209.5
+          },
+          "elapsed_ms": {
+            "numerator": 61626,
+            "denominator": 2,
+            "value": 30813.0
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "repeated_patch": 2
+        }
+      }
+    }
+  },
+  "history": {
+    "all": {
+      "tasks": 4,
+      "coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "top1": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "top3": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "mrr": {
+        "numerator": 4.0,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "rank_histogram": {
+        "1": 4
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 21406,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 21406,
+          "denominator": 4,
+          "value": 5351.5
+        },
+        "false_accept_risk": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "elapsed_ms": {
+            "numerator": 21406,
+            "denominator": 2,
+            "value": 10703.0
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "no_proposal": 2
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "calls": 7,
+        "input_tokens": 2325,
+        "output_tokens": 595,
+        "unknown_calls": 0,
+        "charged_tokens": 2920,
+        "elapsed_ms": 79331,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 79331,
+          "denominator": 4,
+          "value": 19832.75
+        },
+        "false_accept_risk": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "repeated_patch": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 7,
+            "denominator": 2,
+            "value": 3.5
+          },
+          "input_tokens": {
+            "numerator": 2325,
+            "denominator": 2,
+            "value": 1162.5
+          },
+          "output_tokens": {
+            "numerator": 595,
+            "denominator": 2,
+            "value": 297.5
+          },
+          "elapsed_ms": {
+            "numerator": 79331,
+            "denominator": 2,
+            "value": 39665.5
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      }
+    },
+    "supported": {
+      "tasks": 4,
+      "coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "top1": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "top3": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "mrr": {
+        "numerator": 4.0,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "rank_histogram": {
+        "1": 4
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 21406,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 21406,
+          "denominator": 4,
+          "value": 5351.5
+        },
+        "false_accept_risk": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "elapsed_ms": {
+            "numerator": 21406,
+            "denominator": 2,
+            "value": 10703.0
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "no_proposal": 2
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "calls": 7,
+        "input_tokens": 2325,
+        "output_tokens": 595,
+        "unknown_calls": 0,
+        "charged_tokens": 2920,
+        "elapsed_ms": 79331,
+        "executed_tasks": 4,
+        "mean_elapsed_ms": {
+          "numerator": 79331,
+          "denominator": 4,
+          "value": 19832.75
+        },
+        "false_accept_risk": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "repeated_patch": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 7,
+            "denominator": 2,
+            "value": 3.5
+          },
+          "input_tokens": {
+            "numerator": 2325,
+            "denominator": 2,
+            "value": 1162.5
+          },
+          "output_tokens": {
+            "numerator": 595,
+            "denominator": 2,
+            "value": 297.5
+          },
+          "elapsed_ms": {
+            "numerator": 79331,
+            "denominator": 2,
+            "value": 39665.5
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      }
+    }
+  },
+  "L1": {
+    "all": {
+      "tasks": 8,
+      "coverage": {
+        "numerator": 6,
+        "denominator": 8,
+        "value": 0.75
+      },
+      "top1": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "top3": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "mrr": {
+        "numerator": 8.0,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "rank_histogram": {
+        "1": 8
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 25437,
+        "executed_tasks": 6,
+        "mean_elapsed_ms": {
+          "numerator": 25437,
+          "denominator": 6,
+          "value": 4239.5
+        },
+        "false_accept_risk": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "elapsed_ms": {
+            "numerator": 25437,
+            "denominator": 2,
+            "value": 12718.5
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "no_proposal": 4,
+          "unsupported": 2
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "compiled": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "public": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625
+        },
+        "full": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "calls": 10,
+        "input_tokens": 2780,
+        "output_tokens": 629,
+        "unknown_calls": 0,
+        "charged_tokens": 3409,
+        "elapsed_ms": 104842,
+        "executed_tasks": 6,
+        "mean_elapsed_ms": {
+          "numerator": 104842,
+          "denominator": 6,
+          "value": 17473.666666666668
+        },
+        "false_accept_risk": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "repeated_patch": {
+          "numerator": 2,
+          "denominator": 9,
+          "value": 0.2222222222222222
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 10,
+            "denominator": 3,
+            "value": 3.3333333333333335
+          },
+          "input_tokens": {
+            "numerator": 2780,
+            "denominator": 3,
+            "value": 926.6666666666666
+          },
+          "output_tokens": {
+            "numerator": 629,
+            "denominator": 3,
+            "value": 209.66666666666666
+          },
+          "elapsed_ms": {
+            "numerator": 104842,
+            "denominator": 3,
+            "value": 34947.333333333336
+          }
+        },
+        "reasons": {
+          "budget_exhausted": 1,
+          "repeated_patch": 2,
+          "both_suites_passed": 3,
+          "unsupported": 2
+        }
+      }
+    },
+    "supported": {
+      "tasks": 6,
+      "coverage": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "top1": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "top3": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "mrr": {
+        "numerator": 6.0,
+        "denominator": 6,
+        "value": 1.0
+      },
+      "rank_histogram": {
+        "1": 6
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "compiled": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "public": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "full": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 25437,
+        "executed_tasks": 6,
+        "mean_elapsed_ms": {
+          "numerator": 25437,
+          "denominator": 6,
+          "value": 4239.5
+        },
+        "false_accept_risk": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0
+          },
+          "elapsed_ms": {
+            "numerator": 25437,
+            "denominator": 2,
+            "value": 12718.5
+          }
+        },
+        "reasons": {
+          "both_suites_passed": 2,
+          "no_proposal": 4
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "compiled": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "public": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "full": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "calls": 10,
+        "input_tokens": 2780,
+        "output_tokens": 629,
+        "unknown_calls": 0,
+        "charged_tokens": 3409,
+        "elapsed_ms": 104842,
+        "executed_tasks": 6,
+        "mean_elapsed_ms": {
+          "numerator": 104842,
+          "denominator": 6,
+          "value": 17473.666666666668
+        },
+        "false_accept_risk": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "repeated_patch": {
+          "numerator": 2,
+          "denominator": 9,
+          "value": 0.2222222222222222
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 10,
+            "denominator": 3,
+            "value": 3.3333333333333335
+          },
+          "input_tokens": {
+            "numerator": 2780,
+            "denominator": 3,
+            "value": 926.6666666666666
+          },
+          "output_tokens": {
+            "numerator": 629,
+            "denominator": 3,
+            "value": 209.66666666666666
+          },
+          "elapsed_ms": {
+            "numerator": 104842,
+            "denominator": 3,
+            "value": 34947.333333333336
+          }
+        },
+        "reasons": {
+          "budget_exhausted": 1,
+          "repeated_patch": 2,
+          "both_suites_passed": 3
+        }
+      }
+    }
+  },
+  "L2": {
+    "all": {
+      "tasks": 8,
+      "coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      },
+      "top1": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "top3": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "mrr": {
+        "numerator": 8.0,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "rank_histogram": {
+        "1": 8
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 0,
+        "executed_tasks": 0,
+        "mean_elapsed_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "elapsed_ms": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "reasons": {
+          "unsupported": 8
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 0,
+        "executed_tasks": 0,
+        "mean_elapsed_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "elapsed_ms": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "reasons": {
+          "unsupported": 8
+        }
+      }
+    },
+    "supported": {
+      "tasks": 0,
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "top1": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "top3": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "mrr": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "rank_histogram": {},
+      "offline_rules": {
+        "valid": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 0,
+        "executed_tasks": 0,
+        "mean_elapsed_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "elapsed_ms": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "reasons": {}
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 0,
+        "executed_tasks": 0,
+        "mean_elapsed_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "elapsed_ms": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "reasons": {}
+      }
+    }
+  },
+  "L3": {
+    "all": {
+      "tasks": 8,
+      "coverage": {
+        "numerator": 2,
+        "denominator": 8,
+        "value": 0.25
+      },
+      "top1": {
+        "numerator": 1,
+        "denominator": 8,
+        "value": 0.125
+      },
+      "top3": {
+        "numerator": 6,
+        "denominator": 8,
+        "value": 0.75
+      },
+      "mrr": {
+        "numerator": 3.3333333333333335,
+        "denominator": 8,
+        "value": 0.4166666666666667
+      },
+      "rank_histogram": {
+        "2": 4,
+        "3": 1,
+        "1": 1,
+        "miss": 2
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 3415,
+        "executed_tasks": 2,
+        "mean_elapsed_ms": {
+          "numerator": 3415,
+          "denominator": 2,
+          "value": 1707.5
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "elapsed_ms": {
+            "numerator": 3415,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "reasons": {
+          "no_proposal": 2,
+          "unsupported": 6
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "calls": 4,
+        "input_tokens": 1680,
+        "output_tokens": 264,
+        "unknown_calls": 0,
+        "charged_tokens": 1944,
+        "elapsed_ms": 28359,
+        "executed_tasks": 2,
+        "mean_elapsed_ms": {
+          "numerator": 28359,
+          "denominator": 2,
+          "value": 14179.5
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated_patch": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 4,
+            "denominator": 0,
+            "value": null
+          },
+          "input_tokens": {
+            "numerator": 1680,
+            "denominator": 0,
+            "value": null
+          },
+          "output_tokens": {
+            "numerator": 264,
+            "denominator": 0,
+            "value": null
+          },
+          "elapsed_ms": {
+            "numerator": 28359,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "reasons": {
+          "budget_exhausted": 1,
+          "unsupported": 6,
+          "repeated_patch": 1
+        }
+      }
+    },
+    "supported": {
+      "tasks": 2,
+      "coverage": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "top1": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      },
+      "top3": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "mrr": {
+        "numerator": 1.5,
+        "denominator": 2,
+        "value": 0.75
+      },
+      "rank_histogram": {
+        "2": 1,
+        "1": 1
+      },
+      "offline_rules": {
+        "valid": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "charged_tokens": 0,
+        "elapsed_ms": 3415,
+        "executed_tasks": 2,
+        "mean_elapsed_ms": {
+          "numerator": 3415,
+          "denominator": 2,
+          "value": 1707.5
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated_patch": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "input_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "output_tokens": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "elapsed_ms": {
+            "numerator": 3415,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "reasons": {
+          "no_proposal": 2
+        }
+      },
+      "qwen2:1.5b": {
+        "valid": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "compiled": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "public": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "full": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "timeout": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "environment": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "calls": 4,
+        "input_tokens": 1680,
+        "output_tokens": 264,
+        "unknown_calls": 0,
+        "charged_tokens": 1944,
+        "elapsed_ms": 28359,
+        "executed_tasks": 2,
+        "mean_elapsed_ms": {
+          "numerator": 28359,
+          "denominator": 2,
+          "value": 14179.5
+        },
+        "false_accept_risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "repeated_patch": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "per_success": {
+          "calls": {
+            "numerator": 4,
+            "denominator": 0,
+            "value": null
+          },
+          "input_tokens": {
+            "numerator": 1680,
+            "denominator": 0,
+            "value": null
+          },
+          "output_tokens": {
+            "numerator": 264,
+            "denominator": 0,
+            "value": null
+          },
+          "elapsed_ms": {
+            "numerator": 28359,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "reasons": {
+          "budget_exhausted": 1,
+          "repeated_patch": 1
+        }
+      }
+    }
+  }
+}

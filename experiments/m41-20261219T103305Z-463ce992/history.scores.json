@@ -1,0 +1,376 @@
+{
+  "all": {
+    "tasks": 4,
+    "coverage": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "top1": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "top3": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "mrr": {
+      "numerator": 4.0,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "rank_histogram": {
+      "1": 4
+    },
+    "offline_rules": {
+      "valid": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "compiled": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "public": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "full": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "timeout": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "environment": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "charged_tokens": 0,
+      "elapsed_ms": 21406,
+      "executed_tasks": 4,
+      "mean_elapsed_ms": {
+        "numerator": 21406,
+        "denominator": 4,
+        "value": 5351.5
+      },
+      "false_accept_risk": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "repeated_patch": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "per_success": {
+        "calls": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "input_tokens": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "output_tokens": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "elapsed_ms": {
+          "numerator": 21406,
+          "denominator": 2,
+          "value": 10703.0
+        }
+      },
+      "reasons": {
+        "both_suites_passed": 2,
+        "no_proposal": 2
+      }
+    },
+    "qwen2:1.5b": {
+      "valid": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "compiled": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "public": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "full": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "timeout": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "environment": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "calls": 7,
+      "input_tokens": 2325,
+      "output_tokens": 595,
+      "unknown_calls": 0,
+      "charged_tokens": 2920,
+      "elapsed_ms": 79331,
+      "executed_tasks": 4,
+      "mean_elapsed_ms": {
+        "numerator": 79331,
+        "denominator": 4,
+        "value": 19832.75
+      },
+      "false_accept_risk": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "repeated_patch": {
+        "numerator": 1,
+        "denominator": 7,
+        "value": 0.14285714285714285
+      },
+      "per_success": {
+        "calls": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "input_tokens": {
+          "numerator": 2325,
+          "denominator": 2,
+          "value": 1162.5
+        },
+        "output_tokens": {
+          "numerator": 595,
+          "denominator": 2,
+          "value": 297.5
+        },
+        "elapsed_ms": {
+          "numerator": 79331,
+          "denominator": 2,
+          "value": 39665.5
+        }
+      },
+      "reasons": {
+        "both_suites_passed": 2,
+        "budget_exhausted": 1,
+        "repeated_patch": 1
+      }
+    }
+  },
+  "supported": {
+    "tasks": 4,
+    "coverage": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "top1": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "top3": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "mrr": {
+      "numerator": 4.0,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "rank_histogram": {
+      "1": 4
+    },
+    "offline_rules": {
+      "valid": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "compiled": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "public": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "full": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "timeout": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "environment": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "charged_tokens": 0,
+      "elapsed_ms": 21406,
+      "executed_tasks": 4,
+      "mean_elapsed_ms": {
+        "numerator": 21406,
+        "denominator": 4,
+        "value": 5351.5
+      },
+      "false_accept_risk": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "repeated_patch": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "per_success": {
+        "calls": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "input_tokens": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "output_tokens": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "elapsed_ms": {
+          "numerator": 21406,
+          "denominator": 2,
+          "value": 10703.0
+        }
+      },
+      "reasons": {
+        "both_suites_passed": 2,
+        "no_proposal": 2
+      }
+    },
+    "qwen2:1.5b": {
+      "valid": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "compiled": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "public": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "full": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "timeout": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "environment": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "calls": 7,
+      "input_tokens": 2325,
+      "output_tokens": 595,
+      "unknown_calls": 0,
+      "charged_tokens": 2920,
+      "elapsed_ms": 79331,
+      "executed_tasks": 4,
+      "mean_elapsed_ms": {
+        "numerator": 79331,
+        "denominator": 4,
+        "value": 19832.75
+      },
+      "false_accept_risk": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "repeated_patch": {
+        "numerator": 1,
+        "denominator": 7,
+        "value": 0.14285714285714285
+      },
+      "per_success": {
+        "calls": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "input_tokens": {
+          "numerator": 2325,
+          "denominator": 2,
+          "value": 1162.5
+        },
+        "output_tokens": {
+          "numerator": 595,
+          "denominator": 2,
+          "value": 297.5
+        },
+        "elapsed_ms": {
+          "numerator": 79331,
+          "denominator": 2,
+          "value": 39665.5
+        }
+      },
+      "reasons": {
+        "both_suites_passed": 2,
+        "budget_exhausted": 1,
+        "repeated_patch": 1
+      }
+    }
+  }
+}

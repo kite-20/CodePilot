@@ -1,0 +1,8 @@
+{
+  "file": "Lift.java",
+  "method": "Lift.trips(int)",
+  "before": "return people / 8;",
+  "reference": "return Math.ceilDiv(people, 8);",
+  "mutant": "return (people + 7) / 8;",
+  "alternative": "非零时先减一再整除，最后加一。"
+}

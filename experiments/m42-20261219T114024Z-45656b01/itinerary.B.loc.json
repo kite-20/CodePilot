@@ -1,0 +1,579 @@
+{
+  "fixture": "itinerary",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "ItineraryTest.java": "b4301ec7ecd6ffdd9a40679bacb0ee0e83f0e91a3df0611e6663ae459756cac3",
+    "Itinerary.java": "a7d01163b704edf888262d1fcaccbac9408f522e9fb73e1ca301808e84157df4",
+    "Planner.java": "f87206cb62ca34b269d3eeaf83474c4d483572aa576729766dbcf0b8d3f38596",
+    "RouteText.java": "49338bed81b756bdf5f8800b328b78b14f50748588f6f957283e708d38ca73e4"
+  },
+  "frames": {
+    "ItineraryTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "ItineraryTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Itinerary.back(java.lang.String[])",
+      "expression": "Itinerary.back(new String[]{\"A\", \"B\"})",
+      "role": "guard",
+      "arguments": {
+        "stops": "new String[]{\"A\", \"B\"}"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Itinerary.back(java.lang.String[])",
+      "line": 5,
+      "callee": "RouteText.render(java.util.List<java.lang.String>)",
+      "expression": "RouteText.render(Planner.reverse(stops))",
+      "role": "return",
+      "arguments": {
+        "stops": "Planner.reverse(new String[]{\"A\", \"B\"})"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Itinerary.back(java.lang.String[])",
+      "line": 5,
+      "callee": "Planner.reverse(java.lang.String[])",
+      "expression": "Planner.reverse(stops)",
+      "role": "return",
+      "arguments": {
+        "stops": "new String[]{\"A\", \"B\"}"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Planner.reverse(java.lang.String[])",
+      "file": "fixtures/itinerary/Planner.java",
+      "start_line": 4,
+      "end_line": 8,
+      "source": "return result;",
+      "evidence_line": 7,
+      "score": 9.5,
+      "role": "aggregation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 0,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 9,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "static_binding +1",
+        "loop_or_switch +9",
+        "distance -0.5"
+      ],
+      "trace": [
+        "ItineraryTest.main(java.lang.String[]):5 → Itinerary.back(java.lang.String[])",
+        "Itinerary.back(java.lang.String[]):5 → Planner.reverse(java.lang.String[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ItineraryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Itinerary.back(java.lang.String[])",
+              "expression": "Itinerary.back(new String[]{\"A\", \"B\"})",
+              "role": "guard",
+              "arguments": {
+                "stops": "new String[]{\"A\", \"B\"}"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Itinerary.back(java.lang.String[])",
+              "line": 5,
+              "callee": "Planner.reverse(java.lang.String[])",
+              "expression": "Planner.reverse(stops)",
+              "role": "return",
+              "arguments": {
+                "stops": "new String[]{\"A\", \"B\"}"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "stops": "new String[]{\"A\", \"B\"}"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "6",
+          "result",
+          "5",
+          "statement"
+        ],
+        [
+          "7",
+          "result",
+          "5",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        7
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "RouteText.render(java.util.List<java.lang.String>)",
+      "file": "fixtures/itinerary/RouteText.java",
+      "start_line": 4,
+      "end_line": 6,
+      "source": "return String.join(\"/\", stops);",
+      "evidence_line": 5,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "ItineraryTest.main(java.lang.String[]):5 → Itinerary.back(java.lang.String[])",
+        "Itinerary.back(java.lang.String[]):5 → RouteText.render(java.util.List<java.lang.String>)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ItineraryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Itinerary.back(java.lang.String[])",
+              "expression": "Itinerary.back(new String[]{\"A\", \"B\"})",
+              "role": "guard",
+              "arguments": {
+                "stops": "new String[]{\"A\", \"B\"}"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Itinerary.back(java.lang.String[])",
+              "line": 5,
+              "callee": "RouteText.render(java.util.List<java.lang.String>)",
+              "expression": "RouteText.render(Planner.reverse(stops))",
+              "role": "return",
+              "arguments": {
+                "stops": "Planner.reverse(new String[]{\"A\", \"B\"})"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "stops": "Planner.reverse(new String[]{\"A\", \"B\"})"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        5
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Itinerary.back(java.lang.String[])",
+      "file": "fixtures/itinerary/Itinerary.java",
+      "start_line": 4,
+      "end_line": 6,
+      "source": "return RouteText.render(Planner.reverse(stops));",
+      "evidence_line": 5,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "ItineraryTest.main(java.lang.String[]):5 → Itinerary.back(java.lang.String[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ItineraryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Itinerary.back(java.lang.String[])",
+              "expression": "Itinerary.back(new String[]{\"A\", \"B\"})",
+              "role": "guard",
+              "arguments": {
+                "stops": "new String[]{\"A\", \"B\"}"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "stops": "new String[]{\"A\", \"B\"}"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        5
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Planner.reverse(java.lang.String[])",
+      "file": "fixtures/itinerary/Planner.java",
+      "start_line": 4,
+      "end_line": 8,
+      "source": "return result;",
+      "evidence_line": 7,
+      "score": 9.5,
+      "role": "aggregation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 0,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 9,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "static_binding +1",
+        "loop_or_switch +9",
+        "distance -0.5"
+      ],
+      "trace": [
+        "ItineraryTest.main(java.lang.String[]):5 → Itinerary.back(java.lang.String[])",
+        "Itinerary.back(java.lang.String[]):5 → Planner.reverse(java.lang.String[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ItineraryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Itinerary.back(java.lang.String[])",
+              "expression": "Itinerary.back(new String[]{\"A\", \"B\"})",
+              "role": "guard",
+              "arguments": {
+                "stops": "new String[]{\"A\", \"B\"}"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Itinerary.back(java.lang.String[])",
+              "line": 5,
+              "callee": "Planner.reverse(java.lang.String[])",
+              "expression": "Planner.reverse(stops)",
+              "role": "return",
+              "arguments": {
+                "stops": "new String[]{\"A\", \"B\"}"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "stops": "new String[]{\"A\", \"B\"}"
+          }
+        }
+      ],
+      "definitions": [
+        [
+          "6",
+          "result",
+          "5",
+          "statement"
+        ],
+        [
+          "7",
+          "result",
+          "5",
+          "return"
+        ]
+      ],
+      "operations": [],
+      "returns": [
+        7
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "RouteText.render(java.util.List<java.lang.String>)",
+      "file": "fixtures/itinerary/RouteText.java",
+      "start_line": 4,
+      "end_line": 6,
+      "source": "return String.join(\"/\", stops);",
+      "evidence_line": 5,
+      "score": 7.5,
+      "role": "transform",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "ItineraryTest.main(java.lang.String[]):5 → Itinerary.back(java.lang.String[])",
+        "Itinerary.back(java.lang.String[]):5 → RouteText.render(java.util.List<java.lang.String>)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ItineraryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Itinerary.back(java.lang.String[])",
+              "expression": "Itinerary.back(new String[]{\"A\", \"B\"})",
+              "role": "guard",
+              "arguments": {
+                "stops": "new String[]{\"A\", \"B\"}"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Itinerary.back(java.lang.String[])",
+              "line": 5,
+              "callee": "RouteText.render(java.util.List<java.lang.String>)",
+              "expression": "RouteText.render(Planner.reverse(stops))",
+              "role": "return",
+              "arguments": {
+                "stops": "Planner.reverse(new String[]{\"A\", \"B\"})"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "stops": "Planner.reverse(new String[]{\"A\", \"B\"})"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        5
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Itinerary.back(java.lang.String[])",
+      "file": "fixtures/itinerary/Itinerary.java",
+      "start_line": 4,
+      "end_line": 6,
+      "source": "return RouteText.render(Planner.reverse(stops));",
+      "evidence_line": 5,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "ItineraryTest.main(java.lang.String[]):5 → Itinerary.back(java.lang.String[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "ItineraryTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Itinerary.back(java.lang.String[])",
+              "expression": "Itinerary.back(new String[]{\"A\", \"B\"})",
+              "role": "guard",
+              "arguments": {
+                "stops": "new String[]{\"A\", \"B\"}"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "stops": "new String[]{\"A\", \"B\"}"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        5
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1281,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Planner.reverse(java.lang.String[])",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "RouteText.render(java.util.List<java.lang.String>)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Itinerary.back(java.lang.String[])",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1451,
+      "prompt_sha256": "b6f1597e9c1d5f2154858ff9455ab414b06e2676a9e7f9b48fe087197fbd79d7"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Planner.reverse(java.lang.String[])",
+          "no legal target"
+        ],
+        [
+          "RouteText.render(java.util.List<java.lang.String>)",
+          "no legal target"
+        ],
+        [
+          "Itinerary.back(java.lang.String[])",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 827,
+      "prompt_sha256": "25c2d03f91b05f113ab00ba73ca68788d83a6dff92dffd19e88531527256bcc5",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Planner.reverse(java.lang.String[])",
+          "no legal target"
+        ],
+        [
+          "RouteText.render(java.util.List<java.lang.String>)",
+          "no legal target"
+        ],
+        [
+          "Itinerary.back(java.lang.String[])",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 827,
+      "prompt_sha256": "25c2d03f91b05f113ab00ba73ca68788d83a6dff92dffd19e88531527256bcc5",
+      "stop": "no_editable_target"
+    }
+  }
+}

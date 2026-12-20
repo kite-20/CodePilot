@@ -1,0 +1,8 @@
+{
+  "file": "NightShow.java",
+  "method": "NightShow.open(int)",
+  "before": "hour >= 21 && hour < 5",
+  "reference": "hour >= 21 || hour < 5",
+  "mutant": "hour >= 21 || hour <= 5",
+  "alternative": "按距开馆的小时数取模，再比较持续时长。"
+}

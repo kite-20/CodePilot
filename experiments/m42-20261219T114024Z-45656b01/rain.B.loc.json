@@ -1,0 +1,247 @@
+{
+  "fixture": "rain",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "RainfallTest.java": "e14baafb9b115d6159db9356f3a94d5d5a44ba6f2be65471e71f38cff5d1f927",
+    "Rainfall.java": "fdaab124e924a9ffc609ae69df40ea4effc636a6dafbb555bf47eb33b4ad2d31"
+  },
+  "frames": {
+    "RainfallTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "RainfallTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Rainfall.daily(int[])",
+      "expression": "Rainfall.daily(new int[]{4, -1, 8})",
+      "role": "guard",
+      "arguments": {
+        "readings": "new int[]{4, -1, 8}"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Rainfall.daily(int[])",
+      "file": "fixtures/rain/Rainfall.java",
+      "start_line": 2,
+      "end_line": 8,
+      "source": "return count == 0 ? -1 : sum / readings.length;",
+      "evidence_line": 7,
+      "score": 30.75,
+      "role": "aggregation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 9,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "loop_or_switch +9",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "RainfallTest.main(java.lang.String[]):5 → Rainfall.daily(int[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "RainfallTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Rainfall.daily(int[])",
+              "expression": "Rainfall.daily(new int[]{4, -1, 8})",
+              "role": "guard",
+              "arguments": {
+                "readings": "new int[]{4, -1, 8}"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "readings": "new int[]{4, -1, 8}"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          5,
+          "GREATER_THAN_EQUAL"
+        ],
+        [
+          7,
+          "EQUAL_TO"
+        ],
+        [
+          7,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        7
+      ],
+      "shared_numbers": [
+        "0"
+      ],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Rainfall.daily(int[])",
+      "file": "fixtures/rain/Rainfall.java",
+      "start_line": 2,
+      "end_line": 8,
+      "source": "return count == 0 ? -1 : sum / readings.length;",
+      "evidence_line": 7,
+      "score": 30.75,
+      "role": "aggregation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 9,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "loop_or_switch +9",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "RainfallTest.main(java.lang.String[]):5 → Rainfall.daily(int[])"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "RainfallTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Rainfall.daily(int[])",
+              "expression": "Rainfall.daily(new int[]{4, -1, 8})",
+              "role": "guard",
+              "arguments": {
+                "readings": "new int[]{4, -1, 8}"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "readings": "new int[]{4, -1, 8}"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          5,
+          "GREATER_THAN_EQUAL"
+        ],
+        [
+          7,
+          "EQUAL_TO"
+        ],
+        [
+          7,
+          "DIVIDE"
+        ]
+      ],
+      "returns": [
+        7
+      ],
+      "shared_numbers": [
+        "0"
+      ],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "conditional/compound definition unknown: Rainfall.daily(int[]):5 sum",
+    "conditional/compound definition unknown: Rainfall.daily(int[]):5 count",
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1422,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Rainfall.daily(int[])",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1206,
+      "prompt_sha256": "9629ef2a89cc352ddb679e4b41d81af5bdabdd0f26ca625cdb15ff8b9d7b938c"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Rainfall.daily(int[])",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 881,
+      "prompt_sha256": "e2d4b0aed8cd47212bd9ab420886a1b0a42da28f22f56e9201e137fcc02f792a",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Rainfall.daily(int[])",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 881,
+      "prompt_sha256": "e2d4b0aed8cd47212bd9ab420886a1b0a42da28f22f56e9201e137fcc02f792a",
+      "stop": "no_editable_target"
+    }
+  }
+}

@@ -1,0 +1,1288 @@
+{
+  "accepted": false,
+  "arm": "E",
+  "attempts": [
+    {
+      "base": "b05a8d0fdf3dd2f80729c49d677b46c7ea50ffedefb6ad06e57f07311b4c63a1",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 9734,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (day (>|<|>=|<=) [0-9]+);$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 417,
+        "load_ns": 40200800,
+        "output_tokens": 81,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"周一到周日编号 1 至 7。生鲜仅在工作日配送，周六周日暂停。节假日无论星期几均暂停。财务结算日历与配送无关。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Delivery case 0: expected Hold, got Ship\\n\\tat DeliveryTest.main(DeliveryTest.java:7)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L5 Delivery.label(6, false) {'day': '6', 'holiday': 'false'}\\n调用链:Delivery.label(int,boolean):3 → Schedule.active(int,boolean) 静态绑定:{'day': '6', 'holiday': 'false'}\\n调用链:Schedule.active(int,boolean):3 → CalendarRule.weekday(int) 静态绑定:{'day': '6'}\\n只读方法 Schedule.active(int,boolean):\\n    static boolean active(int day, boolean holiday) {\\n        return !holiday && CalendarRule.weekday(day);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean weekday(int day) {\\n        return day < 7;\\n    }\", \"原行\": \"return day < 7;\"}]}",
+        "prompt_sha256": "4601e6db7b9cb10dde908193aa1591ab04dcf9340f0ae5ca561ab159d4607f8e",
+        "proposal": {
+          "after": "return day <= 6;",
+          "cause": "周一至周日编号1至7。生鲜仅在工作日配送，周六周日暂停。节假日无论星期几均暂停。财务结算日历与配送无关。",
+          "plan": "修改 weekday 方法：将 day < 7 改为 day <= 6。",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"周一至周日编号1至7。生鲜仅在工作日配送，周六周日暂停。节假日无论星期几均暂停。财务结算日历与配送无关。\", \"plan\": \"修改 weekday 方法：将 day < 7 改为 day <= 6。\", \"after\": \"return day <= 6;\"}",
+        "total_ns": 9726738900
+      },
+      "diff": "--- a/fixtures/shippingday/CalendarRule.java\n+++ b/fixtures/shippingday/CalendarRule.java\n@@ -1,6 +1,6 @@\n final class CalendarRule {\n     static boolean weekday(int day) {\n-        return day < 7;\n+        return day <= 6;\n     }\n     static boolean weekday(String day) { return !day.equals(\"Sun\"); }\n }\n",
+      "failure": "public_failed",
+      "file": "CalendarRule.java",
+      "number": 1,
+      "proposal_sha256": "f8b61d8a34a057de977e433abe424c8f6e8eb65df885491623cae72ef0f2ff9d",
+      "raw": "{\"file\": \"CalendarRule.java\", \"line\": 3, \"base\": \"b05a8d0fdf3dd2f80729c49d677b46c7ea50ffedefb6ad06e57f07311b4c63a1\", \"before\": \"return day < 7;\", \"after\": \"return day <= 6;\", \"plan\": \"修改 weekday 方法：将 day < 7 改为 day <= 6。\"}",
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L5 Delivery.label(6, false) {'day': '6', 'holiday': 'false'}"
+        ],
+        "bytes": 1514,
+        "chain": [
+          "Delivery.label(int,boolean):3 → Schedule.active(int,boolean) 静态绑定:{'day': '6', 'holiday': 'false'}",
+          "Schedule.active(int,boolean):3 → CalendarRule.weekday(int) 静态绑定:{'day': '6'}"
+        ],
+        "headroom": 278,
+        "mandatory_bytes": 989,
+        "omitted": [
+          [
+            {
+              "method": "Delivery.label(int,boolean)",
+              "reason": "ranked dependency, not a numbered edit"
+            },
+            "serialized budget"
+          ]
+        ],
+        "prompt_sha256": "4601e6db7b9cb10dde908193aa1591ab04dcf9340f0ae5ca561ab159d4607f8e",
+        "read_only": [
+          {
+            "method": "Schedule.active(int,boolean)",
+            "reason": "ranked dependency, not a numbered edit"
+          }
+        ],
+        "reserve": 240,
+        "targets": [
+          {
+            "method": "CalendarRule.weekday(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1686
+      },
+      "updated": "2a7ca094f8dc8d6e2f8456fe98f3345789bc601eeef2520592ba0e2dd9e77a04",
+      "verification": {
+        "hashes": {
+          "CalendarRule.java": "2a7ca094f8dc8d6e2f8456fe98f3345789bc601eeef2520592ba0e2dd9e77a04",
+          "Delivery.java": "aaf610bfa2bac5a9144767510b1438678b0a5bd0cfed71d633a41976422b1717",
+          "DeliveryRegression.java": "2d3c3389c4117e896bd7c1d82f9e43c48bc0f0642ea90da6b2665673ee130870",
+          "DeliveryTest.java": "50849a71299cbc260d5ae88422a9535af8e669854fb70598df8b8511a53559b6",
+          "Schedule.java": "15c2ebe19394dca18ef261eec44a24925198cecfb81960847b44ddb12a9b3759"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Delivery case 0: expected Hold, got Ship\n\tat DeliveryTest.main(DeliveryTest.java:7)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Delivery case 3: expected Hold, got Ship\n\tat DeliveryRegression.main(DeliveryRegression.java:19)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 3312,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "pattern": "^return (day (>|<|>=|<=) [0-9]+);$",
+              "type": "string"
+            },
+            "cause": {
+              "type": "string"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                1
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "target",
+            "cause",
+            "plan",
+            "after"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 455,
+        "load_ns": 43768700,
+        "output_tokens": 45,
+        "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"周一到周日编号 1 至 7。生鲜仅在工作日配送，周六周日暂停。节假日无论星期几均暂停。财务结算日历与配送无关。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Delivery case 0: expected Hold, got Ship\\n\\tat DeliveryTest.main(DeliveryTest.java:7)\\n仅编号候选可编辑；以下只读。\\n公开调用（静态，非运行值）:L5 Delivery.label(6, false) {'day': '6', 'holiday': 'false'}\\n调用链:Delivery.label(int,boolean):3 → Schedule.active(int,boolean) 静态绑定:{'day': '6', 'holiday': 'false'}\\n调用链:Schedule.active(int,boolean):3 → CalendarRule.weekday(int) 静态绑定:{'day': '6'}\\n只读方法 Schedule.active(int,boolean):\\n    static boolean active(int day, boolean holiday) {\\n        return !holiday && CalendarRule.weekday(day);\\n    }\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static boolean weekday(int day) {\\n        return day < 7;\\n    }\", \"原行\": \"return day < 7;\"}], \"上次提案\": \"return day <= 6;\", \"反馈\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: Delivery case 0: expected Hold, got Ship\"}",
+        "prompt_sha256": "dc56f2713e800b9821b2f1e85b1566297a02538c8546819c7370e3def4e924b1",
+        "proposal": {
+          "after": "return day < 7;",
+          "cause": "生鲜仅在工作日配送，周六周日暂停。",
+          "plan": "return day <= 6;",
+          "target": 1
+        },
+        "received": true,
+        "response": "{\"target\": 1, \"cause\": \"生鲜仅在工作日配送，周六周日暂停。\", \"plan\": \"return day <= 6;\", \"after\": \"return day < 7;\"}",
+        "total_ns": 3311527900
+      },
+      "error": "unsupported or unchanged return",
+      "failure": "invalid_patch",
+      "number": 2,
+      "proposal_sha256": "a49a71b5298acbca02dc052d8b7887002add770486dbd96a5f8edb95899afebc",
+      "raw": "{\"file\": \"CalendarRule.java\", \"line\": 3, \"base\": \"b05a8d0fdf3dd2f80729c49d677b46c7ea50ffedefb6ad06e57f07311b4c63a1\", \"before\": \"return day < 7;\", \"after\": \"return day < 7;\", \"plan\": \"return day <= 6;\"}",
+      "selection": {
+        "arm": "packed",
+        "bindings": [
+          "L5 Delivery.label(6, false) {'day': '6', 'holiday': 'false'}"
+        ],
+        "bytes": 1659,
+        "chain": [
+          "Delivery.label(int,boolean):3 → Schedule.active(int,boolean) 静态绑定:{'day': '6', 'holiday': 'false'}",
+          "Schedule.active(int,boolean):3 → CalendarRule.weekday(int) 静态绑定:{'day': '6'}"
+        ],
+        "headroom": 133,
+        "mandatory_bytes": 1134,
+        "omitted": [
+          [
+            {
+              "method": "Delivery.label(int,boolean)",
+              "reason": "ranked dependency, not a numbered edit"
+            },
+            "serialized budget"
+          ]
+        ],
+        "prompt_sha256": "dc56f2713e800b9821b2f1e85b1566297a02538c8546819c7370e3def4e924b1",
+        "read_only": [
+          {
+            "method": "Schedule.active(int,boolean)",
+            "reason": "ranked dependency, not a numbered edit"
+          }
+        ],
+        "reserve": 0,
+        "targets": [
+          {
+            "method": "CalendarRule.weekday(int)",
+            "reason": "eligible return in ranked dependency slice"
+          }
+        ],
+        "unpacked_bytes": 1831
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "CalendarRule.java": "b05a8d0fdf3dd2f80729c49d677b46c7ea50ffedefb6ad06e57f07311b4c63a1",
+      "Delivery.java": "aaf610bfa2bac5a9144767510b1438678b0a5bd0cfed71d633a41976422b1717",
+      "DeliveryRegression.java": "2d3c3389c4117e896bd7c1d82f9e43c48bc0f0642ea90da6b2665673ee130870",
+      "DeliveryTest.java": "50849a71299cbc260d5ae88422a9535af8e669854fb70598df8b8511a53559b6",
+      "Schedule.java": "15c2ebe19394dca18ef261eec44a24925198cecfb81960847b44ddb12a9b3759"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Delivery case 0: expected Hold, got Ship\n\tat DeliveryTest.main(DeliveryTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Delivery case 3: expected Hold, got Ship\n\tat DeliveryRegression.main(DeliveryRegression.java:19)",
+        "passed": false
+      }
+    }
+  },
+  "budget": "attempts",
+  "created_ms": 1797683727540,
+  "elapsed_ms": 23018,
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Delivery case 0: expected Hold, got Ship\n\tat DeliveryTest.main(DeliveryTest.java:7)",
+  "feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+  "fixture": "shippingday",
+  "limits": {
+    "attempts": 2,
+    "calls": 2,
+    "operation": 45,
+    "seconds": 90,
+    "tokens": 5000
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/shippingday/CalendarRule.java",
+        "method": "CalendarRule.weekday(int)",
+        "operations": [
+          [
+            3,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "day": "6",
+                  "holiday": "false"
+                },
+                "callee": "Delivery.label(int,boolean)",
+                "caller": "DeliveryTest.main(java.lang.String[])",
+                "expression": "Delivery.label(6, false)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "day": "6",
+                  "holiday": "false"
+                },
+                "callee": "Schedule.active(int,boolean)",
+                "caller": "Delivery.label(int,boolean)",
+                "expression": "Schedule.active(day, holiday)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "day": "6"
+                },
+                "callee": "CalendarRule.weekday(int)",
+                "caller": "Schedule.active(int,boolean)",
+                "expression": "CalendarRule.weekday(day)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "day": "6"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.75",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.25,
+        "shared_numbers": [
+          "7"
+        ],
+        "source": "return day < 7;",
+        "start_line": 2,
+        "trace": [
+          "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)",
+          "Delivery.label(int,boolean):3 → Schedule.active(int,boolean)",
+          "Schedule.active(int,boolean):3 → CalendarRule.weekday(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/shippingday/Schedule.java",
+        "method": "Schedule.active(int,boolean)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_AND"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "day": "6",
+                  "holiday": "false"
+                },
+                "callee": "Delivery.label(int,boolean)",
+                "caller": "DeliveryTest.main(java.lang.String[])",
+                "expression": "Delivery.label(6, false)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "day": "6",
+                  "holiday": "false"
+                },
+                "callee": "Schedule.active(int,boolean)",
+                "caller": "Delivery.label(int,boolean)",
+                "expression": "Schedule.active(day, holiday)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "day": "6",
+              "holiday": "false"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 8.5,
+        "shared_numbers": [],
+        "source": "return !holiday && CalendarRule.weekday(day);",
+        "start_line": 2,
+        "trace": [
+          "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)",
+          "Delivery.label(int,boolean):3 → Schedule.active(int,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/shippingday/Delivery.java",
+        "method": "Delivery.label(int,boolean)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "day": "6",
+                  "holiday": "false"
+                },
+                "callee": "Delivery.label(int,boolean)",
+                "caller": "DeliveryTest.main(java.lang.String[])",
+                "expression": "Delivery.label(6, false)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "day": "6",
+              "holiday": "false"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Schedule.active(day, holiday) ? \"Ship\" : \"Hold\";",
+        "start_line": 2,
+        "trace": [
+          "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "day": "6",
+          "holiday": "false"
+        },
+        "callee": "Delivery.label(int,boolean)",
+        "caller": "DeliveryTest.main(java.lang.String[])",
+        "expression": "Delivery.label(6, false)",
+        "line": 5,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "day": "6",
+          "holiday": "false"
+        },
+        "callee": "Schedule.active(int,boolean)",
+        "caller": "Delivery.label(int,boolean)",
+        "expression": "Schedule.active(day, holiday)",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      },
+      {
+        "arguments": {
+          "day": "6"
+        },
+        "callee": "CalendarRule.weekday(int)",
+        "caller": "Schedule.active(int,boolean)",
+        "expression": "CalendarRule.weekday(day)",
+        "line": 3,
+        "public": false,
+        "role": "return",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1594,
+    "fixture": "shippingday",
+    "frames": {
+      "DeliveryTest.main(java.lang.String[])": 7
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/shippingday/CalendarRule.java",
+        "method": "CalendarRule.weekday(int)",
+        "operations": [
+          [
+            3,
+            "LESS_THAN"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "day": "6",
+                  "holiday": "false"
+                },
+                "callee": "Delivery.label(int,boolean)",
+                "caller": "DeliveryTest.main(java.lang.String[])",
+                "expression": "Delivery.label(6, false)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "day": "6",
+                  "holiday": "false"
+                },
+                "callee": "Schedule.active(int,boolean)",
+                "caller": "Delivery.label(int,boolean)",
+                "expression": "Schedule.active(day, holiday)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "day": "6"
+                },
+                "callee": "CalendarRule.weekday(int)",
+                "caller": "Schedule.active(int,boolean)",
+                "expression": "CalendarRule.weekday(day)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "day": "6"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "returned_operation +5",
+          "division_or_comparison +4",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "contract_literal +2",
+          "distance -0.75",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 16.25,
+        "shared_numbers": [
+          "7"
+        ],
+        "source": "return day < 7;",
+        "start_line": 2,
+        "trace": [
+          "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)",
+          "Delivery.label(int,boolean):3 → Schedule.active(int,boolean)",
+          "Schedule.active(int,boolean):3 → CalendarRule.weekday(int)"
+        ],
+        "weights": {
+          "contract_literal": 2,
+          "decision": 0,
+          "distance": -0.75,
+          "division_or_comparison": 4,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/shippingday/Schedule.java",
+        "method": "Schedule.active(int,boolean)",
+        "operations": [
+          [
+            3,
+            "CONDITIONAL_AND"
+          ]
+        ],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "day": "6",
+                  "holiday": "false"
+                },
+                "callee": "Delivery.label(int,boolean)",
+                "caller": "DeliveryTest.main(java.lang.String[])",
+                "expression": "Delivery.label(6, false)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              },
+              {
+                "arguments": {
+                  "day": "6",
+                  "holiday": "false"
+                },
+                "callee": "Schedule.active(int,boolean)",
+                "caller": "Delivery.label(int,boolean)",
+                "expression": "Schedule.active(day, holiday)",
+                "line": 3,
+                "public": false,
+                "role": "return",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "day": "6",
+              "holiday": "false"
+            }
+          }
+        ],
+        "rank": 2,
+        "reasons": [
+          "returned_operation +5",
+          "parameter_dependency +3",
+          "static_binding +1",
+          "distance -0.5"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "calculation",
+        "score": 8.5,
+        "shared_numbers": [],
+        "source": "return !holiday && CalendarRule.weekday(day);",
+        "start_line": 2,
+        "trace": [
+          "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)",
+          "Delivery.label(int,boolean):3 → Schedule.active(int,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.5,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 5,
+          "stack": 0,
+          "static_binding": 1
+        }
+      },
+      {
+        "definitions": [],
+        "end_line": 4,
+        "evidence_line": 3,
+        "file": "fixtures/shippingday/Delivery.java",
+        "method": "Delivery.label(int,boolean)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "day": "6",
+                  "holiday": "false"
+                },
+                "callee": "Delivery.label(int,boolean)",
+                "caller": "DeliveryTest.main(java.lang.String[])",
+                "expression": "Delivery.label(6, false)",
+                "line": 5,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "day": "6",
+              "holiday": "false"
+            }
+          }
+        ],
+        "rank": 3,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "forwarder -6",
+          "distance -0.25"
+        ],
+        "returns": [
+          3
+        ],
+        "role": "forwarder",
+        "score": -2.25,
+        "shared_numbers": [],
+        "source": "return Schedule.active(day, holiday) ? \"Ship\" : \"Hold\";",
+        "start_line": 2,
+        "trace": [
+          "DeliveryTest.main(java.lang.String[]):5 → Delivery.label(int,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 0,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": -6,
+          "literal_leaf": 0,
+          "local_return_dependency": 0,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "CalendarRule.java": "b05a8d0fdf3dd2f80729c49d677b46c7ea50ffedefb6ad06e57f07311b4c63a1",
+      "Delivery.java": "aaf610bfa2bac5a9144767510b1438678b0a5bd0cfed71d633a41976422b1717",
+      "DeliveryTest.java": "50849a71299cbc260d5ae88422a9535af8e669854fb70598df8b8511a53559b6",
+      "Schedule.java": "15c2ebe19394dca18ef261eec44a24925198cecfb81960847b44ddb12a9b3759"
+    }
+  },
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "周一到周日编号 1 至 7。生鲜仅在工作日配送，周六周日暂停。节假日无论星期几均暂停。财务结算日历与配送无关。",
+  "provider": "qwen2:1.5b",
+  "reason": "budget_exhausted",
+  "rev": 18,
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797683727560,
+  "state": "FAILED",
+  "strategy": "13259678af726bad1877be0fa3f6ede9f27fc13acbc745c5439922829b57ac92",
+  "task_id": "edc3863bfb8041019d4aa82f7db29449",
+  "updated_ms": 1797683750578,
+  "usage": {
+    "attempts": 2,
+    "calls": 2,
+    "charged_tokens": 998,
+    "input_tokens": 872,
+    "known_input": 872,
+    "known_output": 126,
+    "output_tokens": 126,
+    "unknown_calls": 0,
+    "verifications": 1
+  },
+  "versions": {
+    "config": "e40542538351dfbf28d28261d40ac89434068ffb3290fb8a96c6d7d5dd45f5ab",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/shippingday.json": "b047dbf469da08213e043afb65b3200031ae62b74101cd4f2aeec25699580abb",
+      "fixtures/shippingday/README.md": "14fa2bd3de50f062d065f237ddc225a4ed56aafeea3b7c899cb078b0fd419886",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "CalendarRule.java": "b05a8d0fdf3dd2f80729c49d677b46c7ea50ffedefb6ad06e57f07311b4c63a1",
+      "Delivery.java": "aaf610bfa2bac5a9144767510b1438678b0a5bd0cfed71d633a41976422b1717",
+      "DeliveryRegression.java": "2d3c3389c4117e896bd7c1d82f9e43c48bc0f0642ea90da6b2665673ee130870",
+      "DeliveryTest.java": "50849a71299cbc260d5ae88422a9535af8e669854fb70598df8b8511a53559b6",
+      "Schedule.java": "15c2ebe19394dca18ef261eec44a24925198cecfb81960847b44ddb12a9b3759"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "2458f90622f760e878f21956ca940fbe7a1690d9bf1558bd4ee60491eea5689f",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797683727540,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 26156,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683727585,
+      "elapsed_ms": 31,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 26156,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683729224,
+      "elapsed_ms": 1672,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 26156,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683729253,
+      "elapsed_ms": 1703,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 26156,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683729298,
+      "elapsed_ms": 1738,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 26156,
+      "prompt_sha256": "4601e6db7b9cb10dde908193aa1591ab04dcf9340f0ae5ca561ab159d4607f8e",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683739043,
+      "elapsed_ms": 11484,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 26156,
+      "seq": 6,
+      "sha256": "f8b61d8a34a057de977e433abe424c8f6e8eb65df885491623cae72ef0f2ff9d",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 498,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 81,
+        "output_tokens": 81,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683739073,
+      "elapsed_ms": 11515,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 26156,
+      "seq": 7,
+      "sha256": "2a7ca094f8dc8d6e2f8456fe98f3345789bc601eeef2520592ba0e2dd9e77a04",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 498,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 81,
+        "output_tokens": 81,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683739102,
+      "elapsed_ms": 11547,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 26156,
+      "seq": 8,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 498,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 81,
+        "output_tokens": 81,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683744611,
+      "elapsed_ms": 17051,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 26156,
+      "seq": 9,
+      "to": "READY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 498,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 81,
+        "output_tokens": 81,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797683744653,
+      "elapsed_ms": 17093,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 26156,
+      "seq": 10,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 498,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 81,
+        "output_tokens": 81,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683746961,
+      "elapsed_ms": 19406,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 26156,
+      "result": "test_failed",
+      "seq": 11,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 498,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 81,
+        "output_tokens": 81,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683747005,
+      "elapsed_ms": 19453,
+      "event": "public_failed",
+      "from": "VERIFIED",
+      "pid": 26156,
+      "public_feedback": "Exception in thread \"main\" java.lang.AssertionError: Delivery case 0: expected Hold, got Ship",
+      "seq": 12,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 498,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 81,
+        "output_tokens": 81,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683747054,
+      "elapsed_ms": 19500,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 26156,
+      "seq": 13,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 498,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 81,
+        "output_tokens": 81,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683747097,
+      "elapsed_ms": 19547,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 26156,
+      "seq": 14,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 498,
+        "input_tokens": 417,
+        "known_input": 417,
+        "known_output": 81,
+        "output_tokens": 81,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683747188,
+      "elapsed_ms": 19628,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 26156,
+      "prompt_sha256": "dc56f2713e800b9821b2f1e85b1566297a02538c8546819c7370e3def4e924b1",
+      "seq": 15,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2802,
+        "input_tokens": null,
+        "known_input": 417,
+        "known_output": 81,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683750526,
+      "elapsed_ms": 22968,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "pid": 26156,
+      "seq": 16,
+      "sha256": "a49a71b5298acbca02dc052d8b7887002add770486dbd96a5f8edb95899afebc",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 998,
+        "input_tokens": 872,
+        "known_input": 872,
+        "known_output": 126,
+        "output_tokens": 126,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683750552,
+      "elapsed_ms": 23000,
+      "event": "invalid_patch",
+      "from": "PROPOSED",
+      "pid": 26156,
+      "public_feedback": "请返回一个不同于原行且合法的单行 return 语句。",
+      "seq": 17,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 998,
+        "input_tokens": 872,
+        "known_input": 872,
+        "known_output": 126,
+        "output_tokens": 126,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797683750578,
+      "budget": "attempts",
+      "elapsed_ms": 23018,
+      "event": "budget_exhausted",
+      "from": "FEEDBACK",
+      "pid": 26156,
+      "seq": 18,
+      "to": "FAILED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 998,
+        "input_tokens": 872,
+        "known_input": 872,
+        "known_output": 126,
+        "output_tokens": 126,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    }
+  ]
+}

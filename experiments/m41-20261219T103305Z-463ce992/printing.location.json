@@ -1,0 +1,35 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "printing",
+  "model_called": false,
+  "problem": "彩印不足 10 页免收装订费，不能再享受批量折扣；大单从 50 页起享受批量折扣。仅返回折扣资格，页数为正。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Press case 0: expected true, got false\n\tat PressTest.main(PressTest.java:7)",
+  "visible_source_hashes": {
+    "PressTest.java": "73a6142a92ef233f76ead5a1047d972ff327681c171951634e696b42466d1220",
+    "Press.java": "211e5c252cc4580500b26d5a5a92054697b82359ee0a1f37bd44c53f3d0d5329"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/printing/Press.java",
+      "method": "Press.discount(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return pages > 90;",
+      "trace": [
+        "PressTest.main(java.lang.String[]):7",
+        "L5 → Press.discount(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1672
+}

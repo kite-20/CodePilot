@@ -1,0 +1,243 @@
+{
+  "fixture": "gallery",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "NightShowTest.java": "ade8662781e1df780a25e15e0fc5cc2d1d2678e6decdf30d49723193471d5d18",
+    "NightShow.java": "3d94b9039cb5f676c6c6591dd20d29832609da826085a25964c7db7de7b72079"
+  },
+  "frames": {
+    "NightShowTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "NightShowTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "NightShow.open(int)",
+      "expression": "NightShow.open(23)",
+      "role": "guard",
+      "arguments": {
+        "hour": "23"
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "NightShow.open(int)",
+      "file": "fixtures/gallery/NightShow.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return hour >= 21 && hour < 5;",
+      "evidence_line": 3,
+      "score": 16.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "NightShowTest.main(java.lang.String[]):5 → NightShow.open(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "NightShowTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "NightShow.open(int)",
+              "expression": "NightShow.open(23)",
+              "role": "guard",
+              "arguments": {
+                "hour": "23"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "hour": "23"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "CONDITIONAL_AND"
+        ],
+        [
+          3,
+          "GREATER_THAN_EQUAL"
+        ],
+        [
+          3,
+          "LESS_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "21",
+        "5"
+      ],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "NightShow.open(int)",
+      "file": "fixtures/gallery/NightShow.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return hour >= 21 && hour < 5;",
+      "evidence_line": 3,
+      "score": 16.75,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 2,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "contract_literal +2",
+        "distance -0.25",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "NightShowTest.main(java.lang.String[]):5 → NightShow.open(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "NightShowTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "NightShow.open(int)",
+              "expression": "NightShow.open(23)",
+              "role": "guard",
+              "arguments": {
+                "hour": "23"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "hour": "23"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "CONDITIONAL_AND"
+        ],
+        [
+          3,
+          "GREATER_THAN_EQUAL"
+        ],
+        [
+          3,
+          "LESS_THAN"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [
+        "21",
+        "5"
+      ],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1312,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "NightShow.open(int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 955,
+      "prompt_sha256": "7c6da5ee637dadb9d6ce6c3c1c60a6a4d61526a70709df2860e0be79937fe2cc"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "NightShow.open(int)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 796,
+      "prompt_sha256": "eb8bf64864fb34a789c049e1b7336cbf30344dcf6a3f14651d87bb2edbb2edb7",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "NightShow.open(int)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 796,
+      "prompt_sha256": "eb8bf64864fb34a789c049e1b7336cbf30344dcf6a3f14651d87bb2edbb2edb7",
+      "stop": "no_editable_target"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "file": "Rainfall.java",
+  "method": "Rainfall.daily(int[])",
+  "before": "sum / readings.length",
+  "reference": "sum / count",
+  "mutant": "Math.round((float)sum / count)",
+  "alternative": "过滤负值后用整型汇总统计，空结果单独处理。"
+}

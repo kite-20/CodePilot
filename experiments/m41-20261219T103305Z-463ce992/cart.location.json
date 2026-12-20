@@ -1,0 +1,35 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "cart",
+  "model_called": false,
+  "problem": "同一种商品可能多次加减数量，按商品键累加所有有符号变动，零余额商品保留。两数组等长，数量总和在 int 范围内。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Basket case 0: expected {a=5}, got {a=3}\n\tat BasketTest.main(BasketTest.java:7)",
+  "visible_source_hashes": {
+    "BasketTest.java": "bc5836442a7d80b384055af49fcee6f88dfe639456d9461a80a25c107292f0a8",
+    "Basket.java": "5ace95e89c748c410def76b746328041fd8989049a1b618e4a208ccaa997a611"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/cart/Basket.java",
+      "method": "Basket.net(java.lang.String[],int[])",
+      "start_line": 4,
+      "end_line": 10,
+      "evidence_line": 4,
+      "source": "static Map<String,Integer> net(String[] items, int[] changes) {",
+      "trace": [
+        "BasketTest.main(java.lang.String[]):7",
+        "L5 → Basket.net(java.lang.String[],int[])"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1781
+}

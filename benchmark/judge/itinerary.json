@@ -1,0 +1,8 @@
+{
+  "file": "Planner.java",
+  "method": "Planner.reverse(java.lang.String[])",
+  "before": "result.add(stop);",
+  "reference": "result.add(0, stop);",
+  "mutant": "if (!result.contains(stop)) result.add(0, stop);",
+  "alternative": "复制后使用 Collections.reverse，保留所有站点。"
+}

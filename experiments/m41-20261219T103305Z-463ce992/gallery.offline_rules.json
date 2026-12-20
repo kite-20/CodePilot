@@ -1,0 +1,9 @@
+{
+  "fixture": "gallery",
+  "state": "unsupported",
+  "reason": "unsupported",
+  "scope": "跨日双条件",
+  "accepted": false,
+  "provider": "offline_rules",
+  "dry_proposal": null
+}

@@ -1,0 +1,376 @@
+{
+  "all": {
+    "tasks": 12,
+    "coverage": {
+      "numerator": 4,
+      "denominator": 12,
+      "value": 0.3333333333333333
+    },
+    "top1": {
+      "numerator": 9,
+      "denominator": 12,
+      "value": 0.75
+    },
+    "top3": {
+      "numerator": 10,
+      "denominator": 12,
+      "value": 0.8333333333333334
+    },
+    "mrr": {
+      "numerator": 9.5,
+      "denominator": 12,
+      "value": 0.7916666666666666
+    },
+    "rank_histogram": {
+      "1": 9,
+      "2": 1,
+      "miss": 2
+    },
+    "offline_rules": {
+      "valid": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      },
+      "compiled": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      },
+      "public": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      },
+      "timeout": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      },
+      "environment": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "charged_tokens": 0,
+      "elapsed_ms": 6666,
+      "executed_tasks": 4,
+      "mean_elapsed_ms": {
+        "numerator": 6666,
+        "denominator": 4,
+        "value": 1666.5
+      },
+      "false_accept_risk": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repeated_patch": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "per_success": {
+        "calls": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "input_tokens": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "output_tokens": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "elapsed_ms": {
+          "numerator": 6666,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "reasons": {
+        "no_proposal": 4,
+        "unsupported": 8
+      }
+    },
+    "qwen2:1.5b": {
+      "valid": {
+        "numerator": 3,
+        "denominator": 12,
+        "value": 0.25
+      },
+      "compiled": {
+        "numerator": 3,
+        "denominator": 12,
+        "value": 0.25
+      },
+      "public": {
+        "numerator": 2,
+        "denominator": 12,
+        "value": 0.16666666666666666
+      },
+      "full": {
+        "numerator": 2,
+        "denominator": 12,
+        "value": 0.16666666666666666
+      },
+      "timeout": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      },
+      "environment": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      },
+      "calls": 7,
+      "input_tokens": 2204,
+      "output_tokens": 419,
+      "unknown_calls": 0,
+      "charged_tokens": 2623,
+      "elapsed_ms": 61626,
+      "executed_tasks": 4,
+      "mean_elapsed_ms": {
+        "numerator": 61626,
+        "denominator": 4,
+        "value": 15406.5
+      },
+      "false_accept_risk": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repeated_patch": {
+        "numerator": 2,
+        "denominator": 6,
+        "value": 0.3333333333333333
+      },
+      "per_success": {
+        "calls": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "input_tokens": {
+          "numerator": 2204,
+          "denominator": 2,
+          "value": 1102.0
+        },
+        "output_tokens": {
+          "numerator": 419,
+          "denominator": 2,
+          "value": 209.5
+        },
+        "elapsed_ms": {
+          "numerator": 61626,
+          "denominator": 2,
+          "value": 30813.0
+        }
+      },
+      "reasons": {
+        "both_suites_passed": 2,
+        "repeated_patch": 2,
+        "unsupported": 8
+      }
+    }
+  },
+  "supported": {
+    "tasks": 4,
+    "coverage": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "top1": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "top3": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "mrr": {
+      "numerator": 4.0,
+      "denominator": 4,
+      "value": 1.0
+    },
+    "rank_histogram": {
+      "1": 4
+    },
+    "offline_rules": {
+      "valid": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "compiled": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "public": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "timeout": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "environment": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "unknown_calls": 0,
+      "charged_tokens": 0,
+      "elapsed_ms": 6666,
+      "executed_tasks": 4,
+      "mean_elapsed_ms": {
+        "numerator": 6666,
+        "denominator": 4,
+        "value": 1666.5
+      },
+      "false_accept_risk": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "repeated_patch": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "per_success": {
+        "calls": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "input_tokens": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "output_tokens": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "elapsed_ms": {
+          "numerator": 6666,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "reasons": {
+        "no_proposal": 4
+      }
+    },
+    "qwen2:1.5b": {
+      "valid": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "compiled": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "public": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "full": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "timeout": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "environment": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "calls": 7,
+      "input_tokens": 2204,
+      "output_tokens": 419,
+      "unknown_calls": 0,
+      "charged_tokens": 2623,
+      "elapsed_ms": 61626,
+      "executed_tasks": 4,
+      "mean_elapsed_ms": {
+        "numerator": 61626,
+        "denominator": 4,
+        "value": 15406.5
+      },
+      "false_accept_risk": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "repeated_patch": {
+        "numerator": 2,
+        "denominator": 6,
+        "value": 0.3333333333333333
+      },
+      "per_success": {
+        "calls": {
+          "numerator": 7,
+          "denominator": 2,
+          "value": 3.5
+        },
+        "input_tokens": {
+          "numerator": 2204,
+          "denominator": 2,
+          "value": 1102.0
+        },
+        "output_tokens": {
+          "numerator": 419,
+          "denominator": 2,
+          "value": 209.5
+        },
+        "elapsed_ms": {
+          "numerator": 61626,
+          "denominator": 2,
+          "value": 30813.0
+        }
+      },
+      "reasons": {
+        "both_suites_passed": 2,
+        "repeated_patch": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,649 @@
+{
+  "fixture": "voucher",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "InvoiceTest.java": "2d3df4a732bda280fead2a643cb9792e3b9b19a2b3d344533772cc633b1199aa",
+    "Coupon.java": "412fef141b5369ada62b5b629a4bc39c4d78358154220b99929e35149c50b40b",
+    "Invoice.java": "f69e53c87808e330e5830878b2f473b369e7584cdea54945c89cf789e2d11835",
+    "Pricing.java": "ee66b6028970938e2bed9eec63a62e1ede02ec636a4b5965f7a5e530566d8740"
+  },
+  "frames": {
+    "InvoiceTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "InvoiceTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Invoice.total(int,int,int)",
+      "expression": "Invoice.total(100, 0, 10)",
+      "role": "guard",
+      "arguments": {
+        "goods": "100",
+        "voucher": "0",
+        "service": "10"
+      },
+      "public": true,
+      "static_only": true
+    },
+    {
+      "caller": "Invoice.total(int,int,int)",
+      "line": 3,
+      "callee": "Coupon.net(int,int,int)",
+      "expression": "Coupon.net(goods, voucher, service)",
+      "role": "return",
+      "arguments": {
+        "goods": "100",
+        "voucher": "0",
+        "service": "10"
+      },
+      "public": false,
+      "static_only": true
+    },
+    {
+      "caller": "Coupon.net(int,int,int)",
+      "line": 3,
+      "callee": "Pricing.discount(int)",
+      "expression": "Pricing.discount(goods - voucher + service)",
+      "role": "return",
+      "arguments": {
+        "subtotal": "((100-0)+10)"
+      },
+      "public": false,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Pricing.discount(int)",
+      "file": "fixtures/voucher/Pricing.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return subtotal * 80 / 100;",
+      "evidence_line": 3,
+      "score": 14.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "InvoiceTest.main(java.lang.String[]):5 → Invoice.total(int,int,int)",
+        "Invoice.total(int,int,int):3 → Coupon.net(int,int,int)",
+        "Coupon.net(int,int,int):3 → Pricing.discount(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "InvoiceTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Invoice.total(int,int,int)",
+              "expression": "Invoice.total(100, 0, 10)",
+              "role": "guard",
+              "arguments": {
+                "goods": "100",
+                "voucher": "0",
+                "service": "10"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Invoice.total(int,int,int)",
+              "line": 3,
+              "callee": "Coupon.net(int,int,int)",
+              "expression": "Coupon.net(goods, voucher, service)",
+              "role": "return",
+              "arguments": {
+                "goods": "100",
+                "voucher": "0",
+                "service": "10"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Coupon.net(int,int,int)",
+              "line": 3,
+              "callee": "Pricing.discount(int)",
+              "expression": "Pricing.discount(goods - voucher + service)",
+              "role": "return",
+              "arguments": {
+                "subtotal": "((100-0)+10)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "subtotal": "((100-0)+10)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ],
+        [
+          3,
+          "MULTIPLY"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Coupon.net(int,int,int)",
+      "file": "fixtures/voucher/Coupon.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Pricing.discount(goods - voucher + service);",
+      "evidence_line": 3,
+      "score": 8.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5"
+      ],
+      "trace": [
+        "InvoiceTest.main(java.lang.String[]):5 → Invoice.total(int,int,int)",
+        "Invoice.total(int,int,int):3 → Coupon.net(int,int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "InvoiceTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Invoice.total(int,int,int)",
+              "expression": "Invoice.total(100, 0, 10)",
+              "role": "guard",
+              "arguments": {
+                "goods": "100",
+                "voucher": "0",
+                "service": "10"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Invoice.total(int,int,int)",
+              "line": 3,
+              "callee": "Coupon.net(int,int,int)",
+              "expression": "Coupon.net(goods, voucher, service)",
+              "role": "return",
+              "arguments": {
+                "goods": "100",
+                "voucher": "0",
+                "service": "10"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "goods": "100",
+            "voucher": "0",
+            "service": "10"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "PLUS"
+        ],
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Invoice.total(int,int,int)",
+      "file": "fixtures/voucher/Invoice.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Coupon.net(goods, voucher, service);",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "InvoiceTest.main(java.lang.String[]):5 → Invoice.total(int,int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "InvoiceTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Invoice.total(int,int,int)",
+              "expression": "Invoice.total(100, 0, 10)",
+              "role": "guard",
+              "arguments": {
+                "goods": "100",
+                "voucher": "0",
+                "service": "10"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "goods": "100",
+            "voucher": "0",
+            "service": "10"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Pricing.discount(int)",
+      "file": "fixtures/voucher/Pricing.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return subtotal * 80 / 100;",
+      "evidence_line": 3,
+      "score": 14.25,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 4,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.75,
+        "local_return_dependency": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "division_or_comparison +4",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.75",
+        "local_return_dependency +2"
+      ],
+      "trace": [
+        "InvoiceTest.main(java.lang.String[]):5 → Invoice.total(int,int,int)",
+        "Invoice.total(int,int,int):3 → Coupon.net(int,int,int)",
+        "Coupon.net(int,int,int):3 → Pricing.discount(int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "InvoiceTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Invoice.total(int,int,int)",
+              "expression": "Invoice.total(100, 0, 10)",
+              "role": "guard",
+              "arguments": {
+                "goods": "100",
+                "voucher": "0",
+                "service": "10"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Invoice.total(int,int,int)",
+              "line": 3,
+              "callee": "Coupon.net(int,int,int)",
+              "expression": "Coupon.net(goods, voucher, service)",
+              "role": "return",
+              "arguments": {
+                "goods": "100",
+                "voucher": "0",
+                "service": "10"
+              },
+              "public": false,
+              "static_only": true
+            },
+            {
+              "caller": "Coupon.net(int,int,int)",
+              "line": 3,
+              "callee": "Pricing.discount(int)",
+              "expression": "Pricing.discount(goods - voucher + service)",
+              "role": "return",
+              "arguments": {
+                "subtotal": "((100-0)+10)"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "subtotal": "((100-0)+10)"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "DIVIDE"
+        ],
+        [
+          3,
+          "MULTIPLY"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    },
+    {
+      "method": "Coupon.net(int,int,int)",
+      "file": "fixtures/voucher/Coupon.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Pricing.discount(goods - voucher + service);",
+      "evidence_line": 3,
+      "score": 8.5,
+      "role": "calculation",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.5,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "distance -0.5"
+      ],
+      "trace": [
+        "InvoiceTest.main(java.lang.String[]):5 → Invoice.total(int,int,int)",
+        "Invoice.total(int,int,int):3 → Coupon.net(int,int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "InvoiceTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Invoice.total(int,int,int)",
+              "expression": "Invoice.total(100, 0, 10)",
+              "role": "guard",
+              "arguments": {
+                "goods": "100",
+                "voucher": "0",
+                "service": "10"
+              },
+              "public": true,
+              "static_only": true
+            },
+            {
+              "caller": "Invoice.total(int,int,int)",
+              "line": 3,
+              "callee": "Coupon.net(int,int,int)",
+              "expression": "Coupon.net(goods, voucher, service)",
+              "role": "return",
+              "arguments": {
+                "goods": "100",
+                "voucher": "0",
+                "service": "10"
+              },
+              "public": false,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "goods": "100",
+            "voucher": "0",
+            "service": "10"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "PLUS"
+        ],
+        [
+          3,
+          "MINUS"
+        ]
+      ],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 2
+    },
+    {
+      "method": "Invoice.total(int,int,int)",
+      "file": "fixtures/voucher/Invoice.java",
+      "start_line": 2,
+      "end_line": 4,
+      "source": "return Coupon.net(goods, voucher, service);",
+      "evidence_line": 3,
+      "score": -2.25,
+      "role": "forwarder",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 0,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 0,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": -6,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 0
+      },
+      "reasons": [
+        "parameter_dependency +3",
+        "static_binding +1",
+        "forwarder -6",
+        "distance -0.25"
+      ],
+      "trace": [
+        "InvoiceTest.main(java.lang.String[]):5 → Invoice.total(int,int,int)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "InvoiceTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Invoice.total(int,int,int)",
+              "expression": "Invoice.total(100, 0, 10)",
+              "role": "guard",
+              "arguments": {
+                "goods": "100",
+                "voucher": "0",
+                "service": "10"
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "goods": "100",
+            "voucher": "0",
+            "service": "10"
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [],
+      "returns": [
+        3
+      ],
+      "shared_numbers": [],
+      "rank": 3
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1547,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Pricing.discount(int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Coupon.net(int,int,int)",
+          "reason": "unfiltered control"
+        },
+        {
+          "method": "Invoice.total(int,int,int)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1473,
+      "prompt_sha256": "142bb41aff19de44dda6122b0d5d98bbebace6f98fb55354adaf8245709a1652"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Pricing.discount(int)",
+          "no legal target"
+        ],
+        [
+          "Coupon.net(int,int,int)",
+          "no legal target"
+        ],
+        [
+          "Invoice.total(int,int,int)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 880,
+      "prompt_sha256": "019b15a67f55c59872d17c05a2db5e73db2bad46f291ffc137597149b54a2352",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Pricing.discount(int)",
+          "no legal target"
+        ],
+        [
+          "Coupon.net(int,int,int)",
+          "no legal target"
+        ],
+        [
+          "Invoice.total(int,int,int)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 880,
+      "prompt_sha256": "019b15a67f55c59872d17c05a2db5e73db2bad46f291ffc137597149b54a2352",
+      "stop": "no_editable_target"
+    }
+  }
+}

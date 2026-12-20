@@ -1,0 +1,254 @@
+{
+  "fixture": "nickname",
+  "mode": "flow-v2",
+  "visible_source_hashes": {
+    "NameplateTest.java": "60b1343eb9cc4b2a449b54dd98c57fa71396e94f9fa85e424e39535292677274",
+    "Nameplate.java": "a9c60ac8148d65abb143276a67fc6989f22d574bf1beb9ab46ad2ecce0a069f2"
+  },
+  "frames": {
+    "NameplateTest.main(java.lang.String[])": 7
+  },
+  "edges": [
+    {
+      "caller": "NameplateTest.main(java.lang.String[])",
+      "line": 5,
+      "callee": "Nameplate.label(java.lang.String,java.lang.String)",
+      "expression": "Nameplate.label(\"   \", \"Lin\")",
+      "role": "guard",
+      "arguments": {
+        "nick": "\"   \"",
+        "registered": "\"Lin\""
+      },
+      "public": true,
+      "static_only": true
+    }
+  ],
+  "pool": [
+    {
+      "method": "Nameplate.label(java.lang.String,java.lang.String)",
+      "file": "fixtures/nickname/Nameplate.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return registered == null || registered.isBlank() ? \"Guest\" : registered.strip();",
+      "evidence_line": 4,
+      "score": 17.75,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "distance -0.25",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "NameplateTest.main(java.lang.String[]):5 → Nameplate.label(java.lang.String,java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "NameplateTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Nameplate.label(java.lang.String,java.lang.String)",
+              "expression": "Nameplate.label(\"   \", \"Lin\")",
+              "role": "guard",
+              "arguments": {
+                "nick": "\"   \"",
+                "registered": "\"Lin\""
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "nick": "\"   \"",
+            "registered": "\"Lin\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "CONDITIONAL_AND"
+        ],
+        [
+          3,
+          "NOT_EQUAL_TO"
+        ],
+        [
+          4,
+          "CONDITIONAL_OR"
+        ],
+        [
+          4,
+          "EQUAL_TO"
+        ]
+      ],
+      "returns": [
+        3,
+        4
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "candidates": [
+    {
+      "method": "Nameplate.label(java.lang.String,java.lang.String)",
+      "file": "fixtures/nickname/Nameplate.java",
+      "start_line": 2,
+      "end_line": 5,
+      "source": "return registered == null || registered.isBlank() ? \"Guest\" : registered.strip();",
+      "evidence_line": 4,
+      "score": 17.75,
+      "role": "decision",
+      "weights": {
+        "stack": 0,
+        "returned_operation": 5,
+        "division_or_comparison": 0,
+        "parameter_dependency": 3,
+        "static_binding": 1,
+        "decision": 5,
+        "loop_or_switch": 0,
+        "contract_literal": 0,
+        "forwarder": 0,
+        "literal_leaf": 0,
+        "distance": -0.25,
+        "local_return_dependency": 2,
+        "library_transform": 2
+      },
+      "reasons": [
+        "returned_operation +5",
+        "parameter_dependency +3",
+        "static_binding +1",
+        "decision +5",
+        "distance -0.25",
+        "local_return_dependency +2",
+        "library_transform +2"
+      ],
+      "trace": [
+        "NameplateTest.main(java.lang.String[]):5 → Nameplate.label(java.lang.String,java.lang.String)"
+      ],
+      "paths": [
+        {
+          "edges": [
+            {
+              "caller": "NameplateTest.main(java.lang.String[])",
+              "line": 5,
+              "callee": "Nameplate.label(java.lang.String,java.lang.String)",
+              "expression": "Nameplate.label(\"   \", \"Lin\")",
+              "role": "guard",
+              "arguments": {
+                "nick": "\"   \"",
+                "registered": "\"Lin\""
+              },
+              "public": true,
+              "static_only": true
+            }
+          ],
+          "parameters": {
+            "nick": "\"   \"",
+            "registered": "\"Lin\""
+          }
+        }
+      ],
+      "definitions": [],
+      "operations": [
+        [
+          3,
+          "CONDITIONAL_AND"
+        ],
+        [
+          3,
+          "NOT_EQUAL_TO"
+        ],
+        [
+          4,
+          "CONDITIONAL_OR"
+        ],
+        [
+          4,
+          "EQUAL_TO"
+        ]
+      ],
+      "returns": [
+        3,
+        4
+      ],
+      "shared_numbers": [],
+      "rank": 1
+    }
+  ],
+  "uncertainties": [
+    "Static use-def and argument expressions, not runtime values."
+  ],
+  "status": "candidates",
+  "elapsed_ms": 1297,
+  "selection": {
+    "B": {
+      "arm": "B",
+      "targets": [
+        {
+          "method": "Nameplate.label(java.lang.String,java.lang.String)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1222,
+      "prompt_sha256": "0a7fc9f7284dbfcaec79b0fa58e8eb4d0fd487ee9584fbc9dd2472649e34a95e"
+    },
+    "C": {
+      "arm": "C",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Nameplate.label(java.lang.String,java.lang.String)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 868,
+      "prompt_sha256": "9541abc787d0bf58bece4be14f0f9c2c2863435fca372812c7e93d6816ccb6e7",
+      "stop": "no_editable_target"
+    },
+    "D": {
+      "arm": "D",
+      "targets": [],
+      "read_only": [],
+      "omitted": [
+        [
+          "Nameplate.label(java.lang.String,java.lang.String)",
+          "no legal target"
+        ]
+      ],
+      "bindings": [],
+      "chain": [],
+      "bytes": 868,
+      "prompt_sha256": "9541abc787d0bf58bece4be14f0f9c2c2863435fca372812c7e93d6816ccb6e7",
+      "stop": "no_editable_target"
+    }
+  }
+}

@@ -1,0 +1,1260 @@
+{
+  "all": {
+    "D": {
+      "n": 36,
+      "eligible": {
+        "numerator": 18,
+        "denominator": 36,
+        "value": 0.5
+      },
+      "expressible": {
+        "numerator": 18,
+        "denominator": 36,
+        "value": 0.5
+      },
+      "located": {
+        "numerator": 18,
+        "denominator": 36,
+        "value": 0.5
+      },
+      "selected": {
+        "numerator": 17,
+        "denominator": 36,
+        "value": 0.4722222222222222
+      },
+      "valid": {
+        "numerator": 16,
+        "denominator": 36,
+        "value": 0.4444444444444444
+      },
+      "compiled": {
+        "numerator": 16,
+        "denominator": 36,
+        "value": 0.4444444444444444
+      },
+      "public": {
+        "numerator": 10,
+        "denominator": 36,
+        "value": 0.2777777777777778
+      },
+      "full": {
+        "numerator": 7,
+        "denominator": 36,
+        "value": 0.19444444444444445
+      },
+      "calls": 27,
+      "input_tokens": 10567,
+      "output_tokens": 2409,
+      "elapsed_ms": 342120,
+      "executed": 19,
+      "retry_refused": 2,
+      "retry_requests": 9,
+      "retry_rejection": {
+        "numerator": 2,
+        "denominator": 11,
+        "value": 0.18181818181818182
+      },
+      "blocked": {
+        "numerator": 3,
+        "denominator": 10,
+        "value": 0.3
+      },
+      "tokens_per_success": {
+        "numerator": 12976,
+        "denominator": 7,
+        "value": 1853.7142857142858
+      },
+      "reasons": {
+        "budget_exhausted": 4,
+        "repeated_patch": 5,
+        "unsupported": 18,
+        "both_suites_passed": 7,
+        "prompt_overflow": 2
+      }
+    },
+    "E": {
+      "n": 36,
+      "eligible": {
+        "numerator": 18,
+        "denominator": 36,
+        "value": 0.5
+      },
+      "expressible": {
+        "numerator": 18,
+        "denominator": 36,
+        "value": 0.5
+      },
+      "located": {
+        "numerator": 18,
+        "denominator": 36,
+        "value": 0.5
+      },
+      "selected": {
+        "numerator": 17,
+        "denominator": 36,
+        "value": 0.4722222222222222
+      },
+      "valid": {
+        "numerator": 15,
+        "denominator": 36,
+        "value": 0.4166666666666667
+      },
+      "compiled": {
+        "numerator": 15,
+        "denominator": 36,
+        "value": 0.4166666666666667
+      },
+      "public": {
+        "numerator": 10,
+        "denominator": 36,
+        "value": 0.2777777777777778
+      },
+      "full": {
+        "numerator": 7,
+        "denominator": 36,
+        "value": 0.19444444444444445
+      },
+      "calls": 29,
+      "input_tokens": 11201,
+      "output_tokens": 2518,
+      "elapsed_ms": 401599,
+      "executed": 17,
+      "retry_refused": 0,
+      "retry_requests": 11,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "blocked": {
+        "numerator": 3,
+        "denominator": 10,
+        "value": 0.3
+      },
+      "tokens_per_success": {
+        "numerator": 13719,
+        "denominator": 7,
+        "value": 1959.857142857143
+      },
+      "reasons": {
+        "budget_exhausted": 4,
+        "repeated_patch": 7,
+        "unsupported": 18,
+        "both_suites_passed": 7
+      }
+    },
+    "F": {
+      "n": 36,
+      "eligible": {
+        "numerator": 25,
+        "denominator": 36,
+        "value": 0.6944444444444444
+      },
+      "expressible": {
+        "numerator": 25,
+        "denominator": 36,
+        "value": 0.6944444444444444
+      },
+      "located": {
+        "numerator": 25,
+        "denominator": 36,
+        "value": 0.6944444444444444
+      },
+      "selected": {
+        "numerator": 23,
+        "denominator": 36,
+        "value": 0.6388888888888888
+      },
+      "valid": {
+        "numerator": 21,
+        "denominator": 36,
+        "value": 0.5833333333333334
+      },
+      "compiled": {
+        "numerator": 20,
+        "denominator": 36,
+        "value": 0.5555555555555556
+      },
+      "public": {
+        "numerator": 13,
+        "denominator": 36,
+        "value": 0.3611111111111111
+      },
+      "full": {
+        "numerator": 10,
+        "denominator": 36,
+        "value": 0.2777777777777778
+      },
+      "calls": 38,
+      "input_tokens": 14260,
+      "output_tokens": 2572,
+      "elapsed_ms": 913684,
+      "executed": 22,
+      "retry_refused": 0,
+      "retry_requests": 13,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 13,
+        "value": 0.0
+      },
+      "blocked": {
+        "numerator": 3,
+        "denominator": 13,
+        "value": 0.23076923076923078
+      },
+      "tokens_per_success": {
+        "numerator": 16832,
+        "denominator": 10,
+        "value": 1683.2
+      },
+      "reasons": {
+        "budget_exhausted": 5,
+        "repeated_patch": 9,
+        "abstained": 1,
+        "both_suites_passed": 10,
+        "unsupported": 11
+      }
+    }
+  },
+  "legacy18": {
+    "D": {
+      "n": 18,
+      "eligible": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0
+      },
+      "expressible": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0
+      },
+      "located": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0
+      },
+      "selected": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444
+      },
+      "valid": {
+        "numerator": 16,
+        "denominator": 18,
+        "value": 0.8888888888888888
+      },
+      "compiled": {
+        "numerator": 16,
+        "denominator": 18,
+        "value": 0.8888888888888888
+      },
+      "public": {
+        "numerator": 10,
+        "denominator": 18,
+        "value": 0.5555555555555556
+      },
+      "full": {
+        "numerator": 7,
+        "denominator": 18,
+        "value": 0.3888888888888889
+      },
+      "calls": 27,
+      "input_tokens": 10567,
+      "output_tokens": 2409,
+      "elapsed_ms": 342120,
+      "executed": 19,
+      "retry_refused": 2,
+      "retry_requests": 9,
+      "retry_rejection": {
+        "numerator": 2,
+        "denominator": 11,
+        "value": 0.18181818181818182
+      },
+      "blocked": {
+        "numerator": 3,
+        "denominator": 10,
+        "value": 0.3
+      },
+      "tokens_per_success": {
+        "numerator": 12976,
+        "denominator": 7,
+        "value": 1853.7142857142858
+      },
+      "reasons": {
+        "budget_exhausted": 4,
+        "repeated_patch": 5,
+        "both_suites_passed": 7,
+        "prompt_overflow": 2
+      }
+    },
+    "E": {
+      "n": 18,
+      "eligible": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0
+      },
+      "expressible": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0
+      },
+      "located": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0
+      },
+      "selected": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444
+      },
+      "valid": {
+        "numerator": 15,
+        "denominator": 18,
+        "value": 0.8333333333333334
+      },
+      "compiled": {
+        "numerator": 15,
+        "denominator": 18,
+        "value": 0.8333333333333334
+      },
+      "public": {
+        "numerator": 10,
+        "denominator": 18,
+        "value": 0.5555555555555556
+      },
+      "full": {
+        "numerator": 7,
+        "denominator": 18,
+        "value": 0.3888888888888889
+      },
+      "calls": 29,
+      "input_tokens": 11201,
+      "output_tokens": 2518,
+      "elapsed_ms": 401599,
+      "executed": 17,
+      "retry_refused": 0,
+      "retry_requests": 11,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "blocked": {
+        "numerator": 3,
+        "denominator": 10,
+        "value": 0.3
+      },
+      "tokens_per_success": {
+        "numerator": 13719,
+        "denominator": 7,
+        "value": 1959.857142857143
+      },
+      "reasons": {
+        "budget_exhausted": 4,
+        "repeated_patch": 7,
+        "both_suites_passed": 7
+      }
+    },
+    "F": {
+      "n": 18,
+      "eligible": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0
+      },
+      "expressible": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0
+      },
+      "located": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0
+      },
+      "selected": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444
+      },
+      "valid": {
+        "numerator": 15,
+        "denominator": 18,
+        "value": 0.8333333333333334
+      },
+      "compiled": {
+        "numerator": 14,
+        "denominator": 18,
+        "value": 0.7777777777777778
+      },
+      "public": {
+        "numerator": 9,
+        "denominator": 18,
+        "value": 0.5
+      },
+      "full": {
+        "numerator": 6,
+        "denominator": 18,
+        "value": 0.3333333333333333
+      },
+      "calls": 29,
+      "input_tokens": 11201,
+      "output_tokens": 2518,
+      "elapsed_ms": 758152,
+      "executed": 16,
+      "retry_refused": 0,
+      "retry_requests": 11,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "blocked": {
+        "numerator": 3,
+        "denominator": 9,
+        "value": 0.3333333333333333
+      },
+      "tokens_per_success": {
+        "numerator": 13719,
+        "denominator": 6,
+        "value": 2286.5
+      },
+      "reasons": {
+        "budget_exhausted": 5,
+        "repeated_patch": 7,
+        "both_suites_passed": 6
+      }
+    }
+  },
+  "added": {
+    "D": {
+      "n": 7,
+      "eligible": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "expressible": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "located": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "selected": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "valid": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "compiled": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "public": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "elapsed_ms": 0,
+      "executed": 0,
+      "retry_refused": 0,
+      "retry_requests": 0,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "tokens_per_success": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reasons": {
+        "unsupported": 7
+      }
+    },
+    "E": {
+      "n": 7,
+      "eligible": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "expressible": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "located": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "selected": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "valid": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "compiled": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "public": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "elapsed_ms": 0,
+      "executed": 0,
+      "retry_refused": 0,
+      "retry_requests": 0,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "tokens_per_success": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reasons": {
+        "unsupported": 7
+      }
+    },
+    "F": {
+      "n": 7,
+      "eligible": {
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1.0
+      },
+      "expressible": {
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1.0
+      },
+      "located": {
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1.0
+      },
+      "selected": {
+        "numerator": 6,
+        "denominator": 7,
+        "value": 0.8571428571428571
+      },
+      "valid": {
+        "numerator": 6,
+        "denominator": 7,
+        "value": 0.8571428571428571
+      },
+      "compiled": {
+        "numerator": 6,
+        "denominator": 7,
+        "value": 0.8571428571428571
+      },
+      "public": {
+        "numerator": 4,
+        "denominator": 7,
+        "value": 0.5714285714285714
+      },
+      "full": {
+        "numerator": 4,
+        "denominator": 7,
+        "value": 0.5714285714285714
+      },
+      "calls": 9,
+      "input_tokens": 3059,
+      "output_tokens": 54,
+      "elapsed_ms": 155532,
+      "executed": 6,
+      "retry_refused": 0,
+      "retry_requests": 2,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "tokens_per_success": {
+        "numerator": 3113,
+        "denominator": 4,
+        "value": 778.25
+      },
+      "reasons": {
+        "abstained": 1,
+        "repeated_patch": 2,
+        "both_suites_passed": 4
+      }
+    }
+  },
+  "unsupported": {
+    "D": {
+      "n": 11,
+      "eligible": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "expressible": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "located": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "selected": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "valid": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "compiled": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "public": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "elapsed_ms": 0,
+      "executed": 0,
+      "retry_refused": 0,
+      "retry_requests": 0,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "tokens_per_success": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reasons": {
+        "unsupported": 11
+      }
+    },
+    "E": {
+      "n": 11,
+      "eligible": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "expressible": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "located": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "selected": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "valid": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "compiled": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "public": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "elapsed_ms": 0,
+      "executed": 0,
+      "retry_refused": 0,
+      "retry_requests": 0,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "tokens_per_success": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reasons": {
+        "unsupported": 11
+      }
+    },
+    "F": {
+      "n": 11,
+      "eligible": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "expressible": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "located": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "selected": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "valid": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "compiled": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "public": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "elapsed_ms": 0,
+      "executed": 0,
+      "retry_refused": 0,
+      "retry_requests": 0,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "tokens_per_success": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reasons": {
+        "unsupported": 11
+      }
+    }
+  },
+  "multiple": {
+    "D": {
+      "n": 3,
+      "eligible": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "expressible": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "located": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "selected": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "valid": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "compiled": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "public": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "elapsed_ms": 0,
+      "executed": 0,
+      "retry_refused": 0,
+      "retry_requests": 0,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "tokens_per_success": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reasons": {
+        "unsupported": 3
+      }
+    },
+    "E": {
+      "n": 3,
+      "eligible": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "expressible": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "located": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "selected": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "valid": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "compiled": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "public": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "elapsed_ms": 0,
+      "executed": 0,
+      "retry_refused": 0,
+      "retry_requests": 0,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "tokens_per_success": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reasons": {
+        "unsupported": 3
+      }
+    },
+    "F": {
+      "n": 3,
+      "eligible": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "expressible": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "located": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "selected": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "valid": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "compiled": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "public": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "full": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "calls": 5,
+      "input_tokens": 1862,
+      "output_tokens": 30,
+      "elapsed_ms": 81672,
+      "executed": 3,
+      "retry_refused": 0,
+      "retry_requests": 2,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "tokens_per_success": {
+        "numerator": 1892,
+        "denominator": 1,
+        "value": 1892.0
+      },
+      "reasons": {
+        "repeated_patch": 2,
+        "both_suites_passed": 1
+      }
+    }
+  },
+  "single": {
+    "D": {
+      "n": 4,
+      "eligible": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "expressible": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "located": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "selected": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "valid": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "compiled": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "public": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "elapsed_ms": 0,
+      "executed": 0,
+      "retry_refused": 0,
+      "retry_requests": 0,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "tokens_per_success": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reasons": {
+        "unsupported": 4
+      }
+    },
+    "E": {
+      "n": 4,
+      "eligible": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "expressible": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "located": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "selected": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "valid": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "compiled": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "public": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "full": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      },
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "elapsed_ms": 0,
+      "executed": 0,
+      "retry_refused": 0,
+      "retry_requests": 0,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "tokens_per_success": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reasons": {
+        "unsupported": 4
+      }
+    },
+    "F": {
+      "n": 4,
+      "eligible": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "expressible": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "located": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "selected": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "valid": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "compiled": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "public": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "full": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "calls": 4,
+      "input_tokens": 1197,
+      "output_tokens": 24,
+      "elapsed_ms": 73860,
+      "executed": 3,
+      "retry_refused": 0,
+      "retry_requests": 0,
+      "retry_rejection": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "blocked": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "tokens_per_success": {
+        "numerator": 1221,
+        "denominator": 3,
+        "value": 407.0
+      },
+      "reasons": {
+        "abstained": 1,
+        "both_suites_passed": 3
+      }
+    }
+  }
+}

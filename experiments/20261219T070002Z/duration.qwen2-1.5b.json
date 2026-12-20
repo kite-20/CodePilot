@@ -1,0 +1,140 @@
+{
+  "schema": "codepilot.m2.5.v1",
+  "fixture": "duration",
+  "provider": "ollama",
+  "model_called": true,
+  "call_count": 2,
+  "input_tokens": 610,
+  "output_tokens": 225,
+  "budget": {
+    "max_attempts": 2,
+    "seconds": 90
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "status": "rejected",
+      "proposal": {
+        "target": 1,
+        "cause": "播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。",
+        "plan": "修改方法返回类型为 int，并将 seconds / 60 改为 seconds / 60.0；",
+        "after": "return (seconds / 60.0) % 60;"
+      },
+      "reason": "outside pure expression grammar"
+    },
+    {
+      "number": 2,
+      "status": "rejected",
+      "proposal": {
+        "target": 1,
+        "cause": "播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。",
+        "plan": "修改 return 行：return (seconds / 60.0) % 60;",
+        "after": "    static int wholeMinutes(int seconds) {\n        return (seconds / 60.0) % 60;\n    }"
+      },
+      "reason": "outside pure expression grammar"
+    }
+  ],
+  "status": "rejected",
+  "accepted": false,
+  "input": {
+    "problem": "播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。",
+    "failure": "Exception in thread \"main\" java.lang.AssertionError: 125 seconds: expected 2 minutes, got 1\n\tat PlaybackTest.main(PlaybackTest.java:5)",
+    "targets": [
+      {
+        "file": "Playback.java",
+        "base": "e50b476b45cae413354dd08d4d1175d07daf514ff3e4062f1548988af457d5db",
+        "method": "Playback.wholeMinutes(int)",
+        "snippet": "    static int wholeMinutes(int seconds) {\n        return seconds / 100;\n    }",
+        "line": 3,
+        "before": "return seconds / 100;",
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达"
+        ]
+      }
+    ],
+    "feedback": ""
+  },
+  "location": {
+    "mode": "static_java_m1",
+    "fixture": "duration",
+    "model_called": false,
+    "problem": "播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。",
+    "failure": "Exception in thread \"main\" java.lang.AssertionError: 125 seconds: expected 2 minutes, got 1\n\tat PlaybackTest.main(PlaybackTest.java:5)",
+    "visible_source_hashes": {
+      "PlaybackTest.java": "af3604c5008f6256fe9fbd6c65e0e7b1d210b3cecf1e354a1436f43189e3b0c7",
+      "Playback.java": "e50b476b45cae413354dd08d4d1175d07daf514ff3e4062f1548988af457d5db"
+    },
+    "status": "candidates",
+    "candidates": [
+      {
+        "rank": 1,
+        "file": "fixtures/duration/Playback.java",
+        "method": "Playback.wholeMinutes(int)",
+        "start_line": 2,
+        "end_line": 4,
+        "evidence_line": 3,
+        "source": "return seconds / 100;",
+        "trace": [
+          "PlaybackTest.main(java.lang.String[]):5",
+          "L3 → Playback.wholeMinutes(int)"
+        ],
+        "reasons": [
+          "从失败栈沿源码调用 1 跳可达"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+      "常量和运算符只用于排序，未验证因果关系或补丁"
+    ]
+  },
+  "stop": "attempt_budget",
+  "model": "qwen2:1.5b",
+  "model_digest": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+  "ollama_version": "0.6.5",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 256,
+    "num_ctx": 2048
+  },
+  "calls": [
+    {
+      "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: 125 seconds: expected 2 minutes, got 1\\n\\tat PlaybackTest.main(PlaybackTest.java:5)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int wholeMinutes(int seconds) {\\n        return seconds / 100;\\n    }\", \"原行\": \"return seconds / 100;\"}]}",
+      "prompt_sha256": "db834e705ff5dabf6988060cc8a39ed468225b6e6262fd562c8ceb6df4cbe2be",
+      "input_tokens": 281,
+      "output_tokens": 108,
+      "received": true,
+      "total_ns": 13083879700,
+      "load_ns": 3017864100,
+      "done_reason": "stop",
+      "response": "{\"target\": 1, \"cause\": \"播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。\", \"plan\": \"修改方法返回类型为 int，并将 seconds / 60 改为 seconds / 60.0；\", \"after\": \"return (seconds / 60.0) % 60;\"}",
+      "proposal": {
+        "target": 1,
+        "cause": "播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。",
+        "plan": "修改方法返回类型为 int，并将 seconds / 60 改为 seconds / 60.0；",
+        "after": "return (seconds / 60.0) % 60;"
+      },
+      "elapsed_ms": 13094
+    },
+    {
+      "prompt": "你是 Java 21 修复工程师。根据业务约定和公开失败，选择一个候选方法，只修改其标出的 return 行。\n返回 JSON：target 是候选编号，cause 是简短的故障原因，plan 是具体修改方案，after 是完整的一行新 Java 代码，从 return 开始，以分号结束。\n保留变量名和返回类型。只用整数常量、参数、算术或比较运算，运算符两侧留空格。不要增加语句、注释、硬编码个例或重复原行。只输出 JSON。\n{\"业务约定\": \"播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。\", \"公开失败\": \"Exception in thread \\\"main\\\" java.lang.AssertionError: 125 seconds: expected 2 minutes, got 1\\n\\tat PlaybackTest.main(PlaybackTest.java:5)\", \"候选\": [{\"target\": 1, \"方法源码\": \"    static int wholeMinutes(int seconds) {\\n        return seconds / 100;\\n    }\", \"原行\": \"return seconds / 100;\"}], \"上次提案\": \"return (seconds / 60.0) % 60;\", \"反馈\": \"需要不同于原行的单条 return 语句，只能使用原参数及允许的整数运算。\"}",
+      "prompt_sha256": "b3d674aea343fb04258524aaf9d7088e3fb3fcaeef8951877c10ac597fafabf1",
+      "input_tokens": 329,
+      "output_tokens": 117,
+      "received": true,
+      "total_ns": 7127101900,
+      "load_ns": 47577400,
+      "done_reason": "stop",
+      "response": "{\"target\": 1, \"cause\": \"播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。\", \"plan\": \"修改 return 行：return (seconds / 60.0) % 60;\", \"after\": \"    static int wholeMinutes(int seconds) {\\n        return (seconds / 60.0) % 60;\\n    }\"}",
+      "proposal": {
+        "target": 1,
+        "cause": "播放器接收非负的总秒数，显示其中完整的分钟数。每分钟为 60 秒，剩余不足一分钟的部分不计入。播放 125 秒后显示的分钟数偏少。",
+        "plan": "修改 return 行：return (seconds / 60.0) % 60;",
+        "after": "    static int wholeMinutes(int seconds) {\n        return (seconds / 60.0) % 60;\n    }"
+      },
+      "elapsed_ms": 7141
+    }
+  ],
+  "elapsed_ms": 21750
+}

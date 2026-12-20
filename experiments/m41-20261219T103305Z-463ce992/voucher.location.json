@@ -1,0 +1,72 @@
+{
+  "mode": "static_java_m1",
+  "fixture": "voucher",
+  "model_called": false,
+  "problem": "服务费不参与折扣。先从商品金额扣除固定券，再对余款打八折并舍去小数，最后加服务费。各金额非负且小于 100000，券不超过商品金额。",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Invoice case 0: expected 90, got 88\n\tat InvoiceTest.main(InvoiceTest.java:7)",
+  "visible_source_hashes": {
+    "InvoiceTest.java": "2d3df4a732bda280fead2a643cb9792e3b9b19a2b3d344533772cc633b1199aa",
+    "Coupon.java": "412fef141b5369ada62b5b629a4bc39c4d78358154220b99929e35149c50b40b",
+    "Invoice.java": "f69e53c87808e330e5830878b2f473b369e7584cdea54945c89cf789e2d11835",
+    "Pricing.java": "ee66b6028970938e2bed9eec63a62e1ede02ec636a4b5965f7a5e530566d8740"
+  },
+  "status": "candidates",
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/voucher/Invoice.java",
+      "method": "Invoice.total(int,int,int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Coupon.net(goods, voucher, service);",
+      "trace": [
+        "InvoiceTest.main(java.lang.String[]):7",
+        "L5 → Invoice.total(int,int,int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    },
+    {
+      "rank": 2,
+      "file": "fixtures/voucher/Coupon.java",
+      "method": "Coupon.net(int,int,int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return Pricing.discount(goods - voucher + service);",
+      "trace": [
+        "InvoiceTest.main(java.lang.String[]):7",
+        "L5 → Invoice.total(int,int,int)",
+        "L3 → Coupon.net(int,int,int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 2 跳可达"
+      ]
+    },
+    {
+      "rank": 3,
+      "file": "fixtures/voucher/Pricing.java",
+      "method": "Pricing.discount(int)",
+      "start_line": 2,
+      "end_line": 4,
+      "evidence_line": 3,
+      "source": "return subtotal * 80 / 100;",
+      "trace": [
+        "InvoiceTest.main(java.lang.String[]):7",
+        "L5 → Invoice.total(int,int,int)",
+        "L3 → Coupon.net(int,int,int)",
+        "L3 → Pricing.discount(int)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 3 跳可达"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "只匹配到测试栈，生产方法由静态调用推断，未确认运行时分支",
+    "常量和运算符只用于排序，未验证因果关系或补丁"
+  ],
+  "elapsed_ms": 1484
+}

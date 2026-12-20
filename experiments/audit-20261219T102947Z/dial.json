@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dial case 0: expected 3, got 2\n\tat DialTest.main(DialTest.java:7)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dial case 3: expected 4, got 3\n\tat DialRegression.main(DialRegression.java:19)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261",
+      "Dial.java": "e1471289e467281fc7e1b4b679af1e41763fe231aff2fc0a5695c9222107b15c",
+      "DialRegression.java": "168ef4699bfc7b9fdbb99edafedffd0157fb142514ff0f7665ad87625df5928c"
+    },
+    "elapsed_ms": 1984
+  },
+  "reference": {
+    "status": "passed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 0,
+        "output": "PASS regression",
+        "passed": true
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261",
+      "Dial.java": "dce02bb32aea52eaea35afe59d2693ec62d0133735b65d70dea913fe807684fa",
+      "DialRegression.java": "168ef4699bfc7b9fdbb99edafedffd0157fb142514ff0f7665ad87625df5928c"
+    },
+    "elapsed_ms": 2047
+  },
+  "mutant": {
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 0,
+        "output": "PASS original",
+        "passed": true
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Dial case 1: expected 0, got 1\n\tat DialRegression.main(DialRegression.java:11)",
+        "passed": false
+      }
+    },
+    "matches": true,
+    "hashes": {
+      "DialTest.java": "90df188bbba3ff7e3a8c8b90b01ceb4037d39c015bb4629d41e5259f9079c261",
+      "Dial.java": "b93a7b5a5a048f37bd24a186296e5eb690c6cded8d69d29ea1713ba4f2307b9f",
+      "DialRegression.java": "168ef4699bfc7b9fdbb99edafedffd0157fb142514ff0f7665ad87625df5928c"
+    },
+    "elapsed_ms": 1750
+  }
+}

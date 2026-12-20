@@ -1,0 +1,55 @@
+{
+  "fixture": "audience",
+  "mode": "original",
+  "visible_source_hashes": {
+    "AttendanceTest.java": "102fa2ffef657312384a0298b65387694edf8e983db7a385ed233a3dac05489e",
+    "Attendance.java": "da90ceddee43a88b1944d1cd44fb92c0c15fe4717655578e0919ea410209c725"
+  },
+  "frames": {
+    "AttendanceTest.main(java.lang.String[])": 7
+  },
+  "pool": [
+    {
+      "method": "Attendance.visitors(java.util.List<java.lang.String>)",
+      "file": "fixtures/audience/Attendance.java"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "file": "fixtures/audience/Attendance.java",
+      "method": "Attendance.visitors(java.util.List<java.lang.String>)",
+      "start_line": 4,
+      "end_line": 10,
+      "evidence_line": 7,
+      "source": "if (!scan.isBlank()) ids.add(scan);",
+      "trace": [
+        "AttendanceTest.main(java.lang.String[]):7",
+        "L5 → Attendance.visitors(java.util.List<java.lang.String>)"
+      ],
+      "reasons": [
+        "从失败栈沿源码调用 1 跳可达"
+      ]
+    }
+  ],
+  "edges": [],
+  "status": "candidates",
+  "elapsed_ms": 1078,
+  "selection": {
+    "A": {
+      "arm": "A",
+      "targets": [
+        {
+          "method": "Attendance.visitors(java.util.List<java.lang.String>)",
+          "reason": "unfiltered control"
+        }
+      ],
+      "read_only": [],
+      "omitted": [],
+      "bindings": [],
+      "chain": [],
+      "bytes": 1159,
+      "prompt_sha256": "18b1ba4e9ac5e0b237a3523db9764be08d1efa8e01cf2c2c2812c64389b39500"
+    }
+  }
+}

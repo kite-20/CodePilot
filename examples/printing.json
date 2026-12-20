@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "printing",
+  "model_called": false,
+  "source_hashes": {
+    "PressTest.java": "73a6142a92ef233f76ead5a1047d972ff327681c171951634e696b42466d1220",
+    "Press.java": "211e5c252cc4580500b26d5a5a92054697b82359ee0a1f37bd44c53f3d0d5329"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Press case 0: expected true, got false\n\tat PressTest.main(PressTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}

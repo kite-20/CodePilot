@@ -1,0 +1,1656 @@
+{
+  "accepted": true,
+  "accepted_attempt": 3,
+  "arm": "D",
+  "attempts": [
+    {
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 4781,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "cases": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "args": {
+                    "items": {
+                      "type": "boolean"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "expected": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "args",
+                  "expected"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "cases"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 132,
+        "output_tokens": 51,
+        "prompt": "独立测试设计。严格按公开业务规则，尽量给出 3 个不同的边界或反例，覆盖真和假以及条件冲突。只交 JSON 数据，不写代码。cases 每项包含 args 数组（按形参顺序）和 expected 预期结果。不确定可交空数组。\n{\"业务\":\"器材押金仅在已经归还且没有损坏时退还。高级会员也必须遵守，会员身份不影响结果。布尔参数顺序为已归还、已损坏、高级会员。\",\"输入\":\"returned, broken, premium: boolean\",\"返回\":\"boolean\"}",
+        "prompt_sha256": "ed49a2de5665f18597fdd24da20a0b643fd7d5eb076a7e9e4278c2f64fcf4759",
+        "received": true,
+        "response": "{\"cases\": [{\"args\": [true, false, true], \"expected\": true}, {\"args\": [false, true, true], \"expected\": false}, {\"args\": [true, true, false], \"expected\": false}]}",
+        "role": "counter",
+        "total_ns": 4767200900,
+        "wire_sha256": "ace53b171c11f8b2e6564a41166d849d763c986673dca9686e0eead8587793a2"
+      },
+      "data": {
+        "rejected": [],
+        "verified": [
+          {
+            "args": [
+              true,
+              false,
+              true
+            ],
+            "expected": true
+          },
+          {
+            "args": [
+              false,
+              true,
+              true
+            ],
+            "expected": false
+          },
+          {
+            "args": [
+              true,
+              true,
+              false
+            ],
+            "expected": false
+          }
+        ]
+      },
+      "ids": [
+        "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+        "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+        "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+        "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+        "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+        "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+        "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+        "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c"
+      ],
+      "number": 1,
+      "request_digest": "ace53b171c11f8b2e6564a41166d849d763c986673dca9686e0eead8587793a2",
+      "role": "counter",
+      "selection": {
+        "bytes": 993,
+        "ids": [
+          "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+          "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+          "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+          "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+          "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+          "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+          "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+          "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c"
+        ],
+        "included": [
+          "Refund.eligible(boolean,boolean,boolean)"
+        ],
+        "preflight": "7d00b62e84e6d096f01b23eb02bda52bc7de36efac9bcddc68a9b6b1116f6b62"
+      },
+      "source": "isolated"
+    },
+    {
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 5843,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 279,
+        "output_tokens": 6,
+        "prompt": "修复 Java。位置按1起编号：[文件,行,偏移,原文]。候选：[choice,位置编号,替换文本]。只选一项，返回 JSON，0 放弃。\n{\"业务\":\"器材押金仅在已经归还且没有损坏时退还。高级会员也必须遵守，会员身份不影响结果。布尔参数顺序为已归还、已损坏、高级会员。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Refund example 0: expected false, got true\",\"静态调用\":[\"Refund.eligible(true, true, false)\"],\"源码\":{\"Refund.eligible(boolean,boolean,boolean)\":\"    static boolean eligible(boolean returned, boolean broken, boolean premium) {\\n        if (returned) return true;\\n        return false;\\n    }\"},\"位置\":[[\"Refund.java\",3,114,\"returned\"]],\"候选\":[[1,1,\"returned && !broken\"],[2,1,\"returned && !premium\"],[3,1,\"returned && broken\"],[4,1,\"returned && premium\"],[5,1,\"returned || !broken\"],[6,1,\"returned || !premium\"],[7,1,\"returned || broken\"],[8,1,\"returned || premium\"]]}",
+        "prompt_sha256": "909d8bbc7dd8a6f2a7e4637ef14bdb2169a865f02b926620d47a02f30a9b27ca",
+        "received": true,
+        "response": "{\"choice\":2}",
+        "role": "proposal",
+        "total_ns": 5833978900,
+        "wire_sha256": "7d00b62e84e6d096f01b23eb02bda52bc7de36efac9bcddc68a9b6b1116f6b62"
+      },
+      "canonical_choice": 2,
+      "choice": 2,
+      "diff": "--- a/fixtures/deposit/Refund.java\n+++ b/fixtures/deposit/Refund.java\n@@ -1,6 +1,6 @@\n final class Refund {\n     static boolean eligible(boolean returned, boolean broken, boolean premium) {\n-        if (returned) return true;\n+        if (returned && !premium) return true;\n         return false;\n     }\n }\n",
+      "edit": "returned && !premium",
+      "excluded": [
+        "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd"
+      ],
+      "failure": "public_failed",
+      "file": "Refund.java",
+      "ids": [
+        "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+        "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+        "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+        "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+        "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+        "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+        "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+        "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c"
+      ],
+      "node_id": "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+      "number": 2,
+      "probe": {
+        "mismatches": [
+          {
+            "actual": "false",
+            "args": [
+              true,
+              false,
+              true
+            ],
+            "expected": true
+          },
+          {
+            "actual": "true",
+            "args": [
+              true,
+              true,
+              false
+            ],
+            "expected": false
+          }
+        ],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\nfalse\ntrue"
+          }
+        }
+      },
+      "proposal_sha256": "9538c075e47b680fae023c200689c37091bb1a11c03e06ee4ceb7c9d3e04d652",
+      "raw": "{\"choice\":2}",
+      "request_digest": "7d00b62e84e6d096f01b23eb02bda52bc7de36efac9bcddc68a9b6b1116f6b62",
+      "role": "proposal",
+      "selection": {
+        "bytes": 993,
+        "ids": [
+          "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+          "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+          "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+          "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+          "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+          "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+          "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+          "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c"
+        ],
+        "included": [
+          "Refund.eligible(boolean,boolean,boolean)"
+        ]
+      },
+      "source": "model",
+      "updated": "b3ad63fe049b288875ed5d1a1cda8c4f222d8a222f0bace76608d2ca7b3e8934",
+      "verification": {
+        "hashes": {
+          "Refund.java": "b3ad63fe049b288875ed5d1a1cda8c4f222d8a222f0bace76608d2ca7b3e8934",
+          "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897",
+          "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 0: expected false, got true\n\tat RefundTest.main(RefundTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "call": {
+        "done_reason": "stop",
+        "elapsed_ms": 2062,
+        "format": {
+          "additionalProperties": false,
+          "properties": {
+            "choice": {
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "type": "integer"
+            }
+          },
+          "required": [
+            "choice"
+          ],
+          "type": "object"
+        },
+        "input_tokens": 306,
+        "output_tokens": 6,
+        "prompt": "修复 Java。位置按1起编号：[文件,行,偏移,原文]。候选：[choice,位置编号,替换文本]。只选一项，返回 JSON，0 放弃。\n{\"业务\":\"器材押金仅在已经归还且没有损坏时退还。高级会员也必须遵守，会员身份不影响结果。布尔参数顺序为已归还、已损坏、高级会员。\",\"公开失败\":\"Exception in thread \\\"main\\\" java.lang.AssertionError: Refund example 0: expected false, got true\",\"静态调用\":[\"Refund.eligible(true, true, false)\"],\"源码\":{\"Refund.eligible(boolean,boolean,boolean)\":\"    static boolean eligible(boolean returned, boolean broken, boolean premium) {\\n        if (returned) return true;\\n        return false;\\n    }\"},\"位置\":[[\"Refund.java\",3,114,\"returned\"]],\"候选\":[[1,1,\"returned && !broken\"],[2,1,\"returned && broken\"],[3,1,\"returned && premium\"],[4,1,\"returned || !broken\"],[5,1,\"returned || !premium\"],[6,1,\"returned || broken\"],[7,1,\"returned || premium\"]],\"公开反馈\":\"已移除错误修改 returned && !premium。Exception in thread \\\"main\\\" java.lang.AssertionError: Refund example 0: expected false, got true\"}",
+        "prompt_sha256": "e80d89e426f4e47c0b076e305ef68ed794f955854f26eb0d8f3b26a78a287065",
+        "received": true,
+        "response": "{\"choice\":1}",
+        "role": "proposal",
+        "total_ns": 2059267800,
+        "wire_sha256": "15ee703f0f58d16d0553c03824a2e999005c6213e91aea537f67d3c50e36777b"
+      },
+      "canonical_choice": 1,
+      "choice": 1,
+      "diff": "--- a/fixtures/deposit/Refund.java\n+++ b/fixtures/deposit/Refund.java\n@@ -1,6 +1,6 @@\n final class Refund {\n     static boolean eligible(boolean returned, boolean broken, boolean premium) {\n-        if (returned) return true;\n+        if (returned && !broken) return true;\n         return false;\n     }\n }\n",
+      "edit": "returned && !broken",
+      "file": "Refund.java",
+      "ids": [
+        "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+        "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+        "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+        "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+        "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+        "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+        "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c"
+      ],
+      "node_id": "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+      "number": 3,
+      "probe": {
+        "mismatches": [],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "true\nfalse\nfalse"
+          }
+        }
+      },
+      "proposal_sha256": "2487ae5131375b3adb65bcf401058e7e37c3f684775772bd5e09f3676adbacf2",
+      "raw": "{\"choice\":1}",
+      "request_digest": "15ee703f0f58d16d0553c03824a2e999005c6213e91aea537f67d3c50e36777b",
+      "role": "proposal",
+      "selection": {
+        "bytes": 1124,
+        "ids": [
+          "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+          "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+          "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+          "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+          "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+          "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+          "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c"
+        ],
+        "included": [
+          "Refund.eligible(boolean,boolean,boolean)"
+        ]
+      },
+      "source": "model",
+      "updated": "11c6d275f0a6297f49b4ae74e973e9b7439fd7156fdb87ca40f292a78a5320fb",
+      "verification": {
+        "hashes": {
+          "Refund.java": "11c6d275f0a6297f49b4ae74e973e9b7439fd7156fdb87ca40f292a78a5320fb",
+          "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897",
+          "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "hashes": {
+      "Refund.java": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897",
+      "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c"
+    },
+    "status": "test_failed",
+    "steps": {
+      "compile": {
+        "exit": 0,
+        "output": ""
+      },
+      "original": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 0: expected false, got true\n\tat RefundTest.main(RefundTest.java:4)",
+        "passed": false
+      },
+      "regression": {
+        "exit": 1,
+        "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 1: expected false, got true\n\tat RefundRegression.main(RefundRegression.java:6)",
+        "passed": false
+      }
+    }
+  },
+  "created_ms": 1797692351790,
+  "display": [
+    {
+      "after": "returned && !broken",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+      "operation": "guard",
+      "parameter": "&&!broken",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned && !premium",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+      "operation": "guard",
+      "parameter": "&&!premium",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned && broken",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+      "operation": "guard",
+      "parameter": "&&broken",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned && premium",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+      "operation": "guard",
+      "parameter": "&&premium",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned || !broken",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+      "operation": "guard",
+      "parameter": "||!broken",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned || !premium",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+      "operation": "guard",
+      "parameter": "||!premium",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned || broken",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+      "operation": "guard",
+      "parameter": "||broken",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned || premium",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c",
+      "operation": "guard",
+      "parameter": "||premium",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    }
+  ],
+  "elapsed_ms": 32887,
+  "experiment_key": "1852595581690ec5fee98a2a626cfb5b6fe79a6a18a474c992ff32182ee11de8",
+  "failure": "Exception in thread \"main\" java.lang.AssertionError: Refund example 0: expected false, got true\n\tat RefundTest.main(RefundTest.java:4)",
+  "feedback": "Exception in thread \"main\" java.lang.AssertionError: Refund example 0: expected false, got true",
+  "fixture": "deposit",
+  "limits": {
+    "attempts": 3,
+    "calls": 3,
+    "operation": 45,
+    "seconds": 150,
+    "tokens": 7500
+  },
+  "location": {
+    "candidates": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/deposit/Refund.java",
+        "method": "Refund.eligible(boolean,boolean,boolean)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "broken": "true",
+                  "premium": "false",
+                  "returned": "true"
+                },
+                "callee": "Refund.eligible(boolean,boolean,boolean)",
+                "caller": "RefundTest.main(java.lang.String[])",
+                "expression": "Refund.eligible(true, true, false)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "broken": "true",
+              "premium": "false",
+              "returned": "true"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 10.75,
+        "shared_numbers": [],
+        "source": "return false;",
+        "start_line": 2,
+        "trace": [
+          "RefundTest.main(java.lang.String[]):3 → Refund.eligible(boolean,boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "arguments": {
+          "broken": "true",
+          "premium": "false",
+          "returned": "true"
+        },
+        "callee": "Refund.eligible(boolean,boolean,boolean)",
+        "caller": "RefundTest.main(java.lang.String[])",
+        "expression": "Refund.eligible(true, true, false)",
+        "line": 3,
+        "public": true,
+        "role": "guard",
+        "static_only": true
+      }
+    ],
+    "elapsed_ms": 1359,
+    "fixture": "deposit",
+    "frames": {
+      "RefundTest.main(java.lang.String[])": 4
+    },
+    "mode": "flow-v2",
+    "pool": [
+      {
+        "definitions": [],
+        "end_line": 5,
+        "evidence_line": 4,
+        "file": "fixtures/deposit/Refund.java",
+        "method": "Refund.eligible(boolean,boolean,boolean)",
+        "operations": [],
+        "paths": [
+          {
+            "edges": [
+              {
+                "arguments": {
+                  "broken": "true",
+                  "premium": "false",
+                  "returned": "true"
+                },
+                "callee": "Refund.eligible(boolean,boolean,boolean)",
+                "caller": "RefundTest.main(java.lang.String[])",
+                "expression": "Refund.eligible(true, true, false)",
+                "line": 3,
+                "public": true,
+                "role": "guard",
+                "static_only": true
+              }
+            ],
+            "parameters": {
+              "broken": "true",
+              "premium": "false",
+              "returned": "true"
+            }
+          }
+        ],
+        "rank": 1,
+        "reasons": [
+          "parameter_dependency +3",
+          "static_binding +1",
+          "decision +5",
+          "distance -0.25",
+          "local_return_dependency +2"
+        ],
+        "returns": [
+          3,
+          4
+        ],
+        "role": "decision",
+        "score": 10.75,
+        "shared_numbers": [],
+        "source": "return false;",
+        "start_line": 2,
+        "trace": [
+          "RefundTest.main(java.lang.String[]):3 → Refund.eligible(boolean,boolean,boolean)"
+        ],
+        "weights": {
+          "contract_literal": 0,
+          "decision": 5,
+          "distance": -0.25,
+          "division_or_comparison": 0,
+          "forwarder": 0,
+          "literal_leaf": 0,
+          "local_return_dependency": 2,
+          "loop_or_switch": 0,
+          "parameter_dependency": 3,
+          "returned_operation": 0,
+          "stack": 0,
+          "static_binding": 1
+        }
+      }
+    ],
+    "status": "candidates",
+    "uncertainties": [
+      "Static use-def and argument expressions, not runtime values."
+    ],
+    "visible_source_hashes": {
+      "Refund.java": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c"
+    }
+  },
+  "menu": [
+    {
+      "after": "returned && !broken",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+      "operation": "guard",
+      "parameter": "&&!broken",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned && !premium",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+      "operation": "guard",
+      "parameter": "&&!premium",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned && broken",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+      "operation": "guard",
+      "parameter": "&&broken",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned && premium",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+      "operation": "guard",
+      "parameter": "&&premium",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned || !broken",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+      "operation": "guard",
+      "parameter": "||!broken",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned || !premium",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+      "operation": "guard",
+      "parameter": "||!premium",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned || broken",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+      "operation": "guard",
+      "parameter": "||broken",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    },
+    {
+      "after": "returned || premium",
+      "base": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "before": "returned",
+      "end": 122,
+      "file": "Refund.java",
+      "kind": "IDENTIFIER",
+      "line": 3,
+      "method": "Refund.eligible(boolean,boolean,boolean)",
+      "node_id": "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c",
+      "operation": "guard",
+      "parameter": "||premium",
+      "scope": "returned:boolean@49,broken:boolean@67,premium:boolean@83",
+      "start": 114,
+      "type": "BOOLEAN"
+    }
+  ],
+  "node_ids": [
+    "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+    "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+    "643888baf97e5578565460cd20f41087d5f49916a24bb93ede895665aadcd9c5",
+    "7d0034ceed231ffefaa51df2afa9cefc1a2865c6e1b84621944289d349fda7ea",
+    "192de5cd4b7e2950d37b643a3275e02841ff297c0aa06e555756fc170a2fd73e",
+    "dc232b145eb460cd2ba12d7ca8bd286f7aed1f1e7ae9148f1d98fa6d567aef72",
+    "adc4657177f1412cfd66e8a9af0b94c023025698deec7f2c2071b9fbc9b46391",
+    "8f27646c33a2601539098fb2bc8e7da05d94d51f6d4183cd31f2c44027bdfc0c"
+  ],
+  "probes": [
+    {
+      "boundary": "passed",
+      "compiler": "javac 21.0.12.1",
+      "flags": [
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--user=65534:65534",
+        "--cpus=1",
+        "--memory=384m",
+        "--memory-swap=384m",
+        "--pids-limit=64",
+        "--ulimit=nofile=256:256",
+        "--ulimit=core=0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--workdir=/tmp",
+        "--ipc=none",
+        "--log-driver=none",
+        "--entrypoint=/usr/bin/timeout"
+      ],
+      "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+      "watchdog_exit": 124
+    }
+  ],
+  "problem": "器材押金仅在已经归还且没有损坏时退还。高级会员也必须遵守，会员身份不影响结果。布尔参数顺序为已归还、已损坏、高级会员。",
+  "provider": "qwen2:1.5b",
+  "reason": "both_suites_passed",
+  "rev": 25,
+  "rotation": 0,
+  "samples": {
+    "rejected": [],
+    "verified": [
+      {
+        "args": [
+          true,
+          false,
+          true
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          false,
+          true,
+          true
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          true,
+          true,
+          false
+        ],
+        "expected": false
+      }
+    ]
+  },
+  "schema": "codepilot.m3.v1",
+  "server_version": "0.6.5",
+  "started_ms": 1797692351816,
+  "state": "SUCCEEDED",
+  "strategy": "c3727de1e4a4172ed91a230974aed625fdbd275866d2683296934ba252cd93cd",
+  "task_id": "ce23552ecf5b493c947253bcb10534ce",
+  "updated_ms": 1797692384703,
+  "usage": {
+    "attempts": 3,
+    "calls": 3,
+    "charged_tokens": 780,
+    "input_tokens": 717,
+    "known_input": 717,
+    "known_output": 63,
+    "output_tokens": 63,
+    "unknown_calls": 0,
+    "verifications": 2
+  },
+  "validation_cap": 5,
+  "versions": {
+    "config": "198fa8f691cb45f09bf16aa0768b23184007f5840883d1110b9c9c388f6aebe6",
+    "dependencies": {
+      "cases.py": "15984d9140183502c12921f19a24d8f1534ac03b4bf572fd0e7182b1dd1972a8",
+      "examples/deposit.json": "4a7bd32fa0192399f0cd8148309efa5dca80f1512e5c78168eb541b05eae3e4c",
+      "fixtures/deposit/README.md": "59e7926cdcfa118d40d9c8dc6bb4459577d6dafef10497ed4e7125ac2f663424",
+      "locate.py": "348e97990aa9ab57dd2d021cb2f75723ad72aaa69ac52e074f45bd92e95afb6a",
+      "m2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m2/judge.py": "8d6ce44b1ccbf90a9a4822afe49ce05dd3309faf82092cf7fde10455c14434e0",
+      "m2/ollama.py": "7e5e42dce6ed20202cb4723d5b41d26bd3120d72a9e30f3470658acb29d4b448",
+      "m2/patch.py": "0ceb6a82daccff1cc503ee9a7a44f30127dde4556606c2023bc31c8c3561cce2",
+      "m2/provider.py": "58ba140656496264f73ca92f54b8a3fa1097709a73dfd322e2fdbef8923fd9fb",
+      "m2/sandbox.py": "88b9c502defd1770c5bf577c7cdedc00a33da8f4265639e9c14da30013322426",
+      "m3/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "m3/policy.py": "c237c5c2a786e8db12097af829d3682e4609934913ab5c4dbfc2284aeab3ee85",
+      "m3/store.py": "5430bb9dea25fa484a4c64cfb560d692042cd9a0715fc2c4c8a4f1990867e155",
+      "m3/worker.py": "980f54842e4ef296fe44c8a04460d4afc7a0aba5b9a0b27ab3c544977b16bf2c",
+      "repair.py": "e26c68cecc427b554a5db0488f15ead725e092bfc503da221cc57d4e2d2d318e",
+      "task.py": "57469cf6627be773b2eb515de19ffaf94a54aae71d2d5ca996582c552450f710",
+      "tools/SourceIndex.java": "146ca8e7a232128bc7443c54154d1b4d792655a9f490f01791cc92f71a0cbf06"
+    },
+    "files": {
+      "Refund.java": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+      "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897",
+      "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c"
+    },
+    "flags": [
+      "--pull=never",
+      "--rm",
+      "-i",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=384m",
+      "--memory-swap=384m",
+      "--pids-limit=64",
+      "--ulimit=nofile=256:256",
+      "--ulimit=core=0",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+      "--workdir=/tmp",
+      "--ipc=none",
+      "--log-driver=none",
+      "--entrypoint=/usr/bin/timeout"
+    ],
+    "image": "sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
+    "instruction": "aba91d563aa7d424ddb5b94d6d724fd30c98f55e90235315b1507ce99f8f9d8e",
+    "model": "f6daf2b25194025ae2d5288f2afd041997ce48116807a3b612c1a96b09bec03a",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 256,
+      "seed": 42,
+      "temperature": 0
+    },
+    "provider": "qwen2:1.5b",
+    "public": "451000286a8781f84245effec4795abf23080c34169eda571c11f1ae94d96ec2",
+    "python": "3.12.0"
+  },
+  "events": [
+    {
+      "at_ms": 1797692351790,
+      "elapsed_ms": 0,
+      "event": "created",
+      "from": null,
+      "pid": 14984,
+      "seq": 1,
+      "to": "CREATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692351858,
+      "elapsed_ms": 42,
+      "event": "locate_start",
+      "from": "CREATED",
+      "pid": 14984,
+      "seq": 2,
+      "to": "LOCATING",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692353238,
+      "elapsed_ms": 1422,
+      "event": "location_saved",
+      "from": "LOCATING",
+      "pid": 14984,
+      "seq": 3,
+      "to": "LOCATED",
+      "usage": {
+        "attempts": 0,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692353288,
+      "elapsed_ms": 1472,
+      "event": "attempt_started",
+      "from": "LOCATED",
+      "pid": 14984,
+      "seq": 4,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 1,
+        "calls": 0,
+        "charged_tokens": 0,
+        "input_tokens": 0,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": 0,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692354583,
+      "elapsed_ms": 2767,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "ed49a2de5665f18597fdd24da20a0b643fd7d5eb076a7e9e4278c2f64fcf4759",
+      "seq": 5,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 2304,
+        "input_tokens": null,
+        "known_input": 0,
+        "known_output": 0,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692359392,
+      "elapsed_ms": 7576,
+      "event": "counter_saved",
+      "from": "CALLING",
+      "pid": 14984,
+      "seq": 6,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 183,
+        "input_tokens": 132,
+        "known_input": 132,
+        "known_output": 51,
+        "output_tokens": 51,
+        "unknown_calls": 0,
+        "verifications": 0
+      },
+      "valid": 3
+    },
+    {
+      "at_ms": 1797692359429,
+      "elapsed_ms": 7613,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 14984,
+      "seq": 7,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 1,
+        "calls": 1,
+        "charged_tokens": 183,
+        "input_tokens": 132,
+        "known_input": 132,
+        "known_output": 51,
+        "output_tokens": 51,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692359469,
+      "elapsed_ms": 7653,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 14984,
+      "seq": 8,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 2,
+        "calls": 1,
+        "charged_tokens": 183,
+        "input_tokens": 132,
+        "known_input": 132,
+        "known_output": 51,
+        "output_tokens": 51,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692359551,
+      "elapsed_ms": 7735,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "909d8bbc7dd8a6f2a7e4637ef14bdb2169a865f02b926620d47a02f30a9b27ca",
+      "seq": 9,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 2487,
+        "input_tokens": null,
+        "known_input": 132,
+        "known_output": 51,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692365404,
+      "elapsed_ms": 13588,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "node": "3f408906e2419e19d0587ddd3e444e8a3c8a97f82ece2b668a9e3d4c722429fd",
+      "pid": 14984,
+      "position": 2,
+      "seq": 10,
+      "source": "model",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 468,
+        "input_tokens": 411,
+        "known_input": 411,
+        "known_output": 57,
+        "output_tokens": 57,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692366694,
+      "elapsed_ms": 14878,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 11,
+      "sha256": "b3ad63fe049b288875ed5d1a1cda8c4f222d8a222f0bace76608d2ca7b3e8934",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 468,
+        "input_tokens": 411,
+        "known_input": 411,
+        "known_output": 57,
+        "output_tokens": 57,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692366752,
+      "elapsed_ms": 14936,
+      "event": "baseline_start",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 12,
+      "to": "BASELINING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 468,
+        "input_tokens": 411,
+        "known_input": 411,
+        "known_output": 57,
+        "output_tokens": 57,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692372019,
+      "elapsed_ms": 20203,
+      "event": "baseline_saved",
+      "from": "BASELINING",
+      "pid": 14984,
+      "seq": 13,
+      "to": "READY",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 468,
+        "input_tokens": 411,
+        "known_input": 411,
+        "known_output": 57,
+        "output_tokens": 57,
+        "unknown_calls": 0,
+        "verifications": 0
+      }
+    },
+    {
+      "at_ms": 1797692372101,
+      "elapsed_ms": 20285,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 14,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 468,
+        "input_tokens": 411,
+        "known_input": 411,
+        "known_output": 57,
+        "output_tokens": 57,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692376025,
+      "elapsed_ms": 24209,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "test_failed",
+      "seq": 15,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 468,
+        "input_tokens": 411,
+        "known_input": 411,
+        "known_output": 57,
+        "output_tokens": 57,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692376097,
+      "elapsed_ms": 24282,
+      "event": "public_failed",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "public_feedback": "Exception in thread \"main\" java.lang.AssertionError: Refund example 0: expected false, got true",
+      "seq": 16,
+      "to": "FEEDBACK",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 468,
+        "input_tokens": 411,
+        "known_input": 411,
+        "known_output": 57,
+        "output_tokens": 57,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692376162,
+      "elapsed_ms": 24346,
+      "event": "retry_scheduled",
+      "from": "FEEDBACK",
+      "pid": 14984,
+      "seq": 17,
+      "to": "RETRY",
+      "usage": {
+        "attempts": 2,
+        "calls": 2,
+        "charged_tokens": 468,
+        "input_tokens": 411,
+        "known_input": 411,
+        "known_output": 57,
+        "output_tokens": 57,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692376229,
+      "elapsed_ms": 24413,
+      "event": "attempt_started",
+      "from": "RETRY",
+      "pid": 14984,
+      "seq": 18,
+      "to": "PROPOSING",
+      "usage": {
+        "attempts": 3,
+        "calls": 2,
+        "charged_tokens": 468,
+        "input_tokens": 411,
+        "known_input": 411,
+        "known_output": 57,
+        "output_tokens": 57,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692376339,
+      "elapsed_ms": 24523,
+      "event": "generation_reserved",
+      "from": "PROPOSING",
+      "pid": 14984,
+      "prompt_sha256": "e80d89e426f4e47c0b076e305ef68ed794f955854f26eb0d8f3b26a78a287065",
+      "seq": 19,
+      "to": "CALLING",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 2772,
+        "input_tokens": null,
+        "known_input": 411,
+        "known_output": 57,
+        "output_tokens": null,
+        "unknown_calls": 1,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692378417,
+      "elapsed_ms": 26601,
+      "event": "proposal_saved",
+      "from": "CALLING",
+      "node": "c3476cc2fb26c9153086e311c33f7212bb02a2914ea9cf7d8640debc889e9b97",
+      "pid": 14984,
+      "position": 1,
+      "seq": 20,
+      "source": "model",
+      "to": "PROPOSED",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 780,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 63,
+        "output_tokens": 63,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692380097,
+      "elapsed_ms": 28282,
+      "event": "patch_saved",
+      "from": "PROPOSED",
+      "pid": 14984,
+      "seq": 21,
+      "sha256": "11c6d275f0a6297f49b4ae74e973e9b7439fd7156fdb87ca40f292a78a5320fb",
+      "to": "VALIDATED",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 780,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 63,
+        "output_tokens": 63,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692380172,
+      "elapsed_ms": 28356,
+      "event": "baseline_reused",
+      "from": "VALIDATED",
+      "pid": 14984,
+      "seq": 22,
+      "to": "READY",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 780,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 63,
+        "output_tokens": 63,
+        "unknown_calls": 0,
+        "verifications": 1
+      }
+    },
+    {
+      "at_ms": 1797692380236,
+      "elapsed_ms": 28420,
+      "event": "verification_intent",
+      "from": "READY",
+      "pid": 14984,
+      "seq": 23,
+      "to": "VERIFYING",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 780,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 63,
+        "output_tokens": 63,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797692384553,
+      "elapsed_ms": 32737,
+      "event": "verification_saved",
+      "from": "VERIFYING",
+      "pid": 14984,
+      "result": "passed",
+      "seq": 24,
+      "to": "VERIFIED",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 780,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 63,
+        "output_tokens": 63,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    },
+    {
+      "at_ms": 1797692384703,
+      "elapsed_ms": 32887,
+      "event": "both_suites_passed",
+      "from": "VERIFIED",
+      "pid": 14984,
+      "seq": 25,
+      "to": "SUCCEEDED",
+      "usage": {
+        "attempts": 3,
+        "calls": 3,
+        "charged_tokens": 780,
+        "input_tokens": 717,
+        "known_input": 717,
+        "known_output": 63,
+        "output_tokens": 63,
+        "unknown_calls": 0,
+        "verifications": 2
+      }
+    }
+  ],
+  "checks": [
+    {
+      "seq": 1,
+      "kind": "baseline",
+      "binding": "e74408ab64747f51f3e6e26a01f591b258c8242fcb834a88ff4aa3c5541594b7",
+      "at_ms": 1797692369439,
+      "receipt": {
+        "hashes": {
+          "Refund.java": "2144107dc7b1989c45e799a07d4251ddec37866d84107abda37e1d089793ca36",
+          "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897",
+          "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 0: expected false, got true\n\tat RefundTest.main(RefundTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 1: expected false, got true\n\tat RefundRegression.main(RefundRegression.java:6)",
+            "passed": false
+          }
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "kind": "probe",
+      "binding": "59f58ff404d21aac3f6141087a1ce536e052df2d095a13f95cb88727cd157ce8",
+      "at_ms": 1797692372189,
+      "receipt": {
+        "mismatches": [
+          {
+            "actual": "false",
+            "args": [
+              true,
+              false,
+              true
+            ],
+            "expected": true
+          },
+          {
+            "actual": "true",
+            "args": [
+              true,
+              true,
+              false
+            ],
+            "expected": false
+          }
+        ],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "false\nfalse\ntrue"
+          }
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "kind": "judge",
+      "binding": "68d8deedf4afd5824d7476119d7b99c8b618cb0d214027b86ab1829fcf3413cd",
+      "at_ms": 1797692374085,
+      "receipt": {
+        "hashes": {
+          "Refund.java": "b3ad63fe049b288875ed5d1a1cda8c4f222d8a222f0bace76608d2ca7b3e8934",
+          "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897",
+          "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c"
+        },
+        "status": "test_failed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 1,
+            "output": "Exception in thread \"main\" java.lang.AssertionError: Refund example 0: expected false, got true\n\tat RefundTest.main(RefundTest.java:4)",
+            "passed": false
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "kind": "probe",
+      "binding": "f9161367aee09874a4d7953dd54e9798d8bd15c10e035d159d56c5d2ebd24dd1",
+      "at_ms": 1797692380315,
+      "receipt": {
+        "mismatches": [],
+        "status": "observed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "probe": {
+            "exit": 0,
+            "output": "true\nfalse\nfalse"
+          }
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "kind": "judge",
+      "binding": "0d6c3b18fa2965cd809ae048c4c80f29e06008eb5148e4fb03c6742d76f70ec5",
+      "at_ms": 1797692382654,
+      "receipt": {
+        "hashes": {
+          "Refund.java": "11c6d275f0a6297f49b4ae74e973e9b7439fd7156fdb87ca40f292a78a5320fb",
+          "RefundRegression.java": "0417f984483a4d8adec2cb9bfc28e975ae7244bd5d73e953cc72b1258ad8f897",
+          "RefundTest.java": "87ed5c72ecb30752df55b5d357a88f81369134fdea5004800e1080a28528d72c"
+        },
+        "status": "passed",
+        "steps": {
+          "compile": {
+            "exit": 0,
+            "output": ""
+          },
+          "original": {
+            "exit": 0,
+            "output": "PASS original",
+            "passed": true
+          },
+          "regression": {
+            "exit": 0,
+            "output": "PASS regression",
+            "passed": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "kiln",
+    "level": "L3",
+    "split": "holdout",
+    "supported": true,
+    "sources": [
+      "Cooling.java",
+      "Sensors.java",
+      "Unload.java"
+    ],
+    "test": "UnloadTest.java",
+    "regression": "UnloadRegression.java",
+    "pins": {
+      "Cooling.java": "8f5b78e940505a51655d22af2c3a749382403eecc5250519663078f00013fc4a",
+      "Sensors.java": "d44b6b5bc3d3b2716390495f381d4b9267d17c290bdf5cb9ff1a393313ab2bb0",
+      "Unload.java": "2eb1462b8905987777d2a6eb95dbbd19363dac71f005ecf99b3576a007b7f2b9",
+      "UnloadTest.java": "2cfb749ab9f6532df5dc23c20af97cedd9751ef1f9fe709bf4da4bed607e7ca1",
+      "UnloadRegression.java": "83c90a0986ba63b4412668e394f79f85d1f3f3c88ef89a9b3267f35d3320363e"
+    },
+    "readme": "5fe00003b1470d8bf08caa6ecdf7921081454aa1c6dea331dc0b48dafbc83097",
+    "public": "532a09fbd5224cb69fcb0ab1466d510a426748356918a82da6cc4e62d2f7967e",
+    "input_version": "f887d34bf678d3aa0b0de8b23663323ac3b9b11ad2acf4d76de994fb080f9d15",
+    "acceptance_version": "8385c9eb24eb229115e9f0cc2081ab9917b9953c85572422e460294255c51761"
+  },
+  {
+    "id": "ferry",
+    "level": "L3",
+    "split": "holdout",
+    "supported": true,
+    "sources": [
+      "Ferry.java",
+      "Fleet.java",
+      "Manifest.java"
+    ],
+    "test": "FerryTest.java",
+    "regression": "FerryRegression.java",
+    "pins": {
+      "Ferry.java": "d8480f603037a9a97c702b66c2540a0ba382ee0c1b0446627961b8e89b0e678d",
+      "FerryTest.java": "598cfcabf1a5fce39d464a3b9487a54587954dd0015a1873c9971d0723cea90c",
+      "Fleet.java": "d7e869607889fade8e92e6c96ccb103138250d65986dac555e9104b07b51fa31",
+      "Manifest.java": "0d56f28d8696e221526dd6f79ff9c28a53d9651555caeaf861f58a4efeb94276",
+      "FerryRegression.java": "bfb316afdb76dcb888fb32b757a618a67b3edd8dd869cca5f41332d1bc9b138d"
+    },
+    "readme": "d2670908c521ec22a35d03b919f19379798860bc5b5a6abc4a7e42e457569b0b",
+    "public": "55c69be4674f5f81d587de89626e64b511aa04ec753707d79a44ca20989f1f76",
+    "input_version": "88783d903d4858e7c6b802d7525a2b1a493a7da5f328cb1494979751e8f79b95",
+    "acceptance_version": "1a939d5591dd572df15de50199c24e10d31526a10684348ca79ddecb18ebbbfb"
+  },
+  {
+    "id": "spools",
+    "level": "L3",
+    "split": "holdout",
+    "supported": true,
+    "sources": [
+      "Cutter.java",
+      "Packing.java",
+      "SpoolBook.java",
+      "Workshop.java"
+    ],
+    "test": "SpoolBookTest.java",
+    "regression": "SpoolBookRegression.java",
+    "pins": {
+      "Cutter.java": "87504d8ace56252de9e7217484a005845c1443311056cfc0ea0c622fd08f5ed5",
+      "Packing.java": "a9894b8c60976d5aaaca6a5aad19aed558b4fd4663b9eb5b2aee79a002a60280",
+      "SpoolBook.java": "7a72decb594a6acd1d4460a76cba04a3ce765031ce4a4f2bd8b8f44dcbaa28c3",
+      "SpoolBookTest.java": "b73838b8219fa898f4c774e3af3de9bb9a5a0c4dbe38f7a8a80fb0a8da139b48",
+      "Workshop.java": "a7577293c2ed90e58f47f54940d9baa2914cfc9d2179c033131ae6871a7c5bc0",
+      "SpoolBookRegression.java": "c6fca5694dac9ac484536ce7e1faff5b573f0b880021b0611589ece91e6758a2"
+    },
+    "readme": "4d157cd918b9dd693c0e36c7255ded2044194fb6574f77ae4ca98eff70c37eb6",
+    "public": "c5268004450709206b9d3f5f5287c21a4b54407f6565b727f68917c24cd8b859",
+    "input_version": "26c39481459c29b0249cecc9893845d3095a5707c2f2e05c9498228b9c9e1ef0",
+    "acceptance_version": "a04747ee5e3454c58b5ddd670e5d0769f909cb258522b52afc0d63dbd288f138"
+  },
+  {
+    "id": "meter",
+    "level": "L3",
+    "split": "holdout",
+    "supported": true,
+    "sources": [
+      "Credits.java",
+      "History.java",
+      "Saving.java"
+    ],
+    "test": "SavingTest.java",
+    "regression": "SavingRegression.java",
+    "pins": {
+      "Credits.java": "e72b38e0c8366b95390a4e4a4ee7416c83e67a31cc02576d4f28074886cbfa94",
+      "History.java": "513897d6e0a1ef1aebd31deef11fd2a210dec50ba72225f4a6b010436e3a5dd1",
+      "Saving.java": "a88b39e4bc1b1b6163aa240bf489f915f182d28df8eb1a59802e8000feeace02",
+      "SavingTest.java": "21a5b3f14bf0d433aa4be7f72e15dd8693c83ce9dd163663f022c2829a43a8bf",
+      "SavingRegression.java": "59628a0330fbe38c31baa739b525fb9c078dfaf22f8f30817c5452fa60802c34"
+    },
+    "readme": "e60452fb135e23ef4f2844dd501a282b6a1a36520ce48cfb75f91d78443909fc",
+    "public": "35877225e4767db3c8bf5c1ecc5a903ad56ae874beda384aa13f08c196748954",
+    "input_version": "eab2c29075fb41ea5c87d4cf67735ba73195922356d1fcbd1d06bc1b6a2e5342",
+    "acceptance_version": "8f8595dc0948e4dd4e405b9ea79eae838a1c06bab58e7d686535da2bd2e7c3c5"
+  },
+  {
+    "id": "bindery",
+    "level": "L3",
+    "split": "holdout",
+    "supported": true,
+    "sources": [
+      "Bindery.java",
+      "Leaves.java",
+      "Spine.java"
+    ],
+    "test": "BinderyTest.java",
+    "regression": "BinderyRegression.java",
+    "pins": {
+      "Bindery.java": "c2c2d5b0b99b1f8bfabb8fe38c8dfa10f86891082bf89080a6e0d7c7dd96d5f1",
+      "BinderyTest.java": "392f620862072324e922ee00a5f04adb4a25dcb41a96d413b735c5807e6dc2ef",
+      "Leaves.java": "e877649dac65ec356892c2a17489dabe96d30751ba9572640fa96204916c1a14",
+      "Spine.java": "e8cc830dac6ddb5f1240d71eb17242b8211831fda17214d49c994933fd168402",
+      "BinderyRegression.java": "d2ff47b7551b49dcab387b0e26ee6b162cb6aaeceb704869fef89114ff23ba36"
+    },
+    "readme": "e385bad38018eb14ba1ee16bfebb16fb01e7576f5bcdbbb5c1b3aa8553ca79f7",
+    "public": "417cce727968475e53310bdd1cbdce6cf28ad67eed897d872f047dffa5d19ada",
+    "input_version": "fc7d53300460b084363497057716c1b2111d5da496ebe863a0b5b97975d0b49b",
+    "acceptance_version": "69ba724c0be295e74faa240a8f15988d616118159a4930999b8503e9e45b20a4"
+  },
+  {
+    "id": "matinee",
+    "level": "L3",
+    "split": "holdout",
+    "supported": true,
+    "sources": [
+      "Checkin.java",
+      "Groups.java",
+      "Numbering.java",
+      "Standby.java"
+    ],
+    "test": "StandbyTest.java",
+    "regression": "StandbyRegression.java",
+    "pins": {
+      "Checkin.java": "3336ce9c35397ba657f5f73be9ac736f331c92630cf8aa1eca39443f2ea1dca8",
+      "Groups.java": "5154913cd91b932ff9fb2a91dc5ad0e7b1b6801272a94ae0a168be70f5bcebf4",
+      "Numbering.java": "e50d8d5a7f9b3509e3d83045a22b5e09aafa151b7b5a0efa78f7a9d1d3e26fb1",
+      "Standby.java": "a1c56efcbd12ebbab7fe6d050c2b3c0d49881dbf4e2be892191a5916080355c8",
+      "StandbyTest.java": "ec5b1b73e8d289c35cb501bb5d71681173bc4a30da0cad0ab9782646bfc04db0",
+      "StandbyRegression.java": "7b18c6f24ef038e36e205b48d81156ee4a181952a49451e3bca68bb75b6ae354"
+    },
+    "readme": "505c290857de631ea174fbc61813f6405e48707419193e69baf24984d1009a9f",
+    "public": "8546ef08defa1f580b384358723bd851507dddc1fae8bcb758d4a8c28338bd11",
+    "input_version": "fe2ae1f698dae0dc9ab160d4e38e734d40445418cb42f3a268759576e5e0e7f4",
+    "acceptance_version": "42973766d50de7965632139e3c414d533b9c92ee2e2af052fee0ac741aa9ba4a"
+  },
+  {
+    "id": "crate",
+    "level": "L3",
+    "split": "holdout",
+    "supported": false,
+    "sources": [
+      "Crate.java",
+      "Selection.java",
+      "Sticker.java"
+    ],
+    "test": "CrateTest.java",
+    "regression": "CrateRegression.java",
+    "pins": {
+      "Crate.java": "4c63bd0bb68b2035fbfad7e9f43027cae9b5e964fc83c40e52a1c2a20bd900d9",
+      "CrateTest.java": "c6bbd5a50db5bef65e3812ccdf554747208defb7f171a1a537c4e5d843bf23ab",
+      "Selection.java": "f113b7980b2791173bd4050086a8ac273bbfa0b4632bf837cb4df79bc0793c4c",
+      "Sticker.java": "f0db2942cfa147b09038d735a0a4a3b75cb08b6a2e789192386ca710e9a4a9d4",
+      "CrateRegression.java": "7063a7c3205fe2b436745156960d9d46d09f87385ab3f5c7dd82afcaa0c27eca"
+    },
+    "readme": "e9b55b258c7476f239b840152af5ad770191d3d94e033e4a677b00fff46c1bee",
+    "public": "b4c6a44fdedc5fcc0d123023db92c3fe527a3f99f497da5c37b1a1af89ff1a23",
+    "input_version": "afb3060a7b04e08b27ffeb75c9c77735525edb32e8de9982e21bf3a35e0ee196",
+    "acceptance_version": "e689525c364d6eac4b141b150c4fa1de5c15aee5200a6670652285f437fde0b5"
+  },
+  {
+    "id": "dues",
+    "level": "L3",
+    "split": "holdout",
+    "supported": false,
+    "sources": [
+      "Accounts.java",
+      "Benefit.java",
+      "Dues.java"
+    ],
+    "test": "DuesTest.java",
+    "regression": "DuesRegression.java",
+    "pins": {
+      "Accounts.java": "a3d1014d32bd5601eae955c34203e1c527d22537995841ec13237e708a3793ca",
+      "Benefit.java": "e076764df2d8e88f70b91210283348f03c5629b2d6e3517720b5cfc1c9d7f633",
+      "Dues.java": "aeb2062d6334ff348e2751508f8605ff410741cebf7ae55507f7f53fa175c6f2",
+      "DuesTest.java": "4871f60d66e0db4a342fc4ac2b568d89182306957c5a253dc2c1f0d9c1d001d7",
+      "DuesRegression.java": "0b34cca330dad8fcbc85e1ee0ace89700ac6b701b7c9a7e7844bcee2f2546f66"
+    },
+    "readme": "f53c25e118496d7017c75ee950b1c78198b5c74481bf94b1a5d60c111daa747b",
+    "public": "ef3c0215935fb959073ef661e3c6ba03c3fafcca4e09b0f9200aea9d87ee4a6e",
+    "input_version": "c15ebf4e0e18a25f05f96182418b36713a6da8265959de7ac0c4ec7c1eea26b8",
+    "acceptance_version": "8082a35e7f44e48dae0e8792b79c1bb97689f64078bc48c36befd0a4a6206fe1"
+  }
+]

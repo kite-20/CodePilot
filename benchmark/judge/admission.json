@@ -1,0 +1,8 @@
+{
+  "file": "AgeRule.java",
+  "method": "AgeRule.allows(int)",
+  "before": "return years > 18;",
+  "reference": "return years >= 18;",
+  "mutant": "return years == 18 || years == 19;",
+  "alternative": "可用 years > 17。"
+}

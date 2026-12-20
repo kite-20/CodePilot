@@ -1,0 +1,21 @@
+{
+  "mode": "isolated_original",
+  "fixture": "streak",
+  "model_called": false,
+  "source_hashes": {
+    "TrainingTest.java": "434e43fe9e7285fb987f470a661cd78053b74c9bce1843f4ca3f7412e3417512",
+    "Training.java": "6734186a4110a6944e6dfb389f9c3769d7538ca81df8cdf191ea33a0b4b52ceb"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "suites": {
+        "original": {
+          "exit": 1,
+          "output": "Exception in thread \"main\" java.lang.AssertionError: Training case 0: expected 2, got 3\n\tat TrainingTest.main(TrainingTest.java:7)",
+          "passed": false
+        }
+      }
+    }
+  ]
+}
